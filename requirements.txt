@@ -1,0 +1,26 @@
+# Core stack for building, checking and exporting the Optimus / Relay Prime models.
+# Python 3.13 (3.11-3.14 also work for build123d 0.13.0).
+#   python -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
+#
+# Versions of the first five match optimus_new/relay-v17/requirements.txt.
+
+# --- CAD kernel and print export (core) ---
+build123d==0.13.0      # parametric B-Rep CAD (OpenCASCADE), joints, STEP/STL/3MF export
+manifold3d==4.0.0      # exact mesh booleans, watertight / overlap checks
+lib3mf==2.5.0          # read and write 3MF print plates
+numpy==2.4.6
+scipy==1.17.1
+
+# --- Mesh handling and image references (core) ---
+trimesh                # mesh checks, STEP/STL -> GLB conversion
+opencv-python-headless # reference-image scaling, outline extraction, overlays (no GUI libs)
+Pillow
+matplotlib             # quick orthographic checks while modelling
+
+# --- OPTIONAL: not installed by default. Uncomment to use. ---
+# bpy==5.3.1           # Blender as a Python module (Cycles CPU renders). ~430 MB, Python 3.13 only.
+#
+# Optional non-Python rendering tools (run on demand, no install step here):
+#   Sculta   : npx -y sculta-3d ...        (needs Node 18+; or build native with cargo)
+#   Crucible : npx -y --package @codepawlhq/crucible crucible-mcp --backend cpu
+#              (needs Node 20.19+ and a Chromium; use --backend cpu without a GPU)
