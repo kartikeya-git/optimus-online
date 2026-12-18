@@ -1,0 +1,6419 @@
+{
+ "frontR": {
+  "group": "frontR",
+  "details": [
+   "front_tire_R",
+   "front_sidewall_R",
+   "front_sidewall_rib_R",
+   "front_rim_R",
+   "front_rotor_R",
+   "front_lip_R",
+   "front_lip_inner_R",
+   "front_dish_R",
+   "front_flange_R",
+   "front_hub_R",
+   "front_boss_R",
+   "front_spoke0_R",
+   "front_spoke1_R",
+   "front_spoke2_R",
+   "front_spoke3_R",
+   "front_spoke4_R",
+   "front_lug0_R",
+   "front_lug1_R",
+   "front_lug2_R",
+   "front_lug3_R",
+   "front_lug4_R",
+   "front_lug5_R",
+   "front_lug6_R",
+   "front_lug7_R",
+   "front_lug8_R",
+   "front_lug9_R",
+   "front_lug_tread0_0_R",
+   "front_lug_tread0_1_R",
+   "front_lug_tread0_2_R",
+   "front_lug_tread0_3_R",
+   "front_lug_tread0_4_R",
+   "front_lug_tread0_5_R",
+   "front_lug_tread0_6_R",
+   "front_lug_tread0_7_R",
+   "front_lug_tread0_8_R",
+   "front_lug_tread0_9_R",
+   "front_lug_tread0_10_R",
+   "front_lug_tread0_11_R",
+   "front_lug_tread0_12_R",
+   "front_lug_tread0_13_R",
+   "front_lug_tread0_14_R",
+   "front_lug_tread0_15_R",
+   "front_lug_tread0_16_R",
+   "front_lug_tread0_17_R",
+   "front_lug_tread0_18_R",
+   "front_lug_tread0_19_R",
+   "front_lug_tread0_20_R",
+   "front_lug_tread0_21_R",
+   "front_lug_tread0_22_R",
+   "front_lug_tread0_23_R",
+   "front_lug_tread0_24_R",
+   "front_lug_tread0_25_R",
+   "front_lug_tread0_26_R",
+   "front_lug_tread0_27_R",
+   "front_lug_tread0_28_R",
+   "front_lug_tread0_29_R",
+   "front_lug_tread0_30_R",
+   "front_lug_tread0_31_R",
+   "front_lug_tread1_0_R",
+   "front_lug_tread1_1_R",
+   "front_lug_tread1_2_R",
+   "front_lug_tread1_3_R",
+   "front_lug_tread1_4_R",
+   "front_lug_tread1_5_R",
+   "front_lug_tread1_6_R",
+   "front_lug_tread1_7_R",
+   "front_lug_tread1_8_R",
+   "front_lug_tread1_9_R",
+   "front_lug_tread1_10_R",
+   "front_lug_tread1_11_R",
+   "front_lug_tread1_12_R",
+   "front_lug_tread1_13_R",
+   "front_lug_tread1_14_R",
+   "front_lug_tread1_15_R",
+   "front_lug_tread1_16_R",
+   "front_lug_tread1_17_R",
+   "front_lug_tread1_18_R",
+   "front_lug_tread1_19_R",
+   "front_lug_tread1_20_R",
+   "front_lug_tread1_21_R",
+   "front_lug_tread1_22_R",
+   "front_lug_tread1_23_R",
+   "front_lug_tread1_24_R",
+   "front_lug_tread1_25_R",
+   "front_lug_tread1_26_R",
+   "front_lug_tread1_27_R",
+   "front_lug_tread1_28_R",
+   "front_lug_tread1_29_R",
+   "front_lug_tread1_30_R",
+   "front_lug_tread1_31_R"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   49.210578,
+   49.210578,
+   20.700000000000003
+  ],
+  "to_bed": [
+   [
+    6.123233995736766e-17,
+    0.0,
+    -1.0,
+    49.20528899999999
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -50.394711
+   ],
+   [
+    1.0,
+    0.0,
+    6.123233995736766e-17,
+    -52.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 1688.7284151274212,
+  "material_mm3": 33512.118184042876,
+  "plate": 3,
+  "xy": [
+   173.63173400000002,
+   5
+  ]
+ },
+ "frontL": {
+  "group": "frontL",
+  "details": [
+   "front_tire_L",
+   "front_sidewall_L",
+   "front_sidewall_rib_L",
+   "front_rim_L",
+   "front_rotor_L",
+   "front_lip_L",
+   "front_lip_inner_L",
+   "front_dish_L",
+   "front_flange_L",
+   "front_hub_L",
+   "front_boss_L",
+   "front_spoke0_L",
+   "front_spoke1_L",
+   "front_spoke2_L",
+   "front_spoke3_L",
+   "front_spoke4_L",
+   "front_lug0_L",
+   "front_lug1_L",
+   "front_lug2_L",
+   "front_lug3_L",
+   "front_lug4_L",
+   "front_lug5_L",
+   "front_lug6_L",
+   "front_lug7_L",
+   "front_lug8_L",
+   "front_lug9_L",
+   "front_lug_tread0_0_L",
+   "front_lug_tread0_1_L",
+   "front_lug_tread0_2_L",
+   "front_lug_tread0_3_L",
+   "front_lug_tread0_4_L",
+   "front_lug_tread0_5_L",
+   "front_lug_tread0_6_L",
+   "front_lug_tread0_7_L",
+   "front_lug_tread0_8_L",
+   "front_lug_tread0_9_L",
+   "front_lug_tread0_10_L",
+   "front_lug_tread0_11_L",
+   "front_lug_tread0_12_L",
+   "front_lug_tread0_13_L",
+   "front_lug_tread0_14_L",
+   "front_lug_tread0_15_L",
+   "front_lug_tread0_16_L",
+   "front_lug_tread0_17_L",
+   "front_lug_tread0_18_L",
+   "front_lug_tread0_19_L",
+   "front_lug_tread0_20_L",
+   "front_lug_tread0_21_L",
+   "front_lug_tread0_22_L",
+   "front_lug_tread0_23_L",
+   "front_lug_tread0_24_L",
+   "front_lug_tread0_25_L",
+   "front_lug_tread0_26_L",
+   "front_lug_tread0_27_L",
+   "front_lug_tread0_28_L",
+   "front_lug_tread0_29_L",
+   "front_lug_tread0_30_L",
+   "front_lug_tread0_31_L",
+   "front_lug_tread1_0_L",
+   "front_lug_tread1_1_L",
+   "front_lug_tread1_2_L",
+   "front_lug_tread1_3_L",
+   "front_lug_tread1_4_L",
+   "front_lug_tread1_5_L",
+   "front_lug_tread1_6_L",
+   "front_lug_tread1_7_L",
+   "front_lug_tread1_8_L",
+   "front_lug_tread1_9_L",
+   "front_lug_tread1_10_L",
+   "front_lug_tread1_11_L",
+   "front_lug_tread1_12_L",
+   "front_lug_tread1_13_L",
+   "front_lug_tread1_14_L",
+   "front_lug_tread1_15_L",
+   "front_lug_tread1_16_L",
+   "front_lug_tread1_17_L",
+   "front_lug_tread1_18_L",
+   "front_lug_tread1_19_L",
+   "front_lug_tread1_20_L",
+   "front_lug_tread1_21_L",
+   "front_lug_tread1_22_L",
+   "front_lug_tread1_23_L",
+   "front_lug_tread1_24_L",
+   "front_lug_tread1_25_L",
+   "front_lug_tread1_26_L",
+   "front_lug_tread1_27_L",
+   "front_lug_tread1_28_L",
+   "front_lug_tread1_29_L",
+   "front_lug_tread1_30_L",
+   "front_lug_tread1_31_L"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   49.210578,
+   49.210578,
+   20.700000000000003
+  ],
+  "to_bed": [
+   [
+    6.123233995736766e-17,
+    0.0,
+    1.0,
+    0.005289000000003747
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -50.394711
+   ],
+   [
+    -1.0,
+    0.0,
+    6.123233995736766e-17,
+    -52.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 1688.7284151274212,
+  "material_mm3": 33513.100997047615,
+  "plate": 3,
+  "xy": [
+   5,
+   61.210578000000055
+  ]
+ },
+ "driveR": {
+  "group": "driveR",
+  "details": [
+   "drive_tire_R",
+   "drive_sidewall_R",
+   "drive_sidewall_rib_R",
+   "drive_rim_R",
+   "drive_rotor_R",
+   "drive_lip_R",
+   "drive_lip_inner_R",
+   "drive_dish_R",
+   "drive_flange_R",
+   "drive_hub_R",
+   "drive_boss_R",
+   "drive_spoke0_R",
+   "drive_spoke1_R",
+   "drive_spoke2_R",
+   "drive_spoke3_R",
+   "drive_spoke4_R",
+   "drive_lug0_R",
+   "drive_lug1_R",
+   "drive_lug2_R",
+   "drive_lug3_R",
+   "drive_lug4_R",
+   "drive_lug5_R",
+   "drive_lug6_R",
+   "drive_lug7_R",
+   "drive_lug8_R",
+   "drive_lug9_R",
+   "drive_lug_tread0_0_R",
+   "drive_lug_tread0_1_R",
+   "drive_lug_tread0_2_R",
+   "drive_lug_tread0_3_R",
+   "drive_lug_tread0_4_R",
+   "drive_lug_tread0_5_R",
+   "drive_lug_tread0_6_R",
+   "drive_lug_tread0_7_R",
+   "drive_lug_tread0_8_R",
+   "drive_lug_tread0_9_R",
+   "drive_lug_tread0_10_R",
+   "drive_lug_tread0_11_R",
+   "drive_lug_tread0_12_R",
+   "drive_lug_tread0_13_R",
+   "drive_lug_tread0_14_R",
+   "drive_lug_tread0_15_R",
+   "drive_lug_tread0_16_R",
+   "drive_lug_tread0_17_R",
+   "drive_lug_tread0_18_R",
+   "drive_lug_tread0_19_R",
+   "drive_lug_tread0_20_R",
+   "drive_lug_tread0_21_R",
+   "drive_lug_tread0_22_R",
+   "drive_lug_tread0_23_R",
+   "drive_lug_tread0_24_R",
+   "drive_lug_tread0_25_R",
+   "drive_lug_tread0_26_R",
+   "drive_lug_tread0_27_R",
+   "drive_lug_tread0_28_R",
+   "drive_lug_tread0_29_R",
+   "drive_lug_tread0_30_R",
+   "drive_lug_tread0_31_R",
+   "drive_lug_tread1_0_R",
+   "drive_lug_tread1_1_R",
+   "drive_lug_tread1_2_R",
+   "drive_lug_tread1_3_R",
+   "drive_lug_tread1_4_R",
+   "drive_lug_tread1_5_R",
+   "drive_lug_tread1_6_R",
+   "drive_lug_tread1_7_R",
+   "drive_lug_tread1_8_R",
+   "drive_lug_tread1_9_R",
+   "drive_lug_tread1_10_R",
+   "drive_lug_tread1_11_R",
+   "drive_lug_tread1_12_R",
+   "drive_lug_tread1_13_R",
+   "drive_lug_tread1_14_R",
+   "drive_lug_tread1_15_R",
+   "drive_lug_tread1_16_R",
+   "drive_lug_tread1_17_R",
+   "drive_lug_tread1_18_R",
+   "drive_lug_tread1_19_R",
+   "drive_lug_tread1_20_R",
+   "drive_lug_tread1_21_R",
+   "drive_lug_tread1_22_R",
+   "drive_lug_tread1_23_R",
+   "drive_lug_tread1_24_R",
+   "drive_lug_tread1_25_R",
+   "drive_lug_tread1_26_R",
+   "drive_lug_tread1_27_R",
+   "drive_lug_tread1_28_R",
+   "drive_lug_tread1_29_R",
+   "drive_lug_tread1_30_R",
+   "drive_lug_tread1_31_R"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   49.210578000000005,
+   49.21057800000003,
+   20.700000000000003
+  ],
+  "to_bed": [
+   [
+    6.123233995736766e-17,
+    0.0,
+    -1.0,
+    49.205289
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -210.394711
+   ],
+   [
+    1.0,
+    0.0,
+    6.123233995736766e-17,
+    -46.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 1688.7284151274212,
+  "material_mm3": 33512.422629630404,
+  "plate": 3,
+  "xy": [
+   61.210578000000005,
+   5
+  ]
+ },
+ "driveL": {
+  "group": "driveL",
+  "details": [
+   "drive_tire_L",
+   "drive_sidewall_L",
+   "drive_sidewall_rib_L",
+   "drive_rim_L",
+   "drive_rotor_L",
+   "drive_lip_L",
+   "drive_lip_inner_L",
+   "drive_dish_L",
+   "drive_flange_L",
+   "drive_hub_L",
+   "drive_boss_L",
+   "drive_spoke0_L",
+   "drive_spoke1_L",
+   "drive_spoke2_L",
+   "drive_spoke3_L",
+   "drive_spoke4_L",
+   "drive_lug0_L",
+   "drive_lug1_L",
+   "drive_lug2_L",
+   "drive_lug3_L",
+   "drive_lug4_L",
+   "drive_lug5_L",
+   "drive_lug6_L",
+   "drive_lug7_L",
+   "drive_lug8_L",
+   "drive_lug9_L",
+   "drive_lug_tread0_0_L",
+   "drive_lug_tread0_1_L",
+   "drive_lug_tread0_2_L",
+   "drive_lug_tread0_3_L",
+   "drive_lug_tread0_4_L",
+   "drive_lug_tread0_5_L",
+   "drive_lug_tread0_6_L",
+   "drive_lug_tread0_7_L",
+   "drive_lug_tread0_8_L",
+   "drive_lug_tread0_9_L",
+   "drive_lug_tread0_10_L",
+   "drive_lug_tread0_11_L",
+   "drive_lug_tread0_12_L",
+   "drive_lug_tread0_13_L",
+   "drive_lug_tread0_14_L",
+   "drive_lug_tread0_15_L",
+   "drive_lug_tread0_16_L",
+   "drive_lug_tread0_17_L",
+   "drive_lug_tread0_18_L",
+   "drive_lug_tread0_19_L",
+   "drive_lug_tread0_20_L",
+   "drive_lug_tread0_21_L",
+   "drive_lug_tread0_22_L",
+   "drive_lug_tread0_23_L",
+   "drive_lug_tread0_24_L",
+   "drive_lug_tread0_25_L",
+   "drive_lug_tread0_26_L",
+   "drive_lug_tread0_27_L",
+   "drive_lug_tread0_28_L",
+   "drive_lug_tread0_29_L",
+   "drive_lug_tread0_30_L",
+   "drive_lug_tread0_31_L",
+   "drive_lug_tread1_0_L",
+   "drive_lug_tread1_1_L",
+   "drive_lug_tread1_2_L",
+   "drive_lug_tread1_3_L",
+   "drive_lug_tread1_4_L",
+   "drive_lug_tread1_5_L",
+   "drive_lug_tread1_6_L",
+   "drive_lug_tread1_7_L",
+   "drive_lug_tread1_8_L",
+   "drive_lug_tread1_9_L",
+   "drive_lug_tread1_10_L",
+   "drive_lug_tread1_11_L",
+   "drive_lug_tread1_12_L",
+   "drive_lug_tread1_13_L",
+   "drive_lug_tread1_14_L",
+   "drive_lug_tread1_15_L",
+   "drive_lug_tread1_16_L",
+   "drive_lug_tread1_17_L",
+   "drive_lug_tread1_18_L",
+   "drive_lug_tread1_19_L",
+   "drive_lug_tread1_20_L",
+   "drive_lug_tread1_21_L",
+   "drive_lug_tread1_22_L",
+   "drive_lug_tread1_23_L",
+   "drive_lug_tread1_24_L",
+   "drive_lug_tread1_25_L",
+   "drive_lug_tread1_26_L",
+   "drive_lug_tread1_27_L",
+   "drive_lug_tread1_28_L",
+   "drive_lug_tread1_29_L",
+   "drive_lug_tread1_30_L",
+   "drive_lug_tread1_31_L"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   49.210578000000005,
+   49.21057800000003,
+   20.700000000000003
+  ],
+  "to_bed": [
+   [
+    6.123233995736766e-17,
+    0.0,
+    1.0,
+    0.00528900000000338
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -210.394711
+   ],
+   [
+    -1.0,
+    0.0,
+    6.123233995736766e-17,
+    -46.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 1688.728415127421,
+  "material_mm3": 33512.194349552236,
+  "plate": 3,
+  "xy": [
+   117.42115600000001,
+   5
+  ]
+ },
+ "tailR": {
+  "group": "tailR",
+  "details": [
+   "tail_tire_R",
+   "tail_sidewall_R",
+   "tail_sidewall_rib_R",
+   "tail_rim_R",
+   "tail_rotor_R",
+   "tail_lip_R",
+   "tail_lip_inner_R",
+   "tail_dish_R",
+   "tail_flange_R",
+   "tail_hub_R",
+   "tail_boss_R",
+   "tail_spoke0_R",
+   "tail_spoke1_R",
+   "tail_spoke2_R",
+   "tail_spoke3_R",
+   "tail_spoke4_R",
+   "tail_lug0_R",
+   "tail_lug1_R",
+   "tail_lug2_R",
+   "tail_lug3_R",
+   "tail_lug4_R",
+   "tail_lug5_R",
+   "tail_lug6_R",
+   "tail_lug7_R",
+   "tail_lug8_R",
+   "tail_lug9_R",
+   "tail_lug_tread0_0_R",
+   "tail_lug_tread0_1_R",
+   "tail_lug_tread0_2_R",
+   "tail_lug_tread0_3_R",
+   "tail_lug_tread0_4_R",
+   "tail_lug_tread0_5_R",
+   "tail_lug_tread0_6_R",
+   "tail_lug_tread0_7_R",
+   "tail_lug_tread0_8_R",
+   "tail_lug_tread0_9_R",
+   "tail_lug_tread0_10_R",
+   "tail_lug_tread0_11_R",
+   "tail_lug_tread0_12_R",
+   "tail_lug_tread0_13_R",
+   "tail_lug_tread0_14_R",
+   "tail_lug_tread0_15_R",
+   "tail_lug_tread0_16_R",
+   "tail_lug_tread0_17_R",
+   "tail_lug_tread0_18_R",
+   "tail_lug_tread0_19_R",
+   "tail_lug_tread0_20_R",
+   "tail_lug_tread0_21_R",
+   "tail_lug_tread0_22_R",
+   "tail_lug_tread0_23_R",
+   "tail_lug_tread0_24_R",
+   "tail_lug_tread0_25_R",
+   "tail_lug_tread0_26_R",
+   "tail_lug_tread0_27_R",
+   "tail_lug_tread0_28_R",
+   "tail_lug_tread0_29_R",
+   "tail_lug_tread0_30_R",
+   "tail_lug_tread0_31_R",
+   "tail_lug_tread1_0_R",
+   "tail_lug_tread1_1_R",
+   "tail_lug_tread1_2_R",
+   "tail_lug_tread1_3_R",
+   "tail_lug_tread1_4_R",
+   "tail_lug_tread1_5_R",
+   "tail_lug_tread1_6_R",
+   "tail_lug_tread1_7_R",
+   "tail_lug_tread1_8_R",
+   "tail_lug_tread1_9_R",
+   "tail_lug_tread1_10_R",
+   "tail_lug_tread1_11_R",
+   "tail_lug_tread1_12_R",
+   "tail_lug_tread1_13_R",
+   "tail_lug_tread1_14_R",
+   "tail_lug_tread1_15_R",
+   "tail_lug_tread1_16_R",
+   "tail_lug_tread1_17_R",
+   "tail_lug_tread1_18_R",
+   "tail_lug_tread1_19_R",
+   "tail_lug_tread1_20_R",
+   "tail_lug_tread1_21_R",
+   "tail_lug_tread1_22_R",
+   "tail_lug_tread1_23_R",
+   "tail_lug_tread1_24_R",
+   "tail_lug_tread1_25_R",
+   "tail_lug_tread1_26_R",
+   "tail_lug_tread1_27_R",
+   "tail_lug_tread1_28_R",
+   "tail_lug_tread1_29_R",
+   "tail_lug_tread1_30_R",
+   "tail_lug_tread1_31_R"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   49.210578000000005,
+   49.210578000000055,
+   20.700000000000003
+  ],
+  "to_bed": [
+   [
+    6.123233995736766e-17,
+    0.0,
+    -1.0,
+    49.205289
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -267.394711
+   ],
+   [
+    1.0,
+    0.0,
+    6.123233995736766e-17,
+    -46.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 1688.7284151274212,
+  "material_mm3": 33515.497216274925,
+  "plate": 2,
+  "xy": [
+   152.373311,
+   162.07999999999998
+  ]
+ },
+ "tailL": {
+  "group": "tailL",
+  "details": [
+   "tail_tire_L",
+   "tail_sidewall_L",
+   "tail_sidewall_rib_L",
+   "tail_rim_L",
+   "tail_rotor_L",
+   "tail_lip_L",
+   "tail_lip_inner_L",
+   "tail_dish_L",
+   "tail_flange_L",
+   "tail_hub_L",
+   "tail_boss_L",
+   "tail_spoke0_L",
+   "tail_spoke1_L",
+   "tail_spoke2_L",
+   "tail_spoke3_L",
+   "tail_spoke4_L",
+   "tail_lug0_L",
+   "tail_lug1_L",
+   "tail_lug2_L",
+   "tail_lug3_L",
+   "tail_lug4_L",
+   "tail_lug5_L",
+   "tail_lug6_L",
+   "tail_lug7_L",
+   "tail_lug8_L",
+   "tail_lug9_L",
+   "tail_lug_tread0_0_L",
+   "tail_lug_tread0_1_L",
+   "tail_lug_tread0_2_L",
+   "tail_lug_tread0_3_L",
+   "tail_lug_tread0_4_L",
+   "tail_lug_tread0_5_L",
+   "tail_lug_tread0_6_L",
+   "tail_lug_tread0_7_L",
+   "tail_lug_tread0_8_L",
+   "tail_lug_tread0_9_L",
+   "tail_lug_tread0_10_L",
+   "tail_lug_tread0_11_L",
+   "tail_lug_tread0_12_L",
+   "tail_lug_tread0_13_L",
+   "tail_lug_tread0_14_L",
+   "tail_lug_tread0_15_L",
+   "tail_lug_tread0_16_L",
+   "tail_lug_tread0_17_L",
+   "tail_lug_tread0_18_L",
+   "tail_lug_tread0_19_L",
+   "tail_lug_tread0_20_L",
+   "tail_lug_tread0_21_L",
+   "tail_lug_tread0_22_L",
+   "tail_lug_tread0_23_L",
+   "tail_lug_tread0_24_L",
+   "tail_lug_tread0_25_L",
+   "tail_lug_tread0_26_L",
+   "tail_lug_tread0_27_L",
+   "tail_lug_tread0_28_L",
+   "tail_lug_tread0_29_L",
+   "tail_lug_tread0_30_L",
+   "tail_lug_tread0_31_L",
+   "tail_lug_tread1_0_L",
+   "tail_lug_tread1_1_L",
+   "tail_lug_tread1_2_L",
+   "tail_lug_tread1_3_L",
+   "tail_lug_tread1_4_L",
+   "tail_lug_tread1_5_L",
+   "tail_lug_tread1_6_L",
+   "tail_lug_tread1_7_L",
+   "tail_lug_tread1_8_L",
+   "tail_lug_tread1_9_L",
+   "tail_lug_tread1_10_L",
+   "tail_lug_tread1_11_L",
+   "tail_lug_tread1_12_L",
+   "tail_lug_tread1_13_L",
+   "tail_lug_tread1_14_L",
+   "tail_lug_tread1_15_L",
+   "tail_lug_tread1_16_L",
+   "tail_lug_tread1_17_L",
+   "tail_lug_tread1_18_L",
+   "tail_lug_tread1_19_L",
+   "tail_lug_tread1_20_L",
+   "tail_lug_tread1_21_L",
+   "tail_lug_tread1_22_L",
+   "tail_lug_tread1_23_L",
+   "tail_lug_tread1_24_L",
+   "tail_lug_tread1_25_L",
+   "tail_lug_tread1_26_L",
+   "tail_lug_tread1_27_L",
+   "tail_lug_tread1_28_L",
+   "tail_lug_tread1_29_L",
+   "tail_lug_tread1_30_L",
+   "tail_lug_tread1_31_L"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   49.210578000000005,
+   49.210578000000055,
+   20.700000000000003
+  ],
+  "to_bed": [
+   [
+    6.123233995736766e-17,
+    0.0,
+    1.0,
+    0.00528900000000338
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -267.394711
+   ],
+   [
+    -1.0,
+    0.0,
+    6.123233995736766e-17,
+    -46.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 1688.7284151274212,
+  "material_mm3": 33513.448887418104,
+  "plate": 3,
+  "xy": [
+   5,
+   5
+  ]
+ },
+ "waist": {
+  "group": "waist",
+  "details": [
+   "hip_casting",
+   "belt",
+   "buckle",
+   "buckle_chute",
+   "buckle_inset",
+   "buckle_lamp",
+   "tabard",
+   "buckle_vent0",
+   "buckle_vent1",
+   "buckle_vent2",
+   "apron_channel_R",
+   "apron_channel_L",
+   "buckle_fork_R",
+   "buckle_fork_L",
+   "apron_lock_R",
+   "apron_lock_L",
+   "ilium_R",
+   "ilium_L",
+   "hip_cap_R",
+   "hip_cap_L",
+   "hip_brow_R",
+   "hip_brow_L",
+   "hip_chine_R",
+   "hip_chine_L",
+   "belt_fastener0_R",
+   "belt_fastener0_L",
+   "belt_fastener1_R",
+   "belt_fastener1_L",
+   "hip_skirt_R",
+   "hip_skirt_L",
+   "tasset_R",
+   "tasset_L",
+   "tasset_rail_R",
+   "tasset_rail_L",
+   "tasset_vent_R",
+   "tasset_vent_L",
+   "tasset_stud_R",
+   "tasset_stud_L",
+   "hip_cylinder_R",
+   "hip_cylinder_L",
+   "hip_drum_cap_R",
+   "hip_drum_cap_L",
+   "skirt_brow_R",
+   "skirt_brow_L",
+   "skirt_blade_R",
+   "skirt_blade_L",
+   "skirt_blade_edge_R",
+   "skirt_blade_edge_L",
+   "skirt_lamp_R",
+   "skirt_lamp_L",
+   "tasset_keel_R",
+   "tasset_keel_L",
+   "hip_split_R",
+   "hip_split_L",
+   "tasset_flash_R",
+   "tasset_flash_L",
+   "hip_return_R",
+   "hip_return_L",
+   "belt_trim_R",
+   "belt_trim_L",
+   "abductor_R",
+   "abductor_L",
+   "rear_skirt_R",
+   "rear_skirt_L",
+   "rear_skirt_plate_R",
+   "rear_skirt_plate_L",
+   "rear_skirt_light_R",
+   "rear_skirt_light_L",
+   "sacrum",
+   "sacrum_port",
+   "sacral_wing_R",
+   "sacral_wing_L",
+   "sacral_seam_R",
+   "sacral_seam_L",
+   "sacral_marker_R",
+   "sacral_marker_L",
+   "lumbar_fold",
+   "lumbar_recess",
+   "hip_clevis_19_R",
+   "hip_clevis_19_L",
+   "hip_clevis_52_R",
+   "hip_clevis_52_L"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   117.0,
+   44.75200000000001,
+   66.05
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    58.5
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -157.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    -12.8
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 33.16319999999997,
+  "material_mm3": 129305.06894159022,
+  "plate": 3,
+  "xy": [
+   5,
+   117.42115600000005
+  ]
+ },
+ "hip_pin_R": {
+  "group": "waist",
+  "details": [
+   "hip_pin_R"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   5.899722000000001,
+   5.899861999999985,
+   38.0
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    -19.050278
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -185.050069
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    -19.5
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 27.33627973972,
+  "material_mm3": 1038.77863010936,
+  "plate": 2,
+  "xy": [
+   45.939395,
+   227.02999999999997
+  ]
+ },
+ "hip_pin_L": {
+  "group": "waist",
+  "details": [
+   "hip_pin_L"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   5.899722000000001,
+   5.899861999999985,
+   38.0
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    24.95
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -185.050069
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    -19.5
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 27.33627973972,
+  "material_mm3": 1038.77863010936,
+  "plate": 2,
+  "xy": [
+   58.839117,
+   227.02999999999997
+  ]
+ },
+ "thighR": {
+  "group": "thighR",
+  "details": [
+   "upper_joint_R",
+   "femur_R",
+   "quad_R",
+   "quad_ridge_R",
+   "quad_channel_R",
+   "quad_inset_R",
+   "quad_tile_R",
+   "knee_ratchet0_R",
+   "knee_ratchet1_R",
+   "knee_ratchet2_R",
+   "knee_ratchet3_R",
+   "knee_cuisse_R",
+   "thigh_return_R",
+   "femur_bead_R",
+   "quad_stud_R",
+   "outside_buttress_R",
+   "outside_thigh_R",
+   "induction_R",
+   "inner_vent_R",
+   "quad_louvre0_R",
+   "inlet_vane0_R",
+   "quad_louvre1_R",
+   "inlet_vane1_R",
+   "quad_louvre2_R",
+   "inlet_vane2_R",
+   "quad_chamfer_R",
+   "quad_sweep_R",
+   "hip_duct_R",
+   "hip_fin0_R",
+   "hip_fin1_R",
+   "hip_fin2_R",
+   "femur_stripe_R",
+   "knee_piston_R",
+   "servo_R",
+   "servo_b_R",
+   "servo_gland0_R",
+   "servo_bgland0_R",
+   "servo_gland1_R",
+   "servo_bgland1_R",
+   "knee_ring_R",
+   "knee_ring_bead_R",
+   "knee_keel_R",
+   "knee_cover_R"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   35.9,
+   40.199595,
+   82.69918799999999
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    -4.0
+   ],
+   [
+    0.0,
+    6.123233995736766e-17,
+    1.0,
+    -18.700405000000014
+   ],
+   [
+    0.0,
+    -1.0,
+    6.123233995736766e-17,
+    262.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 153.91872642101492,
+  "material_mm3": 60288.293709018755,
+  "plate": 3,
+  "xy": [
+   132.430578,
+   61.210578000000055
+  ]
+ },
+ "thighL": {
+  "group": "thighL",
+  "details": [
+   "upper_joint_L",
+   "femur_L",
+   "quad_L",
+   "quad_ridge_L",
+   "quad_channel_L",
+   "quad_inset_L",
+   "quad_tile_L",
+   "knee_ratchet0_L",
+   "knee_ratchet1_L",
+   "knee_ratchet2_L",
+   "knee_ratchet3_L",
+   "knee_cuisse_L",
+   "thigh_return_L",
+   "femur_bead_L",
+   "quad_stud_L",
+   "outside_buttress_L",
+   "outside_thigh_L",
+   "induction_L",
+   "inner_vent_L",
+   "quad_louvre0_L",
+   "inlet_vane0_L",
+   "quad_louvre1_L",
+   "inlet_vane1_L",
+   "quad_louvre2_L",
+   "inlet_vane2_L",
+   "quad_chamfer_L",
+   "quad_sweep_L",
+   "hip_duct_L",
+   "hip_fin0_L",
+   "hip_fin1_L",
+   "hip_fin2_L",
+   "femur_stripe_L",
+   "knee_piston_L",
+   "servo_L",
+   "servo_b_L",
+   "servo_gland0_L",
+   "servo_bgland0_L",
+   "servo_gland1_L",
+   "servo_bgland1_L",
+   "knee_ring_L",
+   "knee_ring_bead_L",
+   "knee_keel_L",
+   "knee_cover_L"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   35.9,
+   40.199595,
+   82.69918799999999
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    39.9
+   ],
+   [
+    0.0,
+    6.123233995736766e-17,
+    1.0,
+    -18.700405000000014
+   ],
+   [
+    0.0,
+    -1.0,
+    6.123233995736766e-17,
+    262.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 153.91872642101498,
+  "material_mm3": 60288.2638234612,
+  "plate": 3,
+  "xy": [
+   175.330578,
+   61.210578000000055
+  ]
+ },
+ "shinR": {
+  "group": "shinR",
+  "details": [
+   "calf_R",
+   "bridge_R",
+   "knee_collar_cap_R",
+   "knee_collar_in_R",
+   "front_axial_stop_R",
+   "stop_disc_R",
+   "calf_reveal_R",
+   "ankle_block_R",
+   "journal0_R",
+   "journal1_R",
+   "rear_wing_R",
+   "arch_bead_R",
+   "fender_rib_R",
+   "wing_marker_base_R",
+   "wing_marker_R",
+   "wing_insert_R",
+   "wing_glow_R",
+   "running_glass_R",
+   "wing_chevron_R",
+   "wing_fold_R",
+   "calf_rim_R",
+   "rear_gill0_R",
+   "rear_gill1_R",
+   "rear_gill2_R",
+   "rear_gill3_R",
+   "inner_vane_R",
+   "inner_slat0_R",
+   "inner_slat1_R",
+   "inner_slat2_R",
+   "inner_slat3_R",
+   "servo_back_R",
+   "calf_spine_R",
+   "heel_lens_R",
+   "heel_glass_R",
+   "calf_vent_R",
+   "calf_louvre0_R",
+   "calf_louvre1_R",
+   "calf_louvre2_R",
+   "calf_louvre3_R",
+   "calf_louvre4_R",
+   "calf_louvre5_R",
+   "calf_trim_R",
+   "shin_face_R",
+   "shin_track_R",
+   "shin_rib0_R",
+   "shin_rib1_R",
+   "shin_rib2_R",
+   "shin_rib3_R",
+   "shin_rib4_R",
+   "shin_rib5_R",
+   "shin_glow_R",
+   "shin_chevron0_R",
+   "greave0_R",
+   "shin_flank0_R",
+   "shin_jaw0_R",
+   "shin_plate0_R",
+   "shin_fix0_R",
+   "shin_chevron1_R",
+   "greave1_R",
+   "shin_flank1_R",
+   "shin_jaw1_R",
+   "shin_plate1_R",
+   "shin_fix1_R",
+   "shin_return_R",
+   "shin_scoop_R",
+   "shin_side_R",
+   "shin_side_accent_R",
+   "shin_mark0_R",
+   "shin_mark1_R",
+   "shin_outer_spar_R",
+   "shin_flute_R",
+   "shin_inside_R",
+   "shin_rail_R",
+   "greave_toe_R",
+   "greave_gasket_R",
+   "greave_tab_R",
+   "greave_bolt0_R",
+   "greave_bolt1_R",
+   "calf_heel_R",
+   "calf_socket_R",
+   "calf_stay0_R",
+   "calf_gland0_R",
+   "calf_stay1_R",
+   "calf_gland1_R",
+   "heel_catch_R",
+   "heel_pawl_R",
+   "ankle_shell_R",
+   "inside_calf_R",
+   "shin_frame_R",
+   "ankle_bevel_R",
+   "ankle_port0_R",
+   "ankle_port1_R",
+   "ankle_port2_R",
+   "ankle_boss0_R",
+   "ankle_boss1_R",
+   "detent_boss_R",
+   "knee_fairing_R",
+   "wheel_stay_R",
+   "shin_cheek_R",
+   "shin_cheek_lip_R",
+   "rear_keel_R",
+   "ankle_scallop_R",
+   "ankle_spur_R"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   62.88,
+   127.29927199999997,
+   84.52
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    -0.12
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -198.5
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    -1.4
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 93.84479999999937,
+  "material_mm3": 271566.955518043,
+  "plate": 1,
+  "xy": [
+   5,
+   5
+  ]
+ },
+ "shinL": {
+  "group": "shinL",
+  "details": [
+   "calf_L",
+   "bridge_L",
+   "knee_collar_cap_L",
+   "knee_collar_in_L",
+   "front_axial_stop_L",
+   "stop_disc_L",
+   "calf_reveal_L",
+   "ankle_block_L",
+   "journal0_L",
+   "journal1_L",
+   "rear_wing_L",
+   "arch_bead_L",
+   "fender_rib_L",
+   "wing_marker_base_L",
+   "wing_marker_L",
+   "wing_insert_L",
+   "wing_glow_L",
+   "running_glass_L",
+   "wing_chevron_L",
+   "wing_fold_L",
+   "calf_rim_L",
+   "rear_gill0_L",
+   "rear_gill1_L",
+   "rear_gill2_L",
+   "rear_gill3_L",
+   "inner_vane_L",
+   "inner_slat0_L",
+   "inner_slat1_L",
+   "inner_slat2_L",
+   "inner_slat3_L",
+   "servo_back_L",
+   "calf_spine_L",
+   "heel_lens_L",
+   "heel_glass_L",
+   "calf_vent_L",
+   "calf_louvre0_L",
+   "calf_louvre1_L",
+   "calf_louvre2_L",
+   "calf_louvre3_L",
+   "calf_louvre4_L",
+   "calf_louvre5_L",
+   "calf_trim_L",
+   "shin_face_L",
+   "shin_track_L",
+   "shin_rib0_L",
+   "shin_rib1_L",
+   "shin_rib2_L",
+   "shin_rib3_L",
+   "shin_rib4_L",
+   "shin_rib5_L",
+   "shin_glow_L",
+   "shin_chevron0_L",
+   "greave0_L",
+   "shin_flank0_L",
+   "shin_jaw0_L",
+   "shin_plate0_L",
+   "shin_fix0_L",
+   "shin_chevron1_L",
+   "greave1_L",
+   "shin_flank1_L",
+   "shin_jaw1_L",
+   "shin_plate1_L",
+   "shin_fix1_L",
+   "shin_return_L",
+   "shin_scoop_L",
+   "shin_side_L",
+   "shin_side_accent_L",
+   "shin_mark0_L",
+   "shin_mark1_L",
+   "shin_outer_spar_L",
+   "shin_flute_L",
+   "shin_inside_L",
+   "shin_rail_L",
+   "greave_toe_L",
+   "greave_gasket_L",
+   "greave_tab_L",
+   "greave_bolt0_L",
+   "greave_bolt1_L",
+   "calf_heel_L",
+   "calf_socket_L",
+   "calf_stay0_L",
+   "calf_gland0_L",
+   "calf_stay1_L",
+   "calf_gland1_L",
+   "heel_catch_L",
+   "heel_pawl_L",
+   "ankle_shell_L",
+   "inside_calf_L",
+   "shin_frame_L",
+   "ankle_bevel_L",
+   "ankle_port0_L",
+   "ankle_port1_L",
+   "ankle_port2_L",
+   "ankle_boss0_L",
+   "ankle_boss1_L",
+   "detent_boss_L",
+   "knee_fairing_L",
+   "wheel_stay_L",
+   "shin_cheek_L",
+   "shin_cheek_lip_L",
+   "rear_keel_L",
+   "ankle_scallop_L",
+   "ankle_spur_L"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   62.88,
+   127.29927199999997,
+   84.52
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    63.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -198.5
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    -1.4
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 93.84479999999937,
+  "material_mm3": 271566.95495066623,
+  "plate": 1,
+  "xy": [
+   74.88,
+   5
+  ]
+ },
+ "slide_pin_R": {
+  "group": "shinR",
+  "details": [
+   "slide_pin_R"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   4.999765,
+   4.999882000000014,
+   43.0
+  ],
+  "to_bed": [
+   [
+    6.123233995736766e-17,
+    0.0,
+    1.0,
+    -31.500235
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -203.500059
+   ],
+   [
+    -1.0,
+    0.0,
+    6.123233995736766e-17,
+    44.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 19.63249061069,
+  "material_mm3": 844.1970962596704,
+  "plate": 1,
+  "xy": [
+   17.199878,
+   229.59927199999998
+  ]
+ },
+ "slide_pin_L": {
+  "group": "shinL",
+  "details": [
+   "slide_pin_L"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   4.999765000000004,
+   4.999882000000014,
+   43.0
+  ],
+  "to_bed": [
+   [
+    6.123233995736766e-17,
+    0.0,
+    1.0,
+    -31.500234999999996
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -203.500059
+   ],
+   [
+    -1.0,
+    0.0,
+    6.123233995736766e-17,
+    -1.000000000000002
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 19.63249061069001,
+  "material_mm3": 844.1970962596704,
+  "plate": 1,
+  "xy": [
+   29.199643,
+   229.59927199999998
+  ]
+ },
+ "deck_axis_R": {
+  "group": "shinR",
+  "details": [
+   "deck_axis_R"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   5.199877999999998,
+   5.199754999999996,
+   64.0
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    -18.400061
+   ],
+   [
+    0.0,
+    6.123233995736766e-17,
+    1.0,
+    -73.40024500000001
+   ],
+   [
+    0.0,
+    -1.0,
+    6.123233995736766e-17,
+    264.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 21.234501576986997,
+  "material_mm3": 1359.0081009271678,
+  "plate": 1,
+  "xy": [
+   229.15,
+   5
+  ]
+ },
+ "deck_axis_L": {
+  "group": "shinL",
+  "details": [
+   "deck_axis_L"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   5.199877999999998,
+   5.199754999999996,
+   64.0
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    23.599939
+   ],
+   [
+    0.0,
+    6.123233995736766e-17,
+    1.0,
+    -73.40024500000001
+   ],
+   [
+    0.0,
+    -1.0,
+    6.123233995736766e-17,
+    264.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 21.234501576986993,
+  "material_mm3": 1359.0081009271676,
+  "plate": 1,
+  "xy": [
+   5,
+   229.59927199999998
+  ]
+ },
+ "kneeR": {
+  "group": "kneeR",
+  "details": [
+   "knee_plate_R",
+   "knee_guard_R",
+   "knee_slot_R",
+   "ratchet_face0_R",
+   "ratchet_face1_R",
+   "ratchet_face2_R",
+   "ratchet_face3_R",
+   "ratchet_face4_R",
+   "ratchet_face5_R",
+   "rail_socket0_R",
+   "prong0_R",
+   "outer_knee0_R",
+   "wing_chime0_R",
+   "inset_edge0_R",
+   "guard_stud0_R",
+   "rail_socket1_R",
+   "prong1_R",
+   "outer_knee1_R",
+   "wing_chime1_R",
+   "inset_edge1_R",
+   "guard_stud1_R",
+   "cap_lock_R",
+   "guard_channel_R",
+   "guard_tile_R",
+   "hitch_plinth_R",
+   "fifth_wheel_R",
+   "hitch_ring_R",
+   "hitch_bolt0_R",
+   "hitch_bolt1_R",
+   "hitch_bolt2_R"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   28.61,
+   49.0,
+   38.6
+  ],
+  "to_bed": [
+   [
+    6.123233995736766e-17,
+    0.0,
+    1.0,
+    -59.09
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -202.0
+   ],
+   [
+    -1.0,
+    0.0,
+    6.123233995736766e-17,
+    39.599999999999994
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 295.2000000000001,
+  "material_mm3": 34966.161722822006,
+  "plate": 3,
+  "xy": [
+   61.210578,
+   61.210578000000055
+  ]
+ },
+ "kneeL": {
+  "group": "kneeL",
+  "details": [
+   "knee_plate_L",
+   "knee_guard_L",
+   "knee_slot_L",
+   "ratchet_face0_L",
+   "ratchet_face1_L",
+   "ratchet_face2_L",
+   "ratchet_face3_L",
+   "ratchet_face4_L",
+   "ratchet_face5_L",
+   "rail_socket0_L",
+   "prong0_L",
+   "outer_knee0_L",
+   "wing_chime0_L",
+   "inset_edge0_L",
+   "guard_stud0_L",
+   "rail_socket1_L",
+   "prong1_L",
+   "outer_knee1_L",
+   "wing_chime1_L",
+   "inset_edge1_L",
+   "guard_stud1_L",
+   "cap_lock_L",
+   "guard_channel_L",
+   "guard_tile_L",
+   "hitch_plinth_L",
+   "fifth_wheel_L",
+   "hitch_ring_L",
+   "hitch_bolt0_L",
+   "hitch_bolt1_L",
+   "hitch_bolt2_L"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   28.61,
+   49.0,
+   38.6
+  ],
+  "to_bed": [
+   [
+    6.123233995736766e-17,
+    0.0,
+    -1.0,
+    87.7
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -202.0
+   ],
+   [
+    1.0,
+    0.0,
+    6.123233995736766e-17,
+    39.599999999999994
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 295.2000000000001,
+  "material_mm3": 34966.16039414208,
+  "plate": 3,
+  "xy": [
+   96.820578,
+   61.210578000000055
+  ]
+ },
+ "footR": {
+  "group": "footR",
+  "details": [
+   "boot_R",
+   "instep_R",
+   "instep_rib0_R",
+   "instep_rib1_R",
+   "instep_rib2_R",
+   "heel_box_R",
+   "rear_bumper_bar_R",
+   "rear_plate_R",
+   "rear_diffuser0_R",
+   "rear_diffuser1_R",
+   "rear_diffuser2_R",
+   "rear_bolt0_R",
+   "rear_bolt1_R",
+   "rear_dot_frame_R",
+   "rear_dot_R",
+   "rear_cheek_R",
+   "heel_R",
+   "heel_hub_R",
+   "heel_cap_R",
+   "tail_cluster_R",
+   "rear_louver0_R",
+   "rear_louver1_R",
+   "rear_louver2_R",
+   "brake_R",
+   "brake2_R",
+   "mudflap_R",
+   "ankle_cowl_R",
+   "instep_inlet_R",
+   "instep_vent_R",
+   "sole_slider_R",
+   "ankle_eye_R"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   64.1,
+   77.8,
+   31.14924000000002
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    -1.0
+   ],
+   [
+    0.0,
+    6.123233995736766e-17,
+    1.0,
+    -4.20000000000002
+   ],
+   [
+    0.0,
+    -1.0,
+    6.123233995736766e-17,
+    341.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 495.52,
+  "material_mm3": 52320.93916545306,
+  "plate": 1,
+  "xy": [
+   109.0,
+   139.29927199999997
+  ]
+ },
+ "footL": {
+  "group": "footL",
+  "details": [
+   "boot_L",
+   "instep_L",
+   "instep_rib0_L",
+   "instep_rib1_L",
+   "instep_rib2_L",
+   "heel_box_L",
+   "rear_bumper_bar_L",
+   "rear_plate_L",
+   "rear_diffuser0_L",
+   "rear_diffuser1_L",
+   "rear_diffuser2_L",
+   "rear_bolt0_L",
+   "rear_bolt1_L",
+   "rear_dot_frame_L",
+   "rear_dot_L",
+   "rear_cheek_L",
+   "heel_L",
+   "heel_hub_L",
+   "heel_cap_L",
+   "tail_cluster_L",
+   "rear_louver0_L",
+   "rear_louver1_L",
+   "rear_louver2_L",
+   "brake_L",
+   "brake2_L",
+   "mudflap_L",
+   "ankle_cowl_L",
+   "instep_inlet_L",
+   "instep_vent_L",
+   "sole_slider_L",
+   "ankle_eye_L"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   64.1,
+   77.8,
+   31.14924000000002
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    65.1
+   ],
+   [
+    0.0,
+    6.123233995736766e-17,
+    1.0,
+    -4.20000000000002
+   ],
+   [
+    0.0,
+    -1.0,
+    6.123233995736766e-17,
+    341.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 495.52000000000004,
+  "material_mm3": 52320.93598400198,
+  "plate": 2,
+  "xy": [
+   5,
+   5
+  ]
+ },
+ "toe_pin_R": {
+  "group": "footR",
+  "details": [
+   "toe_pin_R"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   4.039810000000003,
+   4.039903999999979,
+   41.0
+  ],
+  "to_bed": [
+   [
+    6.123233995736766e-17,
+    0.0,
+    1.0,
+    -40.48019
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -331.980048
+   ],
+   [
+    -1.0,
+    0.0,
+    6.123233995736766e-17,
+    43.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 12.817346210017005,
+  "material_mm3": 525.5111946106971,
+  "plate": 1,
+  "xy": [
+   87.97852300000001,
+   229.59927199999998
+  ]
+ },
+ "toe_pin_L": {
+  "group": "footL",
+  "details": [
+   "toe_pin_L"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   4.039810000000003,
+   4.039903999999979,
+   41.0
+  ],
+  "to_bed": [
+   [
+    6.123233995736766e-17,
+    0.0,
+    1.0,
+    -40.48019
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -331.980048
+   ],
+   [
+    -1.0,
+    0.0,
+    6.123233995736766e-17,
+    -2.0000000000000027
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 12.817346210017003,
+  "material_mm3": 525.5111946106971,
+  "plate": 1,
+  "xy": [
+   99.01833300000001,
+   229.59927199999998
+  ]
+ },
+ "toeR": {
+  "group": "toeR",
+  "details": [
+   "sole_tongue_R",
+   "toe_R",
+   "toe_fairing_R",
+   "toe_crease_R",
+   "toe_lip_R",
+   "toe_notch_R",
+   "boot_cheek0_R",
+   "boot_claw0_R",
+   "boot_cheek1_R",
+   "boot_claw1_R",
+   "toe_spine_R",
+   "toe_grip_R",
+   "toe_tread_R",
+   "toe_rib0_R",
+   "toe_rib1_R",
+   "toe_rib2_R",
+   "toe_bar0_R",
+   "toe_bar1_R",
+   "toe_inlay_R",
+   "toe_amber_R",
+   "bumper_bevel_R",
+   "tail_recess_R",
+   "tail_reflector_R"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   45.5,
+   73.0,
+   12.800000000000011
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    -2.0
+   ],
+   [
+    0.0,
+    6.123233995736766e-17,
+    1.0,
+    -4.50000000000002
+   ],
+   [
+    0.0,
+    -1.0,
+    6.123233995736766e-17,
+    341.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 1003.3078947368418,
+  "material_mm3": 18651.32013300766,
+  "plate": 1,
+  "xy": [
+   180.1,
+   139.29927199999997
+  ]
+ },
+ "toeL": {
+  "group": "toeL",
+  "details": [
+   "sole_tongue_L",
+   "toe_L",
+   "toe_fairing_L",
+   "toe_crease_L",
+   "toe_lip_L",
+   "toe_notch_L",
+   "boot_cheek0_L",
+   "boot_claw0_L",
+   "boot_cheek1_L",
+   "boot_claw1_L",
+   "toe_spine_L",
+   "toe_grip_L",
+   "toe_tread_L",
+   "toe_rib0_L",
+   "toe_rib1_L",
+   "toe_rib2_L",
+   "toe_bar0_L",
+   "toe_bar1_L",
+   "toe_inlay_L",
+   "toe_amber_L",
+   "bumper_bevel_L",
+   "tail_recess_L",
+   "tail_reflector_L"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   45.5,
+   73.0,
+   12.800000000000011
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    47.5
+   ],
+   [
+    0.0,
+    6.123233995736766e-17,
+    1.0,
+    -4.50000000000002
+   ],
+   [
+    0.0,
+    -1.0,
+    6.123233995736766e-17,
+    341.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 1003.3078947368417,
+  "material_mm3": 18651.320133007666,
+  "plate": 2,
+  "xy": [
+   76.1,
+   5
+  ]
+ },
+ "ankle_pin_R": {
+  "group": "shinR",
+  "details": [
+   "ankle_pin_R"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   4.899768999999999,
+   4.899884000000043,
+   45.0
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    -19.550231
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -315.550058
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    -13.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 18.85504343185499,
+  "material_mm3": 848.4769544334739,
+  "plate": 1,
+  "xy": [
+   41.199408000000005,
+   229.59927199999998
+  ]
+ },
+ "ankle_pin_L": {
+  "group": "shinL",
+  "details": [
+   "ankle_pin_L"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   4.899768999999999,
+   4.899884000000043,
+   45.0
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    24.45
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -315.550058
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    -13.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 18.855043431854988,
+  "material_mm3": 848.4769544334739,
+  "plate": 1,
+  "xy": [
+   53.099177000000005,
+   229.59927199999998
+  ]
+ },
+ "lockR": {
+  "group": "lockR",
+  "details": [
+   "bolt_R",
+   "bolt_knob_R",
+   "bolt_collar_R",
+   "bolt_indicator_R"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   10.399511000000011,
+   10.699999999999989,
+   38.60000000000001
+  ],
+  "to_bed": [
+   [
+    6.123233995736766e-17,
+    0.0,
+    1.0,
+    -39.800489
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -200.65
+   ],
+   [
+    -1.0,
+    0.0,
+    6.123233995736766e-17,
+    62.6
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 27.436000000000043,
+  "material_mm3": 1085.338129271934,
+  "plate": 4,
+  "xy": [
+   215.28822000000002,
+   5
+  ]
+ },
+ "lockL": {
+  "group": "lockL",
+  "details": [
+   "bolt_L",
+   "bolt_knob_L",
+   "bolt_collar_L",
+   "bolt_indicator_L"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   10.399511000000011,
+   10.699999999999989,
+   38.599999999999994
+  ],
+  "to_bed": [
+   [
+    6.123233995736766e-17,
+    0.0,
+    1.0,
+    -39.80048899999999
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -200.65
+   ],
+   [
+    -1.0,
+    0.0,
+    6.123233995736766e-17,
+    -24.000000000000004
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 18.093303388817006,
+  "material_mm3": 1085.348150780334,
+  "plate": 4,
+  "xy": [
+   145.09988,
+   29.4
+  ]
+ },
+ "shoulderR": {
+  "group": "shoulderR",
+  "details": [
+   "axle_R",
+   "scapula_R",
+   "wing_tie_R",
+   "arch_R",
+   "arch_lip_R",
+   "cowling_R",
+   "pauldron_silver_R",
+   "chevron_base_R",
+   "chevron_shell_R",
+   "chevron_scarf_R",
+   "pauldron_glow_R",
+   "fender_band_R",
+   "band_rivet0_R",
+   "band_rivet1_R",
+   "band_rivet2_R",
+   "crest_bed_R",
+   "tip_ear_f_R",
+   "tip_ear_r_R",
+   "arch_socket_R",
+   "swept_epaulet_R",
+   "pauldron_rail_R",
+   "shoulder_cheek_R",
+   "swept_guard_R",
+   "guard_reveal_R",
+   "guard_edge_R",
+   "indicator_R",
+   "guard_pin_R",
+   "arch_fold_R",
+   "arch_fascia_R",
+   "arch_lens_R"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   58.599999999999994,
+   62.836356,
+   33.099999999999994
+  ],
+  "to_bed": [
+   [
+    6.123233995736766e-17,
+    0.0,
+    1.0,
+    -14.000000000000004
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -42.23
+   ],
+   [
+    -1.0,
+    0.0,
+    6.123233995736766e-17,
+    71.8
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 410.29215895737605,
+  "material_mm3": 43925.860026524286,
+  "plate": 2,
+  "xy": [
+   76.55,
+   89.8
+  ]
+ },
+ "shoulderL": {
+  "group": "shoulderL",
+  "details": [
+   "axle_L",
+   "scapula_L",
+   "wing_tie_L",
+   "arch_L",
+   "arch_lip_L",
+   "cowling_L",
+   "pauldron_silver_L",
+   "chevron_base_L",
+   "chevron_shell_L",
+   "chevron_scarf_L",
+   "pauldron_glow_L",
+   "fender_band_L",
+   "band_rivet0_L",
+   "band_rivet1_L",
+   "band_rivet2_L",
+   "crest_bed_L",
+   "tip_ear_f_L",
+   "tip_ear_r_L",
+   "arch_socket_L",
+   "swept_epaulet_L",
+   "pauldron_rail_L",
+   "shoulder_cheek_L",
+   "swept_guard_L",
+   "guard_reveal_L",
+   "guard_edge_L",
+   "indicator_L",
+   "guard_pin_L",
+   "arch_fold_L",
+   "arch_fascia_L",
+   "arch_lens_L"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   58.599999999999994,
+   62.836356,
+   33.099999999999994
+  ],
+  "to_bed": [
+   [
+    6.123233995736766e-17,
+    0.0,
+    -1.0,
+    72.6
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -42.23
+   ],
+   [
+    1.0,
+    0.0,
+    6.123233995736766e-17,
+    71.8
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 410.29215895737605,
+  "material_mm3": 43925.85982707902,
+  "plate": 2,
+  "xy": [
+   142.14999999999998,
+   89.8
+  ]
+ },
+ "crest_pin_R": {
+  "group": "shoulderR",
+  "details": [
+   "crest_pin_R"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   2.679935999999998,
+   2.6798740000000123,
+   34.00000000000001
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    -45.560032
+   ],
+   [
+    0.0,
+    6.123233995736766e-17,
+    1.0,
+    -68.110126
+   ],
+   [
+    0.0,
+    -1.0,
+    6.123233995736766e-17,
+    96.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 5.640335980550001,
+  "material_mm3": 191.77142333869998,
+  "plate": 1,
+  "xy": [
+   223.25673000000006,
+   229.59927199999998
+  ]
+ },
+ "crest_pin_L": {
+  "group": "shoulderL",
+  "details": [
+   "crest_pin_L"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   2.679935999999998,
+   2.6798740000000123,
+   34.00000000000001
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    48.239968
+   ],
+   [
+    0.0,
+    6.123233995736766e-17,
+    1.0,
+    -68.110126
+   ],
+   [
+    0.0,
+    -1.0,
+    6.123233995736766e-17,
+    96.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 5.64033598055,
+  "material_mm3": 191.77142333869998,
+  "plate": 2,
+  "xy": [
+   229.89,
+   5
+  ]
+ },
+ "crestR": {
+  "group": "crestR",
+  "details": [
+   "crest_knuckle_R",
+   "crest_shell_R",
+   "crest_lip_R",
+   "crest_inlet_R",
+   "crest_fan0_R",
+   "crest_fan1_R",
+   "crest_fan2_R",
+   "crest_fan3_R",
+   "crest_fan4_R",
+   "crest_spur_R",
+   "crest_face_R",
+   "crest_fastener_R"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   23.409934,
+   22.349999999999994,
+   7.489999999999995
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    -44.090066
+   ],
+   [
+    0.0,
+    -1.0,
+    -1.2246467991473532e-16,
+    88.60000000000001
+   ],
+   [
+    0.0,
+    1.2246467991473532e-16,
+    -1.0,
+    72.73999999999998
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 71.65963349999997,
+  "material_mm3": 2635.0473805767083,
+  "plate": 3,
+  "xy": [
+   136.43,
+   169.17315600000006
+  ]
+ },
+ "crestL": {
+  "group": "crestL",
+  "details": [
+   "crest_knuckle_L",
+   "crest_shell_L",
+   "crest_lip_L",
+   "crest_inlet_L",
+   "crest_fan0_L",
+   "crest_fan1_L",
+   "crest_fan2_L",
+   "crest_fan3_L",
+   "crest_fan4_L",
+   "crest_spur_L",
+   "crest_face_L",
+   "crest_fastener_L"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   23.409934,
+   22.349999999999994,
+   7.489999999999995
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    67.5
+   ],
+   [
+    0.0,
+    -1.0,
+    -1.2246467991473532e-16,
+    88.60000000000001
+   ],
+   [
+    0.0,
+    1.2246467991473532e-16,
+    -1.0,
+    72.73999999999998
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 71.65963349999997,
+  "material_mm3": 2635.0474659081615,
+  "plate": 3,
+  "xy": [
+   166.839934,
+   169.17315600000006
+  ]
+ },
+ "tip_pin_R": {
+  "group": "shoulderR",
+  "details": [
+   "tip_pin_R"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   2.899932000000007,
+   2.899864000000008,
+   19.000000000000007
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    -65.050034
+   ],
+   [
+    0.0,
+    6.123233995736766e-17,
+    1.0,
+    -65.050136
+   ],
+   [
+    0.0,
+    -1.0,
+    6.123233995736766e-17,
+    64.2
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 6.6043693110309984,
+  "material_mm3": 125.48301690958895,
+  "plate": 1,
+  "xy": [
+   203.45686600000005,
+   229.59927199999998
+  ]
+ },
+ "tip_pin_L": {
+  "group": "shoulderL",
+  "details": [
+   "tip_pin_L"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   2.899932000000007,
+   2.899864000000008,
+   19.000000000000007
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    67.949966
+   ],
+   [
+    0.0,
+    6.123233995736766e-17,
+    1.0,
+    -65.050136
+   ],
+   [
+    0.0,
+    -1.0,
+    6.123233995736766e-17,
+    64.2
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 6.6043693110309984,
+  "material_mm3": 125.48301690958895,
+  "plate": 1,
+  "xy": [
+   213.35679800000005,
+   229.59927199999998
+  ]
+ },
+ "tipR": {
+  "group": "tipR",
+  "details": [
+   "tip_barrel_R",
+   "tip_blade_R",
+   "tip_inlay_R",
+   "tip_foil_R",
+   "tip_glow_R",
+   "tip_stripe_R"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   24.649940000000008,
+   12.169999999999995,
+   8.46
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    -44.4
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -48.63
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    -63.85
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 0.0,
+  "material_mm3": 1531.3926192888946,
+  "plate": 4,
+  "xy": [
+   5,
+   29.4
+  ]
+ },
+ "tipL": {
+  "group": "tipL",
+  "details": [
+   "tip_barrel_L",
+   "tip_blade_L",
+   "tip_inlay_L",
+   "tip_foil_L",
+   "tip_glow_L",
+   "tip_stripe_L"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   24.649940000000008,
+   12.169999999999995,
+   8.46
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    69.04994
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -48.63
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    -63.85
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 0.0,
+  "material_mm3": 1531.3926228740088,
+  "plate": 4,
+  "xy": [
+   36.64994000000001,
+   29.4
+  ]
+ },
+ "jointR": {
+  "group": "jointR",
+  "details": [
+   "upper_arm_R",
+   "lat_cap_R",
+   "lat_shear_R",
+   "lat_panel_R",
+   "vent0_R",
+   "vent1_R",
+   "vent2_R",
+   "lat_hub_R",
+   "lat_insert_R",
+   "lat_port0_R",
+   "lat_port1_R",
+   "lat_port2_R",
+   "upper_strake_R",
+   "crank_R",
+   "crank_root_R",
+   "armature_R",
+   "armature_rake_R",
+   "floating_rib_R",
+   "floating_vent_R",
+   "underarm_vane0_R",
+   "underarm_vane1_R",
+   "underarm_vane2_R",
+   "lat_return_R",
+   "lat_channel_R",
+   "lat_bead_R",
+   "arm_crank_pin_R",
+   "crank_press_R",
+   "acromion_R",
+   "acromion_drum_R",
+   "acromion_seal_R",
+   "acromion_collar_R",
+   "acromion_race_R",
+   "acromion_pin_R",
+   "acromion_guard_R",
+   "radius_cap_R"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   51.400000000000006,
+   21.099570999999997,
+   39.8
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    -22.0
+   ],
+   [
+    0.0,
+    6.123233995736766e-17,
+    -1.0,
+    32.09957099999999
+   ],
+   [
+    0.0,
+    1.0,
+    6.123233995736766e-17,
+    -85.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 70.01999999999995,
+  "material_mm3": 5087.093008689465,
+  "plate": 3,
+  "xy": [
+   5,
+   211.88315600000007
+  ]
+ },
+ "jointL": {
+  "group": "jointL",
+  "details": [
+   "upper_arm_L",
+   "lat_cap_L",
+   "lat_shear_L",
+   "lat_panel_L",
+   "vent0_L",
+   "vent1_L",
+   "vent2_L",
+   "lat_hub_L",
+   "lat_insert_L",
+   "lat_port0_L",
+   "lat_port1_L",
+   "lat_port2_L",
+   "upper_strake_L",
+   "crank_L",
+   "crank_root_L",
+   "armature_L",
+   "armature_rake_L",
+   "floating_rib_L",
+   "floating_vent_L",
+   "underarm_vane0_L",
+   "underarm_vane1_L",
+   "underarm_vane2_L",
+   "lat_return_L",
+   "lat_channel_L",
+   "lat_bead_L",
+   "arm_crank_pin_L",
+   "crank_press_L",
+   "acromion_L",
+   "acromion_drum_L",
+   "acromion_seal_L",
+   "acromion_collar_L",
+   "acromion_race_L",
+   "acromion_pin_L",
+   "acromion_guard_L",
+   "radius_cap_L"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   51.400000000000006,
+   21.099570999999997,
+   39.8
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    73.4
+   ],
+   [
+    0.0,
+    6.123233995736766e-17,
+    -1.0,
+    32.09957099999999
+   ],
+   [
+    0.0,
+    1.0,
+    6.123233995736766e-17,
+    -85.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 70.01999999999997,
+  "material_mm3": 5087.0929156298935,
+  "plate": 3,
+  "xy": [
+   63.400000000000006,
+   211.88315600000007
+  ]
+ },
+ "stepR": {
+  "group": "stepR",
+  "details": [
+   "humerus_R",
+   "deltoid_hood_R",
+   "deltoid_shoulder_R",
+   "deltoid_clip_R",
+   "deltoid_gate_R",
+   "spindle_seat_R",
+   "root_spar_R",
+   "root_rib_R",
+   "deltoid_R",
+   "split_deltoid_R",
+   "deltoid_race_R",
+   "deltoid_seal_R",
+   "deltoid_pivot_R",
+   "bicep_cuirass_R",
+   "bicep_chine_R",
+   "bicep_inset_R",
+   "bicep_ridge_R",
+   "brachial_seam_R",
+   "brachial_flange_R",
+   "brachial_stud0_R",
+   "brachial_stud1_R",
+   "brachial_stud2_R",
+   "inner_saddle_R",
+   "deltoid_bearing_R",
+   "deltoid_boss_R",
+   "deltoid_face_R",
+   "elbow_cuff_hi_R",
+   "elbow_rim_R",
+   "elbow_gusset_R",
+   "step_cheek_R",
+   "step_trench_R",
+   "stepslat0_R",
+   "stepslat1_R",
+   "stepslat2_R",
+   "step_top_R",
+   "step_chrome_R",
+   "elbow_damper_R",
+   "bicep_return_R",
+   "arm_trunnion_R",
+   "brachial_fork_R",
+   "brachial_side_R",
+   "elbow_prow_R",
+   "elbow_scarf_R",
+   "deltoid_vane_R",
+   "bicep_divide_R",
+   "bicep_end_R",
+   "rear_deltoid_R",
+   "rear_deltoid_cheek_R",
+   "rear_deltoid_groove_R",
+   "rear_pin_boss_R",
+   "rear_pin_head_R"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   64.55,
+   65.28,
+   37.599999999999994
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    -7.5
+   ],
+   [
+    0.0,
+    6.123233995736766e-17,
+    1.0,
+    -3.3200000000000074
+   ],
+   [
+    0.0,
+    -1.0,
+    6.123233995736766e-17,
+    149.2
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 81.45002269774099,
+  "material_mm3": 33054.375363956206,
+  "plate": 2,
+  "xy": [
+   128.6,
+   5
+  ]
+ },
+ "stepL": {
+  "group": "stepL",
+  "details": [
+   "humerus_L",
+   "deltoid_hood_L",
+   "deltoid_shoulder_L",
+   "deltoid_clip_L",
+   "deltoid_gate_L",
+   "spindle_seat_L",
+   "root_spar_L",
+   "root_rib_L",
+   "deltoid_L",
+   "split_deltoid_L",
+   "deltoid_race_L",
+   "deltoid_seal_L",
+   "deltoid_pivot_L",
+   "bicep_cuirass_L",
+   "bicep_chine_L",
+   "bicep_inset_L",
+   "bicep_ridge_L",
+   "brachial_seam_L",
+   "brachial_flange_L",
+   "brachial_stud0_L",
+   "brachial_stud1_L",
+   "brachial_stud2_L",
+   "inner_saddle_L",
+   "deltoid_bearing_L",
+   "deltoid_boss_L",
+   "deltoid_face_L",
+   "elbow_cuff_hi_L",
+   "elbow_rim_L",
+   "elbow_gusset_L",
+   "step_cheek_L",
+   "step_trench_L",
+   "stepslat0_L",
+   "stepslat1_L",
+   "stepslat2_L",
+   "step_top_L",
+   "step_chrome_L",
+   "elbow_damper_L",
+   "bicep_return_L",
+   "arm_trunnion_L",
+   "brachial_fork_L",
+   "brachial_side_L",
+   "elbow_prow_L",
+   "elbow_scarf_L",
+   "deltoid_vane_L",
+   "bicep_divide_L",
+   "bicep_end_L",
+   "rear_deltoid_L",
+   "rear_deltoid_cheek_L",
+   "rear_deltoid_groove_L",
+   "rear_pin_boss_L",
+   "rear_pin_head_L"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   64.55,
+   65.28,
+   37.599999999999994
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    72.05
+   ],
+   [
+    0.0,
+    6.123233995736766e-17,
+    1.0,
+    -3.3200000000000074
+   ],
+   [
+    0.0,
+    -1.0,
+    6.123233995736766e-17,
+    149.2
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 81.45002269774098,
+  "material_mm3": 33054.3766964868,
+  "plate": 2,
+  "xy": [
+   5,
+   89.8
+  ]
+ },
+ "armR": {
+  "group": "armR",
+  "details": [
+   "cuff_R",
+   "wrist_eave_f_R",
+   "brachial_R",
+   "forearm_bone_R",
+   "vambrace_left_R",
+   "vambrace_inner_R",
+   "vambrace_crown_R",
+   "vambrace_gorge_R",
+   "vambrace_sweep_R",
+   "vambrace_shin_R",
+   "vambrace_seam_R",
+   "vambrace_vane0_R",
+   "vambrace_vane1_R",
+   "vambrace_vane2_R",
+   "elbow_blade_R",
+   "gauntlet_return_R",
+   "vambrace_stud0_R",
+   "vambrace_stud1_R",
+   "vambrace_stud2_R",
+   "cuff_reveal_R",
+   "cuff_beak_R",
+   "wrist_shield_R",
+   "wrist_notch_R",
+   "wrist_fin_R",
+   "wrist_louvre0_R",
+   "wrist_louvre1_R",
+   "wrist_louvre2_R",
+   "wrist_louvre3_R",
+   "wrist_rake_R",
+   "wrist_strut_R",
+   "wrist_stud0_R",
+   "wrist_stud1_R",
+   "wrist_stud2_R",
+   "outer_gauntlet_R",
+   "tank_strap9_R",
+   "tank_strap27_R",
+   "tank_cap_R",
+   "flank_bezel_R",
+   "blaster_stem_R",
+   "blaster_flange_R",
+   "tank_band_R",
+   "tank_window_R",
+   "tank_bezel0_R",
+   "tank_light0_R",
+   "tank_bezel1_R",
+   "tank_light1_R",
+   "tank_bezel2_R",
+   "tank_light2_R",
+   "tank_cinch0_R",
+   "tank_cinch1_R",
+   "palm_seat_R",
+   "palm_guide_R",
+   "elbow_forkR_R",
+   "elbow_cowlR_R",
+   "elbow_forkL_R",
+   "elbow_cowlL_R",
+   "elbow_ring_R",
+   "elbow_hub_R",
+   "elbow_cap_R",
+   "elbow_cheek_R",
+   "elbow_tendon0_R",
+   "elbow_tendon1_R"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   39.120000000000005,
+   49.249548,
+   35.7
+  ],
+  "to_bed": [
+   [
+    6.123233995736766e-17,
+    0.0,
+    1.0,
+    20.87
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    28.849548
+   ],
+   [
+    -1.0,
+    0.0,
+    6.123233995736766e-17,
+    20.1
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 210.9,
+  "material_mm3": 34519.469119663525,
+  "plate": 2,
+  "xy": [
+   60.133311000000006,
+   162.07999999999998
+  ]
+ },
+ "armL": {
+  "group": "armL",
+  "details": [
+   "cuff_L",
+   "wrist_eave_f_L",
+   "brachial_L",
+   "forearm_bone_L",
+   "vambrace_left_L",
+   "vambrace_inner_L",
+   "vambrace_crown_L",
+   "vambrace_gorge_L",
+   "vambrace_sweep_L",
+   "vambrace_shin_L",
+   "vambrace_seam_L",
+   "vambrace_vane0_L",
+   "vambrace_vane1_L",
+   "vambrace_vane2_L",
+   "elbow_blade_L",
+   "gauntlet_return_L",
+   "vambrace_stud0_L",
+   "vambrace_stud1_L",
+   "vambrace_stud2_L",
+   "cuff_reveal_L",
+   "cuff_beak_L",
+   "wrist_shield_L",
+   "wrist_notch_L",
+   "wrist_fin_L",
+   "wrist_louvre0_L",
+   "wrist_louvre1_L",
+   "wrist_louvre2_L",
+   "wrist_louvre3_L",
+   "wrist_rake_L",
+   "wrist_strut_L",
+   "wrist_stud0_L",
+   "wrist_stud1_L",
+   "wrist_stud2_L",
+   "outer_gauntlet_L",
+   "tank_strap9_L",
+   "tank_strap27_L",
+   "tank_cap_L",
+   "flank_bezel_L",
+   "blaster_stem_L",
+   "blaster_flange_L",
+   "tank_band_L",
+   "tank_window_L",
+   "tank_bezel0_L",
+   "tank_light0_L",
+   "tank_bezel1_L",
+   "tank_light1_L",
+   "tank_bezel2_L",
+   "tank_light2_L",
+   "tank_cinch0_L",
+   "tank_cinch1_L",
+   "palm_seat_L",
+   "palm_guide_L",
+   "elbow_forkR_L",
+   "elbow_cowlR_L",
+   "elbow_forkL_L",
+   "elbow_cowlL_L",
+   "elbow_ring_L",
+   "elbow_hub_L",
+   "elbow_cap_L",
+   "elbow_cheek_L",
+   "elbow_tendon0_L",
+   "elbow_tendon1_L"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   39.120000000000005,
+   49.249548,
+   35.7
+  ],
+  "to_bed": [
+   [
+    6.123233995736766e-17,
+    0.0,
+    -1.0,
+    18.25
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    28.849548
+   ],
+   [
+    1.0,
+    0.0,
+    6.123233995736766e-17,
+    20.1
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 210.9,
+  "material_mm3": 34519.469144342314,
+  "plate": 2,
+  "xy": [
+   106.25331100000001,
+   162.07999999999998
+  ]
+ },
+ "blasterR": {
+  "group": "blasterR",
+  "details": [
+   "blaster_shoe_R",
+   "blaster_breech_R",
+   "breech_armor_R",
+   "breech_rib_R",
+   "breech_grate0_R",
+   "breech_grate1_R",
+   "breech_grate2_R",
+   "breech_grate3_R",
+   "breech_grate4_R",
+   "breech_grate5_R",
+   "breech_grate6_R",
+   "barrel0_R",
+   "jacket0_R",
+   "collar0_R",
+   "muzzle0_R",
+   "end_ring0_R",
+   "barrel1_R",
+   "jacket1_R",
+   "collar1_R",
+   "muzzle1_R",
+   "end_ring1_R"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   10.11,
+   38.489999999999995,
+   18.0
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    -17.85
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    18.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    9.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 0.0,
+  "material_mm3": 3305.9624900336944,
+  "plate": 3,
+  "xy": [
+   218.230578,
+   61.210578000000055
+  ]
+ },
+ "blasterL": {
+  "group": "blasterL",
+  "details": [
+   "blaster_shoe_L",
+   "blaster_breech_L",
+   "breech_armor_L",
+   "breech_rib_L",
+   "breech_grate0_L",
+   "breech_grate1_L",
+   "breech_grate2_L",
+   "breech_grate3_L",
+   "breech_grate4_L",
+   "breech_grate5_L",
+   "breech_grate6_L",
+   "barrel0_L",
+   "jacket0_L",
+   "collar0_L",
+   "muzzle0_L",
+   "end_ring0_L",
+   "barrel1_L",
+   "jacket1_L",
+   "collar1_L",
+   "muzzle1_L",
+   "end_ring1_L"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   10.11,
+   38.489999999999995,
+   18.0
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    27.96
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    18.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    9.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 0.0,
+  "material_mm3": 3305.9624888697854,
+  "plate": 3,
+  "xy": [
+   129.0,
+   117.42115600000005
+  ]
+ },
+ "handR": {
+  "group": "handR",
+  "details": [
+   "wrist_ball_R",
+   "wrist_bezel_R",
+   "wrist_ring_s_R",
+   "hand_R",
+   "palm_heel_R",
+   "hand_armor_R",
+   "knuckle_bar_R",
+   "finger_p0_R",
+   "knuckle0_R",
+   "fpin0_R",
+   "finger_m0_R",
+   "finger_mid_cap0_R",
+   "finger_d0_R",
+   "finger_p1_R",
+   "knuckle1_R",
+   "fpin1_R",
+   "finger_m1_R",
+   "finger_mid_cap1_R",
+   "finger_d1_R",
+   "finger_p2_R",
+   "knuckle2_R",
+   "fpin2_R",
+   "finger_m2_R",
+   "finger_mid_cap2_R",
+   "finger_d2_R",
+   "finger_p3_R",
+   "knuckle3_R",
+   "fpin3_R",
+   "finger_m3_R",
+   "finger_mid_cap3_R",
+   "finger_d3_R",
+   "thumb_base_R",
+   "thumb_armor_R",
+   "thumb_pin_R",
+   "thumb_tip_R",
+   "thumb_plate_R",
+   "hand_stem_R"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   18.15,
+   16.549999999999997,
+   37.1
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    9.25
+   ],
+   [
+    0.0,
+    6.123233995736766e-17,
+    1.0,
+    8.349999999999998
+   ],
+   [
+    0.0,
+    -1.0,
+    6.123233995736766e-17,
+    44.6
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 14.34975,
+  "material_mm3": 4533.05006786471,
+  "plate": 4,
+  "xy": [
+   43.949999999999996,
+   5
+  ]
+ },
+ "handL": {
+  "group": "handL",
+  "details": [
+   "wrist_ball_L",
+   "wrist_bezel_L",
+   "wrist_ring_s_L",
+   "hand_L",
+   "palm_heel_L",
+   "hand_armor_L",
+   "knuckle_bar_L",
+   "finger_p0_L",
+   "knuckle0_L",
+   "fpin0_L",
+   "finger_m0_L",
+   "finger_mid_cap0_L",
+   "finger_d0_L",
+   "finger_p1_L",
+   "knuckle1_L",
+   "fpin1_L",
+   "finger_m1_L",
+   "finger_mid_cap1_L",
+   "finger_d1_L",
+   "finger_p2_L",
+   "knuckle2_L",
+   "fpin2_L",
+   "finger_m2_L",
+   "finger_mid_cap2_L",
+   "finger_d2_L",
+   "finger_p3_L",
+   "knuckle3_L",
+   "fpin3_L",
+   "finger_m3_L",
+   "finger_mid_cap3_L",
+   "finger_d3_L",
+   "thumb_base_L",
+   "thumb_armor_L",
+   "thumb_pin_L",
+   "thumb_tip_L",
+   "thumb_plate_L",
+   "hand_stem_L"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   18.15,
+   16.549999999999997,
+   37.1
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    8.9
+   ],
+   [
+    0.0,
+    6.123233995736766e-17,
+    1.0,
+    8.349999999999998
+   ],
+   [
+    0.0,
+    -1.0,
+    6.123233995736766e-17,
+    44.6
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 14.34975,
+  "material_mm3": 4533.0500672298385,
+  "plate": 4,
+  "xy": [
+   69.1,
+   5
+  ]
+ },
+ "sliderR": {
+  "group": "sliderR",
+  "details": [
+   "elbow_stem_R",
+   "elbow_drum_hi_R",
+   "elbow_drum_ring_R",
+   "elbow_pad_R",
+   "elbow_pad_stem_R",
+   "trunnion_neck_R",
+   "trunnion_collar_R",
+   "trunnion_eye_R",
+   "trunnion_ring_R",
+   "elbow_copper_R",
+   "elbow_bell_R",
+   "elbow_bronze_R"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   15.679631999999998,
+   15.679262000000005,
+   39.149879
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    -53.160184
+   ],
+   [
+    0.0,
+    6.123233995736766e-17,
+    -1.0,
+    40.839999999999996
+   ],
+   [
+    0.0,
+    1.0,
+    6.123233995736766e-17,
+    -121.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 105.669916602673,
+  "material_mm3": 4525.997268896234,
+  "plate": 4,
+  "xy": [
+   109.949591,
+   5
+  ]
+ },
+ "sliderL": {
+  "group": "sliderL",
+  "details": [
+   "elbow_stem_L",
+   "elbow_drum_hi_L",
+   "elbow_drum_ring_L",
+   "elbow_pad_L",
+   "elbow_pad_stem_L",
+   "trunnion_neck_L",
+   "trunnion_collar_L",
+   "trunnion_eye_L",
+   "trunnion_ring_L",
+   "elbow_copper_L",
+   "elbow_bell_L",
+   "elbow_bronze_L"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   15.679631999999998,
+   15.679262000000005,
+   39.149879
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    68.839816
+   ],
+   [
+    0.0,
+    6.123233995736766e-17,
+    -1.0,
+    40.839999999999996
+   ],
+   [
+    0.0,
+    1.0,
+    6.123233995736766e-17,
+    -121.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 105.66991660267298,
+  "material_mm3": 4525.997285493032,
+  "plate": 4,
+  "xy": [
+   132.629223,
+   5
+  ]
+ },
+ "pivot_pin_R": {
+  "group": "sliderR",
+  "details": [
+   "pivot_pin_R"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   3.6398290000000024,
+   3.639913999999976,
+   28.0
+  ],
+  "to_bed": [
+   [
+    6.123233995736766e-17,
+    0.0,
+    1.0,
+    -31.180171000000005
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -153.180043
+   ],
+   [
+    -1.0,
+    0.0,
+    6.123233995736766e-17,
+    75.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 10.404905740232,
+  "material_mm3": 291.3373607264956,
+  "plate": 1,
+  "xy": [
+   110.05814300000002,
+   229.59927199999998
+  ]
+ },
+ "pivot_pin_L": {
+  "group": "sliderL",
+  "details": [
+   "pivot_pin_L"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   3.6398290000000024,
+   3.639913999999976,
+   28.0
+  ],
+  "to_bed": [
+   [
+    6.123233995736766e-17,
+    0.0,
+    1.0,
+    -31.180170999999998
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -153.180043
+   ],
+   [
+    -1.0,
+    0.0,
+    6.123233995736766e-17,
+    -47.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 10.404905740232,
+  "material_mm3": 291.3373607264956,
+  "plate": 1,
+  "xy": [
+   120.69797200000002,
+   229.59927199999998
+  ]
+ },
+ "runnerR": {
+  "group": "runnerR",
+  "details": [
+   "axle_runner_R"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   3.4398380000000053,
+   3.4399200000000008,
+   52.05
+  ],
+  "to_bed": [
+   [
+    6.123233995736766e-17,
+    0.0,
+    1.0,
+    -22.880162
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -73.28004
+   ],
+   [
+    -1.0,
+    0.0,
+    6.123233995736766e-17,
+    73.5
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 9.292921641652006,
+  "material_mm3": 483.6965714479868,
+  "plate": 1,
+  "xy": [
+   131.337801,
+   229.59927199999998
+  ]
+ },
+ "runnerL": {
+  "group": "runnerL",
+  "details": [
+   "axle_runner_L"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   3.4398380000000053,
+   3.4399200000000008,
+   52.05
+  ],
+  "to_bed": [
+   [
+    6.123233995736766e-17,
+    0.0,
+    1.0,
+    -22.880161999999995
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -73.28004
+   ],
+   [
+    -1.0,
+    0.0,
+    6.123233995736766e-17,
+    -21.45
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 9.292921641652006,
+  "material_mm3": 483.69657144798686,
+  "plate": 1,
+  "xy": [
+   141.77763900000002,
+   229.59927199999998
+  ]
+ },
+ "torso": {
+  "group": "torso",
+  "details": [
+   "vertebra",
+   "waist_ring",
+   "turntable",
+   "cab_lower",
+   "cab_band",
+   "engine_bulkhead",
+   "torso_flank_R",
+   "torso_flank_L",
+   "flank_armor_R",
+   "flank_armor_L",
+   "flank_rib0_R",
+   "flank_rib0_L",
+   "flank_rib1_R",
+   "flank_rib1_L",
+   "collar_R",
+   "collar_L",
+   "collar_trim_R",
+   "collar_trim_L",
+   "collar_vent_R",
+   "collar_vent_L",
+   "collar_bar0_R",
+   "collar_bar0_L",
+   "collar_bar1_R",
+   "collar_bar1_L",
+   "collar_bar2_R",
+   "collar_bar2_L",
+   "helmet_runner_R",
+   "helmet_runner_L",
+   "gill_R",
+   "gill_L",
+   "door_hinge_R",
+   "door_hinge_L",
+   "door_lower_R",
+   "door_lower_L",
+   "neck_seal",
+   "waist_coupler",
+   "abdominal_hi",
+   "abdominal_lo",
+   "oblique_rib_R",
+   "oblique_rib_L",
+   "belt_vent",
+   "ab_amber",
+   "abs_link_R",
+   "abs_link_L",
+   "abs_collar_R",
+   "abs_collar_L",
+   "abs_end_hi_R",
+   "abs_end_hi_L",
+   "abs_end_lo_R",
+   "abs_end_lo_L",
+   "stack_root_R",
+   "stack_root_L",
+   "stack_block_R",
+   "stack_block_L",
+   "stack_bevel_R",
+   "stack_bevel_L",
+   "stack_throat_R",
+   "stack_throat_L",
+   "stack_gill0_R",
+   "stack_gill0_L",
+   "stack_gill1_R",
+   "stack_gill1_L",
+   "stack_gill2_R",
+   "stack_gill2_L",
+   "midriff",
+   "midriff_rail",
+   "abdominal_return_R",
+   "abdominal_return_L",
+   "mast_base",
+   "neck_guide",
+   "arm_bridge_R",
+   "arm_bridge_L",
+   "arm_bridge_collar_R",
+   "arm_bridge_collar_L",
+   "arm_crank_boss_R",
+   "arm_crank_boss_L",
+   "crank_socket_R",
+   "crank_socket_L",
+   "collar_fin_R",
+   "collar_fin_L",
+   "collar_front_R",
+   "collar_front_L",
+   "collar_rim_R",
+   "collar_rim_L",
+   "rising_plate_R",
+   "rising_plate_L",
+   "abdomen_strake_R",
+   "abdomen_strake_L",
+   "abdomen_cheek_R",
+   "abdomen_cheek_L",
+   "abdomen_glint_R",
+   "abdomen_glint_L",
+   "hip_spline_R",
+   "hip_spline_L",
+   "shoulder_drum_R",
+   "shoulder_drum_L",
+   "engine_roof",
+   "cowl_stripe",
+   "engine_cheek_R",
+   "engine_cheek_L",
+   "telescopic_guide_R",
+   "telescopic_guide_L",
+   "bonnet_floor",
+   "guide_rod_R",
+   "guide_rod_L",
+   "guide_foot_R",
+   "guide_foot_L",
+   "swing_ear_R",
+   "swing_ear_L",
+   "yoke_root_R",
+   "yoke_root_L",
+   "yoke_shield_R",
+   "yoke_shield_L",
+   "yoke_cap_R",
+   "yoke_cap_L",
+   "yoke_socket_R",
+   "yoke_socket_L",
+   "yoke_race_R",
+   "yoke_race_L",
+   "yoke_hex_R",
+   "yoke_hex_L",
+   "yoke_flash_R",
+   "yoke_flash_L"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   61.87,
+   116.5,
+   138.0
+  ],
+  "to_bed": [
+   [
+    6.123233995736766e-17,
+    0.0,
+    1.0,
+    -15.699999999999998
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -40.0
+   ],
+   [
+    -1.0,
+    0.0,
+    6.123233995736766e-17,
+    69.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 32.31500000000007,
+  "material_mm3": 216364.4744703432,
+  "plate": 1,
+  "xy": [
+   144.76,
+   5
+  ]
+ },
+ "waist_journal": {
+  "group": "torso",
+  "details": [
+   "waist_journal"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   17.999576,
+   17.999153,
+   41.0
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    8.999788
+   ],
+   [
+    0.0,
+    6.123233995736766e-17,
+    1.0,
+    -35.000847000000014
+   ],
+   [
+    0.0,
+    -1.0,
+    6.123233995736766e-17,
+    185.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 239.91688852669898,
+  "material_mm3": 4549.95531209932,
+  "plate": 3,
+  "xy": [
+   153.33,
+   211.88315600000007
+  ]
+ },
+ "sleeve": {
+  "group": "sleeve",
+  "details": [
+   "outer_lift",
+   "outer_stop"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   13.499365000000001,
+   13.499682000000007,
+   49.0
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    6.749365
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -109.250159
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    -42.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 72.24756620543802,
+  "material_mm3": 1385.7084048854047,
+  "plate": 4,
+  "xy": [
+   194.788855,
+   5
+  ]
+ },
+ "mast": {
+  "group": "mast",
+  "details": [
+   "inner_lift",
+   "tilt_boss"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   7.299989,
+   7.699817999999993,
+   56.449999999999996
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    3.649989
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -112.150091
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    -47.4
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 33.80714896545301,
+  "material_mm3": 1917.9646596074558,
+  "plate": 2,
+  "xy": [
+   5,
+   227.02999999999997
+  ]
+ },
+ "tilt_pin": {
+  "group": "mast",
+  "details": [
+   "tilt_pin"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   3.1598510000000033,
+   3.159926000000013,
+   13.4
+  ],
+  "to_bed": [
+   [
+    6.123233995736766e-17,
+    0.0,
+    1.0,
+    -98.420149
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -114.420037
+   ],
+   [
+    -1.0,
+    0.0,
+    6.123233995736766e-17,
+    6.699999999999994
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 7.84168781670401,
+  "material_mm3": 105.07861674383376,
+  "plate": 1,
+  "xy": [
+   193.29701500000004,
+   229.59927199999998
+  ]
+ },
+ "inner_stop": {
+  "group": "mast",
+  "details": [
+   "inner_stop"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   8.899581000000001,
+   8.899789999999996,
+   12.600000000000001
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    4.449581
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -111.550105
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    -42.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 62.20358378991499,
+  "material_mm3": 313.7044280421167,
+  "plate": 4,
+  "xy": [
+   162.49939100000003,
+   29.4
+  ]
+ },
+ "cab": {
+  "group": "cab",
+  "details": [
+   "cab_top",
+   "roof_seal",
+   "aero",
+   "top_hatch",
+   "hatch_rail_R",
+   "hatch_rail_L",
+   "roof_scoop",
+   "roof_beacon_bezel",
+   "roof_beacon",
+   "roof_aero_strake_R",
+   "roof_aero_strake_L",
+   "rear_bulkhead",
+   "rear_grate",
+   "rear_slat0",
+   "rear_slat1",
+   "rear_slat2",
+   "rear_slat3",
+   "rear_canister_R",
+   "rear_canister_L",
+   "rear_canister_core_R",
+   "rear_canister_core_L",
+   "rear_vent_lo_R",
+   "rear_vent_lo_L",
+   "windscreen_frame",
+   "windscreen_pillar",
+   "windshield_R",
+   "windshield_L",
+   "wiper_R",
+   "wiper_L",
+   "door_R",
+   "door_L",
+   "window_trim_R",
+   "window_trim_L",
+   "side_window_R",
+   "side_window_L",
+   "window_seal_R",
+   "window_seal_L",
+   "mirror_support_R",
+   "mirror_support_L",
+   "mirror_arm_lo_R",
+   "mirror_arm_lo_L",
+   "mirror_R",
+   "mirror_L",
+   "mirror_face_R",
+   "mirror_face_L",
+   "door_handle_R",
+   "door_handle_L",
+   "door_step_trim_R",
+   "door_step_trim_L",
+   "cab_seam_R",
+   "cab_seam_L",
+   "quarter_bevel_R",
+   "quarter_bevel_L",
+   "quarter_panel_R",
+   "quarter_panel_L",
+   "cab_sharkfin0_R",
+   "cab_sharkfin0_L",
+   "cab_sharkfin1_R",
+   "cab_sharkfin1_L",
+   "cab_sharkfin2_R",
+   "cab_sharkfin2_L",
+   "tilt_fork_R",
+   "tilt_fork_L",
+   "roof_saddle",
+   "visor_eye_R",
+   "visor_eye_L",
+   "roof_eye0_R",
+   "roof_eye0_L",
+   "roof_eye1_R",
+   "roof_eye1_L",
+   "dorsal_sill_R",
+   "dorsal_sill_L",
+   "dorsal_bridge_R",
+   "dorsal_bridge_L",
+   "cooler_bezel0_R",
+   "cooler_bezel0_L",
+   "cooler_well0_R",
+   "cooler_well0_L",
+   "cooler_fin00_R",
+   "cooler_fin00_L",
+   "cooler_fin01_R",
+   "cooler_fin01_L",
+   "cooler_fin02_R",
+   "cooler_fin02_L",
+   "cooler_fin03_R",
+   "cooler_fin03_L",
+   "cooler_fin04_R",
+   "cooler_fin04_L",
+   "cooler_bezel1_R",
+   "cooler_bezel1_L",
+   "cooler_well1_R",
+   "cooler_well1_L",
+   "cooler_fin10_R",
+   "cooler_fin10_L",
+   "cooler_fin11_R",
+   "cooler_fin11_L",
+   "cooler_fin12_R",
+   "cooler_fin12_L",
+   "cooler_fin13_R",
+   "cooler_fin13_L",
+   "cooler_fin14_R",
+   "cooler_fin14_L",
+   "dorsal_latch_R",
+   "dorsal_latch_L",
+   "stack_ear_R",
+   "stack_ear_L",
+   "door_kick_R",
+   "door_kick_L",
+   "quarter_valance_R",
+   "quarter_valance_L",
+   "door_vent0_R",
+   "door_vent0_L",
+   "door_vent1_R",
+   "door_vent1_L",
+   "door_vent2_R",
+   "door_vent2_L",
+   "screen_wiper_R",
+   "screen_wiper_L",
+   "screen_pivot_R",
+   "screen_pivot_L"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   97.0,
+   83.30000000000001,
+   43.5
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    48.5
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -76.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    -77.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 330.60000000000014,
+  "material_mm3": 84877.327255476,
+  "plate": 1,
+  "xy": [
+   5,
+   139.29927199999997
+  ]
+ },
+ "visor_pin": {
+  "group": "cab",
+  "details": [
+   "visor_pin"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   80.0,
+   2.699936000000008,
+   2.6998729999999966
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    40.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -85.650032
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    -109.650127
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 2.963199999999233,
+  "material_mm3": 457.98672258759956,
+  "plate": 2,
+  "xy": [
+   71.738839,
+   227.02999999999997
+  ]
+ },
+ "visor": {
+  "group": "visor",
+  "details": [
+   "visor_barrel",
+   "sunshade",
+   "marker_tray",
+   "marker_bezel0",
+   "marker0",
+   "marker_bezel1",
+   "marker1",
+   "marker_bezel2",
+   "marker2",
+   "marker_bezel3",
+   "marker3",
+   "marker_bezel4",
+   "marker4"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   69.8,
+   11.700949000000008,
+   7.199754999999996
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    34.9
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -77.89899
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    -108.400245
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 4.979252800000159,
+  "material_mm3": 3013.011775121652,
+  "plate": 4,
+  "xy": [
+   68.29988000000002,
+   29.4
+  ]
+ },
+ "roof_pin_R": {
+  "group": "cab",
+  "details": [
+   "roof_pin_R"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   3.239924000000002,
+   3.2398480000000234,
+   50.400000000000006
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    -18.380038
+   ],
+   [
+    0.0,
+    6.123233995736766e-17,
+    1.0,
+    -116.380152
+   ],
+   [
+    0.0,
+    -1.0,
+    6.123233995736766e-17,
+    150.7
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 8.243760786803998,
+  "material_mm3": 415.4855436549215,
+  "plate": 1,
+  "xy": [
+   172.81716700000004,
+   229.59927199999998
+  ]
+ },
+ "roof_pin_L": {
+  "group": "cab",
+  "details": [
+   "roof_pin_L"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   3.239924000000002,
+   3.2398480000000234,
+   50.400000000000006
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    21.619962
+   ],
+   [
+    0.0,
+    6.123233995736766e-17,
+    1.0,
+    -116.380152
+   ],
+   [
+    0.0,
+    -1.0,
+    6.123233995736766e-17,
+    150.7
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 8.243760786804,
+  "material_mm3": 415.4855436549215,
+  "plate": 1,
+  "xy": [
+   183.05709100000004,
+   229.59927199999998
+  ]
+ },
+ "roofR": {
+  "group": "roofR",
+  "details": [
+   "hinge_barrel_R",
+   "hinge_shroud_R",
+   "hinge_flange_R",
+   "roof_leaf_R",
+   "roof_strake_R",
+   "spine_seat_R",
+   "spine_shell_R",
+   "spine_centre_R",
+   "spine_rib_R",
+   "spine_cap_R",
+   "spine_exhaust_R",
+   "spine_vane0_R",
+   "spine_vane1_R",
+   "spine_vane2_R",
+   "spine_vane3_R",
+   "spine_lock0_R",
+   "spine_lock1_R"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   7.8700000000000045,
+   50.09562399999999,
+   21.749930999999997
+  ],
+  "to_bed": [
+   [
+    6.123233995736766e-17,
+    0.0,
+    1.0,
+    -113.08
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -100.0
+   ],
+   [
+    -1.0,
+    0.0,
+    6.123233995736766e-17,
+    38.79999999999999
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 81.50526817356611,
+  "material_mm3": 3940.548095256424,
+  "plate": 2,
+  "xy": [
+   200.14999999999998,
+   5
+  ]
+ },
+ "roofL": {
+  "group": "roofL",
+  "details": [
+   "hinge_barrel_L",
+   "hinge_shroud_L",
+   "hinge_flange_L",
+   "roof_leaf_L",
+   "roof_strake_L",
+   "spine_seat_L",
+   "spine_shell_L",
+   "spine_centre_L",
+   "spine_rib_L",
+   "spine_cap_L",
+   "spine_exhaust_L",
+   "spine_vane0_L",
+   "spine_vane1_L",
+   "spine_vane2_L",
+   "spine_vane3_L",
+   "spine_lock0_L",
+   "spine_lock1_L"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   7.8700000000000045,
+   50.09562399999999,
+   21.749930999999997
+  ],
+  "to_bed": [
+   [
+    6.123233995736766e-17,
+    0.0,
+    -1.0,
+    120.95
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -100.0
+   ],
+   [
+    1.0,
+    0.0,
+    6.123233995736766e-17,
+    38.79999999999999
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 81.50526817356611,
+  "material_mm3": 3940.547845292834,
+  "plate": 2,
+  "xy": [
+   215.01999999999998,
+   5
+  ]
+ },
+ "stack_pin_R": {
+  "group": "cab",
+  "details": [
+   "stack_pin_R"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   3.299845000000005,
+   3.299921999999981,
+   12.0
+  ],
+  "to_bed": [
+   [
+    6.123233995736766e-17,
+    0.0,
+    1.0,
+    -93.350155
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -140.350039
+   ],
+   [
+    -1.0,
+    0.0,
+    6.123233995736766e-17,
+    52.79999999999999
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 8.551912891161994,
+  "material_mm3": 102.62295469394391,
+  "plate": 1,
+  "xy": [
+   152.21747700000003,
+   229.59927199999998
+  ]
+ },
+ "stack_pin_L": {
+  "group": "cab",
+  "details": [
+   "stack_pin_L"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   3.299845000000005,
+   3.299921999999981,
+   12.0
+  ],
+  "to_bed": [
+   [
+    6.123233995736766e-17,
+    0.0,
+    1.0,
+    -93.350155
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -140.350039
+   ],
+   [
+    -1.0,
+    0.0,
+    6.123233995736766e-17,
+    -40.800000000000004
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 8.551912891161994,
+  "material_mm3": 102.62295469394392,
+  "plate": 1,
+  "xy": [
+   162.51732200000004,
+   229.59927199999998
+  ]
+ },
+ "stackR": {
+  "group": "stackR",
+  "details": [
+   "stack_hinge_R",
+   "muffler_body_R",
+   "muffler_bezel_R",
+   "muffler_glow_R",
+   "muffler_bolt_ring_R",
+   "muffler_strap0_R",
+   "muffler_strap1_R",
+   "muffler_strap2_R",
+   "muffler_strap3_R",
+   "stack_collar0_R",
+   "stack_collar1_R",
+   "stack_collar2_R",
+   "stack_collar3_R",
+   "screen_rib0_R",
+   "screen_rib1_R",
+   "screen_rib2_R",
+   "screen_rib3_R",
+   "chimney_main_R",
+   "chimney_band0_R",
+   "stack_casing_R",
+   "stack_mesh_R",
+   "stack_grille0_R",
+   "stack_grille1_R",
+   "stack_grille2_R",
+   "pipe_return_R",
+   "heat_guard_R",
+   "neck_ring0_R"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   12.739999999999995,
+   14.399999999999977,
+   51.0
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    -44.2
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -134.8
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    -79.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 69.25908234850004,
+  "material_mm3": 4651.673599579552,
+  "plate": 4,
+  "xy": [
+   155.308855,
+   5
+  ]
+ },
+ "stackL": {
+  "group": "stackL",
+  "details": [
+   "stack_hinge_L",
+   "muffler_body_L",
+   "muffler_bezel_L",
+   "muffler_glow_L",
+   "muffler_bolt_ring_L",
+   "muffler_strap0_L",
+   "muffler_strap1_L",
+   "muffler_strap2_L",
+   "muffler_strap3_L",
+   "stack_collar0_L",
+   "stack_collar1_L",
+   "stack_collar2_L",
+   "stack_collar3_L",
+   "screen_rib0_L",
+   "screen_rib1_L",
+   "screen_rib2_L",
+   "screen_rib3_L",
+   "chimney_main_L",
+   "chimney_band0_L",
+   "stack_casing_L",
+   "stack_mesh_L",
+   "stack_grille0_L",
+   "stack_grille1_L",
+   "stack_grille2_L",
+   "pipe_return_L",
+   "heat_guard_L",
+   "neck_ring0_L"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   12.739999999999995,
+   14.399999999999977,
+   51.0
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    56.94
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -134.8
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    -79.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 69.25908234850004,
+  "material_mm3": 4651.6742236930195,
+  "plate": 4,
+  "xy": [
+   175.048855,
+   5
+  ]
+ },
+ "pipeR": {
+  "group": "pipeR",
+  "details": [
+   "chimney_stem_R",
+   "chimney_band1_R",
+   "chimney_tip_R",
+   "chimney_void_R"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   8.699590999999998,
+   16.196724999999986,
+   48.000000000000014
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    -44.850409
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -137.650102
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    -123.8
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 32.77181020737401,
+  "material_mm3": 1745.4999944608119,
+  "plate": 3,
+  "xy": [
+   217.279576,
+   211.88315600000007
+  ]
+ },
+ "pipeL": {
+  "group": "pipeL",
+  "details": [
+   "chimney_stem_L",
+   "chimney_band1_L",
+   "chimney_tip_L",
+   "chimney_void_L"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   8.699590999999998,
+   16.196724999999986,
+   48.000000000000014
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    53.55
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -137.650102
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    -123.8
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 32.77181020737402,
+  "material_mm3": 1745.5010212270843,
+  "plate": 4,
+  "xy": [
+   94.25,
+   5
+  ]
+ },
+ "grille": {
+  "group": "grille",
+  "details": [
+   "front_beam",
+   "skid",
+   "skid_recess",
+   "ab_slat0",
+   "ab_slat1",
+   "bumper_bridge_R",
+   "bumper_bridge_L",
+   "bumper_vent_in_R",
+   "bumper_vent_in_L",
+   "center_spine",
+   "lower_rad_box",
+   "lower_sill",
+   "header",
+   "header_rear",
+   "header_ridge",
+   "header_stripe",
+   "hood_emblem",
+   "hood_tab",
+   "pivot_cap_R",
+   "pivot_cap_L",
+   "pivot_liner_R",
+   "pivot_liner_L",
+   "brow_flash_R",
+   "brow_flash_L",
+   "pivot_base_R",
+   "pivot_base_L",
+   "core_web",
+   "cheek_web_R",
+   "cheek_web_L",
+   "sill_web_R",
+   "sill_web_L",
+   "pod_hull_R",
+   "pod_hull_L",
+   "radiator_throat",
+   "radiator_vane0",
+   "radiator_vane1",
+   "radiator_vane2",
+   "radiator_vane3",
+   "radiator_vane4",
+   "chin_guard",
+   "radiator_rim_R",
+   "radiator_rim_L",
+   "matrix_0_R",
+   "matrix_0_L",
+   "matrix_1_R",
+   "matrix_1_L",
+   "matrix_2_R",
+   "matrix_2_L",
+   "crest_recess",
+   "crest_insert",
+   "crest_split",
+   "lamp_back_R",
+   "lamp_back_L",
+   "pec_shadow_R",
+   "pec_shadow_L",
+   "intake_fin_0_R",
+   "intake_fin_0_L",
+   "intake_fin_1_R",
+   "intake_fin_1_L",
+   "intake_fin_2_R",
+   "intake_fin_2_L",
+   "intake_fin_3_R",
+   "intake_fin_3_L",
+   "vent_wall0_R",
+   "vent_wall0_L",
+   "vent_wall1_R",
+   "vent_wall1_L",
+   "vent_wall2_R",
+   "vent_wall2_L",
+   "vent_wall3_R",
+   "vent_wall3_L",
+   "vent_wall4_R",
+   "vent_wall4_L",
+   "vent_wall5_R",
+   "vent_wall5_L",
+   "lamp_beam_R",
+   "lamp_beam_L",
+   "lamp_bezel_R",
+   "lamp_bezel_L",
+   "lamp_rim_R",
+   "lamp_rim_L",
+   "amber_cell_0_R",
+   "amber_cell_0_L",
+   "amber_cell_1_R",
+   "amber_cell_1_L",
+   "amber_cell_2_R",
+   "amber_cell_2_L",
+   "amber_cell_3_R",
+   "amber_cell_3_L",
+   "amber_cell_4_R",
+   "amber_cell_4_L",
+   "amber_cell_5_R",
+   "amber_cell_5_L",
+   "amber_cell_6_R",
+   "amber_cell_6_L",
+   "pec_rail_R",
+   "pec_rail_L",
+   "pectoral_yoke_R",
+   "pectoral_yoke_L",
+   "pec_brow_R",
+   "pec_brow_L",
+   "pec_brow_glass_R",
+   "pec_brow_glass_L",
+   "pectoral_miter_R",
+   "pectoral_miter_L",
+   "miter_intake_R",
+   "miter_intake_L",
+   "miter_port0_R",
+   "miter_port0_L",
+   "miter_port1_R",
+   "miter_port1_L",
+   "miter_port2_R",
+   "miter_port2_L",
+   "bezel_fixing0_R",
+   "bezel_fixing0_L",
+   "bezel_fixing1_R",
+   "bezel_fixing1_L",
+   "bezel_fixing2_R",
+   "bezel_fixing2_L",
+   "bezel_fixing3_R",
+   "bezel_fixing3_L",
+   "bezel_fixing4_R",
+   "bezel_fixing4_L",
+   "wing_post_R",
+   "wing_post_L",
+   "bumper_tube_0",
+   "bumper_band_0_R",
+   "bumper_band_0_L",
+   "bumper_bracket_0_R",
+   "bumper_bracket_0_L",
+   "bumper_tube_1",
+   "bumper_band_1_R",
+   "bumper_band_1_L",
+   "bumper_bracket_1_R",
+   "bumper_bracket_1_L",
+   "sternum_R",
+   "sternum_L",
+   "sternum_plate_R",
+   "sternum_plate_L",
+   "sternum_pip_R",
+   "sternum_pip_L",
+   "lower_strake_R",
+   "lower_strake_L",
+   "lower_spar_R",
+   "lower_spar_L",
+   "piston_socket_R",
+   "piston_socket_L",
+   "piston_eye_R",
+   "piston_eye_L"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   84.4,
+   35.71,
+   74.4
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    42.2
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    8.71
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    -10.8
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 545.7801554825271,
+  "material_mm3": 80116.19683125863,
+  "plate": 3,
+  "xy": [
+   5,
+   169.17315600000006
+  ]
+ },
+ "cornerR": {
+  "group": "cornerR",
+  "details": [
+   "bumper_wing_R",
+   "side_reflector_R",
+   "wing_top_bevel_R"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   24.530000000000005,
+   20.1,
+   33.8
+  ],
+  "to_bed": [
+   [
+    6.123233995736766e-17,
+    0.0,
+    -1.0,
+    34.03
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -20.9
+   ],
+   [
+    1.0,
+    0.0,
+    6.123233995736766e-17,
+    -37.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 246.30224790693694,
+  "material_mm3": 7292.755750412945,
+  "plate": 3,
+  "xy": [
+   197.249868,
+   169.17315600000006
+  ]
+ },
+ "cornerL": {
+  "group": "cornerL",
+  "details": [
+   "bumper_wing_L",
+   "side_reflector_L",
+   "wing_top_bevel_L"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   24.530000000000005,
+   20.1,
+   33.8
+  ],
+  "to_bed": [
+   [
+    6.123233995736766e-17,
+    0.0,
+    1.0,
+    -9.499999999999996
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -20.9
+   ],
+   [
+    -1.0,
+    0.0,
+    6.123233995736766e-17,
+    -37.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 246.30224790693694,
+  "material_mm3": 7292.755853608084,
+  "plate": 3,
+  "xy": [
+   121.80000000000001,
+   211.88315600000007
+  ]
+ },
+ "padR": {
+  "group": "padR",
+  "details": [
+   "bumper_shoe_R",
+   "bumper_core_R",
+   "lamp_shroud_R",
+   "fog_glow_main_R",
+   "fog_rib_mid_R",
+   "fog_corner_slit_R",
+   "bull_upright_R"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   31.949999999999996,
+   17.4,
+   24.2
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    -37.65
+   ],
+   [
+    0.0,
+    6.123233995736766e-17,
+    1.0,
+    -9.800000000000002
+   ],
+   [
+    0.0,
+    -1.0,
+    6.123233995736766e-17,
+    40.5
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 381.99999999999994,
+  "material_mm3": 7033.595202617105,
+  "plate": 3,
+  "xy": [
+   178.329576,
+   211.88315600000007
+  ]
+ },
+ "padL": {
+  "group": "padL",
+  "details": [
+   "bumper_shoe_L",
+   "bumper_core_L",
+   "lamp_shroud_L",
+   "fog_glow_main_L",
+   "fog_rib_mid_L",
+   "fog_corner_slit_L",
+   "bull_upright_L"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   31.949999999999996,
+   17.4,
+   24.2
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    69.6
+   ],
+   [
+    0.0,
+    6.123233995736766e-17,
+    1.0,
+    -9.800000000000002
+   ],
+   [
+    0.0,
+    -1.0,
+    6.123233995736766e-17,
+    40.5
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 381.99999999999994,
+  "material_mm3": 7033.595202617105,
+  "plate": 4,
+  "xy": [
+   5,
+   5
+  ]
+ },
+ "blockR": {
+  "group": "blockR",
+  "details": [
+   "forward_lamp_R",
+   "fender_side_gill_R",
+   "headlamp_housing_R",
+   "lens_bed_R",
+   "lens_0_R",
+   "lens_1_R",
+   "wrap_lip_R",
+   "wrap_spear_R",
+   "side_blade_R",
+   "headlamp_side_glow_R",
+   "brow_sig_bezel_R",
+   "brow_signal_R",
+   "fender_arch_w_R",
+   "gill_vane0_R",
+   "gill_vane1_R",
+   "gill_vane2_R",
+   "lamp_dowel_R",
+   "fender_sole_R",
+   "socket_brow_R",
+   "socket_glint_R",
+   "beveled_flank_R",
+   "outer_fold_R",
+   "lower_cove_R",
+   "plate_screw_R",
+   "thrust_face_R",
+   "shoulder_fold_R",
+   "fender_fillet_R",
+   "shoulder_line_R",
+   "shoulder_inner_R",
+   "cheek_stud_R"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   33.03,
+   29.82,
+   48.32
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    -37.28
+   ],
+   [
+    0.0,
+    6.123233995736766e-17,
+    1.0,
+    -42.18
+   ],
+   [
+    0.0,
+    -1.0,
+    6.123233995736766e-17,
+    42.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 601.357218784379,
+  "material_mm3": 30102.901312747512,
+  "plate": 3,
+  "xy": [
+   191.31,
+   117.42115600000005
+  ]
+ },
+ "blockL": {
+  "group": "blockL",
+  "details": [
+   "forward_lamp_L",
+   "fender_side_gill_L",
+   "headlamp_housing_L",
+   "lens_bed_L",
+   "lens_0_L",
+   "lens_1_L",
+   "wrap_lip_L",
+   "wrap_spear_L",
+   "side_blade_L",
+   "headlamp_side_glow_L",
+   "brow_sig_bezel_L",
+   "brow_signal_L",
+   "fender_arch_w_L",
+   "gill_vane0_L",
+   "gill_vane1_L",
+   "gill_vane2_L",
+   "lamp_dowel_L",
+   "fender_sole_L",
+   "socket_brow_L",
+   "socket_glint_L",
+   "beveled_flank_L",
+   "outer_fold_L",
+   "lower_cove_L",
+   "plate_screw_L",
+   "thrust_face_L",
+   "shoulder_fold_L",
+   "fender_fillet_L",
+   "shoulder_line_L",
+   "shoulder_inner_L",
+   "cheek_stud_L"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   33.03,
+   29.82,
+   48.32
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    70.31
+   ],
+   [
+    0.0,
+    6.123233995736766e-17,
+    1.0,
+    -42.18
+   ],
+   [
+    0.0,
+    -1.0,
+    6.123233995736766e-17,
+    42.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 601.357218784379,
+  "material_mm3": 30102.90131072963,
+  "plate": 3,
+  "xy": [
+   96.4,
+   169.17315600000006
+  ]
+ },
+ "bonnet": {
+  "group": "bonnet",
+  "details": [
+   "hood_shell_R",
+   "hood_shell_L",
+   "hood_front_wall_R",
+   "hood_front_wall_L",
+   "bonnet_flank_R",
+   "bonnet_flank_L",
+   "hood_vent_bay_R",
+   "hood_vent_bay_L",
+   "hood_louver0_R",
+   "hood_louver0_L",
+   "hood_louver1_R",
+   "hood_louver1_L",
+   "hood_louver2_R",
+   "hood_louver2_L",
+   "racing_stripe",
+   "bonnet_center_blue",
+   "cowl_return_R",
+   "cowl_return_L",
+   "cowl_center",
+   "guide_shoe_R",
+   "guide_shoe_L"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   48.133311000000006,
+   57.95,
+   84.20000000000002
+  ],
+  "to_bed": [
+   [
+    6.123233995736766e-17,
+    0.0,
+    1.0,
+    -37.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -17.55
+   ],
+   [
+    -1.0,
+    0.0,
+    6.123233995736766e-17,
+    42.1
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 1319.1426942438777,
+  "material_mm3": 29427.503914341345,
+  "plate": 2,
+  "xy": [
+   5,
+   162.07999999999998
+  ]
+ },
+ "wing_rail": {
+  "group": "grille",
+  "details": [
+   "wing_rail"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   4.499788000000006,
+   4.499893999999998,
+   94.0
+  ],
+  "to_bed": [
+   [
+    6.123233995736766e-17,
+    0.0,
+    1.0,
+    -19.750211999999998
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -19.750053
+   ],
+   [
+    -1.0,
+    0.0,
+    6.123233995736766e-17,
+    47.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 15.902317090903,
+  "material_mm3": 1494.817806544882,
+  "plate": 1,
+  "xy": [
+   64.998946,
+   229.59927199999998
+  ]
+ },
+ "swing": {
+  "group": "swing",
+  "details": [
+   "chest_link"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   8.520000000000003,
+   58.519206,
+   5.320000000000001
+  ],
+  "to_bed": [
+   [
+    6.123233995736766e-17,
+    0.0,
+    1.0,
+    -17.74
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -17.740397
+   ],
+   [
+    -1.0,
+    0.0,
+    6.123233995736766e-17,
+    2.6599999999999993
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 441.8329588449301,
+  "material_mm3": 2350.5513410550284,
+  "plate": 1,
+  "xy": [
+   213.63,
+   5
+  ]
+ },
+ "swing_pin": {
+  "group": "torso",
+  "details": [
+   "swing_pin"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   4.479788999999997,
+   4.479894000000002,
+   15.900000000000002
+  ],
+  "to_bed": [
+   [
+    6.123233995736766e-17,
+    0.0,
+    1.0,
+    -19.760211
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -69.760053
+   ],
+   [
+    -1.0,
+    0.0,
+    6.123233995736766e-17,
+    7.949999999999999
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 15.761277364259,
+  "material_mm3": 250.60431009171808,
+  "plate": 1,
+  "xy": [
+   76.49873400000001,
+   229.59927199999998
+  ]
+ },
+ "mantle_pin_R": {
+  "group": "blockR",
+  "details": [
+   "mantle_pin_R"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   6.319702999999997,
+   6.319851999999999,
+   16.0
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    -50.440297
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -6.640074
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    -34.55
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 13.573746326092003,
+  "material_mm3": 163.23947836995015,
+  "plate": 2,
+  "xy": [
+   19.299989,
+   227.02999999999997
+  ]
+ },
+ "mantle_pin_L": {
+  "group": "blockL",
+  "details": [
+   "mantle_pin_L"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   6.319702999999997,
+   6.319851999999999,
+   16.0
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    56.76
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -6.640074
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    -34.55
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 13.573746326092003,
+  "material_mm3": 163.23947836995015,
+  "plate": 2,
+  "xy": [
+   32.619692,
+   227.02999999999997
+  ]
+ },
+ "head": {
+  "group": "head",
+  "details": [
+   "neck",
+   "neck_flange",
+   "neck_coupler",
+   "neck_yoke",
+   "neck_plate0",
+   "neck_plate1",
+   "neck_plate2",
+   "neck_tendon_R",
+   "neck_tendon_L",
+   "skull",
+   "crown_R",
+   "crown_L",
+   "crown_flute_R",
+   "crown_flute_L",
+   "comb",
+   "forehead",
+   "crown_jewel",
+   "crest_segment0",
+   "crest_segment1",
+   "crest_segment2",
+   "visor",
+   "brow_R",
+   "brow_L",
+   "brow_chine_R",
+   "brow_chine_L",
+   "eye_R",
+   "eye_L",
+   "orbital_R",
+   "orbital_L",
+   "face",
+   "bridge",
+   "jaw_seal",
+   "chin",
+   "cheek_R",
+   "cheek_L",
+   "cheek_rim_R",
+   "cheek_rim_L",
+   "head_spigot_R",
+   "head_spigot_L",
+   "ear_ring_R",
+   "ear_ring_L",
+   "ear_recess_R",
+   "ear_recess_L",
+   "ear_cap_R",
+   "ear_cap_L",
+   "temple_R",
+   "temple_L",
+   "temple_edge_R",
+   "temple_edge_L",
+   "temple_stripe_R",
+   "temple_stripe_L",
+   "optic_lid_R",
+   "optic_lid_L",
+   "temple_flash_R",
+   "temple_flash_L",
+   "mandible_R",
+   "mandible_L",
+   "cheek_bead_R",
+   "cheek_bead_L",
+   "ear_flute0_R",
+   "ear_flute0_L",
+   "ear_flute1_R",
+   "ear_flute1_L",
+   "ear_flute2_R",
+   "ear_flute2_L",
+   "occipital_R",
+   "occipital_L",
+   "occipital_valley_R",
+   "occipital_valley_L",
+   "nape",
+   "nape_slit0",
+   "nape_slit1",
+   "keystone",
+   "occipital_light"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   38.2,
+   36.499999999999986,
+   51.9
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    19.1
+   ],
+   [
+    0.0,
+    6.123233995736766e-17,
+    1.0,
+    -28.350000000000005
+   ],
+   [
+    0.0,
+    -1.0,
+    6.123233995736766e-17,
+    106.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 149.865325024246,
+  "material_mm3": 26859.939231678367,
+  "plate": 3,
+  "xy": [
+   146.11,
+   117.42115600000005
+  ]
+ },
+ "mantleR": {
+  "group": "mantleR",
+  "details": [
+   "mantle_socket_R",
+   "mantle_base_R",
+   "mantle_fold_R",
+   "mantle_blade_R",
+   "mantle_valley_R",
+   "mantle_lip_R",
+   "mantle_sliver_R",
+   "mantle_bead_R",
+   "mantle_bolt0_R",
+   "mantle_bolt1_R",
+   "mantle_bolt2_R",
+   "mantle_crown_R",
+   "mantle_brow_R",
+   "mantle_slot_R",
+   "mantle_slat0_R",
+   "mantle_slat1_R",
+   "mantle_slat2_R"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   20.0,
+   39.400000000000006,
+   7.660000000000004
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    -43.8
+   ],
+   [
+    0.0,
+    -1.0,
+    -1.2246467991473532e-16,
+    41.00000000000001
+   ],
+   [
+    0.0,
+    1.2246467991473532e-16,
+    -1.0,
+    41.95
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 86.94491763476199,
+  "material_mm3": 4152.745870679263,
+  "plate": 2,
+  "xy": [
+   207.74999999999997,
+   89.8
+  ]
+ },
+ "mantleL": {
+  "group": "mantleL",
+  "details": [
+   "mantle_socket_L",
+   "mantle_base_L",
+   "mantle_fold_L",
+   "mantle_blade_L",
+   "mantle_valley_L",
+   "mantle_lip_L",
+   "mantle_sliver_L",
+   "mantle_bead_L",
+   "mantle_bolt0_L",
+   "mantle_bolt1_L",
+   "mantle_bolt2_L",
+   "mantle_crown_L",
+   "mantle_brow_L",
+   "mantle_slot_L",
+   "mantle_slat0_L",
+   "mantle_slat1_L",
+   "mantle_slat2_L"
+  ],
+  "welds": 0,
+  "minor_shells_mm3": [],
+  "size": [
+   20.0,
+   39.400000000000006,
+   7.660000000000004
+  ],
+  "to_bed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    63.8
+   ],
+   [
+    0.0,
+    -1.0,
+    -1.2246467991473532e-16,
+    41.00000000000001
+   ],
+   [
+    0.0,
+    1.2246467991473532e-16,
+    -1.0,
+    41.95
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "base_mm2": 86.94491763476199,
+  "material_mm3": 4152.745884122399,
+  "plate": 2,
+  "xy": [
+   208.583889,
+   162.07999999999998
+  ]
+ }
+}

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relay Prime · Sculta reference sheet</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f8;color:#18262c;font:15px/1.5 system-ui,sans-serif}
+main,header{width:min(94%,1420px);margin:auto}
+header,nav,.title,figcaption,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 21px}
+header{padding:20px 0;border-bottom:1px solid #bac4ca}
+b,h1,h2,figcaption,.code{text-transform:uppercase}
+b{display:flex;align-items:center;letter-spacing:.1em}
+b:before{content:"";width:26px;height:20px;transform:skew(-24deg);background:linear-gradient(to right,#d56326 42%,transparent 42% 53%,#215849 53%);margin-right:12px}
+a{color:#225145;text-underline-offset:4px;text-decoration-color:#98a9a3}
+a:hover{color:#ab4610;text-decoration-color:currentColor}
+.title{margin:26px 0 20px}
+h1,h2{margin:0;font-size:clamp(1.55rem,3.25vw,3.4rem);letter-spacing:-.048em;line-height:1.07}
+h2{margin-top:46px;font-size:clamp(1.3rem,2.1vw,2rem)}
+.code,small,figcaption span{font:600 12px ui-monospace,monospace;letter-spacing:.06em;color:#45615d}
+section{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 12px}
+figure{margin:0;min-width:0}
+figure a{display:block;text-decoration:none}
+figure img{display:block;width:100%;height:auto;background:#f0f3f9;border-top:1px solid #abbabf;object-fit:contain;mix-blend-mode:multiply}
+figure:hover img{border-color:#c3581c}
+figcaption{padding:8px 4px;font-weight:750;font-size:13px;letter-spacing:.05em}
+figcaption span{color:#a14216}
+.orthos img{aspect-ratio:4/5}
+.other img{aspect-ratio:6/5}
+.other{margin-top:12px}
+.detail img{aspect-ratio:1.15}
+footer{border-top:1px solid #bac4ca;margin:30px 0;padding:16px 0}
+@media(max-width:720px){section{grid-template-columns:1fr 1fr}section.orthos{grid-template-columns:1fr}figure img,.other img,.detail img{aspect-ratio:4/5}nav{font-size:14px}figcaption{font-size:11px}}
+@media print{header,footer,.detail,h2,p{display:none}main{width:100%}.title{margin:4px 0 12px}.orthos img{height:43vh}.other img{height:30vh}@page{size:landscape;margin:8mm}}
+ .compare{display:flex;align-items:center;flex-wrap:wrap;gap:8px 24px;margin-bottom:14px;color:#495962}
+.compare strong{color:#1d4338;font-variant-numeric:tabular-nums}
+button{cursor:pointer;border:1px solid #185447;background:#185447;color:#fff;padding:8px 16px;font:600 13px system-ui;border-radius:5px;margin-left:auto}
+button:hover,button[aria-pressed=true]{background:#90431f;border-color:#90431f}
+.detailnote{font-size:14px;padding-right:20px;line-height:1.45;margin:0}
+.closeups{margin:17px 0}
+.closeups img{aspect-ratio:1/1}
+@media print{.closeups,.compare{display:none}}
+</style>
+<header><b>Relay Prime</b><nav><a href="compare.html">Compare revisions</a><a href="inspect.html">Transformation</a><a href="assembly.html">Assembly</a></nav></header>
+<main>
+<div class="title"><h1>Vehicle robot <span style="color:#b95623">/</span> 17</h1><div class="code">Sculta &nbsp; · &nbsp; 376.97 mm &nbsp; · &nbsp; 62 moving groups</div></div>
+<div class="compare"><span>Shoulder span <strong>237.79 mm</strong></span><span>Overall depth <strong>151.42 mm</strong></span><button type="button" id="switch" aria-pressed="false">Show V16 elevations</button></div>
+<section class="orthos"  aria-label="Aligned views">
+<figure><a href="preview/front.png"><img src="preview/front.png" alt="Front elevation of the orange and green robot"><figcaption>Front <span>01</span></figcaption></a></figure>
+<figure><a href="preview/profile.png"><img src="preview/profile.png" alt="Side elevation showing the shoulder and calf wheels"><figcaption>Right side <span>02</span></figcaption></a></figure>
+<figure><a href="preview/back.png"><img src="preview/back.png" alt="Rear elevation showing the folded cab"><figcaption>Rear <span>03</span></figcaption></a></figure>
+</section>
+<section class="other" aria-label="Supplementary views">
+<figure><a href="preview/top.png"><img src="preview/top.png" alt="Robot from above"><figcaption>Top <span>04</span></figcaption></a></figure>
+<figure><a href="preview/angle.png"><img src="preview/angle.png" alt="Perspective on the shoulder plates and hands"><figcaption>Three-quarter <span>05</span></figcaption></a></figure>
+<figure><a href="preview/study_truck.png"><img src="preview/study_truck.png" alt="Truck in matching colors"><figcaption>Folded truck <span>06</span></figcaption></a></figure>
+</section>
+<p>Open any view at full resolution or see the <a href="preview/concept.png">full standing portrait</a>. The three elevations share a scale. In the transformation viewer, watch the <a href="inspect.html#inset">inner guards retract</a> and the <a href="inspect.html#crests">shoulder crests fold into the fenders</a>.</p>
+<h2>Folding details</h2>
+<section class="closeups" aria-label="Close views of the revised joints">
+<figure><a href="preview/gauntlet.png"><img src="preview/gauntlet.png" alt="Upper arm and flared cuff"><figcaption>Shoulder to wrist <span>07</span></figcaption></a><p class="detailnote">The <a href="inspect.html#reach">elbow assembly</a> slides into the step. The bearing cover slides 9 mm inward. The elbow stem retracts 7.5 mm.</p></figure>
+<figure><a href="preview/belt.png"><img src="preview/belt.png" alt="Central lock and hip armor"><figcaption>Waist <span>08</span></figcaption></a><p class="detailnote">The apron narrows above the two <a href="inspect.html#shorten">sliding shins</a>. The angled panels on either side clear the rear fenders.</p></figure>
+<figure><a href="preview/pack.png"><img src="preview/pack.png" alt="Spine and four air intakes on folded roof"><figcaption>Folded cab <span>09</span></figcaption></a><p class="detailnote">The white spine splits down the middle. <a href="inspect.html#wings">Both halves</a> turn 180° over the four vents, exposing the truck roof.</p></figure>
+</section>
+<h2>Red and blue finish</h2>
+<p>The same parts carry the original paint below. Select a detail to examine the joints and panel edges.</p>
+<section class="detail" aria-label="Production colors and details">
+<figure><a href="preview/robot.png"><img loading="lazy" src="preview/robot.png" alt="Standing"><figcaption>Standing</figcaption></a></figure>
+<figure><a href="preview/robot_front.png"><img loading="lazy" src="preview/robot_front.png" alt="Front perspective"><figcaption>Front perspective</figcaption></a></figure>
+<figure><a href="preview/robot_back.png"><img loading="lazy" src="preview/robot_back.png" alt="Folded cab"><figcaption>Folded cab</figcaption></a></figure>
+<figure><a href="preview/helmet.png"><img loading="lazy" src="preview/helmet.png" alt="Helmet and collar"><figcaption>Helmet and collar</figcaption></a></figure>
+<figure><a href="preview/chest.png"><img loading="lazy" src="preview/chest.png" alt="Chest grille"><figcaption>Chest grille</figcaption></a></figure>
+<figure><a href="preview/arm.png"><img loading="lazy" src="preview/arm.png" alt="Elbow and cuff"><figcaption>Elbow and cuff</figcaption></a></figure>
+<figure><a href="preview/legs.png"><img loading="lazy" src="preview/legs.png" alt="Knees and shins"><figcaption>Knees and shins</figcaption></a></figure>
+<figure><a href="preview/truck.png"><img loading="lazy" src="preview/truck.png" alt="Tractor"><figcaption>Tractor</figcaption></a></figure>
+<figure><a href="preview/nose.png"><img loading="lazy" src="preview/nose.png" alt="Hood and lamps"><figcaption>Hood and lamps</figcaption></a></figure>
+<figure><a href="preview/truck_side.png"><img loading="lazy" src="preview/truck_side.png" alt="Side tanks"><figcaption>Side tanks</figcaption></a></figure>
+<figure><a href="preview/rear.png"><img loading="lazy" src="preview/rear.png" alt="Fifth wheel"><figcaption>Fifth wheel</figcaption></a></figure>
+</section>
+<footer><small>RELAY PRIME &nbsp; / &nbsp; 17</small><nav><a href="preview/robot-study.glb">Orange robot GLB</a><a href="preview/truck-study.glb">Orange truck GLB</a><a href="preview/robot.glb">Red robot GLB</a><a href="preview/truck.glb">Red truck GLB</a><a href="motion.csv">Motion table</a></nav></footer>
+</main>
+<script>
+const swap = document.getElementById('switch')
+const elevations = document.querySelectorAll('.orthos figure a')
+swap.onclick = () => {
+ const before = swap.getAttribute('aria-pressed') === 'false'
+ swap.setAttribute('aria-pressed', String(before))
+ swap.textContent = before ? 'Showing V16 · Return to V17' : 'Show V16 elevations'
+ for (const link of elevations) {
+   const img = link.querySelector('img')
+   link.href = img.src = 'preview/' + (before ? 'v16/' : '') + img.src.split('/').pop()
+ }
+ const sizes = document.querySelectorAll('.compare strong')
+ sizes[0].textContent = before ? '227.62 mm' : '237.79 mm'
+ sizes[1].textContent = before ? '160.65 mm' : '151.42 mm'
+}
+addEventListener('beforeprint',()=>{if(swap.getAttribute('aria-pressed')==='true')swap.click()})
+</script>
+</html>

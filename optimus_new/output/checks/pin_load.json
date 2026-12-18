@@ -1,0 +1,32 @@
+[
+  {
+    "central_N": 5.0,
+    "diameter_mm": 5.0,
+    "span_mm": 40.47,
+    "E_MPa": 1500.0,
+    "elements": 40,
+    "peak_bending_MPa": 4.122240350013198,
+    "center_deflection_mm": 0.15003314222389572,
+    "analytic_mm": 0.15003314222466496
+  },
+  {
+    "central_N": 10.0,
+    "diameter_mm": 5.0,
+    "span_mm": 40.47,
+    "E_MPa": 1500.0,
+    "elements": 40,
+    "peak_bending_MPa": 8.244480700026395,
+    "center_deflection_mm": 0.30006628444779143,
+    "analytic_mm": 0.3000662844493299
+  },
+  {
+    "central_N": 20.0,
+    "diameter_mm": 5.0,
+    "span_mm": 40.47,
+    "E_MPa": 1500.0,
+    "elements": 40,
+    "peak_bending_MPa": 16.48896140005279,
+    "center_deflection_mm": 0.6001325688955829,
+    "analytic_mm": 0.6001325688986598
+  }
+]

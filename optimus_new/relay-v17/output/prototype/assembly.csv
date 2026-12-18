@@ -1,0 +1,90 @@
+step,bring these parts,from side,to this set,tested pairs
+1,swing,-Y,torso,1
+2,head,-Y,swing torso,2
+3,bonnet,-Y,head swing torso,3
+4,grille,-Y,bonnet head swing torso,4
+5,jointL,-X,bonnet grille head swing torso,5
+6,mast,+Z,bonnet grille head jointL swing torso,6
+7,cab,+Z,bonnet grille head jointL mast swing torso,7
+8,roofL,+Z,bonnet cab grille head jointL mast swing torso,8
+9,visor,+Z,bonnet cab grille head jointL mast roofL swing torso,9
+10,jointR,+X,bonnet cab grille head jointL mast roofL swing torso visor,10
+11,roofR,+X,bonnet cab grille head jointL jointR mast roofL swing torso visor,11
+12,stack_pin_L,-X,bonnet cab grille head jointL jointR mast roofL roofR swing torso visor,12
+13,roof_pin_R,+Y,bonnet cab grille head jointL jointR mast roofL roofR stack_pin_L swing torso visor,13
+14,roof_pin_L,+Y,bonnet cab grille head jointL jointR mast roofL roofR roof_pin_R stack_pin_L swing torso visor,14
+15,wing_rail,+X,bonnet cab grille head jointL jointR mast roofL roofR roof_pin_L roof_pin_R stack_pin_L swing torso visor,15
+16,visor_pin,+X,bonnet cab grille head jointL jointR mast roofL roofR roof_pin_L roof_pin_R stack_pin_L swing torso visor wing_rail,16
+17,swing_pin,+X,bonnet cab grille head jointL jointR mast roofL roofR roof_pin_L roof_pin_R stack_pin_L swing torso visor visor_pin wing_rail,17
+18,stack_pin_R,+X,bonnet cab grille head jointL jointR mast roofL roofR roof_pin_L roof_pin_R stack_pin_L swing swing_pin torso visor visor_pin wing_rail,18
+19,tilt_pin,+X,bonnet cab grille head jointL jointR mast roofL roofR roof_pin_L roof_pin_R stack_pin_L stack_pin_R swing swing_pin torso visor visor_pin wing_rail,19
+20,inner_stop,-Z,sleeve,1
+21,inner_stop sleeve,-Z,bonnet cab grille head jointL jointR mast roofL roofR roof_pin_L roof_pin_R stack_pin_L stack_pin_R swing swing_pin tilt_pin torso visor visor_pin wing_rail,40
+22,runnerL,+X,tipL,1
+23,frontL,+X,runnerL tipL,2
+24,crestL,+X,frontL runnerL tipL,3
+25,shoulderL,+X,crestL frontL runnerL tipL,4
+26,tip_pin_L,-Y,crestL frontL runnerL shoulderL tipL,5
+27,crest_pin_L,+Y,crestL frontL runnerL shoulderL tipL tip_pin_L,6
+28,crestL crest_pin_L frontL runnerL shoulderL tipL tip_pin_L,-X,bonnet cab grille head inner_stop jointL jointR mast roofL roofR roof_pin_L roof_pin_R sleeve stack_pin_L stack_pin_R swing swing_pin tilt_pin torso visor visor_pin wing_rail,154
+29,cornerL,+Y,padL,1
+30,cornerL padL,-X,bonnet cab crestL crest_pin_L frontL grille head inner_stop jointL jointR mast roofL roofR roof_pin_L roof_pin_R runnerL shoulderL sleeve stack_pin_L stack_pin_R swing swing_pin tilt_pin tipL tip_pin_L torso visor visor_pin wing_rail,58
+31,sliderL,+Y,stepL,1
+32,armL,+Y,blasterL,1
+33,handL,+Y,armL blasterL,2
+34,armL blasterL handL,+Y,sliderL stepL,6
+35,pivot_pin_L,+Z,armL blasterL handL sliderL stepL,5
+36,armL blasterL handL pivot_pin_L sliderL stepL,-X,bonnet cab cornerL crestL crest_pin_L frontL grille head inner_stop jointL jointR mast padL roofL roofR roof_pin_L roof_pin_R runnerL shoulderL sleeve stack_pin_L stack_pin_R swing swing_pin tilt_pin tipL tip_pin_L torso visor visor_pin wing_rail,186
+37,pipeL,+Z,stackL,1
+38,pipeL stackL,-X,armL blasterL bonnet cab cornerL crestL crest_pin_L frontL grille handL head inner_stop jointL jointR mast padL pivot_pin_L roofL roofR roof_pin_L roof_pin_R runnerL shoulderL sleeve sliderL stack_pin_L stack_pin_R stepL swing swing_pin tilt_pin tipL tip_pin_L torso visor visor_pin wing_rail,74
+39,blockL,+X,mantleL,1
+40,mantle_pin_L,-Z,blockL mantleL,2
+41,blockL mantleL mantle_pin_L,-X,armL blasterL bonnet cab cornerL crestL crest_pin_L frontL grille handL head inner_stop jointL jointR mast padL pipeL pivot_pin_L roofL roofR roof_pin_L roof_pin_R runnerL shoulderL sleeve sliderL stackL stack_pin_L stack_pin_R stepL swing swing_pin tilt_pin tipL tip_pin_L torso visor visor_pin wing_rail,117
+42,toeR,+X,toeL,1
+43,lockL,+X,tailL,1
+44,driveL,+X,lockL tailL,2
+45,shinR,+Y,thighR,1
+46,kneeR,+Z,shinR thighR,2
+47,thighL,+Y,kneeR shinR thighR,3
+48,shinL,+Y,kneeR shinR thighL thighR,4
+49,kneeL,+Z,kneeR shinL shinR thighL thighR,5
+50,deck_axis_R,-Y,kneeL kneeR shinL shinR thighL thighR,6
+51,deck_axis_L,-Y,deck_axis_R kneeL kneeR shinL shinR thighL thighR,7
+52,waist_journal,+Z,deck_axis_L deck_axis_R kneeL kneeR shinL shinR thighL thighR,8
+53,waist,-Y,deck_axis_L deck_axis_R kneeL kneeR shinL shinR thighL thighR waist_journal,9
+54,footR,+Y,deck_axis_L deck_axis_R kneeL kneeR shinL shinR thighL thighR waist waist_journal,10
+55,footL,+Y,deck_axis_L deck_axis_R footR kneeL kneeR shinL shinR thighL thighR waist waist_journal,11
+56,deck_axis_L deck_axis_R footL footR kneeL kneeR shinL shinR thighL thighR waist waist_journal,+X,driveL lockL tailL,36
+57,driveR,+X,deck_axis_L deck_axis_R driveL footL footR kneeL kneeR lockL shinL shinR tailL thighL thighR waist waist_journal,15
+58,lockR,+X,deck_axis_L deck_axis_R driveL driveR footL footR kneeL kneeR lockL shinL shinR tailL thighL thighR waist waist_journal,16
+59,tailR,+X,deck_axis_L deck_axis_R driveL driveR footL footR kneeL kneeR lockL lockR shinL shinR tailL thighL thighR waist waist_journal,17
+60,deck_axis_L deck_axis_R driveL driveR footL footR kneeL kneeR lockL lockR shinL shinR tailL tailR thighL thighR waist waist_journal,-Z,toeL toeR,36
+61,hip_pin_R,+Z,deck_axis_L deck_axis_R driveL driveR footL footR kneeL kneeR lockL lockR shinL shinR tailL tailR thighL thighR toeL toeR waist waist_journal,20
+62,hip_pin_L,+Z,deck_axis_L deck_axis_R driveL driveR footL footR hip_pin_R kneeL kneeR lockL lockR shinL shinR tailL tailR thighL thighR toeL toeR waist waist_journal,21
+63,ankle_pin_R,+Z,deck_axis_L deck_axis_R driveL driveR footL footR hip_pin_L hip_pin_R kneeL kneeR lockL lockR shinL shinR tailL tailR thighL thighR toeL toeR waist waist_journal,22
+64,ankle_pin_L,+Z,ankle_pin_R deck_axis_L deck_axis_R driveL driveR footL footR hip_pin_L hip_pin_R kneeL kneeR lockL lockR shinL shinR tailL tailR thighL thighR toeL toeR waist waist_journal,23
+65,toe_pin_L,+X,ankle_pin_L ankle_pin_R deck_axis_L deck_axis_R driveL driveR footL footR hip_pin_L hip_pin_R kneeL kneeR lockL lockR shinL shinR tailL tailR thighL thighR toeL toeR waist waist_journal,24
+66,toe_pin_R,+X,ankle_pin_L ankle_pin_R deck_axis_L deck_axis_R driveL driveR footL footR hip_pin_L hip_pin_R kneeL kneeR lockL lockR shinL shinR tailL tailR thighL thighR toeL toeR toe_pin_L waist waist_journal,25
+67,slide_pin_L,+X,ankle_pin_L ankle_pin_R deck_axis_L deck_axis_R driveL driveR footL footR hip_pin_L hip_pin_R kneeL kneeR lockL lockR shinL shinR tailL tailR thighL thighR toeL toeR toe_pin_L toe_pin_R waist waist_journal,26
+68,slide_pin_R,+X,ankle_pin_L ankle_pin_R deck_axis_L deck_axis_R driveL driveR footL footR hip_pin_L hip_pin_R kneeL kneeR lockL lockR shinL shinR slide_pin_L tailL tailR thighL thighR toeL toeR toe_pin_L toe_pin_R waist waist_journal,27
+69,ankle_pin_L ankle_pin_R deck_axis_L deck_axis_R driveL driveR footL footR hip_pin_L hip_pin_R kneeL kneeR lockL lockR shinL shinR slide_pin_L slide_pin_R tailL tailR thighL thighR toeL toeR toe_pin_L toe_pin_R waist waist_journal,+Y,armL blasterL blockL bonnet cab cornerL crestL crest_pin_L frontL grille handL head inner_stop jointL jointR mantleL mantle_pin_L mast padL pipeL pivot_pin_L roofL roofR roof_pin_L roof_pin_R runnerL shoulderL sleeve sliderL stackL stack_pin_L stack_pin_R stepL swing swing_pin tilt_pin tipL tip_pin_L torso visor visor_pin wing_rail,1176
+70,tipR,+X,shoulderR,1
+71,runnerR,+X,shoulderR tipR,2
+72,frontR,+X,runnerR shoulderR tipR,3
+73,crestR,+X,frontR runnerR shoulderR tipR,4
+74,tip_pin_R,-Y,crestR frontR runnerR shoulderR tipR,5
+75,crest_pin_R,+Y,crestR frontR runnerR shoulderR tipR tip_pin_R,6
+76,crestR crest_pin_R frontR runnerR shoulderR tipR tip_pin_R,+X,ankle_pin_L ankle_pin_R armL blasterL blockL bonnet cab cornerL crestL crest_pin_L deck_axis_L deck_axis_R driveL driveR footL footR frontL grille handL head hip_pin_L hip_pin_R inner_stop jointL jointR kneeL kneeR lockL lockR mantleL mantle_pin_L mast padL pipeL pivot_pin_L roofL roofR roof_pin_L roof_pin_R runnerL shinL shinR shoulderL sleeve slide_pin_L slide_pin_R sliderL stackL stack_pin_L stack_pin_R stepL swing swing_pin tailL tailR thighL thighR tilt_pin tipL tip_pin_L toeL toeR toe_pin_L toe_pin_R torso visor visor_pin waist waist_journal wing_rail,490
+77,cornerR,+Y,padR,1
+78,cornerR padR,+X,ankle_pin_L ankle_pin_R armL blasterL blockL bonnet cab cornerL crestL crestR crest_pin_L crest_pin_R deck_axis_L deck_axis_R driveL driveR footL footR frontL frontR grille handL head hip_pin_L hip_pin_R inner_stop jointL jointR kneeL kneeR lockL lockR mantleL mantle_pin_L mast padL pipeL pivot_pin_L roofL roofR roof_pin_L roof_pin_R runnerL runnerR shinL shinR shoulderL shoulderR sleeve slide_pin_L slide_pin_R sliderL stackL stack_pin_L stack_pin_R stepL swing swing_pin tailL tailR thighL thighR tilt_pin tipL tipR tip_pin_L tip_pin_R toeL toeR toe_pin_L toe_pin_R torso visor visor_pin waist waist_journal wing_rail,154
+79,sliderR,+Y,stepR,1
+80,armR,+Y,blasterR,1
+81,handR,+Y,armR blasterR,2
+82,armR blasterR handR,+Y,sliderR stepR,6
+83,pivot_pin_R,+Z,armR blasterR handR sliderR stepR,5
+84,armR blasterR handR pivot_pin_R sliderR stepR,+X,ankle_pin_L ankle_pin_R armL blasterL blockL bonnet cab cornerL cornerR crestL crestR crest_pin_L crest_pin_R deck_axis_L deck_axis_R driveL driveR footL footR frontL frontR grille handL head hip_pin_L hip_pin_R inner_stop jointL jointR kneeL kneeR lockL lockR mantleL mantle_pin_L mast padL padR pipeL pivot_pin_L roofL roofR roof_pin_L roof_pin_R runnerL runnerR shinL shinR shoulderL shoulderR sleeve slide_pin_L slide_pin_R sliderL stackL stack_pin_L stack_pin_R stepL swing swing_pin tailL tailR thighL thighR tilt_pin tipL tipR tip_pin_L tip_pin_R toeL toeR toe_pin_L toe_pin_R torso visor visor_pin waist waist_journal wing_rail,474
+85,pipeR,+Z,stackR,1
+86,pipeR stackR,+X,ankle_pin_L ankle_pin_R armL armR blasterL blasterR blockL bonnet cab cornerL cornerR crestL crestR crest_pin_L crest_pin_R deck_axis_L deck_axis_R driveL driveR footL footR frontL frontR grille handL handR head hip_pin_L hip_pin_R inner_stop jointL jointR kneeL kneeR lockL lockR mantleL mantle_pin_L mast padL padR pipeL pivot_pin_L pivot_pin_R roofL roofR roof_pin_L roof_pin_R runnerL runnerR shinL shinR shoulderL shoulderR sleeve slide_pin_L slide_pin_R sliderL sliderR stackL stack_pin_L stack_pin_R stepL stepR swing swing_pin tailL tailR thighL thighR tilt_pin tipL tipR tip_pin_L tip_pin_R toeL toeR toe_pin_L toe_pin_R torso visor visor_pin waist waist_journal wing_rail,170
+87,blockR,+X,mantleR,1
+88,mantle_pin_R,-Z,blockR mantleR,2
+89,blockR mantleR mantle_pin_R,+X,ankle_pin_L ankle_pin_R armL armR blasterL blasterR blockL bonnet cab cornerL cornerR crestL crestR crest_pin_L crest_pin_R deck_axis_L deck_axis_R driveL driveR footL footR frontL frontR grille handL handR head hip_pin_L hip_pin_R inner_stop jointL jointR kneeL kneeR lockL lockR mantleL mantle_pin_L mast padL padR pipeL pipeR pivot_pin_L pivot_pin_R roofL roofR roof_pin_L roof_pin_R runnerL runnerR shinL shinR shoulderL shoulderR sleeve slide_pin_L slide_pin_R sliderL sliderR stackL stackR stack_pin_L stack_pin_R stepL stepR swing swing_pin tailL tailR thighL thighR tilt_pin tipL tipR tip_pin_L tip_pin_R toeL toeR toe_pin_L toe_pin_R torso visor visor_pin waist waist_journal wing_rail,261

@@ -1,0 +1,82 @@
+{
+  "parts": [
+    "stepR",
+    "sliderR",
+    "armR",
+    "pivot_pin_R",
+    "handR",
+    "blasterR"
+  ],
+  "posture": "truck",
+  "assembly": [
+    {
+      "item": "sliderR",
+      "from_side": "+Y",
+      "blocked": []
+    },
+    {
+      "item": "armR",
+      "from_side": "+Y",
+      "blocked": []
+    },
+    {
+      "item": "pivot_pin_R",
+      "from_side": "+Z",
+      "blocked": []
+    },
+    {
+      "item": "handR",
+      "from_side": "+Y",
+      "blocked": []
+    },
+    {
+      "item": "blasterR",
+      "from_side": "+Y",
+      "blocked": []
+    }
+  ],
+  "assembly_margin_mm": 0.08,
+  "motion_margin_mm": 0.2,
+  "motion": [
+    {
+      "stage": "blasters",
+      "moving_pairs": 5,
+      "intervals": 255,
+      "pair_bounds": 263,
+      "max_depth": 7,
+      "alerts": []
+    },
+    {
+      "stage": "grip",
+      "moving_pairs": 5,
+      "intervals": 127,
+      "pair_bounds": 133,
+      "max_depth": 6,
+      "alerts": []
+    },
+    {
+      "stage": "elbows",
+      "moving_pairs": 9,
+      "intervals": 63,
+      "pair_bounds": 97,
+      "max_depth": 5,
+      "alerts": []
+    },
+    {
+      "stage": "twist",
+      "moving_pairs": 5,
+      "intervals": 127,
+      "pair_bounds": 143,
+      "max_depth": 6,
+      "alerts": []
+    },
+    {
+      "stage": "reach",
+      "moving_pairs": 5,
+      "intervals": 63,
+      "pair_bounds": 81,
+      "max_depth": 5,
+      "alerts": []
+    }
+  ]
+}

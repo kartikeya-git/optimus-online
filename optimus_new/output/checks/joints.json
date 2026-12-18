@@ -1,0 +1,256 @@
+{
+  "samples": 985,
+  "intervals_per_stroke": 24,
+  "axis_errors_mm": {
+    "pelvis": 7.105427357601002e-15,
+    "bonnet link": 2.864289338439558e-14,
+    "grille link": 2.844734264076739e-14,
+    "cab tilt": 5.123796534383003e-14,
+    "visor flip": 6.355287432313019e-14,
+    "roof R": 5.728578676879116e-14,
+    "shoulder tip R": 2.040878629308206e-14,
+    "lamp R": 1.464821375527116e-14,
+    "exhaust R": 5.728578676879116e-14,
+    "elbow R": 2.864289338439558e-14,
+    "upper crank R": 7.105427357601002e-15,
+    "hip R": 2.864289338439558e-14,
+    "ankle R": 5.728578676879116e-14,
+    "coupling R": 1.139086659085919e-13,
+    "front R": 0.0,
+    "drive R": 0.0,
+    "tail R": 0.0,
+    "roof L": 4.4938668397781776e-14,
+    "shoulder tip L": 2.842170943040401e-14,
+    "lamp L": 2.842170943040401e-14,
+    "exhaust L": 4.4938668397781776e-14,
+    "elbow L": 3.1776437161565096e-14,
+    "upper crank L": 7.105427357601002e-15,
+    "hip L": 2.864289338439558e-14,
+    "ankle L": 5.728578676879116e-14,
+    "coupling L": 1.139086659085919e-13,
+    "front L": 0.0,
+    "drive L": 0.0,
+    "tail L": 0.0
+  },
+  "slides": {
+    "helmet": {
+      "range_mm": [
+        -44,
+        0
+      ],
+      "axis_error_mm": 1.4210854715202004e-14
+    },
+    "outer lift": {
+      "range_mm": [
+        0,
+        23
+      ],
+      "axis_error_mm": 7.105427357601002e-15
+    },
+    "inner lift": {
+      "range_mm": [
+        0,
+        42
+      ],
+      "axis_error_mm": 1.4210854715202004e-14
+    },
+    "hood": {
+      "range_mm": [
+        0,
+        44
+      ],
+      "axis_error_mm": 1.4210854715202004e-14
+    },
+    "elbow stem R": {
+      "range_mm": [
+        0,
+        7.5
+      ],
+      "axis_error_mm": 1.4210854715202004e-14
+    },
+    "wrist R": {
+      "range_mm": [
+        -23,
+        0
+      ],
+      "axis_error_mm": 6.38378239159465e-15
+    },
+    "blaster R": {
+      "range_mm": [
+        0,
+        24.0
+      ],
+      "axis_error_mm": 1.4210854715202004e-14
+    },
+    "corner R": {
+      "range_mm": [
+        -31,
+        0
+      ],
+      "axis_error_mm": 1.4210854715202004e-14
+    },
+    "fog lamp R": {
+      "range_mm": [
+        -15.2,
+        0
+      ],
+      "axis_error_mm": 1.4210854715202004e-14
+    },
+    "toe R": {
+      "range_mm": [
+        0,
+        36.0
+      ],
+      "axis_error_mm": 1.1368683772161603e-13
+    },
+    "leg R": {
+      "range_mm": [
+        0,
+        50
+      ],
+      "axis_error_mm": 1.4210854715202004e-14
+    },
+    "lock R": {
+      "range_mm": [
+        0,
+        16
+      ],
+      "axis_error_mm": 5.684341886080802e-14
+    },
+    "elbow stem L": {
+      "range_mm": [
+        0,
+        7.5
+      ],
+      "axis_error_mm": 1.4210854715202004e-14
+    },
+    "wrist L": {
+      "range_mm": [
+        -23,
+        0
+      ],
+      "axis_error_mm": 1.2989609388114332e-14
+    },
+    "blaster L": {
+      "range_mm": [
+        0,
+        24.0
+      ],
+      "axis_error_mm": 2.4868995751603507e-14
+    },
+    "corner L": {
+      "range_mm": [
+        0,
+        31
+      ],
+      "axis_error_mm": 1.4210854715202004e-14
+    },
+    "fog lamp L": {
+      "range_mm": [
+        -15.2,
+        0
+      ],
+      "axis_error_mm": 1.4210854715202004e-14
+    },
+    "toe L": {
+      "range_mm": [
+        0,
+        36.0
+      ],
+      "axis_error_mm": 1.1368683772161603e-13
+    },
+    "leg L": {
+      "range_mm": [
+        0,
+        50
+      ],
+      "axis_error_mm": 1.4210854715202004e-14
+    },
+    "lock L": {
+      "range_mm": [
+        -16,
+        0
+      ],
+      "axis_error_mm": 5.684341886080802e-14
+    }
+  },
+  "nominal_minimum_axial_overlap_mm": {
+    "sleeve in housing": 9.0,
+    "ram including stop in sleeve": 7.0,
+    "hood runner": 12.0,
+    "blaster rail R": 12.5,
+    "elbow stem in step R": 21.5,
+    "palm guide R": 4.7,
+    "lateral arm spindle R": 13.5,
+    "bumper spindle past corner entrance R": 10.0,
+    "toe tongue below heel lip R": 5.3,
+    "blaster rail L": 12.5,
+    "elbow stem in step L": 21.5,
+    "palm guide L": 4.7,
+    "lateral arm spindle L": 13.5,
+    "bumper spindle past corner entrance L": 10.0,
+    "toe tongue below heel lip L": 5.3
+  },
+  "cad_pin_measurements": {
+    "visor_pin": {
+      "length_mm": 80.0,
+      "diameter_mm": 2.7
+    },
+    "pivot_pin_R": {
+      "length_mm": 28.0,
+      "diameter_mm": 3.64
+    },
+    "roof_pin_R": {
+      "length_mm": 50.4,
+      "diameter_mm": 3.24
+    },
+    "tip_pin_R": {
+      "length_mm": 19.0,
+      "diameter_mm": 2.9
+    },
+    "lamp_pin_R": {
+      "length_mm": 47.0,
+      "diameter_mm": 3.46
+    },
+    "stack_pin_R": {
+      "length_mm": 12.0,
+      "diameter_mm": 3.3
+    },
+    "toe_pin_R": {
+      "length_mm": 41.0,
+      "diameter_mm": 4.04
+    },
+    "slide_pin_R": {
+      "length_mm": 43.0,
+      "diameter_mm": 5.0
+    },
+    "pivot_pin_L": {
+      "length_mm": 28.0,
+      "diameter_mm": 3.64
+    },
+    "roof_pin_L": {
+      "length_mm": 50.4,
+      "diameter_mm": 3.24
+    },
+    "tip_pin_L": {
+      "length_mm": 19.0,
+      "diameter_mm": 2.9
+    },
+    "lamp_pin_L": {
+      "length_mm": 47.0,
+      "diameter_mm": 3.46
+    },
+    "stack_pin_L": {
+      "length_mm": 12.0,
+      "diameter_mm": 3.3
+    },
+    "toe_pin_L": {
+      "length_mm": 41.0,
+      "diameter_mm": 4.04
+    },
+    "slide_pin_L": {
+      "length_mm": 43.0,
+      "diameter_mm": 5.0
+    }
+  }
+}

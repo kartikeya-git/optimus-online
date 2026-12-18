@@ -1,0 +1,1953 @@
+{
+ "posture": "truck",
+ "margin_mm": 0.08,
+ "paths": [
+  {
+   "moving": [
+    "swing"
+   ],
+   "stationary": [
+    "torso"
+   ],
+   "approach": "-Y",
+   "pairs": 1
+  },
+  {
+   "moving": [
+    "head"
+   ],
+   "stationary": [
+    "swing",
+    "torso"
+   ],
+   "approach": "-Y",
+   "pairs": 2
+  },
+  {
+   "moving": [
+    "bonnet"
+   ],
+   "stationary": [
+    "head",
+    "swing",
+    "torso"
+   ],
+   "approach": "-Y",
+   "pairs": 3
+  },
+  {
+   "moving": [
+    "grille"
+   ],
+   "stationary": [
+    "bonnet",
+    "head",
+    "swing",
+    "torso"
+   ],
+   "approach": "-Y",
+   "pairs": 4
+  },
+  {
+   "moving": [
+    "jointL"
+   ],
+   "stationary": [
+    "bonnet",
+    "grille",
+    "head",
+    "swing",
+    "torso"
+   ],
+   "approach": "-X",
+   "pairs": 5
+  },
+  {
+   "moving": [
+    "podL"
+   ],
+   "stationary": [
+    "bonnet",
+    "grille",
+    "head",
+    "jointL",
+    "swing",
+    "torso"
+   ],
+   "approach": "-X",
+   "pairs": 6
+  },
+  {
+   "moving": [
+    "blockL"
+   ],
+   "stationary": [
+    "bonnet",
+    "grille",
+    "head",
+    "jointL",
+    "podL",
+    "swing",
+    "torso"
+   ],
+   "approach": "-X",
+   "pairs": 7
+  },
+  {
+   "moving": [
+    "mast"
+   ],
+   "stationary": [
+    "blockL",
+    "bonnet",
+    "grille",
+    "head",
+    "jointL",
+    "podL",
+    "swing",
+    "torso"
+   ],
+   "approach": "+Z",
+   "pairs": 8
+  },
+  {
+   "moving": [
+    "cab"
+   ],
+   "stationary": [
+    "blockL",
+    "bonnet",
+    "grille",
+    "head",
+    "jointL",
+    "mast",
+    "podL",
+    "swing",
+    "torso"
+   ],
+   "approach": "+Z",
+   "pairs": 9
+  },
+  {
+   "moving": [
+    "visor"
+   ],
+   "stationary": [
+    "blockL",
+    "bonnet",
+    "cab",
+    "grille",
+    "head",
+    "jointL",
+    "mast",
+    "podL",
+    "swing",
+    "torso"
+   ],
+   "approach": "+Z",
+   "pairs": 10
+  },
+  {
+   "moving": [
+    "roofL"
+   ],
+   "stationary": [
+    "blockL",
+    "bonnet",
+    "cab",
+    "grille",
+    "head",
+    "jointL",
+    "mast",
+    "podL",
+    "swing",
+    "torso",
+    "visor"
+   ],
+   "approach": "+Z",
+   "pairs": 11
+  },
+  {
+   "moving": [
+    "stackL"
+   ],
+   "stationary": [
+    "blockL",
+    "bonnet",
+    "cab",
+    "grille",
+    "head",
+    "jointL",
+    "mast",
+    "podL",
+    "roofL",
+    "swing",
+    "torso",
+    "visor"
+   ],
+   "approach": "+Y",
+   "pairs": 12
+  },
+  {
+   "moving": [
+    "jointR"
+   ],
+   "stationary": [
+    "blockL",
+    "bonnet",
+    "cab",
+    "grille",
+    "head",
+    "jointL",
+    "mast",
+    "podL",
+    "roofL",
+    "stackL",
+    "swing",
+    "torso",
+    "visor"
+   ],
+   "approach": "+X",
+   "pairs": 13
+  },
+  {
+   "moving": [
+    "roofR"
+   ],
+   "stationary": [
+    "blockL",
+    "bonnet",
+    "cab",
+    "grille",
+    "head",
+    "jointL",
+    "jointR",
+    "mast",
+    "podL",
+    "roofL",
+    "stackL",
+    "swing",
+    "torso",
+    "visor"
+   ],
+   "approach": "+X",
+   "pairs": 14
+  },
+  {
+   "moving": [
+    "stackR"
+   ],
+   "stationary": [
+    "blockL",
+    "bonnet",
+    "cab",
+    "grille",
+    "head",
+    "jointL",
+    "jointR",
+    "mast",
+    "podL",
+    "roofL",
+    "roofR",
+    "stackL",
+    "swing",
+    "torso",
+    "visor"
+   ],
+   "approach": "+X",
+   "pairs": 15
+  },
+  {
+   "moving": [
+    "podR"
+   ],
+   "stationary": [
+    "blockL",
+    "bonnet",
+    "cab",
+    "grille",
+    "head",
+    "jointL",
+    "jointR",
+    "mast",
+    "podL",
+    "roofL",
+    "roofR",
+    "stackL",
+    "stackR",
+    "swing",
+    "torso",
+    "visor"
+   ],
+   "approach": "+X",
+   "pairs": 16
+  },
+  {
+   "moving": [
+    "blockR"
+   ],
+   "stationary": [
+    "blockL",
+    "bonnet",
+    "cab",
+    "grille",
+    "head",
+    "jointL",
+    "jointR",
+    "mast",
+    "podL",
+    "podR",
+    "roofL",
+    "roofR",
+    "stackL",
+    "stackR",
+    "swing",
+    "torso",
+    "visor"
+   ],
+   "approach": "+X",
+   "pairs": 17
+  },
+  {
+   "moving": [
+    "stack_pin_L"
+   ],
+   "stationary": [
+    "blockL",
+    "blockR",
+    "bonnet",
+    "cab",
+    "grille",
+    "head",
+    "jointL",
+    "jointR",
+    "mast",
+    "podL",
+    "podR",
+    "roofL",
+    "roofR",
+    "stackL",
+    "stackR",
+    "swing",
+    "torso",
+    "visor"
+   ],
+   "approach": "-X",
+   "pairs": 18
+  },
+  {
+   "moving": [
+    "lamp_pin_R"
+   ],
+   "stationary": [
+    "blockL",
+    "blockR",
+    "bonnet",
+    "cab",
+    "grille",
+    "head",
+    "jointL",
+    "jointR",
+    "mast",
+    "podL",
+    "podR",
+    "roofL",
+    "roofR",
+    "stackL",
+    "stackR",
+    "stack_pin_L",
+    "swing",
+    "torso",
+    "visor"
+   ],
+   "approach": "+Z",
+   "pairs": 19
+  },
+  {
+   "moving": [
+    "lamp_pin_L"
+   ],
+   "stationary": [
+    "blockL",
+    "blockR",
+    "bonnet",
+    "cab",
+    "grille",
+    "head",
+    "jointL",
+    "jointR",
+    "lamp_pin_R",
+    "mast",
+    "podL",
+    "podR",
+    "roofL",
+    "roofR",
+    "stackL",
+    "stackR",
+    "stack_pin_L",
+    "swing",
+    "torso",
+    "visor"
+   ],
+   "approach": "+Z",
+   "pairs": 20
+  },
+  {
+   "moving": [
+    "roof_pin_R"
+   ],
+   "stationary": [
+    "blockL",
+    "blockR",
+    "bonnet",
+    "cab",
+    "grille",
+    "head",
+    "jointL",
+    "jointR",
+    "lamp_pin_L",
+    "lamp_pin_R",
+    "mast",
+    "podL",
+    "podR",
+    "roofL",
+    "roofR",
+    "stackL",
+    "stackR",
+    "stack_pin_L",
+    "swing",
+    "torso",
+    "visor"
+   ],
+   "approach": "+Y",
+   "pairs": 21
+  },
+  {
+   "moving": [
+    "roof_pin_L"
+   ],
+   "stationary": [
+    "blockL",
+    "blockR",
+    "bonnet",
+    "cab",
+    "grille",
+    "head",
+    "jointL",
+    "jointR",
+    "lamp_pin_L",
+    "lamp_pin_R",
+    "mast",
+    "podL",
+    "podR",
+    "roofL",
+    "roofR",
+    "roof_pin_R",
+    "stackL",
+    "stackR",
+    "stack_pin_L",
+    "swing",
+    "torso",
+    "visor"
+   ],
+   "approach": "+Y",
+   "pairs": 22
+  },
+  {
+   "moving": [
+    "wing_rail"
+   ],
+   "stationary": [
+    "blockL",
+    "blockR",
+    "bonnet",
+    "cab",
+    "grille",
+    "head",
+    "jointL",
+    "jointR",
+    "lamp_pin_L",
+    "lamp_pin_R",
+    "mast",
+    "podL",
+    "podR",
+    "roofL",
+    "roofR",
+    "roof_pin_L",
+    "roof_pin_R",
+    "stackL",
+    "stackR",
+    "stack_pin_L",
+    "swing",
+    "torso",
+    "visor"
+   ],
+   "approach": "+X",
+   "pairs": 23
+  },
+  {
+   "moving": [
+    "visor_pin"
+   ],
+   "stationary": [
+    "blockL",
+    "blockR",
+    "bonnet",
+    "cab",
+    "grille",
+    "head",
+    "jointL",
+    "jointR",
+    "lamp_pin_L",
+    "lamp_pin_R",
+    "mast",
+    "podL",
+    "podR",
+    "roofL",
+    "roofR",
+    "roof_pin_L",
+    "roof_pin_R",
+    "stackL",
+    "stackR",
+    "stack_pin_L",
+    "swing",
+    "torso",
+    "visor",
+    "wing_rail"
+   ],
+   "approach": "+X",
+   "pairs": 24
+  },
+  {
+   "moving": [
+    "swing_pin"
+   ],
+   "stationary": [
+    "blockL",
+    "blockR",
+    "bonnet",
+    "cab",
+    "grille",
+    "head",
+    "jointL",
+    "jointR",
+    "lamp_pin_L",
+    "lamp_pin_R",
+    "mast",
+    "podL",
+    "podR",
+    "roofL",
+    "roofR",
+    "roof_pin_L",
+    "roof_pin_R",
+    "stackL",
+    "stackR",
+    "stack_pin_L",
+    "swing",
+    "torso",
+    "visor",
+    "visor_pin",
+    "wing_rail"
+   ],
+   "approach": "+X",
+   "pairs": 25
+  },
+  {
+   "moving": [
+    "tilt_pin"
+   ],
+   "stationary": [
+    "blockL",
+    "blockR",
+    "bonnet",
+    "cab",
+    "grille",
+    "head",
+    "jointL",
+    "jointR",
+    "lamp_pin_L",
+    "lamp_pin_R",
+    "mast",
+    "podL",
+    "podR",
+    "roofL",
+    "roofR",
+    "roof_pin_L",
+    "roof_pin_R",
+    "stackL",
+    "stackR",
+    "stack_pin_L",
+    "swing",
+    "swing_pin",
+    "torso",
+    "visor",
+    "visor_pin",
+    "wing_rail"
+   ],
+   "approach": "+X",
+   "pairs": 26
+  },
+  {
+   "moving": [
+    "stack_pin_R"
+   ],
+   "stationary": [
+    "blockL",
+    "blockR",
+    "bonnet",
+    "cab",
+    "grille",
+    "head",
+    "jointL",
+    "jointR",
+    "lamp_pin_L",
+    "lamp_pin_R",
+    "mast",
+    "podL",
+    "podR",
+    "roofL",
+    "roofR",
+    "roof_pin_L",
+    "roof_pin_R",
+    "stackL",
+    "stackR",
+    "stack_pin_L",
+    "swing",
+    "swing_pin",
+    "tilt_pin",
+    "torso",
+    "visor",
+    "visor_pin",
+    "wing_rail"
+   ],
+   "approach": "+X",
+   "pairs": 27
+  },
+  {
+   "moving": [
+    "inner_stop"
+   ],
+   "stationary": [
+    "sleeve"
+   ],
+   "approach": "-Z",
+   "pairs": 1
+  },
+  {
+   "moving": [
+    "inner_stop",
+    "sleeve"
+   ],
+   "stationary": [
+    "blockL",
+    "blockR",
+    "bonnet",
+    "cab",
+    "grille",
+    "head",
+    "jointL",
+    "jointR",
+    "lamp_pin_L",
+    "lamp_pin_R",
+    "mast",
+    "podL",
+    "podR",
+    "roofL",
+    "roofR",
+    "roof_pin_L",
+    "roof_pin_R",
+    "stackL",
+    "stackR",
+    "stack_pin_L",
+    "stack_pin_R",
+    "swing",
+    "swing_pin",
+    "tilt_pin",
+    "torso",
+    "visor",
+    "visor_pin",
+    "wing_rail"
+   ],
+   "approach": "-Z",
+   "pairs": 56
+  },
+  {
+   "moving": [
+    "runnerL"
+   ],
+   "stationary": [
+    "tipL"
+   ],
+   "approach": "+X",
+   "pairs": 1
+  },
+  {
+   "moving": [
+    "frontL"
+   ],
+   "stationary": [
+    "runnerL",
+    "tipL"
+   ],
+   "approach": "+X",
+   "pairs": 2
+  },
+  {
+   "moving": [
+    "shoulderL"
+   ],
+   "stationary": [
+    "frontL",
+    "runnerL",
+    "tipL"
+   ],
+   "approach": "+X",
+   "pairs": 3
+  },
+  {
+   "moving": [
+    "tip_pin_L"
+   ],
+   "stationary": [
+    "frontL",
+    "runnerL",
+    "shoulderL",
+    "tipL"
+   ],
+   "approach": "-Y",
+   "pairs": 4
+  },
+  {
+   "moving": [
+    "frontL",
+    "runnerL",
+    "shoulderL",
+    "tipL",
+    "tip_pin_L"
+   ],
+   "stationary": [
+    "blockL",
+    "blockR",
+    "bonnet",
+    "cab",
+    "grille",
+    "head",
+    "inner_stop",
+    "jointL",
+    "jointR",
+    "lamp_pin_L",
+    "lamp_pin_R",
+    "mast",
+    "podL",
+    "podR",
+    "roofL",
+    "roofR",
+    "roof_pin_L",
+    "roof_pin_R",
+    "sleeve",
+    "stackL",
+    "stackR",
+    "stack_pin_L",
+    "stack_pin_R",
+    "swing",
+    "swing_pin",
+    "tilt_pin",
+    "torso",
+    "visor",
+    "visor_pin",
+    "wing_rail"
+   ],
+   "approach": "-X",
+   "pairs": 150
+  },
+  {
+   "moving": [
+    "cornerL"
+   ],
+   "stationary": [
+    "padL"
+   ],
+   "approach": "+Y",
+   "pairs": 1
+  },
+  {
+   "moving": [
+    "cornerL",
+    "padL"
+   ],
+   "stationary": [
+    "blockL",
+    "blockR",
+    "bonnet",
+    "cab",
+    "frontL",
+    "grille",
+    "head",
+    "inner_stop",
+    "jointL",
+    "jointR",
+    "lamp_pin_L",
+    "lamp_pin_R",
+    "mast",
+    "podL",
+    "podR",
+    "roofL",
+    "roofR",
+    "roof_pin_L",
+    "roof_pin_R",
+    "runnerL",
+    "shoulderL",
+    "sleeve",
+    "stackL",
+    "stackR",
+    "stack_pin_L",
+    "stack_pin_R",
+    "swing",
+    "swing_pin",
+    "tilt_pin",
+    "tipL",
+    "tip_pin_L",
+    "torso",
+    "visor",
+    "visor_pin",
+    "wing_rail"
+   ],
+   "approach": "-X",
+   "pairs": 70
+  },
+  {
+   "moving": [
+    "sliderL"
+   ],
+   "stationary": [
+    "stepL"
+   ],
+   "approach": "+Y",
+   "pairs": 1
+  },
+  {
+   "moving": [
+    "armL"
+   ],
+   "stationary": [
+    "blasterL"
+   ],
+   "approach": "+Y",
+   "pairs": 1
+  },
+  {
+   "moving": [
+    "handL"
+   ],
+   "stationary": [
+    "armL",
+    "blasterL"
+   ],
+   "approach": "+Y",
+   "pairs": 2
+  },
+  {
+   "moving": [
+    "armL",
+    "blasterL",
+    "handL"
+   ],
+   "stationary": [
+    "sliderL",
+    "stepL"
+   ],
+   "approach": "+Y",
+   "pairs": 6
+  },
+  {
+   "moving": [
+    "pivot_pin_L"
+   ],
+   "stationary": [
+    "armL",
+    "blasterL",
+    "handL",
+    "sliderL",
+    "stepL"
+   ],
+   "approach": "+Z",
+   "pairs": 5
+  },
+  {
+   "moving": [
+    "armL",
+    "blasterL",
+    "handL",
+    "pivot_pin_L",
+    "sliderL",
+    "stepL"
+   ],
+   "stationary": [
+    "blockL",
+    "blockR",
+    "bonnet",
+    "cab",
+    "cornerL",
+    "frontL",
+    "grille",
+    "head",
+    "inner_stop",
+    "jointL",
+    "jointR",
+    "lamp_pin_L",
+    "lamp_pin_R",
+    "mast",
+    "padL",
+    "podL",
+    "podR",
+    "roofL",
+    "roofR",
+    "roof_pin_L",
+    "roof_pin_R",
+    "runnerL",
+    "shoulderL",
+    "sleeve",
+    "stackL",
+    "stackR",
+    "stack_pin_L",
+    "stack_pin_R",
+    "swing",
+    "swing_pin",
+    "tilt_pin",
+    "tipL",
+    "tip_pin_L",
+    "torso",
+    "visor",
+    "visor_pin",
+    "wing_rail"
+   ],
+   "approach": "-X",
+   "pairs": 222
+  },
+  {
+   "moving": [
+    "toeR"
+   ],
+   "stationary": [
+    "toeL"
+   ],
+   "approach": "+X",
+   "pairs": 1
+  },
+  {
+   "moving": [
+    "kneeL"
+   ],
+   "stationary": [
+    "toeL",
+    "toeR"
+   ],
+   "approach": "+X",
+   "pairs": 2
+  },
+  {
+   "moving": [
+    "kneeR"
+   ],
+   "stationary": [
+    "kneeL",
+    "toeL",
+    "toeR"
+   ],
+   "approach": "+X",
+   "pairs": 3
+  },
+  {
+   "moving": [
+    "lockL"
+   ],
+   "stationary": [
+    "tailL"
+   ],
+   "approach": "+X",
+   "pairs": 1
+  },
+  {
+   "moving": [
+    "driveL"
+   ],
+   "stationary": [
+    "lockL",
+    "tailL"
+   ],
+   "approach": "+X",
+   "pairs": 2
+  },
+  {
+   "moving": [
+    "waist_journal"
+   ],
+   "stationary": [
+    "waist"
+   ],
+   "approach": "+Y",
+   "pairs": 1
+  },
+  {
+   "moving": [
+    "thighR"
+   ],
+   "stationary": [
+    "waist",
+    "waist_journal"
+   ],
+   "approach": "+Y",
+   "pairs": 2
+  },
+  {
+   "moving": [
+    "thighL"
+   ],
+   "stationary": [
+    "thighR",
+    "waist",
+    "waist_journal"
+   ],
+   "approach": "+Y",
+   "pairs": 3
+  },
+  {
+   "moving": [
+    "shinR"
+   ],
+   "stationary": [
+    "thighL",
+    "thighR",
+    "waist",
+    "waist_journal"
+   ],
+   "approach": "+Y",
+   "pairs": 4
+  },
+  {
+   "moving": [
+    "shinL"
+   ],
+   "stationary": [
+    "shinR",
+    "thighL",
+    "thighR",
+    "waist",
+    "waist_journal"
+   ],
+   "approach": "+Y",
+   "pairs": 5
+  },
+  {
+   "moving": [
+    "footR"
+   ],
+   "stationary": [
+    "shinL",
+    "shinR",
+    "thighL",
+    "thighR",
+    "waist",
+    "waist_journal"
+   ],
+   "approach": "+Y",
+   "pairs": 6
+  },
+  {
+   "moving": [
+    "footL"
+   ],
+   "stationary": [
+    "footR",
+    "shinL",
+    "shinR",
+    "thighL",
+    "thighR",
+    "waist",
+    "waist_journal"
+   ],
+   "approach": "+Y",
+   "pairs": 7
+  },
+  {
+   "moving": [
+    "footL",
+    "footR",
+    "shinL",
+    "shinR",
+    "thighL",
+    "thighR",
+    "waist",
+    "waist_journal"
+   ],
+   "stationary": [
+    "driveL",
+    "lockL",
+    "tailL"
+   ],
+   "approach": "+X",
+   "pairs": 24
+  },
+  {
+   "moving": [
+    "tailR"
+   ],
+   "stationary": [
+    "driveL",
+    "footL",
+    "footR",
+    "lockL",
+    "shinL",
+    "shinR",
+    "tailL",
+    "thighL",
+    "thighR",
+    "waist",
+    "waist_journal"
+   ],
+   "approach": "+X",
+   "pairs": 11
+  },
+  {
+   "moving": [
+    "lockR"
+   ],
+   "stationary": [
+    "driveL",
+    "footL",
+    "footR",
+    "lockL",
+    "shinL",
+    "shinR",
+    "tailL",
+    "tailR",
+    "thighL",
+    "thighR",
+    "waist",
+    "waist_journal"
+   ],
+   "approach": "+X",
+   "pairs": 12
+  },
+  {
+   "moving": [
+    "driveR"
+   ],
+   "stationary": [
+    "driveL",
+    "footL",
+    "footR",
+    "lockL",
+    "lockR",
+    "shinL",
+    "shinR",
+    "tailL",
+    "tailR",
+    "thighL",
+    "thighR",
+    "waist",
+    "waist_journal"
+   ],
+   "approach": "+X",
+   "pairs": 13
+  },
+  {
+   "moving": [
+    "driveL",
+    "driveR",
+    "footL",
+    "footR",
+    "lockL",
+    "lockR",
+    "shinL",
+    "shinR",
+    "tailL",
+    "tailR",
+    "thighL",
+    "thighR",
+    "waist",
+    "waist_journal"
+   ],
+   "stationary": [
+    "kneeL",
+    "kneeR",
+    "toeL",
+    "toeR"
+   ],
+   "approach": "-Z",
+   "pairs": 56
+  },
+  {
+   "moving": [
+    "deck_axis_R"
+   ],
+   "stationary": [
+    "driveL",
+    "driveR",
+    "footL",
+    "footR",
+    "kneeL",
+    "kneeR",
+    "lockL",
+    "lockR",
+    "shinL",
+    "shinR",
+    "tailL",
+    "tailR",
+    "thighL",
+    "thighR",
+    "toeL",
+    "toeR",
+    "waist",
+    "waist_journal"
+   ],
+   "approach": "-Y",
+   "pairs": 18
+  },
+  {
+   "moving": [
+    "deck_axis_L"
+   ],
+   "stationary": [
+    "deck_axis_R",
+    "driveL",
+    "driveR",
+    "footL",
+    "footR",
+    "kneeL",
+    "kneeR",
+    "lockL",
+    "lockR",
+    "shinL",
+    "shinR",
+    "tailL",
+    "tailR",
+    "thighL",
+    "thighR",
+    "toeL",
+    "toeR",
+    "waist",
+    "waist_journal"
+   ],
+   "approach": "-Y",
+   "pairs": 19
+  },
+  {
+   "moving": [
+    "hip_pin_R"
+   ],
+   "stationary": [
+    "deck_axis_L",
+    "deck_axis_R",
+    "driveL",
+    "driveR",
+    "footL",
+    "footR",
+    "kneeL",
+    "kneeR",
+    "lockL",
+    "lockR",
+    "shinL",
+    "shinR",
+    "tailL",
+    "tailR",
+    "thighL",
+    "thighR",
+    "toeL",
+    "toeR",
+    "waist",
+    "waist_journal"
+   ],
+   "approach": "+Z",
+   "pairs": 20
+  },
+  {
+   "moving": [
+    "hip_pin_L"
+   ],
+   "stationary": [
+    "deck_axis_L",
+    "deck_axis_R",
+    "driveL",
+    "driveR",
+    "footL",
+    "footR",
+    "hip_pin_R",
+    "kneeL",
+    "kneeR",
+    "lockL",
+    "lockR",
+    "shinL",
+    "shinR",
+    "tailL",
+    "tailR",
+    "thighL",
+    "thighR",
+    "toeL",
+    "toeR",
+    "waist",
+    "waist_journal"
+   ],
+   "approach": "+Z",
+   "pairs": 21
+  },
+  {
+   "moving": [
+    "ankle_pin_R"
+   ],
+   "stationary": [
+    "deck_axis_L",
+    "deck_axis_R",
+    "driveL",
+    "driveR",
+    "footL",
+    "footR",
+    "hip_pin_L",
+    "hip_pin_R",
+    "kneeL",
+    "kneeR",
+    "lockL",
+    "lockR",
+    "shinL",
+    "shinR",
+    "tailL",
+    "tailR",
+    "thighL",
+    "thighR",
+    "toeL",
+    "toeR",
+    "waist",
+    "waist_journal"
+   ],
+   "approach": "+Z",
+   "pairs": 22
+  },
+  {
+   "moving": [
+    "ankle_pin_L"
+   ],
+   "stationary": [
+    "ankle_pin_R",
+    "deck_axis_L",
+    "deck_axis_R",
+    "driveL",
+    "driveR",
+    "footL",
+    "footR",
+    "hip_pin_L",
+    "hip_pin_R",
+    "kneeL",
+    "kneeR",
+    "lockL",
+    "lockR",
+    "shinL",
+    "shinR",
+    "tailL",
+    "tailR",
+    "thighL",
+    "thighR",
+    "toeL",
+    "toeR",
+    "waist",
+    "waist_journal"
+   ],
+   "approach": "+Z",
+   "pairs": 23
+  },
+  {
+   "moving": [
+    "toe_pin_L"
+   ],
+   "stationary": [
+    "ankle_pin_L",
+    "ankle_pin_R",
+    "deck_axis_L",
+    "deck_axis_R",
+    "driveL",
+    "driveR",
+    "footL",
+    "footR",
+    "hip_pin_L",
+    "hip_pin_R",
+    "kneeL",
+    "kneeR",
+    "lockL",
+    "lockR",
+    "shinL",
+    "shinR",
+    "tailL",
+    "tailR",
+    "thighL",
+    "thighR",
+    "toeL",
+    "toeR",
+    "waist",
+    "waist_journal"
+   ],
+   "approach": "+X",
+   "pairs": 24
+  },
+  {
+   "moving": [
+    "toe_pin_R"
+   ],
+   "stationary": [
+    "ankle_pin_L",
+    "ankle_pin_R",
+    "deck_axis_L",
+    "deck_axis_R",
+    "driveL",
+    "driveR",
+    "footL",
+    "footR",
+    "hip_pin_L",
+    "hip_pin_R",
+    "kneeL",
+    "kneeR",
+    "lockL",
+    "lockR",
+    "shinL",
+    "shinR",
+    "tailL",
+    "tailR",
+    "thighL",
+    "thighR",
+    "toeL",
+    "toeR",
+    "toe_pin_L",
+    "waist",
+    "waist_journal"
+   ],
+   "approach": "+X",
+   "pairs": 25
+  },
+  {
+   "moving": [
+    "slide_pin_L"
+   ],
+   "stationary": [
+    "ankle_pin_L",
+    "ankle_pin_R",
+    "deck_axis_L",
+    "deck_axis_R",
+    "driveL",
+    "driveR",
+    "footL",
+    "footR",
+    "hip_pin_L",
+    "hip_pin_R",
+    "kneeL",
+    "kneeR",
+    "lockL",
+    "lockR",
+    "shinL",
+    "shinR",
+    "tailL",
+    "tailR",
+    "thighL",
+    "thighR",
+    "toeL",
+    "toeR",
+    "toe_pin_L",
+    "toe_pin_R",
+    "waist",
+    "waist_journal"
+   ],
+   "approach": "+X",
+   "pairs": 26
+  },
+  {
+   "moving": [
+    "slide_pin_R"
+   ],
+   "stationary": [
+    "ankle_pin_L",
+    "ankle_pin_R",
+    "deck_axis_L",
+    "deck_axis_R",
+    "driveL",
+    "driveR",
+    "footL",
+    "footR",
+    "hip_pin_L",
+    "hip_pin_R",
+    "kneeL",
+    "kneeR",
+    "lockL",
+    "lockR",
+    "shinL",
+    "shinR",
+    "slide_pin_L",
+    "tailL",
+    "tailR",
+    "thighL",
+    "thighR",
+    "toeL",
+    "toeR",
+    "toe_pin_L",
+    "toe_pin_R",
+    "waist",
+    "waist_journal"
+   ],
+   "approach": "+X",
+   "pairs": 27
+  },
+  {
+   "moving": [
+    "ankle_pin_L",
+    "ankle_pin_R",
+    "deck_axis_L",
+    "deck_axis_R",
+    "driveL",
+    "driveR",
+    "footL",
+    "footR",
+    "hip_pin_L",
+    "hip_pin_R",
+    "kneeL",
+    "kneeR",
+    "lockL",
+    "lockR",
+    "shinL",
+    "shinR",
+    "slide_pin_L",
+    "slide_pin_R",
+    "tailL",
+    "tailR",
+    "thighL",
+    "thighR",
+    "toeL",
+    "toeR",
+    "toe_pin_L",
+    "toe_pin_R",
+    "waist",
+    "waist_journal"
+   ],
+   "stationary": [
+    "armL",
+    "blasterL",
+    "blockL",
+    "blockR",
+    "bonnet",
+    "cab",
+    "cornerL",
+    "frontL",
+    "grille",
+    "handL",
+    "head",
+    "inner_stop",
+    "jointL",
+    "jointR",
+    "lamp_pin_L",
+    "lamp_pin_R",
+    "mast",
+    "padL",
+    "pivot_pin_L",
+    "podL",
+    "podR",
+    "roofL",
+    "roofR",
+    "roof_pin_L",
+    "roof_pin_R",
+    "runnerL",
+    "shoulderL",
+    "sleeve",
+    "sliderL",
+    "stackL",
+    "stackR",
+    "stack_pin_L",
+    "stack_pin_R",
+    "stepL",
+    "swing",
+    "swing_pin",
+    "tilt_pin",
+    "tipL",
+    "tip_pin_L",
+    "torso",
+    "visor",
+    "visor_pin",
+    "wing_rail"
+   ],
+   "approach": "+Y",
+   "pairs": 1204
+  },
+  {
+   "moving": [
+    "tipR"
+   ],
+   "stationary": [
+    "shoulderR"
+   ],
+   "approach": "+X",
+   "pairs": 1
+  },
+  {
+   "moving": [
+    "runnerR"
+   ],
+   "stationary": [
+    "shoulderR",
+    "tipR"
+   ],
+   "approach": "+X",
+   "pairs": 2
+  },
+  {
+   "moving": [
+    "frontR"
+   ],
+   "stationary": [
+    "runnerR",
+    "shoulderR",
+    "tipR"
+   ],
+   "approach": "+X",
+   "pairs": 3
+  },
+  {
+   "moving": [
+    "tip_pin_R"
+   ],
+   "stationary": [
+    "frontR",
+    "runnerR",
+    "shoulderR",
+    "tipR"
+   ],
+   "approach": "-Y",
+   "pairs": 4
+  },
+  {
+   "moving": [
+    "frontR",
+    "runnerR",
+    "shoulderR",
+    "tipR",
+    "tip_pin_R"
+   ],
+   "stationary": [
+    "ankle_pin_L",
+    "ankle_pin_R",
+    "armL",
+    "blasterL",
+    "blockL",
+    "blockR",
+    "bonnet",
+    "cab",
+    "cornerL",
+    "deck_axis_L",
+    "deck_axis_R",
+    "driveL",
+    "driveR",
+    "footL",
+    "footR",
+    "frontL",
+    "grille",
+    "handL",
+    "head",
+    "hip_pin_L",
+    "hip_pin_R",
+    "inner_stop",
+    "jointL",
+    "jointR",
+    "kneeL",
+    "kneeR",
+    "lamp_pin_L",
+    "lamp_pin_R",
+    "lockL",
+    "lockR",
+    "mast",
+    "padL",
+    "pivot_pin_L",
+    "podL",
+    "podR",
+    "roofL",
+    "roofR",
+    "roof_pin_L",
+    "roof_pin_R",
+    "runnerL",
+    "shinL",
+    "shinR",
+    "shoulderL",
+    "sleeve",
+    "slide_pin_L",
+    "slide_pin_R",
+    "sliderL",
+    "stackL",
+    "stackR",
+    "stack_pin_L",
+    "stack_pin_R",
+    "stepL",
+    "swing",
+    "swing_pin",
+    "tailL",
+    "tailR",
+    "thighL",
+    "thighR",
+    "tilt_pin",
+    "tipL",
+    "tip_pin_L",
+    "toeL",
+    "toeR",
+    "toe_pin_L",
+    "toe_pin_R",
+    "torso",
+    "visor",
+    "visor_pin",
+    "waist",
+    "waist_journal",
+    "wing_rail"
+   ],
+   "approach": "+X",
+   "pairs": 355
+  },
+  {
+   "moving": [
+    "cornerR"
+   ],
+   "stationary": [
+    "padR"
+   ],
+   "approach": "+Y",
+   "pairs": 1
+  },
+  {
+   "moving": [
+    "cornerR",
+    "padR"
+   ],
+   "stationary": [
+    "ankle_pin_L",
+    "ankle_pin_R",
+    "armL",
+    "blasterL",
+    "blockL",
+    "blockR",
+    "bonnet",
+    "cab",
+    "cornerL",
+    "deck_axis_L",
+    "deck_axis_R",
+    "driveL",
+    "driveR",
+    "footL",
+    "footR",
+    "frontL",
+    "frontR",
+    "grille",
+    "handL",
+    "head",
+    "hip_pin_L",
+    "hip_pin_R",
+    "inner_stop",
+    "jointL",
+    "jointR",
+    "kneeL",
+    "kneeR",
+    "lamp_pin_L",
+    "lamp_pin_R",
+    "lockL",
+    "lockR",
+    "mast",
+    "padL",
+    "pivot_pin_L",
+    "podL",
+    "podR",
+    "roofL",
+    "roofR",
+    "roof_pin_L",
+    "roof_pin_R",
+    "runnerL",
+    "runnerR",
+    "shinL",
+    "shinR",
+    "shoulderL",
+    "shoulderR",
+    "sleeve",
+    "slide_pin_L",
+    "slide_pin_R",
+    "sliderL",
+    "stackL",
+    "stackR",
+    "stack_pin_L",
+    "stack_pin_R",
+    "stepL",
+    "swing",
+    "swing_pin",
+    "tailL",
+    "tailR",
+    "thighL",
+    "thighR",
+    "tilt_pin",
+    "tipL",
+    "tipR",
+    "tip_pin_L",
+    "tip_pin_R",
+    "toeL",
+    "toeR",
+    "toe_pin_L",
+    "toe_pin_R",
+    "torso",
+    "visor",
+    "visor_pin",
+    "waist",
+    "waist_journal",
+    "wing_rail"
+   ],
+   "approach": "+X",
+   "pairs": 152
+  },
+  {
+   "moving": [
+    "sliderR"
+   ],
+   "stationary": [
+    "stepR"
+   ],
+   "approach": "+Y",
+   "pairs": 1
+  },
+  {
+   "moving": [
+    "armR"
+   ],
+   "stationary": [
+    "blasterR"
+   ],
+   "approach": "+Y",
+   "pairs": 1
+  },
+  {
+   "moving": [
+    "handR"
+   ],
+   "stationary": [
+    "armR",
+    "blasterR"
+   ],
+   "approach": "+Y",
+   "pairs": 2
+  },
+  {
+   "moving": [
+    "armR",
+    "blasterR",
+    "handR"
+   ],
+   "stationary": [
+    "sliderR",
+    "stepR"
+   ],
+   "approach": "+Y",
+   "pairs": 6
+  },
+  {
+   "moving": [
+    "pivot_pin_R"
+   ],
+   "stationary": [
+    "armR",
+    "blasterR",
+    "handR",
+    "sliderR",
+    "stepR"
+   ],
+   "approach": "+Z",
+   "pairs": 5
+  },
+  {
+   "moving": [
+    "armR",
+    "blasterR",
+    "handR",
+    "pivot_pin_R",
+    "sliderR",
+    "stepR"
+   ],
+   "stationary": [
+    "ankle_pin_L",
+    "ankle_pin_R",
+    "armL",
+    "blasterL",
+    "blockL",
+    "blockR",
+    "bonnet",
+    "cab",
+    "cornerL",
+    "cornerR",
+    "deck_axis_L",
+    "deck_axis_R",
+    "driveL",
+    "driveR",
+    "footL",
+    "footR",
+    "frontL",
+    "frontR",
+    "grille",
+    "handL",
+    "head",
+    "hip_pin_L",
+    "hip_pin_R",
+    "inner_stop",
+    "jointL",
+    "jointR",
+    "kneeL",
+    "kneeR",
+    "lamp_pin_L",
+    "lamp_pin_R",
+    "lockL",
+    "lockR",
+    "mast",
+    "padL",
+    "padR",
+    "pivot_pin_L",
+    "podL",
+    "podR",
+    "roofL",
+    "roofR",
+    "roof_pin_L",
+    "roof_pin_R",
+    "runnerL",
+    "runnerR",
+    "shinL",
+    "shinR",
+    "shoulderL",
+    "shoulderR",
+    "sleeve",
+    "slide_pin_L",
+    "slide_pin_R",
+    "sliderL",
+    "stackL",
+    "stackR",
+    "stack_pin_L",
+    "stack_pin_R",
+    "stepL",
+    "swing",
+    "swing_pin",
+    "tailL",
+    "tailR",
+    "thighL",
+    "thighR",
+    "tilt_pin",
+    "tipL",
+    "tipR",
+    "tip_pin_L",
+    "tip_pin_R",
+    "toeL",
+    "toeR",
+    "toe_pin_L",
+    "toe_pin_R",
+    "torso",
+    "visor",
+    "visor_pin",
+    "waist",
+    "waist_journal",
+    "wing_rail"
+   ],
+   "approach": "+X",
+   "pairs": 468
+  }
+ ],
+ "interlocked": [],
+ "pairs": 3486
+}

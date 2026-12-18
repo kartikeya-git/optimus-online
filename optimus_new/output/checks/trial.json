@@ -1,0 +1,113 @@
+{
+  "parts": {
+    "shin": {
+      "size_mm": [
+        62.88,
+        127.29927199999997,
+        81.5
+      ],
+      "volume_mm3": 261985.69223992285
+    },
+    "thigh": {
+      "size_mm": [
+        35.9,
+        39.999595,
+        82.69918799999999
+      ],
+      "volume_mm3": 59155.1093552718
+    },
+    "knee": {
+      "size_mm": [
+        38.6,
+        49.0,
+        28.5
+      ],
+      "volume_mm3": 33759.51459702178
+    },
+    "deck_axis": {
+      "size_mm": [
+        5.199877999999998,
+        5.199754999999996,
+        64.0
+      ],
+      "volume_mm3": 1359.0080917227103
+    },
+    "slide_pin": {
+      "size_mm": [
+        4.999765000000004,
+        4.999882000000014,
+        43.0
+      ],
+      "volume_mm3": 844.1971012589755
+    },
+    "lock": {
+      "size_mm": [
+        10.399511000000011,
+        10.699999999999989,
+        38.60000000000001
+      ],
+      "volume_mm3": 1085.3380363587532
+    }
+  },
+  "assembly": [
+    {
+      "item": "thigh",
+      "approach": "-Y",
+      "blocked": []
+    },
+    {
+      "item": "slide_pin",
+      "approach": "-X",
+      "blocked": []
+    },
+    {
+      "item": "knee",
+      "approach": "+Z",
+      "blocked": []
+    },
+    {
+      "item": "deck_axis",
+      "approach": "-Y",
+      "blocked": []
+    },
+    {
+      "item": "lock",
+      "approach": "+X",
+      "blocked": []
+    }
+  ],
+  "motion": [
+    {
+      "stage": "reverse",
+      "moving_pairs": 5,
+      "intervals": 313,
+      "pair_bounds": 449,
+      "max_depth": 8,
+      "alerts": []
+    },
+    {
+      "stage": "release",
+      "moving_pairs": 5,
+      "intervals": 127,
+      "pair_bounds": 225,
+      "max_depth": 6,
+      "alerts": []
+    },
+    {
+      "stage": "slide",
+      "moving_pairs": 5,
+      "intervals": 255,
+      "pair_bounds": 607,
+      "max_depth": 7,
+      "alerts": []
+    },
+    {
+      "stage": "lock",
+      "moving_pairs": 5,
+      "intervals": 127,
+      "pair_bounds": 257,
+      "max_depth": 6,
+      "alerts": []
+    }
+  ]
+}

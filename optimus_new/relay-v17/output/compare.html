@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relay Prime • Design comparison</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101317;color:#f5f4ef;font:15px/1.45 system-ui,sans-serif}
+main,header{max-width:1490px;margin:auto;padding:0 clamp(16px,4vw,64px)}
+header,nav,.tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px 21px}
+header{justify-content:space-between;min-height:76px;padding-block:15px;border-bottom:1px solid #34383d}
+.brand{display:flex;align-items:center;gap:12px;letter-spacing:.1em;text-transform:uppercase}
+.brand:before{content:"";width:21px;height:21px;transform:skew(-24deg);background:linear-gradient(to right,#ef483d 42%,transparent 42% 53%,#629cff 53%)}
+a{color:#cdd5df;text-decoration-color:#515963;text-underline-offset:4px;font-size:14px}
+a:hover,button:hover{color:white;text-decoration-color:white}
+section{display:grid;grid-template-columns:minmax(0,1fr) 312px;gap:clamp(18px,3vw,48px);padding:30px 0;align-items:center}
+#frame{position:relative;width:100%;margin:auto;max-width:calc((100vh - 160px) / var(--r));aspect-ratio:1 / var(--r);overflow:hidden;border-radius:10px;--pos:36%;background:#343943}
+#frame img,#drag,#seam{position:absolute;inset:0;width:100%;height:100%;margin:0}
+#old{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+#drag{opacity:0;cursor:ew-resize;touch-action:pan-y}
+#frame:focus-within{outline:2px solid #95bfff;outline-offset:4px}
+#seam{left:var(--pos);width:2px;background:#fff;box-shadow:0 0 5px #10131799;pointer-events:none;transform:translateX(-50%)}
+#seam:after{content:"‹  ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;line-height:42px;background:#f5f4ef;color:#101317;border-radius:50%;text-align:center;font-size:22px;font-weight:bold;box-shadow:0 2px 10px #17181c66}
+.tag{position:absolute;top:12px;left:12px;letter-spacing:.1em;color:#fff;font-size:12px;font-weight:650;padding:5px 11px;border-radius:5px;background:#0b0e14bd}
+.tag.new{left:auto;right:12px;color:#ffce87}
+.eyebrow{color:#ffc474;font-size:12px;letter-spacing:.15em;text-transform:uppercase;font-weight:bold}
+h1{font-size:clamp(27px,3vw,43px);letter-spacing:-.046em;margin:10px 0 14px;line-height:1.08}
+p{color:#bbc4cd;margin:0 0 18px}
+button{font:inherit;color:#ccd3dc;background:#191e25;border:1px solid #373d45;border-radius:6px;padding:8px 12px;cursor:pointer}
+button[aria-pressed=true]{background:#e9edf1;color:#12181d;border-color:#e9edf1}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:22px 0}
+.tools{gap:7px;margin:0 0 16px}
+.tools button{font-size:13px;flex:auto}
+#open{display:inline-block;margin-bottom:14px}
+.gallery{border-top:1px solid #34383d;padding:20px 0 30px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.gallery img{width:100%;height:clamp(130px,15vw,220px);object-fit:contain;display:block;background:#20242a;border-radius:6px;margin-bottom:7px}
+@media(max-width:840px){section{grid-template-columns:1fr;padding:16px 0}#frame{max-width:calc(68vh / var(--r))}.controls{display:flex;flex-wrap:wrap;margin:12px 0}.controls button{flex:auto}.gallery{grid-template-columns:repeat(2,1fr)}}
+</style>
+<header><b class="brand">Relay Prime</b><nav><a href="reference.html">Five views</a><a href="inspect.html">Transformation</a><a href="assembly.html">Assembly</a><a href="step/robot.step">Robot STEP</a><a href="step/truck.step">Truck STEP</a></nav></header>
+<main>
+<section>
+<div id="frame" style="--r:1.24">
+<img id="now" alt="Revised model">
+<img id="old" alt="Original model">
+<span id="before" class="tag">V16</span><span id="after" class="tag new">V17</span>
+<div id="seam"></div><input id="drag" type="range" min="0" max="100" value="36" aria-label="Amount of original design visible">
+</div>
+<aside>
+<div class="eyebrow">v16 · Sculta &nbsp; / &nbsp; v17 · Sculta</div>
+<h1 id="heading" aria-live="polite">Robot</h1>
+<p id="copy"></p>
+<div class="controls" id="views">
+<button data-view="front">Stance</button><button data-view="profile">Profile</button><button data-view="back">Rear</button><button data-view="arm">Arm</button><button data-view="legs">Waist</button><button data-view="concept">Portrait</button><button data-view="robot">Red and blue</button><button data-view="truck">Truck</button><button data-view="rear">Truck rear</button>
+</div>
+<p>Drag the divider or use the arrow keys to compare the same angle.</p>
+<div class="tools"><button data-p="100">Original</button><button data-p="50">Split view</button><button data-p="0">Revised</button></div>
+<a id="open">Open v17 render ↗</a>
+</aside>
+</section>
+<nav style="margin:8px 0 24px"><b class="eyebrow">Inspect the mechanism</b><a href="inspect.html#wings">Roof panels</a><a href="inspect.html#inset">Sliding guards</a><a href="inspect.html#mantles">Shoulder plates</a><a href="inspect.html#stance">Arm pivot</a><a href="inspect.html#pipes">Exhaust slides</a></nav>
+<div class="gallery">
+<a href="preview/helmet.png"><img src="preview/helmet.png" alt="">Helmet and neck</a>
+<a href="preview/arm.png"><img src="preview/arm.png" alt="">Shoulder and elbow</a>
+<a href="preview/legs.png"><img src="preview/legs.png" alt="">Waist and legs</a>
+<a href="preview/robot_front.png"><img src="preview/robot_front.png" alt="">Front stance</a>
+<a href="preview/robot_back.png"><img src="preview/robot_back.png" alt="">Folded cab</a>
+<a href="preview/concept.png"><img src="preview/concept.png" alt="">Alternate paint</a>
+<a href="preview/truck_side.png"><img src="preview/truck_side.png" alt="">Truck profile</a>
+<a href="preview/rear.png"><img src="preview/rear.png" alt="">Fifth wheel</a>
+</div></main>
+<script>
+const views={
+ "front": [
+  1.28,
+  "Stance",
+  "Follow the wider shoulders down to the shorter elbow sleeves. The narrower exhaust mounts open up the waist."
+ ],
+ "profile": [
+  1.66956,
+  "Profile",
+  "The folded roof sits 9 mm farther forward on the mast. The cab keeps its original height when deployed."
+ ],
+ "back": [
+  1.28,
+  "Rear",
+  "Four louvered vents flank the split silver spine. The two halves turn over to become truck roof fairings."
+ ],
+ "arm": [
+  1.25,
+  "Arm",
+  "The crank carries a stepped bearing cover. The forearm has two swept edges, a shrouded barrel slide and deeper ribs."
+ ],
+ "legs": [
+  1.1898,
+  "Waist",
+  "The new apron tapers below the belt. Its central channel passes between the hip clevises."
+ ],
+ "concept": [
+  1.15,
+  "Portrait",
+  "Compare the split wrist guards, raised arm bearings and the angle of the outer shoulder tips."
+ ],
+ "robot": [
+  1.24,
+  "Red and blue",
+  "The same shoulder covers and forearm armor appear in the red and blue paint scheme."
+ ],
+ "truck": [
+  0.641,
+  "Truck",
+  "Trace the arm covers to the step and the roof leaves to the center of the folded back."
+ ],
+ "rear": [
+  0.68,
+  "Truck rear",
+  "The stowed wrists clear the hip casting. The two knee plates form the saddle between the rear wheels."
+ ]
+}
+const el=id=>document.getElementById(id)
+function split(p){
+ el('frame').style.setProperty('--pos',p+'%')
+ el('drag').value=p
+ el('drag').setAttribute('aria-valuetext',p+'% original, '+(100-p)+'% revised')
+ el('before').hidden=p<13
+ el('after').hidden=p>87
+ el('seam').hidden=p===0||p===100
+}
+function show(key){
+ const [ratio,title,copy]=views[key]
+ el('frame').style.setProperty('--r',ratio)
+ el('heading').textContent=title
+ el('copy').textContent=copy
+ el('now').src=el('open').href='preview/'+key+'.png'
+ el('old').src='preview/v16/'+key+'.png'
+ for(const b of document.querySelectorAll('[data-view]'))b.setAttribute('aria-pressed',String(b.dataset.view===key))
+}
+for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>show(b.dataset.view)
+for(const b of document.querySelectorAll('[data-p]'))b.onclick=()=>split(Number(b.dataset.p))
+el('drag').oninput=e=>split(Number(e.target.value))
+show('front')
+split(36)
+</script></html>
