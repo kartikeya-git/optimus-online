@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relay • Test assembly</title>
+<style>@style@
+main{min-height:calc(100vh - 117px)}#bits{max-height:33vh;overflow:auto;padding:2px 10px 4px 0}
+#bits a{display:flex;justify-content:space-between;padding:6px 0;text-decoration:none;border-bottom:1px solid #eef2f1;font:13px ui-monospace,monospace}
+#bits b{color:#526975}#bits a:hover{background:#eff6f5}#bits a.insert{color:#ba540c}
+#note{padding-left:11px}header a{color:#e7efef}input[type=range]{accent-color:#176657}
+</style>
+<header><b>Relay &nbsp;/&nbsp; Test assembly</b><a href="inspect.html">Transformation viewer ↗</a></header>
+<main><section>
+<canvas id="view" aria-label="Drag to orbit, scroll to zoom"></canvas>
+<div class="tools"><button id="fit">Fit</button><button id="front">Front</button><button id="side">Side</button><button id="top">Top</button><button id="detail">Focus on insert</button></div>
+<div class="bottom"><span>Orange parts move toward the grey parts</span><span id="size"></span></div>
+<div hidden id="fallback">WebGL 2 is unavailable. See the <a href="prototype/assembly.csv">approach list</a>.</div>
+</section>
+<aside><div class="line"><span id="counter"></span><span id="travel"></span></div>
+<h2 id="label"></h2><select id="sequence" aria-label="Choose insertion"></select>
+<div class="line"><button id="prev">← Previous</button><button id="next">Next step →</button></div>
+<label for="distance">Approach distance &nbsp; <b id="offset"></b></label>
+<input type="range" min="0" max="120" step="1" id="distance" value="32">
+<div class="line"><button id="seat">Seat parts</button><button id="out">Pull apart</button></div>
+<p id="note">Dry fit in truck orientation. Use a fixture to hold loose parts. Each step shows only the two sets being joined. Restrain pins temporarily and check free movement before securing them. Test the elbow and shin modules first.</p>
+<b>Parts in this step</b><p>Choose a name for the individual STL.</p><div id="bits"></div></aside>
+</main><footer><a href="prototype/parts.csv">Plate index</a><a href="prototype/assembly.csv">Approach list</a></footer>
+<script>
+'use strict'
+const data=@data@
+@shader@
+let stage=0,az=.56,el=.4,zoom=1,drag=null,detail=false
+const all=data.parts,end=data.paths.length-1,axis=['X','Y','Z']
+function draw(){
+ const s=data.paths[stage],members=all.filter(p=>s.moving.includes(p.group)||s.stationary.includes(p.group))
+ const d=Math.min(1.8,devicePixelRatio),w=canvas.width=Math.round(canvas.clientWidth*d),h=canvas.height=Math.round(canvas.clientHeight*d)
+ gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
+ const amount=Number($('distance').value)
+ const shift=axis.map(x=>s.approach[1]===x?(s.approach[0]==='+'?amount:-amount):0)
+ const items=members.map(p=>({...p,incoming:s.moving.includes(p.group)}))
+ const vis=detail?items.filter(p=>p.incoming):items
+ const [l,r]=[0,1].map(k=>axis.map((_,i)=>(k?Math.max:Math.min)(...vis.map(p=>p.bounds[k][i]+(p.incoming?shift[i]:0)))))
+ const size=r.map((x,i)=>x-l[i]),mid=r.map((x,i)=>(x+l[i])/2)
+ const c=Math.cos(az),t=Math.sin(az),a=Math.cos(el),b=Math.sin(el)
+ const extent=q=>size.reduce((sum,x,i)=>sum+x*Math.abs(q[i]),0)
+ const scale=1.62*zoom/Math.max(extent([c,t,0])/w,extent([-b*t,b*c,a])/h)
+ gl.uniform3fv(u.center,mid);gl.uniformMatrix3fv(u.view,false,[c,-b*t,a*t,t,b*c,-a*c,0,a,b])
+ gl.uniform2f(u.scale,scale/w,scale/h)
+ for(const p of items){
+  gl.uniformMatrix4fv(u.pose,false,[1,0,0,0,0,1,0,0,0,0,1,0,...(p.incoming?shift:[0,0,0]),1])
+  gl.uniform1f(u.palette,p.incoming?1:0)
+  gl.drawArrays(gl.TRIANGLES,p.start,p.count)
+ }
+ $('offset').textContent=amount+' mm'
+ $('size').textContent=size.map(x=>x.toFixed(1)).join(' × ')+' mm'
+}
+function camera(x=.56,y=.4){az=x;el=y;zoom=1;draw()}
+function title(p){return p.moving.length<=2?p.moving.join(' + '):p.moving.length+' parts including '+p.moving[0]}
+function choose(i){
+ const s=data.paths[i];stage=i;detail=false
+ $('sequence').value=i;$('prev').disabled=i===0;$('next').disabled=i===end
+ $('distance').value=32;$('detail').textContent='Focus on insert'
+ $('counter').textContent='STEP '+(i+1)+' / '+(end+1)
+ $('travel').textContent='From '+s.approach
+ $('label').textContent=title(s)
+ $('bits').innerHTML=[...s.moving,...s.stationary].map(k=>{
+  const p=all.find(p=>p.group===k)
+  return '<a class="'+(s.moving.includes(k)?'insert':'')+'" href="prototype/parts/'+k+'.stl">'+k+'<b>Plate '+p.plate+'</b></a>'
+ }).join('')
+ camera(s.approach==='-X'?-.6:.6,s.approach==='-Z'?-.5:.38)
+}
+data.paths.forEach((s,i)=>$('sequence').add(new Option((i+1)+' / '+title(s),i)))
+$('sequence').onchange=e=>choose(+e.target.value)
+$('prev').onclick=()=>choose(stage-1)
+$('next').onclick=()=>choose(stage+1)
+$('seat').onclick=()=>{$('distance').value=0;draw()}
+$('out').onclick=()=>{$('distance').value=64;draw()}
+$('distance').oninput=draw
+$('detail').onclick=()=>{detail=!detail;$('detail').textContent=detail?'Show both sets':'Focus on insert';zoom=1;draw()}
+$('fit').onclick=()=>camera()
+$('front').onclick=()=>camera(0,0)
+$('side').onclick=()=>camera(Math.PI/2,0)
+$('top').onclick=()=>camera(0,Math.PI/2)
+@drag@
+window.onresize=draw
+choose(0)
+</script></html>

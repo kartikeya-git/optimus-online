@@ -1,0 +1,44 @@
+stop,reference_sheet,action,value,unit,moving_groups
+0,1,Standing robot,0,mm,
+1,1,Straighten both legs at the hip pins,12,deg,thighR shinR lockR footR toeR kneeR driveR tailR thighL shinL lockL footL toeL kneeL driveL tailL
+2,1,Start the hip turn with both thighs together,90,deg,waist thighR shinR lockR footR toeR kneeR driveR tailR thighL shinL lockL footL toeL kneeL driveL tailL
+3,1,Finish the half-turn with both legs facing backward,90,deg,waist thighR shinR lockR footR toeR kneeR driveR tailR thighL shinL lockL footL toeL kneeL driveL tailL
+4,1,Unfold both halves of the roof fairing,180,deg,roofR roofL
+5,1,Pull out the back and cab top on the twin-rail mast,53,mm,cab visor sleeve mast roofR stackR roofL stackL
+6,1,Swing the twin chrome exhaust stacks 90 deg from the backpack,90,mm,stackR stackL
+7,1,Open the cab pocket,90,deg,cab visor roofR stackR roofL stackL
+8,1,Flip the roof sunshade and five amber markers forward,180,deg,visor
+9,1,Retract the twin forearm blasters flush along the tank rail,24,mm,blasterR blasterL
+10,1,Retract the fists into the forearms,23,mm,handR handL
+11,1,Straighten both pinned elbows,22,deg,armR blasterR handR armL blasterL handL
+12,1,Turn the white forearm fuel-tank panels outward,90,deg,sliderR armR blasterR handR sliderL armL blasterL handL
+13,1,Retract both elbow stems,7.5,mm,sliderR armR blasterR handR sliderL armL blasterL handL
+14,1,Lower the helmet through the collar,44,mm,head
+15,2,"Swing the chest arm out, keeping the grille level",45,deg,swing grille podR cornerR padR podL cornerL padL
+16,2,Bring the link perpendicular to the chassis,45,deg,swing grille podR cornerR padR podL cornerL padL
+17,2,Reverse the chest vents to reveal twin quad headlamps,180,deg,podR podL
+18,2,Turn the grille with the pivot arm,45,deg,swing grille podR cornerR padR podL cornerL padL
+19,2,Seat the grille in the upright position,45,deg,swing grille podR cornerR padR podL cornerL padL
+20,2,Run the fender headlamp blocks up their side slots,22,mm,blockR blockL
+21,2,Spread the bumper corners,23,mm,cornerR padR cornerL padL
+22,2,Engage the upper shoulders of both slots,2,mm,bonnet
+23,3,Extend the hollow sculpted hood and both fender blocks together,42,mm,bonnet blockR blockL
+24,3,Release the upper arms,2,mm,stepR sliderR armR blasterR handR stepL sliderL armL blasterL handL
+25,3,Align the shoulder wheel centres,9,mm,runnerR shoulderR tipR frontR runnerL shoulderL tipL frontL
+26,3,Fold the white upper arm links,90,deg,jointR jointL
+27,3,Fold both upswept shoulder spikes flush into the fender crown,90,deg,tipR tipL
+28,3,Turn the shoulder wheel arches,90,deg,shoulderR tipR frontR shoulderL tipL frontL
+29,3,Seat the bumper wings against the arches,8,mm,cornerR padR cornerL padL
+30,3,Extend both fog lamp sleeves along the cross rail,15.2,mm,padR padL
+31,3,Set the front axle height,30,mm,runnerR shoulderR tipR frontR runnerL shoulderL tipL frontL
+32,3,Seat the shoulders on the front track,23,mm,shoulderR tipR frontR shoulderL tipL frontL
+33,3,Fold the upper arms into the red cab steps and white side tanks,20,mm,stepR sliderR armR blasterR handR stepL sliderL armL blasterL handL
+34,3,Fold the cab forward,90,deg,cab visor roofR stackR roofL stackL
+35,4,Turn the truck top half a turn,180,deg,cab visor mast roofR stackR roofL stackL
+36,4,Tuck the cab down onto the chassis,65,mm,cab visor sleeve mast roofR stackR roofL stackL
+37,5,Retract the toes cleanly under the rear tandem tail,36,mm,toeR toeL
+38,5,Turn the knee plates to expose the 5th-wheel trailer coupling,180,deg,kneeR kneeL
+39,5,Pull both shin lock bolts out to their collars,16,mm,lockR lockL
+40,5,Slide the thighs inside the shins,50,mm,shinR lockR footR toeR kneeR driveR tailR shinL lockL footL toeL kneeL driveL tailL
+41,5,Seat the bolts in the second thigh bores,16,mm,lockR lockL
+42,5,Set the truck down on its wheels,90,deg,swing waist torso grille head bonnet cab visor sleeve mast roofR podR cornerR padR runnerR shoulderR tipR frontR blockR jointR stepR sliderR stackR armR blasterR handR thighR shinR lockR footR toeR kneeR driveR tailR roofL podL cornerL padL runnerL shoulderL tipL frontL blockL jointL stepL sliderL stackL armL blasterL handL thighL shinL lockL footL toeL kneeL driveL tailL

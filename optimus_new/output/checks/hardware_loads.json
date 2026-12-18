@@ -1,0 +1,150 @@
+{
+  "elbow_cross_pin": [
+    {
+      "central_N": 2,
+      "diameter_mm": 3.64,
+      "span_mm": 20.3,
+      "E_MPa": 3300.0,
+      "elements": 40,
+      "peak_bending_MPa": 2.143690073502516,
+      "center_deflection_mm": 0.012257093495248344,
+      "analytic_mm": 0.01225709349527551
+    },
+    {
+      "central_N": 5,
+      "diameter_mm": 3.64,
+      "span_mm": 20.3,
+      "E_MPa": 3300.0,
+      "elements": 40,
+      "peak_bending_MPa": 5.3592251837567355,
+      "center_deflection_mm": 0.030642733738120844,
+      "analytic_mm": 0.030642733738188776
+    },
+    {
+      "central_N": 10,
+      "diameter_mm": 3.64,
+      "span_mm": 20.3,
+      "E_MPa": 3300.0,
+      "elements": 40,
+      "peak_bending_MPa": 10.718450367513471,
+      "center_deflection_mm": 0.06128546747624169,
+      "analytic_mm": 0.06128546747637755
+    }
+  ],
+  "arm_slide": [
+    {
+      "force_N": 1,
+      "lever_mm": 47,
+      "diameter_mm": 10.4,
+      "assumed_E_MPa": 3300.0,
+      "root_bending_MPa": 0.4255963999385002,
+      "tip_deflection_mm": 0.018262285304276357,
+      "average_shear_MPa": 0.01177181531744788
+    },
+    {
+      "force_N": 2,
+      "lever_mm": 47,
+      "diameter_mm": 10.4,
+      "assumed_E_MPa": 3300.0,
+      "root_bending_MPa": 0.8511927998770004,
+      "tip_deflection_mm": 0.036524570608552714,
+      "average_shear_MPa": 0.02354363063489576
+    },
+    {
+      "force_N": 5,
+      "lever_mm": 47,
+      "diameter_mm": 10.4,
+      "assumed_E_MPa": 3300.0,
+      "root_bending_MPa": 2.127981999692501,
+      "tip_deflection_mm": 0.09131142652138179,
+      "average_shear_MPa": 0.0588590765872394
+    }
+  ],
+  "shin_latch": [
+    {
+      "force_N": 5,
+      "lever_mm": 13.56,
+      "diameter_mm": 4.8,
+      "assumed_E_MPa": 3300.0,
+      "root_bending_MPa": 6.244621031036172,
+      "tip_deflection_mm": 0.0483257975426066,
+      "average_shear_MPa": 0.27631066509009605
+    },
+    {
+      "force_N": 10,
+      "lever_mm": 13.56,
+      "diameter_mm": 4.8,
+      "assumed_E_MPa": 3300.0,
+      "root_bending_MPa": 12.489242062072345,
+      "tip_deflection_mm": 0.0966515950852132,
+      "average_shear_MPa": 0.5526213301801921
+    },
+    {
+      "force_N": 20,
+      "lever_mm": 13.56,
+      "diameter_mm": 4.8,
+      "assumed_E_MPa": 3300.0,
+      "root_bending_MPa": 24.97848412414469,
+      "tip_deflection_mm": 0.1933031901704264,
+      "average_shear_MPa": 1.1052426603603842
+    }
+  ],
+  "extended_roof_pla": [
+    {
+      "force_N": 1,
+      "lever_mm": 51,
+      "diameter_mm": 7.4,
+      "assumed_E_MPa": 3300.0,
+      "root_bending_MPa": 1.2819619130454918,
+      "tip_deflection_mm": 0.09102874517694033,
+      "average_shear_MPa": 0.023251269991511368
+    },
+    {
+      "force_N": 2,
+      "lever_mm": 51,
+      "diameter_mm": 7.4,
+      "assumed_E_MPa": 3300.0,
+      "root_bending_MPa": 2.5639238260909836,
+      "tip_deflection_mm": 0.18205749035388066,
+      "average_shear_MPa": 0.046502539983022735
+    },
+    {
+      "force_N": 5,
+      "lever_mm": 51,
+      "diameter_mm": 7.4,
+      "assumed_E_MPa": 3300.0,
+      "root_bending_MPa": 6.409809565227459,
+      "tip_deflection_mm": 0.45514372588470164,
+      "average_shear_MPa": 0.11625634995755683
+    }
+  ],
+  "extended_roof_m3_core": [
+    {
+      "force_N": 1,
+      "lever_mm": 51,
+      "diameter_mm": 7.4,
+      "assumed_E_MPa": 12000.0,
+      "root_bending_MPa": 1.2819619130454918,
+      "tip_deflection_mm": 0.02503290492365859,
+      "average_shear_MPa": 0.023251269991511368
+    },
+    {
+      "force_N": 2,
+      "lever_mm": 51,
+      "diameter_mm": 7.4,
+      "assumed_E_MPa": 12000.0,
+      "root_bending_MPa": 2.5639238260909836,
+      "tip_deflection_mm": 0.05006580984731718,
+      "average_shear_MPa": 0.046502539983022735
+    },
+    {
+      "force_N": 5,
+      "lever_mm": 51,
+      "diameter_mm": 7.4,
+      "assumed_E_MPa": 12000.0,
+      "root_bending_MPa": 6.409809565227459,
+      "tip_deflection_mm": 0.12516452461829294,
+      "average_shear_MPa": 0.11625634995755683
+    }
+  ]
+}

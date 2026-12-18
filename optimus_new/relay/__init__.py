@@ -1,0 +1,1 @@
+"""Original Vanguard CAD adaptation."""

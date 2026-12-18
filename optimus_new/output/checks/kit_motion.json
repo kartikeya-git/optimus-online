@@ -1,0 +1,341 @@
+{
+  "margin_mm": 0.2,
+  "sweeps": [
+    {
+      "stage": "align",
+      "moving_pairs": 760,
+      "intervals": 1025,
+      "pair_bounds": 3478,
+      "max_depth": 10,
+      "alerts": []
+    },
+    {
+      "stage": "turn_half",
+      "moving_pairs": 697,
+      "intervals": 1023,
+      "pair_bounds": 1947,
+      "max_depth": 9,
+      "alerts": []
+    },
+    {
+      "stage": "turn",
+      "moving_pairs": 697,
+      "intervals": 1023,
+      "pair_bounds": 1953,
+      "max_depth": 9,
+      "alerts": []
+    },
+    {
+      "stage": "wings",
+      "moving_pairs": 113,
+      "intervals": 1023,
+      "pair_bounds": 2207,
+      "max_depth": 9,
+      "alerts": []
+    },
+    {
+      "stage": "release",
+      "moving_pairs": 407,
+      "intervals": 1023,
+      "pair_bounds": 1887,
+      "max_depth": 9,
+      "alerts": []
+    },
+    {
+      "stage": "stacks",
+      "moving_pairs": 112,
+      "intervals": 2047,
+      "pair_bounds": 4248,
+      "max_depth": 10,
+      "alerts": []
+    },
+    {
+      "stage": "open",
+      "moving_pairs": 312,
+      "intervals": 1023,
+      "pair_bounds": 1384,
+      "max_depth": 9,
+      "alerts": []
+    },
+    {
+      "stage": "visor",
+      "moving_pairs": 57,
+      "intervals": 511,
+      "pair_bounds": 575,
+      "max_depth": 8,
+      "alerts": []
+    },
+    {
+      "stage": "blasters",
+      "moving_pairs": 112,
+      "intervals": 255,
+      "pair_bounds": 628,
+      "max_depth": 7,
+      "alerts": []
+    },
+    {
+      "stage": "grip",
+      "moving_pairs": 112,
+      "intervals": 127,
+      "pair_bounds": 368,
+      "max_depth": 6,
+      "alerts": []
+    },
+    {
+      "stage": "elbows",
+      "moving_pairs": 312,
+      "intervals": 353,
+      "pair_bounds": 942,
+      "max_depth": 8,
+      "alerts": []
+    },
+    {
+      "stage": "twist",
+      "moving_pairs": 416,
+      "intervals": 237,
+      "pair_bounds": 920,
+      "max_depth": 7,
+      "alerts": []
+    },
+    {
+      "stage": "reach",
+      "moving_pairs": 400,
+      "intervals": 63,
+      "pair_bounds": 548,
+      "max_depth": 5,
+      "alerts": []
+    },
+    {
+      "stage": "head",
+      "moving_pairs": 57,
+      "intervals": 541,
+      "pair_bounds": 641,
+      "max_depth": 10,
+      "alerts": []
+    },
+    {
+      "stage": "lip",
+      "moving_pairs": 407,
+      "intervals": 1023,
+      "pair_bounds": 2399,
+      "max_depth": 9,
+      "alerts": []
+    },
+    {
+      "stage": "nose_out",
+      "moving_pairs": 407,
+      "intervals": 1023,
+      "pair_bounds": 2101,
+      "max_depth": 9,
+      "alerts": []
+    },
+    {
+      "stage": "lamps",
+      "moving_pairs": 113,
+      "intervals": 511,
+      "pair_bounds": 1203,
+      "max_depth": 8,
+      "alerts": []
+    },
+    {
+      "stage": "nose_fold",
+      "moving_pairs": 400,
+      "intervals": 511,
+      "pair_bounds": 926,
+      "max_depth": 8,
+      "alerts": []
+    },
+    {
+      "stage": "nose_up",
+      "moving_pairs": 400,
+      "intervals": 511,
+      "pair_bounds": 1012,
+      "max_depth": 8,
+      "alerts": []
+    },
+    {
+      "stage": "batten",
+      "moving_pairs": 112,
+      "intervals": 467,
+      "pair_bounds": 1656,
+      "max_depth": 8,
+      "alerts": []
+    },
+    {
+      "stage": "width",
+      "moving_pairs": 220,
+      "intervals": 267,
+      "pair_bounds": 1364,
+      "max_depth": 8,
+      "alerts": []
+    },
+    {
+      "stage": "bonnet",
+      "moving_pairs": 57,
+      "intervals": 31,
+      "pair_bounds": 207,
+      "max_depth": 4,
+      "alerts": []
+    },
+    {
+      "stage": "lights",
+      "moving_pairs": 165,
+      "intervals": 649,
+      "pair_bounds": 2213,
+      "max_depth": 9,
+      "alerts": []
+    },
+    {
+      "stage": "drawstep",
+      "moving_pairs": 480,
+      "intervals": 15,
+      "pair_bounds": 508,
+      "max_depth": 3,
+      "alerts": []
+    },
+    {
+      "stage": "level",
+      "moving_pairs": 400,
+      "intervals": 127,
+      "pair_bounds": 704,
+      "max_depth": 6,
+      "alerts": []
+    },
+    {
+      "stage": "joint",
+      "moving_pairs": 112,
+      "intervals": 631,
+      "pair_bounds": 1292,
+      "max_depth": 10,
+      "alerts": []
+    },
+    {
+      "stage": "tips",
+      "moving_pairs": 113,
+      "intervals": 1023,
+      "pair_bounds": 2189,
+      "max_depth": 9,
+      "alerts": []
+    },
+    {
+      "stage": "arches",
+      "moving_pairs": 312,
+      "intervals": 183,
+      "pair_bounds": 988,
+      "max_depth": 7,
+      "alerts": []
+    },
+    {
+      "stage": "corners",
+      "moving_pairs": 220,
+      "intervals": 127,
+      "pair_bounds": 768,
+      "max_depth": 6,
+      "alerts": []
+    },
+    {
+      "stage": "bumper",
+      "moving_pairs": 112,
+      "intervals": 127,
+      "pair_bounds": 616,
+      "max_depth": 6,
+      "alerts": []
+    },
+    {
+      "stage": "lower",
+      "moving_pairs": 400,
+      "intervals": 511,
+      "pair_bounds": 1520,
+      "max_depth": 8,
+      "alerts": []
+    },
+    {
+      "stage": "track",
+      "moving_pairs": 321,
+      "intervals": 255,
+      "pair_bounds": 1205,
+      "max_depth": 7,
+      "alerts": []
+    },
+    {
+      "stage": "steps",
+      "moving_pairs": 505,
+      "intervals": 427,
+      "pair_bounds": 1273,
+      "max_depth": 8,
+      "alerts": []
+    },
+    {
+      "stage": "forward",
+      "moving_pairs": 312,
+      "intervals": 1023,
+      "pair_bounds": 1384,
+      "max_depth": 9,
+      "alerts": []
+    },
+    {
+      "stage": "top",
+      "moving_pairs": 357,
+      "intervals": 255,
+      "pair_bounds": 747,
+      "max_depth": 7,
+      "alerts": []
+    },
+    {
+      "stage": "seat",
+      "moving_pairs": 407,
+      "intervals": 1023,
+      "pair_bounds": 1805,
+      "max_depth": 9,
+      "alerts": []
+    },
+    {
+      "stage": "toes",
+      "moving_pairs": 112,
+      "intervals": 511,
+      "pair_bounds": 1200,
+      "max_depth": 8,
+      "alerts": []
+    },
+    {
+      "stage": "deck",
+      "moving_pairs": 113,
+      "intervals": 1027,
+      "pair_bounds": 2411,
+      "max_depth": 10,
+      "alerts": []
+    },
+    {
+      "stage": "unlock",
+      "moving_pairs": 113,
+      "intervals": 255,
+      "pair_bounds": 971,
+      "max_depth": 7,
+      "alerts": []
+    },
+    {
+      "stage": "shorten",
+      "moving_pairs": 616,
+      "intervals": 511,
+      "pair_bounds": 2068,
+      "max_depth": 8,
+      "alerts": []
+    },
+    {
+      "stage": "lock",
+      "moving_pairs": 113,
+      "intervals": 259,
+      "pair_bounds": 1187,
+      "max_depth": 8,
+      "alerts": []
+    },
+    {
+      "stage": "drive",
+      "moving_pairs": 324,
+      "intervals": 2047,
+      "pair_bounds": 13868,
+      "max_depth": 10,
+      "alerts": []
+    }
+  ]
+}

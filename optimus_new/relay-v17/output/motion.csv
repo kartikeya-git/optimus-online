@@ -1,0 +1,48 @@
+stop,reference_sheet,action,value,unit,moving_groups
+0,1,Standing robot,0,mm,
+1,1,Straighten both legs at the hip pins,12,deg,thighR shinR lockR footR toeR kneeR driveR tailR thighL shinL lockL footL toeL kneeL driveL tailL
+2,1,Start the hip turn with both thighs together,90,deg,waist thighR shinR lockR footR toeR kneeR driveR tailR thighL shinL lockL footL toeL kneeL driveL tailL
+3,1,Finish the half-turn with both legs facing backward,90,deg,waist thighR shinR lockR footR toeR kneeR driveR tailR thighL shinL lockL footL toeL kneeL driveL tailL
+4,1,Unfold both halves of the roof fairing,180,deg,roofR roofL
+5,1,Pull out the back and cab top on the twin-rail mast,62,mm,cab visor sleeve mast roofR stackR pipeR roofL stackL pipeL
+6,1,Swing the twin chrome exhaust stacks 90 deg from the backpack,90,deg,stackR pipeR stackL pipeL
+7,1,Draw both chrome upper tubes out of the hollow heat shields,22,mm,pipeR pipeL
+8,1,Open the cab pocket,90,deg,cab visor roofR stackR pipeR roofL stackL pipeL
+9,1,Flip the roof sunshade and five amber markers forward,180,deg,visor
+10,1,Retract the twin forearm blasters flush along the tank rail,29,mm,blasterR blasterL
+11,1,Retract the fists into the forearms,23,mm,handR handL
+12,1,Roll both arms back on their transverse shoulder axles,6,deg,stepR sliderR armR blasterR handR stepL sliderL armL blasterL handL
+13,1,Straighten both pinned elbows,24,deg,armR blasterR handR armL blasterL handL
+14,1,Turn the blue forearm fuel-tank panels outward,64,deg,sliderR armR blasterR handR sliderL armL blasterL handL
+15,1,Retract both elbow stems,7.5,mm,sliderR armR blasterR handR sliderL armL blasterL handL
+16,1,Lower the helmet through the collar,44,mm,head
+17,2,Swing both shoulder mantles into the pockets beneath the lamps,101,deg,mantleR mantleL
+18,2,"Swing the chest arm out, keeping the grille level",45,deg,swing grille cornerR padR cornerL padL
+19,2,Bring the link perpendicular to the chassis,45,deg,swing grille cornerR padR cornerL padL
+20,2,Turn the grille with the pivot arm,45,deg,swing grille cornerR padR cornerL padL
+21,2,Seat the grille in the upright position,45,deg,swing grille cornerR padR cornerL padL
+22,2,Run the fender headlamp blocks up their side slots,22,mm,blockR mantleR blockL mantleL
+23,2,Spread the bumper corners,23,mm,cornerR padR cornerL padL
+24,2,Engage the upper shoulders of both slots,2,mm,bonnet
+25,3,Extend the hollow sculpted hood and both fender blocks together,42,mm,bonnet blockR mantleR blockL mantleL
+26,3,Release the upper arms,2,mm,stepR sliderR armR blasterR handR stepL sliderL armL blasterL handL
+27,3,Align the shoulder wheel centres,6,mm,runnerR shoulderR crestR tipR frontR runnerL shoulderL crestL tipL frontL
+28,3,Draw the two inner shoulder guards in on their pivot shafts,9,mm,jointR jointL
+29,3,Fold the white upper arm links,90,deg,jointR jointL
+30,3,Nest the shoulder crests in the recessed fender vents,59,deg,crestR crestL
+31,3,Fold both upswept shoulder spikes flush into the fender crown,146,deg,tipR tipL
+32,3,Turn the shoulder wheel arches,90,deg,shoulderR crestR tipR frontR shoulderL crestL tipL frontL
+33,3,Seat the bumper wings against the arches,8,mm,cornerR padR cornerL padL
+34,3,Extend both fog lamp sleeves along the cross rail,15.2,mm,padR padL
+35,3,Set the front axle height,30,mm,runnerR shoulderR crestR tipR frontR runnerL shoulderL crestL tipL frontL
+36,3,Seat the shoulders on the front track,31,mm,shoulderR crestR tipR frontR shoulderL crestL tipL frontL
+37,3,Fold the upper arms into the red cab steps and cobalt side tanks,28,mm,stepR sliderR armR blasterR handR stepL sliderL armL blasterL handL
+38,3,Fold the cab forward,90,deg,cab visor roofR stackR pipeR roofL stackL pipeL
+39,4,Turn the truck top half a turn,180,deg,cab visor mast roofR stackR pipeR roofL stackL pipeL
+40,4,Tuck the cab down onto the chassis,65,mm,cab visor sleeve mast roofR stackR pipeR roofL stackL pipeL
+41,5,Retract the toes cleanly under the rear tandem tail,36,mm,toeR toeL
+42,5,Turn the knee plates to expose the 5th-wheel trailer coupling,180,deg,kneeR kneeL
+43,5,Pull both shin lock bolts out to their collars,16,mm,lockR lockL
+44,5,Slide the thighs inside the shins,50,mm,shinR lockR footR toeR kneeR driveR tailR shinL lockL footL toeL kneeL driveL tailL
+45,5,Seat the bolts in the second thigh bores,16,mm,lockR lockL
+46,5,Set the truck down on its wheels,90,deg,swing waist torso grille head bonnet cab visor sleeve mast roofR cornerR padR runnerR shoulderR crestR tipR frontR blockR mantleR jointR stepR sliderR stackR pipeR armR blasterR handR thighR shinR lockR footR toeR kneeR driveR tailR roofL cornerL padL runnerL shoulderL crestL tipL frontL blockL mantleL jointL stepL sliderL stackL pipeL armL blasterL handL thighL shinL lockL footL toeL kneeL driveL tailL

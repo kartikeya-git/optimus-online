@@ -1,0 +1,304 @@
+{
+  "samples": 1081,
+  "intervals_per_stroke": 24,
+  "axis_errors_mm": {
+    "pelvis": 7.105427357601002e-15,
+    "bonnet link": 2.864289338439558e-14,
+    "grille link": 2.864289338439558e-14,
+    "cab tilt": 4.0194366942304644e-14,
+    "visor flip": 6.355287432313019e-14,
+    "crest R": 3.197442310920451e-14,
+    "mantle R": 2.0097183471152322e-14,
+    "roof R": 4.4938668397781776e-14,
+    "shoulder tip R": 2.95110562224397e-14,
+    "exhaust R": 4.081757258616412e-14,
+    "elbow R": 4.207379078851762e-14,
+    "hip R": 2.842170943040401e-14,
+    "ankle R": 1.1368683772161603e-13,
+    "coupling R": 5.728578676879116e-14,
+    "front R": 0.0,
+    "drive R": 0.0,
+    "tail R": 0.0,
+    "crest L": 4.4938668397781776e-14,
+    "mantle L": 2.842170943040401e-14,
+    "roof L": 4.713207304057789e-14,
+    "shoulder tip L": 4.322062729257126e-14,
+    "exhaust L": 4.081757258616412e-14,
+    "elbow L": 4.263256414560601e-14,
+    "hip L": 2.842170943040401e-14,
+    "ankle L": 1.1368683772161603e-13,
+    "coupling L": 5.728578676879116e-14,
+    "front L": 0.0,
+    "drive L": 0.0,
+    "tail L": 0.0
+  },
+  "slides": {
+    "helmet": {
+      "range_mm": [
+        -44,
+        0
+      ],
+      "axis_error_mm": 7.105427357601002e-15
+    },
+    "outer lift": {
+      "range_mm": [
+        0,
+        23
+      ],
+      "axis_error_mm": 8.901548580955649e-15
+    },
+    "inner lift": {
+      "range_mm": [
+        0,
+        42
+      ],
+      "axis_error_mm": 1.5298074998798213e-14
+    },
+    "hood": {
+      "range_mm": [
+        0,
+        44
+      ],
+      "axis_error_mm": 1.4210854715202004e-14
+    },
+    "wheel spread R": {
+      "range_mm": [
+        0,
+        31
+      ],
+      "axis_error_mm": 1.4210854715202004e-14
+    },
+    "stack tube R": {
+      "range_mm": [
+        -22,
+        0
+      ],
+      "axis_error_mm": 5.684341886080802e-14
+    },
+    "upper crank R": {
+      "range_mm": [
+        0,
+        9
+      ],
+      "axis_error_mm": 1.4210854715202004e-14
+    },
+    "elbow stem R": {
+      "range_mm": [
+        0,
+        7.5
+      ],
+      "axis_error_mm": 2.1316282072803006e-14
+    },
+    "wrist R": {
+      "range_mm": [
+        -23,
+        0
+      ],
+      "axis_error_mm": 1.3398541211550392e-14
+    },
+    "blaster R": {
+      "range_mm": [
+        0,
+        29.0
+      ],
+      "axis_error_mm": 1.5745500295524964e-14
+    },
+    "corner R": {
+      "range_mm": [
+        -31,
+        0
+      ],
+      "axis_error_mm": 1.0658141036401503e-14
+    },
+    "fog lamp R": {
+      "range_mm": [
+        -15.2,
+        0
+      ],
+      "axis_error_mm": 1.0658141036401503e-14
+    },
+    "toe R": {
+      "range_mm": [
+        0,
+        36.0
+      ],
+      "axis_error_mm": 1.1368683772161603e-13
+    },
+    "leg R": {
+      "range_mm": [
+        0,
+        50
+      ],
+      "axis_error_mm": 1.7763568394002505e-14
+    },
+    "lock R": {
+      "range_mm": [
+        0,
+        16
+      ],
+      "axis_error_mm": 5.684341886080802e-14
+    },
+    "wheel spread L": {
+      "range_mm": [
+        -31,
+        0
+      ],
+      "axis_error_mm": 1.4210854715202004e-14
+    },
+    "stack tube L": {
+      "range_mm": [
+        -22,
+        0
+      ],
+      "axis_error_mm": 5.684341886080802e-14
+    },
+    "upper crank L": {
+      "range_mm": [
+        -9,
+        0
+      ],
+      "axis_error_mm": 1.4210854715202004e-14
+    },
+    "elbow stem L": {
+      "range_mm": [
+        0,
+        7.5
+      ],
+      "axis_error_mm": 2.842170943040401e-14
+    },
+    "wrist L": {
+      "range_mm": [
+        -23,
+        0
+      ],
+      "axis_error_mm": 1.396587045509512e-14
+    },
+    "blaster L": {
+      "range_mm": [
+        0,
+        29.0
+      ],
+      "axis_error_mm": 2.842170943040401e-14
+    },
+    "corner L": {
+      "range_mm": [
+        0,
+        31
+      ],
+      "axis_error_mm": 1.0658141036401503e-14
+    },
+    "fog lamp L": {
+      "range_mm": [
+        -15.2,
+        0
+      ],
+      "axis_error_mm": 1.4210854715202004e-14
+    },
+    "toe L": {
+      "range_mm": [
+        0,
+        36.0
+      ],
+      "axis_error_mm": 1.1368683772161603e-13
+    },
+    "leg L": {
+      "range_mm": [
+        0,
+        50
+      ],
+      "axis_error_mm": 1.7763568394002505e-14
+    },
+    "lock L": {
+      "range_mm": [
+        -16,
+        0
+      ],
+      "axis_error_mm": 5.684341886080802e-14
+    }
+  },
+  "nominal_minimum_axial_overlap_mm": {
+    "sleeve in housing": 9.0,
+    "ram including stop in sleeve": 7.0,
+    "hood runner": 12.0,
+    "runner at shoulder R": 3.8,
+    "stack tube insertion R": 6.2,
+    "guard journal R": 7.62,
+    "blaster rail R": 7.5,
+    "elbow stem in step R": 21.5,
+    "palm guide R": 4.7,
+    "lateral arm spindle R": 5.5,
+    "bumper spindle past corner entrance R": 10.0,
+    "toe tongue below heel lip R": 5.3,
+    "runner at shoulder L": 3.8,
+    "stack tube insertion L": 6.2,
+    "guard journal L": 7.62,
+    "blaster rail L": 7.5,
+    "elbow stem in step L": 21.5,
+    "palm guide L": 4.7,
+    "lateral arm spindle L": 5.5,
+    "bumper spindle past corner entrance L": 10.0,
+    "toe tongue below heel lip L": 5.3
+  },
+  "cad_pin_measurements": {
+    "visor_pin": {
+      "length_mm": 80.0,
+      "diameter_mm": 2.7
+    },
+    "pivot_pin_R": {
+      "length_mm": 28.0,
+      "diameter_mm": 3.64
+    },
+    "roof_pin_R": {
+      "length_mm": 50.4,
+      "diameter_mm": 3.24
+    },
+    "crest_pin_R": {
+      "length_mm": 34.0,
+      "diameter_mm": 2.68
+    },
+    "tip_pin_R": {
+      "length_mm": 19.0,
+      "diameter_mm": 2.9
+    },
+    "stack_pin_R": {
+      "length_mm": 12.0,
+      "diameter_mm": 3.3
+    },
+    "toe_pin_R": {
+      "length_mm": 41.0,
+      "diameter_mm": 4.04
+    },
+    "slide_pin_R": {
+      "length_mm": 43.0,
+      "diameter_mm": 5.0
+    },
+    "pivot_pin_L": {
+      "length_mm": 28.0,
+      "diameter_mm": 3.64
+    },
+    "roof_pin_L": {
+      "length_mm": 50.4,
+      "diameter_mm": 3.24
+    },
+    "crest_pin_L": {
+      "length_mm": 34.0,
+      "diameter_mm": 2.68
+    },
+    "tip_pin_L": {
+      "length_mm": 19.0,
+      "diameter_mm": 2.9
+    },
+    "stack_pin_L": {
+      "length_mm": 12.0,
+      "diameter_mm": 3.3
+    },
+    "toe_pin_L": {
+      "length_mm": 41.0,
+      "diameter_mm": 4.04
+    },
+    "slide_pin_L": {
+      "length_mm": 43.0,
+      "diameter_mm": 5.0
+    }
+  }
+}

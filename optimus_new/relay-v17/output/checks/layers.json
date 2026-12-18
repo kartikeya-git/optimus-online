@@ -1,0 +1,1725 @@
+{
+ "layer_height_mm": 0.2,
+ "assumed_line_width_mm": 0.4,
+ "parts": {
+  "frontR": {
+   "midplane_volume_mm3": 33534.02,
+   "first_layer_area_mm2": 1688.728,
+   "height_to_short_side": 0.42,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "frontL": {
+   "midplane_volume_mm3": 33535.01,
+   "first_layer_area_mm2": 1688.728,
+   "height_to_short_side": 0.42,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "driveR": {
+   "midplane_volume_mm3": 33534.33,
+   "first_layer_area_mm2": 1688.728,
+   "height_to_short_side": 0.42,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "driveL": {
+   "midplane_volume_mm3": 33534.1,
+   "first_layer_area_mm2": 1688.728,
+   "height_to_short_side": 0.42,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "tailR": {
+   "midplane_volume_mm3": 33537.4,
+   "first_layer_area_mm2": 1688.727,
+   "height_to_short_side": 0.42,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "tailL": {
+   "midplane_volume_mm3": 33535.35,
+   "first_layer_area_mm2": 1688.726,
+   "height_to_short_side": 0.42,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "waist": {
+   "midplane_volume_mm3": 129346.45,
+   "first_layer_area_mm2": 34.824,
+   "height_to_short_side": 1.48,
+   "unsupported_islands_z_area": [
+    [
+     0.5,
+     6.9823
+    ],
+    [
+     0.5,
+     6.9823
+    ],
+    [
+     0.7,
+     21.4182
+    ],
+    [
+     0.7,
+     21.4181
+    ],
+    [
+     47.1,
+     34.2373
+    ]
+   ],
+   "sub_line_islands_z_area": []
+  },
+  "hip_pin_R": {
+   "midplane_volume_mm3": 1038.78,
+   "first_layer_area_mm2": 27.336,
+   "height_to_short_side": 6.44,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "hip_pin_L": {
+   "midplane_volume_mm3": 1038.78,
+   "first_layer_area_mm2": 27.336,
+   "height_to_short_side": 6.44,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "thighR": {
+   "midplane_volume_mm3": 60283.46,
+   "first_layer_area_mm2": 153.919,
+   "height_to_short_side": 2.3,
+   "unsupported_islands_z_area": [
+    [
+     9.3,
+     0.631
+    ],
+    [
+     9.3,
+     0.631
+    ],
+    [
+     9.3,
+     0.8136
+    ],
+    [
+     9.3,
+     0.8136
+    ]
+   ],
+   "sub_line_islands_z_area": [
+    [
+     9.3,
+     0.631
+    ],
+    [
+     9.3,
+     0.631
+    ],
+    [
+     9.3,
+     0.8136
+    ],
+    [
+     9.3,
+     0.8136
+    ],
+    [
+     28.7,
+     0.8136
+    ],
+    [
+     28.7,
+     0.8136
+    ],
+    [
+     60.7,
+     0.2583
+    ],
+    [
+     60.9,
+     0.0735
+    ]
+   ]
+  },
+  "thighL": {
+   "midplane_volume_mm3": 60283.43,
+   "first_layer_area_mm2": 153.919,
+   "height_to_short_side": 2.3,
+   "unsupported_islands_z_area": [
+    [
+     9.3,
+     0.8136
+    ],
+    [
+     9.3,
+     0.8136
+    ],
+    [
+     9.3,
+     0.631
+    ],
+    [
+     9.3,
+     0.631
+    ]
+   ],
+   "sub_line_islands_z_area": [
+    [
+     9.3,
+     0.8136
+    ],
+    [
+     9.3,
+     0.8136
+    ],
+    [
+     9.3,
+     0.631
+    ],
+    [
+     9.3,
+     0.631
+    ],
+    [
+     28.7,
+     0.8136
+    ],
+    [
+     28.7,
+     0.8136
+    ],
+    [
+     60.7,
+     0.2583
+    ],
+    [
+     60.9,
+     0.0735
+    ]
+   ]
+  },
+  "shinR": {
+   "midplane_volume_mm3": 271728.49,
+   "first_layer_area_mm2": 96.416,
+   "height_to_short_side": 1.34,
+   "unsupported_islands_z_area": [
+    [
+     0.5,
+     5.6419
+    ],
+    [
+     0.5,
+     4.6463
+    ],
+    [
+     0.5,
+     4.6463
+    ],
+    [
+     0.5,
+     5.6419
+    ],
+    [
+     0.5,
+     5.6419
+    ],
+    [
+     0.5,
+     4.6463
+    ],
+    [
+     0.5,
+     4.6463
+    ],
+    [
+     0.5,
+     5.6419
+    ],
+    [
+     0.7,
+     57.0
+    ],
+    [
+     0.7,
+     57.0
+    ],
+    [
+     0.7,
+     57.0
+    ],
+    [
+     0.7,
+     57.0
+    ],
+    [
+     0.7,
+     57.0
+    ],
+    [
+     0.7,
+     57.0
+    ],
+    [
+     0.7,
+     68.3442
+    ],
+    [
+     1.3,
+     80.1523
+    ],
+    [
+     10.7,
+     26.2
+    ],
+    [
+     37.9,
+     13.9111
+    ],
+    [
+     53.1,
+     29.0445
+    ],
+    [
+     57.9,
+     16.0
+    ],
+    [
+     66.7,
+     1.2305
+    ]
+   ],
+   "sub_line_islands_z_area": [
+    [
+     61.7,
+     0.2777
+    ],
+    [
+     61.9,
+     0.1233
+    ],
+    [
+     80.3,
+     1.0244
+    ]
+   ]
+  },
+  "shinL": {
+   "midplane_volume_mm3": 271728.49,
+   "first_layer_area_mm2": 96.416,
+   "height_to_short_side": 1.34,
+   "unsupported_islands_z_area": [
+    [
+     0.5,
+     5.6419
+    ],
+    [
+     0.5,
+     4.6463
+    ],
+    [
+     0.5,
+     4.6463
+    ],
+    [
+     0.5,
+     5.6419
+    ],
+    [
+     0.5,
+     5.642
+    ],
+    [
+     0.5,
+     4.6463
+    ],
+    [
+     0.5,
+     4.6463
+    ],
+    [
+     0.5,
+     5.642
+    ],
+    [
+     0.7,
+     57.0
+    ],
+    [
+     0.7,
+     57.0
+    ],
+    [
+     0.7,
+     57.0
+    ],
+    [
+     0.7,
+     57.0
+    ],
+    [
+     0.7,
+     57.0
+    ],
+    [
+     0.7,
+     57.0
+    ],
+    [
+     0.7,
+     68.3442
+    ],
+    [
+     1.3,
+     80.1523
+    ],
+    [
+     10.7,
+     26.2
+    ],
+    [
+     37.9,
+     13.9111
+    ],
+    [
+     53.1,
+     29.0445
+    ],
+    [
+     57.9,
+     16.0
+    ],
+    [
+     66.7,
+     1.2305
+    ]
+   ],
+   "sub_line_islands_z_area": [
+    [
+     61.7,
+     0.2777
+    ],
+    [
+     61.9,
+     0.1232
+    ],
+    [
+     80.3,
+     1.0244
+    ]
+   ]
+  },
+  "slide_pin_R": {
+   "midplane_volume_mm3": 844.2,
+   "first_layer_area_mm2": 19.632,
+   "height_to_short_side": 8.6,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "slide_pin_L": {
+   "midplane_volume_mm3": 844.2,
+   "first_layer_area_mm2": 19.632,
+   "height_to_short_side": 8.6,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "deck_axis_R": {
+   "midplane_volume_mm3": 1359.01,
+   "first_layer_area_mm2": 21.235,
+   "height_to_short_side": 12.31,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "deck_axis_L": {
+   "midplane_volume_mm3": 1359.01,
+   "first_layer_area_mm2": 21.235,
+   "height_to_short_side": 12.31,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "kneeR": {
+   "midplane_volume_mm3": 34969.3,
+   "first_layer_area_mm2": 304.84,
+   "height_to_short_side": 1.35,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "kneeL": {
+   "midplane_volume_mm3": 34969.3,
+   "first_layer_area_mm2": 304.84,
+   "height_to_short_side": 1.35,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "footR": {
+   "midplane_volume_mm3": 52443.02,
+   "first_layer_area_mm2": 1076.258,
+   "height_to_short_side": 0.49,
+   "unsupported_islands_z_area": [
+    [
+     0.3,
+     142.706
+    ]
+   ],
+   "sub_line_islands_z_area": []
+  },
+  "footL": {
+   "midplane_volume_mm3": 52443.01,
+   "first_layer_area_mm2": 1076.258,
+   "height_to_short_side": 0.49,
+   "unsupported_islands_z_area": [
+    [
+     0.3,
+     142.706
+    ]
+   ],
+   "sub_line_islands_z_area": []
+  },
+  "toe_pin_R": {
+   "midplane_volume_mm3": 525.51,
+   "first_layer_area_mm2": 12.817,
+   "height_to_short_side": 10.15,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "toe_pin_L": {
+   "midplane_volume_mm3": 525.51,
+   "first_layer_area_mm2": 12.817,
+   "height_to_short_side": 10.15,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "toeR": {
+   "midplane_volume_mm3": 18580.9,
+   "first_layer_area_mm2": 1038.126,
+   "height_to_short_side": 0.28,
+   "unsupported_islands_z_area": [
+    [
+     0.3,
+     0.8745
+    ],
+    [
+     0.3,
+     0.8745
+    ],
+    [
+     8.3,
+     1.0628
+    ]
+   ],
+   "sub_line_islands_z_area": [
+    [
+     0.3,
+     0.8745
+    ],
+    [
+     0.3,
+     0.8745
+    ],
+    [
+     5.3,
+     9.4451
+    ],
+    [
+     5.5,
+     4.7794
+    ],
+    [
+     5.7,
+     1.0628
+    ],
+    [
+     8.3,
+     1.0628
+    ],
+    [
+     8.5,
+     4.7794
+    ],
+    [
+     8.7,
+     9.4451
+    ]
+   ]
+  },
+  "toeL": {
+   "midplane_volume_mm3": 18580.9,
+   "first_layer_area_mm2": 1038.126,
+   "height_to_short_side": 0.28,
+   "unsupported_islands_z_area": [
+    [
+     0.3,
+     0.8745
+    ],
+    [
+     0.3,
+     0.8745
+    ],
+    [
+     8.3,
+     1.0628
+    ]
+   ],
+   "sub_line_islands_z_area": [
+    [
+     0.3,
+     0.8745
+    ],
+    [
+     0.3,
+     0.8745
+    ],
+    [
+     5.3,
+     9.4451
+    ],
+    [
+     5.5,
+     4.7794
+    ],
+    [
+     5.7,
+     1.0628
+    ],
+    [
+     8.3,
+     1.0628
+    ],
+    [
+     8.5,
+     4.7794
+    ],
+    [
+     8.7,
+     9.4451
+    ]
+   ]
+  },
+  "ankle_pin_R": {
+   "midplane_volume_mm3": 848.48,
+   "first_layer_area_mm2": 18.855,
+   "height_to_short_side": 9.18,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "ankle_pin_L": {
+   "midplane_volume_mm3": 848.48,
+   "first_layer_area_mm2": 18.855,
+   "height_to_short_side": 9.18,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "lockR": {
+   "midplane_volume_mm3": 1088.37,
+   "first_layer_area_mm2": 27.954,
+   "height_to_short_side": 3.71,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "lockL": {
+   "midplane_volume_mm3": 1088.38,
+   "first_layer_area_mm2": 18.093,
+   "height_to_short_side": 3.71,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "shoulderR": {
+   "midplane_volume_mm3": 43906.53,
+   "first_layer_area_mm2": 410.292,
+   "height_to_short_side": 0.56,
+   "unsupported_islands_z_area": [
+    [
+     0.5,
+     14.5896
+    ],
+    [
+     1.3,
+     0.2415
+    ],
+    [
+     1.9,
+     1.8832
+    ],
+    [
+     3.1,
+     0.0
+    ],
+    [
+     3.3,
+     15.1984
+    ],
+    [
+     3.3,
+     11.7112
+    ],
+    [
+     3.5,
+     0.0296
+    ],
+    [
+     3.5,
+     2.4387
+    ],
+    [
+     3.5,
+     2.4387
+    ],
+    [
+     3.5,
+     2.4387
+    ],
+    [
+     3.7,
+     0.1969
+    ]
+   ],
+   "sub_line_islands_z_area": [
+    [
+     1.3,
+     0.2415
+    ],
+    [
+     3.1,
+     0.0
+    ],
+    [
+     3.5,
+     0.0296
+    ],
+    [
+     3.7,
+     0.1969
+    ],
+    [
+     3.9,
+     0.4425
+    ]
+   ]
+  },
+  "shoulderL": {
+   "midplane_volume_mm3": 43906.53,
+   "first_layer_area_mm2": 410.292,
+   "height_to_short_side": 0.56,
+   "unsupported_islands_z_area": [
+    [
+     0.5,
+     14.5896
+    ],
+    [
+     1.3,
+     0.2415
+    ],
+    [
+     1.9,
+     1.8832
+    ],
+    [
+     3.1,
+     0.0
+    ],
+    [
+     3.3,
+     11.7112
+    ],
+    [
+     3.3,
+     15.1984
+    ],
+    [
+     3.5,
+     2.4387
+    ],
+    [
+     3.5,
+     2.4387
+    ],
+    [
+     3.5,
+     2.4387
+    ],
+    [
+     3.5,
+     0.0296
+    ],
+    [
+     3.7,
+     0.1969
+    ]
+   ],
+   "sub_line_islands_z_area": [
+    [
+     1.3,
+     0.2415
+    ],
+    [
+     3.1,
+     0.0
+    ],
+    [
+     3.5,
+     0.0296
+    ],
+    [
+     3.7,
+     0.1969
+    ],
+    [
+     3.9,
+     0.4425
+    ]
+   ]
+  },
+  "crest_pin_R": {
+   "midplane_volume_mm3": 191.77,
+   "first_layer_area_mm2": 5.64,
+   "height_to_short_side": 12.69,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "crest_pin_L": {
+   "midplane_volume_mm3": 191.77,
+   "first_layer_area_mm2": 5.64,
+   "height_to_short_side": 12.69,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "crestR": {
+   "midplane_volume_mm3": 2636.77,
+   "first_layer_area_mm2": 74.963,
+   "height_to_short_side": 0.34,
+   "unsupported_islands_z_area": [
+    [
+     0.3,
+     32.2022
+    ],
+    [
+     0.5,
+     14.7723
+    ]
+   ],
+   "sub_line_islands_z_area": []
+  },
+  "crestL": {
+   "midplane_volume_mm3": 2636.77,
+   "first_layer_area_mm2": 74.963,
+   "height_to_short_side": 0.34,
+   "unsupported_islands_z_area": [
+    [
+     0.3,
+     32.2022
+    ],
+    [
+     0.5,
+     14.7723
+    ]
+   ],
+   "sub_line_islands_z_area": []
+  },
+  "tip_pin_R": {
+   "midplane_volume_mm3": 125.48,
+   "first_layer_area_mm2": 6.604,
+   "height_to_short_side": 6.55,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "tip_pin_L": {
+   "midplane_volume_mm3": 125.48,
+   "first_layer_area_mm2": 6.604,
+   "height_to_short_side": 6.55,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "tipR": {
+   "midplane_volume_mm3": 1538.52,
+   "first_layer_area_mm2": 9.69,
+   "height_to_short_side": 0.7,
+   "unsupported_islands_z_area": [
+    [
+     0.3,
+     23.5591
+    ]
+   ],
+   "sub_line_islands_z_area": []
+  },
+  "tipL": {
+   "midplane_volume_mm3": 1538.52,
+   "first_layer_area_mm2": 9.69,
+   "height_to_short_side": 0.7,
+   "unsupported_islands_z_area": [
+    [
+     0.3,
+     23.5591
+    ]
+   ],
+   "sub_line_islands_z_area": []
+  },
+  "jointR": {
+   "midplane_volume_mm3": 5093.66,
+   "first_layer_area_mm2": 70.157,
+   "height_to_short_side": 1.89,
+   "unsupported_islands_z_area": [
+    [
+     1.1,
+     0.8868
+    ]
+   ],
+   "sub_line_islands_z_area": [
+    [
+     1.1,
+     0.8868
+    ],
+    [
+     27.9,
+     2.0861
+    ],
+    [
+     28.1,
+     0.6682
+    ]
+   ]
+  },
+  "jointL": {
+   "midplane_volume_mm3": 5093.66,
+   "first_layer_area_mm2": 70.157,
+   "height_to_short_side": 1.89,
+   "unsupported_islands_z_area": [
+    [
+     1.1,
+     0.8868
+    ]
+   ],
+   "sub_line_islands_z_area": [
+    [
+     1.1,
+     0.8868
+    ],
+    [
+     27.9,
+     2.0861
+    ],
+    [
+     28.1,
+     0.6682
+    ]
+   ]
+  },
+  "stepR": {
+   "midplane_volume_mm3": 33040.25,
+   "first_layer_area_mm2": 81.45,
+   "height_to_short_side": 0.58,
+   "unsupported_islands_z_area": [
+    [
+     0.3,
+     64.2393
+    ],
+    [
+     6.3,
+     2.8445
+    ],
+    [
+     23.1,
+     24.6049
+    ],
+    [
+     23.1,
+     23.1323
+    ],
+    [
+     23.1,
+     23.1323
+    ]
+   ],
+   "sub_line_islands_z_area": [
+    [
+     6.3,
+     2.8445
+    ],
+    [
+     37.5,
+     1.3017
+    ]
+   ]
+  },
+  "stepL": {
+   "midplane_volume_mm3": 33040.25,
+   "first_layer_area_mm2": 81.451,
+   "height_to_short_side": 0.58,
+   "unsupported_islands_z_area": [
+    [
+     0.3,
+     64.2393
+    ],
+    [
+     6.3,
+     2.8445
+    ],
+    [
+     23.1,
+     23.1323
+    ],
+    [
+     23.1,
+     23.1323
+    ],
+    [
+     23.1,
+     24.6049
+    ]
+   ],
+   "sub_line_islands_z_area": [
+    [
+     6.3,
+     2.8445
+    ],
+    [
+     37.5,
+     1.3017
+    ]
+   ]
+  },
+  "armR": {
+   "midplane_volume_mm3": 34662.86,
+   "first_layer_area_mm2": 210.9,
+   "height_to_short_side": 0.91,
+   "unsupported_islands_z_area": [
+    [
+     2.5,
+     9.5817
+    ],
+    [
+     3.7,
+     17.0507
+    ],
+    [
+     34.7,
+     0.0001
+    ]
+   ],
+   "sub_line_islands_z_area": [
+    [
+     34.7,
+     0.0001
+    ],
+    [
+     35.7,
+     0.0
+    ]
+   ]
+  },
+  "armL": {
+   "midplane_volume_mm3": 34661.64,
+   "first_layer_area_mm2": 210.9,
+   "height_to_short_side": 0.91,
+   "unsupported_islands_z_area": [
+    [
+     2.5,
+     9.5817
+    ],
+    [
+     3.7,
+     17.0507
+    ],
+    [
+     34.7,
+     0.0001
+    ]
+   ],
+   "sub_line_islands_z_area": [
+    [
+     34.7,
+     0.0001
+    ],
+    [
+     35.7,
+     0.0
+    ]
+   ]
+  },
+  "blasterR": {
+   "midplane_volume_mm3": 3310.17,
+   "first_layer_area_mm2": 14.309,
+   "height_to_short_side": 1.78,
+   "unsupported_islands_z_area": [
+    [
+     2.5,
+     1.9773
+    ],
+    [
+     2.5,
+     2.8424
+    ],
+    [
+     2.5,
+     5.4522
+    ],
+    [
+     2.7,
+     3.1658
+    ],
+    [
+     9.3,
+     1.0828
+    ],
+    [
+     9.3,
+     1.5565
+    ],
+    [
+     9.5,
+     8.3462
+    ],
+    [
+     9.5,
+     1.939
+    ],
+    [
+     10.7,
+     14.95
+    ]
+   ],
+   "sub_line_islands_z_area": []
+  },
+  "blasterL": {
+   "midplane_volume_mm3": 3310.17,
+   "first_layer_area_mm2": 14.309,
+   "height_to_short_side": 1.78,
+   "unsupported_islands_z_area": [
+    [
+     2.5,
+     1.9773
+    ],
+    [
+     2.5,
+     2.8424
+    ],
+    [
+     2.5,
+     5.4522
+    ],
+    [
+     2.7,
+     3.1658
+    ],
+    [
+     9.3,
+     1.0828
+    ],
+    [
+     9.3,
+     1.5565
+    ],
+    [
+     9.5,
+     8.3462
+    ],
+    [
+     9.5,
+     1.939
+    ],
+    [
+     10.7,
+     14.95
+    ]
+   ],
+   "sub_line_islands_z_area": []
+  },
+  "handR": {
+   "midplane_volume_mm3": 4532.33,
+   "first_layer_area_mm2": 14.66,
+   "height_to_short_side": 2.24,
+   "unsupported_islands_z_area": [
+    [
+     0.9,
+     13.1015
+    ],
+    [
+     1.3,
+     3.139
+    ],
+    [
+     1.5,
+     15.5033
+    ],
+    [
+     2.1,
+     3.2191
+    ],
+    [
+     2.7,
+     2.6759
+    ],
+    [
+     3.5,
+     15.8813
+    ],
+    [
+     4.7,
+     2.0543
+    ]
+   ],
+   "sub_line_islands_z_area": []
+  },
+  "handL": {
+   "midplane_volume_mm3": 4532.33,
+   "first_layer_area_mm2": 14.66,
+   "height_to_short_side": 2.24,
+   "unsupported_islands_z_area": [
+    [
+     0.9,
+     13.1015
+    ],
+    [
+     1.3,
+     3.139
+    ],
+    [
+     1.5,
+     15.5033
+    ],
+    [
+     2.1,
+     3.2191
+    ],
+    [
+     2.7,
+     2.6759
+    ],
+    [
+     3.5,
+     15.8813
+    ],
+    [
+     4.7,
+     2.0543
+    ]
+   ],
+   "sub_line_islands_z_area": []
+  },
+  "sliderR": {
+   "midplane_volume_mm3": 4524.72,
+   "first_layer_area_mm2": 105.67,
+   "height_to_short_side": 2.5,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "sliderL": {
+   "midplane_volume_mm3": 4524.72,
+   "first_layer_area_mm2": 105.67,
+   "height_to_short_side": 2.5,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "pivot_pin_R": {
+   "midplane_volume_mm3": 291.34,
+   "first_layer_area_mm2": 10.405,
+   "height_to_short_side": 7.69,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "pivot_pin_L": {
+   "midplane_volume_mm3": 291.34,
+   "first_layer_area_mm2": 10.405,
+   "height_to_short_side": 7.69,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "runnerR": {
+   "midplane_volume_mm3": 483.23,
+   "first_layer_area_mm2": 9.293,
+   "height_to_short_side": 15.13,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "runnerL": {
+   "midplane_volume_mm3": 483.23,
+   "first_layer_area_mm2": 9.293,
+   "height_to_short_side": 15.13,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "torso": {
+   "midplane_volume_mm3": 216407.24,
+   "first_layer_area_mm2": 33.272,
+   "height_to_short_side": 2.23,
+   "unsupported_islands_z_area": [
+    [
+     20.1,
+     4.5078
+    ],
+    [
+     27.3,
+     63.7115
+    ],
+    [
+     29.7,
+     4.1016
+    ],
+    [
+     30.5,
+     54.022
+    ],
+    [
+     32.1,
+     664.6093
+    ],
+    [
+     35.1,
+     45.8
+    ],
+    [
+     51.1,
+     0.0
+    ],
+    [
+     51.3,
+     3.7434
+    ],
+    [
+     54.9,
+     0.7248
+    ],
+    [
+     86.9,
+     0.0
+    ]
+   ],
+   "sub_line_islands_z_area": [
+    [
+     20.1,
+     4.5078
+    ],
+    [
+     29.7,
+     4.1016
+    ],
+    [
+     51.1,
+     0.0
+    ],
+    [
+     54.9,
+     0.7248
+    ],
+    [
+     83.1,
+     0.7248
+    ],
+    [
+     86.9,
+     0.0
+    ],
+    [
+     107.9,
+     0.0001
+    ],
+    [
+     108.3,
+     4.1017
+    ],
+    [
+     117.9,
+     4.5078
+    ]
+   ]
+  },
+  "waist_journal": {
+   "midplane_volume_mm3": 4549.96,
+   "first_layer_area_mm2": 239.917,
+   "height_to_short_side": 2.28,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "sleeve": {
+   "midplane_volume_mm3": 1385.71,
+   "first_layer_area_mm2": 72.248,
+   "height_to_short_side": 3.63,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "mast": {
+   "midplane_volume_mm3": 1917.44,
+   "first_layer_area_mm2": 33.807,
+   "height_to_short_side": 7.73,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "tilt_pin": {
+   "midplane_volume_mm3": 105.08,
+   "first_layer_area_mm2": 7.842,
+   "height_to_short_side": 4.24,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "inner_stop": {
+   "midplane_volume_mm3": 310.45,
+   "first_layer_area_mm2": 62.204,
+   "height_to_short_side": 1.42,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "cab": {
+   "midplane_volume_mm3": 84765.68,
+   "first_layer_area_mm2": 331.051,
+   "height_to_short_side": 0.52,
+   "unsupported_islands_z_area": [
+    [
+     6.1,
+     12.9933
+    ],
+    [
+     6.1,
+     12.9933
+    ],
+    [
+     8.1,
+     11.8034
+    ],
+    [
+     8.1,
+     11.8034
+    ],
+    [
+     13.9,
+     3.3642
+    ],
+    [
+     13.9,
+     3.3642
+    ],
+    [
+     19.3,
+     6.4063
+    ],
+    [
+     19.3,
+     6.4063
+    ]
+   ],
+   "sub_line_islands_z_area": []
+  },
+  "visor_pin": {
+   "midplane_volume_mm3": 454.56,
+   "first_layer_area_mm2": 81.583,
+   "height_to_short_side": 1.0,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "visor": {
+   "midplane_volume_mm3": 2999.94,
+   "first_layer_area_mm2": 99.7,
+   "height_to_short_side": 0.62,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "roof_pin_R": {
+   "midplane_volume_mm3": 415.49,
+   "first_layer_area_mm2": 8.244,
+   "height_to_short_side": 15.56,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "roof_pin_L": {
+   "midplane_volume_mm3": 415.49,
+   "first_layer_area_mm2": 8.244,
+   "height_to_short_side": 15.56,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "roofR": {
+   "midplane_volume_mm3": 3938.89,
+   "first_layer_area_mm2": 82.839,
+   "height_to_short_side": 2.76,
+   "unsupported_islands_z_area": [
+    [
+     0.5,
+     1.0045
+    ],
+    [
+     9.7,
+     47.6384
+    ]
+   ],
+   "sub_line_islands_z_area": []
+  },
+  "roofL": {
+   "midplane_volume_mm3": 3938.89,
+   "first_layer_area_mm2": 82.839,
+   "height_to_short_side": 2.76,
+   "unsupported_islands_z_area": [
+    [
+     0.5,
+     1.0045
+    ],
+    [
+     9.7,
+     47.6384
+    ]
+   ],
+   "sub_line_islands_z_area": []
+  },
+  "stack_pin_R": {
+   "midplane_volume_mm3": 102.62,
+   "first_layer_area_mm2": 8.552,
+   "height_to_short_side": 3.64,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "stack_pin_L": {
+   "midplane_volume_mm3": 102.62,
+   "first_layer_area_mm2": 8.552,
+   "height_to_short_side": 3.64,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "stackR": {
+   "midplane_volume_mm3": 4650.89,
+   "first_layer_area_mm2": 69.647,
+   "height_to_short_side": 4.0,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "stackL": {
+   "midplane_volume_mm3": 4650.89,
+   "first_layer_area_mm2": 69.647,
+   "height_to_short_side": 4.0,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "pipeR": {
+   "midplane_volume_mm3": 1746.48,
+   "first_layer_area_mm2": 32.772,
+   "height_to_short_side": 5.52,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "pipeL": {
+   "midplane_volume_mm3": 1746.48,
+   "first_layer_area_mm2": 32.772,
+   "height_to_short_side": 5.52,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "grille": {
+   "midplane_volume_mm3": 80126.55,
+   "first_layer_area_mm2": 548.443,
+   "height_to_short_side": 2.08,
+   "unsupported_islands_z_area": [
+    [
+     0.3,
+     1.6792
+    ],
+    [
+     0.3,
+     1.153
+    ],
+    [
+     0.3,
+     1.153
+    ],
+    [
+     0.3,
+     1.6792
+    ],
+    [
+     0.5,
+     1.816
+    ],
+    [
+     0.5,
+     1.816
+    ],
+    [
+     0.7,
+     26.91
+    ],
+    [
+     16.3,
+     23.5801
+    ],
+    [
+     20.7,
+     0.9265
+    ],
+    [
+     20.7,
+     0.9265
+    ],
+    [
+     45.5,
+     16.665
+    ],
+    [
+     45.5,
+     16.665
+    ]
+   ],
+   "sub_line_islands_z_area": [
+    [
+     20.7,
+     0.9265
+    ],
+    [
+     20.7,
+     0.9265
+    ]
+   ]
+  },
+  "cornerR": {
+   "midplane_volume_mm3": 7235.32,
+   "first_layer_area_mm2": 291.499,
+   "height_to_short_side": 1.68,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "cornerL": {
+   "midplane_volume_mm3": 7235.32,
+   "first_layer_area_mm2": 291.499,
+   "height_to_short_side": 1.68,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "padR": {
+   "midplane_volume_mm3": 7053.36,
+   "first_layer_area_mm2": 382.0,
+   "height_to_short_side": 1.39,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "padL": {
+   "midplane_volume_mm3": 7053.36,
+   "first_layer_area_mm2": 382.0,
+   "height_to_short_side": 1.39,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "blockR": {
+   "midplane_volume_mm3": 30112.84,
+   "first_layer_area_mm2": 601.777,
+   "height_to_short_side": 1.62,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "blockL": {
+   "midplane_volume_mm3": 30112.84,
+   "first_layer_area_mm2": 601.777,
+   "height_to_short_side": 1.62,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "bonnet": {
+   "midplane_volume_mm3": 29410.68,
+   "first_layer_area_mm2": 1321.649,
+   "height_to_short_side": 1.75,
+   "unsupported_islands_z_area": [
+    [
+     8.7,
+     9.9646
+    ],
+    [
+     25.9,
+     0.1156
+    ],
+    [
+     51.9,
+     62.64
+    ],
+    [
+     80.1,
+     1217.8292
+    ]
+   ],
+   "sub_line_islands_z_area": [
+    [
+     25.9,
+     0.1156
+    ],
+    [
+     26.1,
+     0.4625
+    ],
+    [
+     26.3,
+     1.0407
+    ],
+    [
+     57.9,
+     1.0407
+    ],
+    [
+     58.1,
+     0.4625
+    ],
+    [
+     58.3,
+     0.1156
+    ]
+   ]
+  },
+  "wing_rail": {
+   "midplane_volume_mm3": 1494.82,
+   "first_layer_area_mm2": 15.902,
+   "height_to_short_side": 20.89,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "swing": {
+   "midplane_volume_mm3": 2385.9,
+   "first_layer_area_mm2": 441.833,
+   "height_to_short_side": 0.62,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "swing_pin": {
+   "midplane_volume_mm3": 249.03,
+   "first_layer_area_mm2": 15.761,
+   "height_to_short_side": 3.55,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "mantle_pin_R": {
+   "midplane_volume_mm3": 160.23,
+   "first_layer_area_mm2": 13.574,
+   "height_to_short_side": 2.53,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "mantle_pin_L": {
+   "midplane_volume_mm3": 160.23,
+   "first_layer_area_mm2": 13.574,
+   "height_to_short_side": 2.53,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "head": {
+   "midplane_volume_mm3": 26847.99,
+   "first_layer_area_mm2": 149.865,
+   "height_to_short_side": 1.42,
+   "unsupported_islands_z_area": [
+    [
+     14.7,
+     4.8136
+    ],
+    [
+     14.7,
+     4.8136
+    ]
+   ],
+   "sub_line_islands_z_area": []
+  },
+  "mantleR": {
+   "midplane_volume_mm3": 4132.78,
+   "first_layer_area_mm2": 86.945,
+   "height_to_short_side": 0.38,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  },
+  "mantleL": {
+   "midplane_volume_mm3": 4132.78,
+   "first_layer_area_mm2": 86.945,
+   "height_to_short_side": 0.38,
+   "unsupported_islands_z_area": [],
+   "sub_line_islands_z_area": []
+  }
+ }
+}
