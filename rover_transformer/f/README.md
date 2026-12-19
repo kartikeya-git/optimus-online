@@ -1,15 +1,15 @@
 # Model F: reference truck → Rover Mk II
 
-Model F starts clean from the toy truck reference sheet. The truck is modelled first, part by part, then transformed the way video 2 does it. After that, the robot's parts are being swapped one by one for the real Rover Mk II kit parts. The legs and shin wheels are done.
+Model F starts clean from the toy truck reference sheet. The truck is modelled first, part by part, then transformed the way video 2 does it. After that, the robot's parts are being swapped one by one for the real Rover Mk II kit parts. The waist (pelvis), legs and shin wheels are done.
 
-Open `Truck_to_Rover.html` in a browser for the interactive viewer. It has a slider over the 21 steps, paint and part-group modes, and tables showing where each part goes.
+Open `Truck_to_Rover.html` in a browser for the interactive viewer. It has a slider over the 19 steps, paint and part-group modes, and tables showing where each part goes.
 
 ## Files
 
 | file | what it is |
 |---|---|
 | `geom.py` | frame, palette and sculpting helpers (prisms, ribs, rods, the detailed wheel) |
-| `model_f.py` | every part in truck pose, the 21 strokes, and the swept-pocket carve for the shoulders |
+| `model_f.py` | every part in truck pose, the 19 strokes, and the swept-pocket carve for the shoulders |
 | `rover_parts.py` | loads Rover Mk II kit parts exactly (print STL as the solid, painted GLB surfaces for display) and maps the kit colours to red/blue |
 | `viewer_f.py` | builds `Truck_to_Rover.html` and runs the collision checks |
 | `viewer_f_template.html` | WebGL2 viewer template |
@@ -45,40 +45,44 @@ In truck mode the robot lies face down: robot up is −Y and robot front is −Z
 1. The nose halves (fender, front wheel, headlamp box, bumper half) slide out 28 mm and forward 6 mm, as the toy's do.
 2. The arm bars slide 11 mm out of the cab sides.
 3. The upper arms (the red steps under the doors) telescope 28 mm shut, like a suitcase handle: two rails on the elbow carriage slide up through the shoulder block and latch.
-4. The shin wheels slide out along their axles (upper 4 mm, lower 14 mm; the lower one has to clear the boot).
-5. The shin wheels ride up their rails beside the shins (54 and 59 mm), off the road and level with their wells.
-6. The shin wheels tilt 8.5° to the Rover's camber.
-7. The shin wheels slide in along their tilted axles into the wells and latch.
-8. The forearms (the blue panels behind the cab, carrying the stacks) swing down 90° off the cab corners.
-9. The stacks telescope: the slim upper tubes slide 35 mm into the thick lower tubes.
-10. The forearm front plates slide 6 mm out of the gauntlets and lock (suitcase-handle slider).
-11. Turn the toy over: the underside is the robot front.
-12. The feet swing out from under the shins: the ankles unfold 90° about the Rover's own ankle axle.
-13. The feet slide 16 mm out on their ankle tracks, in line with the shins.
-14. The feet slide 28 mm back, under the ankles.
-15. The ankles retract 10 mm up into the greaves (suitcase-handle slider) and latch. The boot can only leave its seat straight down the shin, which is why the fold needs steps 13–15.
-16. The grille swings out and over onto the chest on two links (180° and 90°).
-17. The hood centre panel slides 45 mm into the cab.
-18. The head pops 6 mm up out of the chest on a captive neck post.
-19. Stand up. The cab is the backpack.
-20. The shoulders close in 6 mm beside the head.
-21. The shoulders drop 37 mm over the upper arms. The nose halves keep their truck orientation, as on the video 2 toy: bumper and tow hooks on top, wheel on the outer face, hood and its chevrons at the back, the red lower fascia (slots and sockets) at the front.
+4. The shin wheels flip up 180° on swing arms (as in video 2). Each arm's hinge is set 4.25° off square, so the one flip lifts the wheel 50–55 mm off the road to beside the shin and also turns its axle from square (truck) to the Rover's 8.5° lean (robot).
+5. The shin wheels slide in along their leaning axles into the wells and latch.
+6. The forearms (the blue panels behind the cab, carrying the stacks) swing down 90° off the cab corners.
+7. The stacks telescope: the slim upper tubes slide 35 mm into the thick lower tubes.
+8. The forearm front plates slide 6 mm out of the gauntlets and lock (suitcase-handle slider).
+9. Turn the toy over: the underside is the robot front.
+10. The feet swing out from under the shins: the ankles unfold 90° about the Rover's own ankle axle.
+11. The feet slide 16 mm out on their ankle tracks, in line with the shins.
+12. The feet slide 28 mm back, under the ankles.
+13. The ankles retract 10 mm up into the greaves (suitcase-handle slider) and latch. The boot can only leave its seat straight down the shin, which is why the fold needs steps 11–13.
+14. The grille swings out and over onto the chest on two links (180° and 90°).
+15. The hood centre panel slides 45 mm into the cab.
+16. The head pops 6 mm up out of the chest on a captive neck post.
+17. Stand up. The cab is the backpack.
+18. The shoulders close in 6 mm beside the head.
+19. The shoulders drop 37 mm over the upper arms. The nose halves keep their truck orientation, as on the video 2 toy: bumper and tow hooks on top, wheel on the outer face, hood and its chevrons at the back, the red lower fascia (slots and sockets) at the front.
 
-Steps 4–7 and 12–15 are new with the Rover legs. The old steps for the rear tandem wheel pivot, the hip-rail slide, the leg split, the toe flaps and the ankle plates are gone.
+Steps 4–5 and 10–13 are new with the Rover legs. The old steps for the rear tandem wheel pivot, the hip-rail slide, the leg split, the toe flaps and the ankle plates are gone.
 
-## Legs: Rover Mk II parts, swapped in exactly
+## Waist and legs: Rover Mk II parts, swapped in exactly
+
+- Waist = kit `03_Pelvis`, on the torso at the leg scale. It replaces the old blue pelvis band, and in truck mode it fills the deck between the cab and the legs.
 
 - Thigh = kit `07_Thigh`, shin = `08_Greave`, foot = `09_Boot`, shin wheels = `11_UpperWheel` and `12_LowerWheel`, sides A and B. These are the kit's own meshes (`rover_parts.py`), not re-modelled: the watertight print STL, moved back into the assembled pose, is the collision solid, and the kit's painted GLB surfaces are what the viewer draws.
 - Scale: uniform 1.15 (hip to sole 160 mm), to fit the current torso. The kit hip axle sits at truck Y 208.
+- Shin wheels: scaled a further 1.22 on their own centres (radius 19.7 → 24 mm; the front wheels are 29), moved 6.9 mm out along their axles, and spread apart along the shin (upper 6.9 mm up, lower 2.3 mm down) so the bigger tyres clear the greave and each other.
 - Colours: the kit palette is mapped orange → red, green → blue, dark green → navy; whites, greys, gold and black are kept.
-- Robot mode is the kit's assembled pose exactly: wheels in their wells at 8.5° camber, boots on the kit ankle axle.
+- Robot mode is the kit's assembled pose exactly (apart from the wheel size and spread above): wheels at 8.5° camber, boots on the kit ankle axle.
 - Truck mode: the robot lies face down, so the greave backs are the rear deck. The four shin wheels stand on the road with their axles square. The boots are folded 90° under the greaves, sole 11.6 mm off the ground, and the boot heels are the truck's rear end.
+- Added volume (new parts, blue, rigid on the kit parts, cut to hug them with a 0.5 mm print gap), after the video 2 toy:
+  - Thigh armour on each thigh: a broad outer thigh plate in robot mode. In truck mode it is the deck side beside the pelvis, with a recessed gold /// panel, square deck pockets, grooves and bolts, plus a deck strip over the thigh top. Its outer face stops at X 54, so the forearm swinging down and the flipping wheel both clear it.
+  - Calf plate on each greave: calf armour in robot mode, and in truck mode the deck over the calves, with six square pockets, a rib, bolts and a gold tail strip.
 - Removed with the old legs: the hip rails and leg split, the toe flaps and ankle plates, and the truck-rear details that were built on them (gold radiators, tail-lamp bars, tow box, deck centre spine, deck side panels).
 - Still to adjust:
-  - The Rover thigh is slimmer than the old one, so the deck is open between the cab and the shins, and the hip discs show.
-  - The rear wheels (r 19.7 mm) are smaller than the front ones (r 29 mm).
+  - The dark grey outer face of each greave still shows between the deck and the wheels in truck mode. A cover there would block the robot-mode wheel wells.
   - The leg section sits well below the cab roof.
   - The rear face is the greave ends and boot heels, with no lamps.
+  - The gap between the legs is open from above in truck mode.
 
 ## Torso (matched to the front reference photos)
 
@@ -132,7 +136,7 @@ Red/blue only.
 - Swept collision check, 8 samples per stroke, 2 mm³ tolerance: clear.
 - Truck mode contacts: none.
 - Robot mode contacts: none.
-- Truck: 383 L × 168 W × 132 H mm (132 mm to the stack tops). It is 16 mm longer than before, because the boot heels stick out past the greaves.
+- Truck: 383 L × 170 W × 132 H mm (132 mm to the stack tops). It is 16 mm longer than before, because the boot heels stick out past the greaves.
 - Robot: 212 W × 133 D × 335 H mm.
 
 The joint recipes (dovetail sliders, the ankle L-track, suitcase-handle telescopes with latches, knuckles, universals, captive neck slider, wheel axles and rails) are listed in the viewer. They are design only: nothing has been printed or tested yet.

@@ -25,7 +25,11 @@ LEG_S = 1.15                            # uniform scale of the kit legs (hip-to-
 LEG_HIP_Y, LEG_ZC = 208.0, 66.0         # kit hip axle -> truck Y; kit z = 0 plane -> truck Z
 KIT_HIP = 139.0                         # kit hip axle height
 SOLE = LEG_HIP_Y + KIT_HIP * LEG_S      # robot sole plane (truck Y)
-WHEEL_IN = {'whl1_': 4.0, 'whl2_': 14.5}    # shin wheels slide this far along their axles (lower one clears the boot)
+WHEEL_S = 1.22                          # shin wheels scaled up on their own centres (r 19.7 -> 24 mm, front wheels are 29)
+WHEEL_OFF = {'whl1_': (6.0, 6.0), 'whl2_': (6.0, -2.0)}   # kit mm: out along the axle, along the shin (spread so the
+                                                          # bigger tyres clear each other and the greave)
+WHEEL_IN = {'whl1_': 4.0, 'whl2_': -0.5}    # truck -> robot: after the flip the wheel slides this far along its axle (tandem lines up in truck mode)
+WHEEL_FLIP = {'whl1_': -180.0, 'whl2_': -180.0}
 KIT_ANKLE = (45.0, 23.0, 0.0)           # kit ankle axle (motion.py), axis X
 ANKLE_DROP, FOOT_IN, FOOT_FWD = 10.0, 16.0, 28.0   # truck mode: ankle dropped down the shin, boot slid in and forward,
                                                    # folded 90 deg under the greave (sole 11.6 mm off the ground)
@@ -66,13 +70,12 @@ def torso_pieces():
     P = []
     chest = bev(-40, 40, 95, 150, 22, 70, k=3)
     waist = bev(-28, 28, 148, 178, 26, 64, k=2)
-    pelvis = union([bev(-40, 40, 176, 190, 24, 66, k=2.5), bev(-30, 30, 186, 196, 24, 66, k=2.5)])
-    core = union([chest, waist, pelvis])
+    waist = union([waist, bev(-24, 24, 176, 187, 30, 62, k=2)])          # down to the Rover pelvis (rover_parts, 03_Pelvis)
     slots = union([box(14, 40.6, 103.5, 120.5, 27.5, 44.5), box(-40.6, -14, 103.5, 120.5, 27.5, 44.5)])
     recess = box(-17, 17, GLINK_P[1] - 5.5, 2 * GLINK_P[1] - GLINK_E[1] + 12, 17.5, 31.5)   # grille links + lugs lie here in robot mode
     neck_bore = union([cyl((0, 98.5, 47), 'y', 6.3, 25, 32), cyl((0, 102.5, 47), 'y', 7.8, 17, 32)])
     P.append((cut(chest, slots, recess, neck_bore), RED))                              # red chest round the grille (reference)
-    P.append((cut(union([waist, pelvis]), recess), GREY_D))
+    P.append((cut(waist, recess), GREY_D))
     # link pivot lugs (P) on the chest top edge
     for x0, x1 in ((3, 7), (12, 16), (-7, -3), (-16, -12)):
         P.append((bev(x0, x1, GLINK_P[1] - 5.5, 97, 22.3, 30, k=0.8), RED))       # red: reads as chest under the chin
@@ -111,22 +114,11 @@ def torso_pieces():
     P.append((sp, GREY_L))                                                                 # centre spine
     P += [(bolt((x, 164.0, 20.2), 'z', 0.9, 0.8), GREY_D) for x in (-7, 7)]
     P.append((bev(-4, 4, 177.6, 181.4, 19.8, 20.6, k=0.3), GREY_D))
-    # blue pelvis band with the raised crotch plate
-    belt = bev(-41, 41, 182, 196.4, 16.0, 25, k=2.4)
-    P.append((belt, BLUE))
-    crotch = hull([(x, y, z) for x, y in ((-13, 182.6), (13, 182.6), (8, 196.8), (-8, 196.8)) for z in (15.6, 16.6)] +
-                  [(x, y, 12.8) for x, y in ((-10, 184.4), (10, 184.4), (6, 195.0), (-6, 195.0))])
-    P.append((cut(crotch, box(-0.4, 0.4, 184, 196, 12, 14), box(-9, 9, 188.6, 189.4, 12, 13.8)), BLUE))
-    P += [(bolt((x, 186.2, 12.6), 'z', 0.8, 0.6), GREY_D) for x in (-6, 6)]
-    for s_ in (1, -1):
-        P.append((bev(*sorted((s_ * 17, s_ * 38.5)), 184.4, 194.6, 15.2, 16.2, k=0.6), NAVY))    # chiselled hip recess
-        P.append((cyl((s_ * 31, 189.5, 15.0), 'z', 3.2, 1.0, 16), SILVER))                       # hip joint caps
-        P.append((cyl((s_ * 31, 189.5, 14.4), 'z', 1.4, 0.6, 8), GREY_D))
     # butt plate: the short deck between the cab and the legs in truck mode
-    butt = bev(-42, 42, 159, 192, 66, 90, k=2)
-    butt = cut(butt, box(-38, 38, 163, 189, 89.2, 91))
+    butt = bev(-42, 42, 159, 185, 66, 90, k=2)
+    butt = cut(butt, box(-38, 38, 163, 182, 89.2, 91))
     P.append((butt, BLUE))
-    P += [(r, BLUE) for r in ribs('z', 88.4, 89.6, -38, 38, 164, 188, n=4, along='v', k=0.3)]
+    P += [(r, BLUE) for r in ribs('z', 88.4, 89.6, -38, 38, 164, 181, n=4, along='v', k=0.3)]
     return P
 
 def head_pieces():
@@ -511,19 +503,31 @@ def leg_place():
     k = LEG_S
     return np.array([[k, 0, 0, 0], [0, -k, 0, LEG_HIP_Y + KIT_HIP * k], [0, 0, -k, LEG_ZC], [0, 0, 0, 1.0]])
 
-def wheel_moves(key, d_in):
-    """Truck -> robot for one shin wheel: slide out along X, slide up the rail (truck +Z) to beside the shin, tilt to the
-    kit's 8.5 deg axle, slide in along the axle into the well. Robot pose is the kit pose exactly; truck pose has the axle
-    on X and the tyre on the ground."""
+def wheel_kit(key, wn):
+    """Kit-frame scale-and-shift for one shin wheel (side A): scaled WHEEL_S on its centre, moved out along its axle
+    and along the shin by WHEEL_OFF."""
     from rover_parts import tyre_axis
-    TP = leg_place()
     c, a, r = tyre_axis(key + '_A')
+    off, dy = WHEEL_OFF[wn]
+    return move(tuple(c + off * a + np.array([0, dy, 0]))) @ np.diag([WHEEL_S] * 3 + [1.0]) @ move(tuple(-c)), c + off * a + np.array([0, dy, 0]), a, r * WHEEL_S
+
+def wheel_moves(key, wn):
+    """Truck -> robot for one shin wheel, two moves. (1) Flip 180 deg on a swing arm whose hinge is set half the camber
+    (4.25 deg) off square: one flip lifts the wheel off the road to beside the shin AND turns the axle from square
+    (truck) to the kit's 8.5 deg lean (robot). (2) Slide in along the leaning axle into the well. The robot pose is
+    the kit pose (scaled wheel); the truck pose has the axle on X and the tyre on the ground, directly below."""
+    TP = leg_place()
+    Sk, c, a, r = wheel_kit(key, wn)
     cr = TP[:3, :3] @ c + TP[:3, 3]; ar = TP[:3, :3] @ a; ar = ar / np.linalg.norm(ar); rs = LEG_S * r
-    d_out = d_in * ar[0]; c2 = cr + d_in * ar; dz = c2[2] - rs
-    n = np.cross([1.0, 0, 0], ar); th = np.degrees(np.arcsin(np.linalg.norm(n))); n = n / np.linalg.norm(n)
-    v4 = -d_in * ar
-    T = move(v4) @ about(c2, n, th) @ move((0, 0, dz)) @ move((d_out, 0, 0))
-    return dict(d_out=d_out, dz=dz, c2=c2, n=n, th=th, v4=v4, T=T, r=rs, key=key)
+    d_in = WHEEL_IN[wn]
+    c2 = cr + d_in * ar
+    p = c2 - np.array([0, 0, c2[2] - rs])
+    u = np.array([1.0, 0, 0]) + ar; u = u / np.linalg.norm(u)
+    q = (p + c2) / 2; th = WHEEL_FLIP[wn]
+    hinge = np.degrees(np.arccos(abs(u[0])))
+    v = -d_in * ar
+    T = move(v) @ about(q, u, th)
+    return dict(q=q, u=u, th=th, v=v, T=T, Sk=Sk, r=rs, key=key, hinge=hinge, lift=c2[2] - rs)
 
 WHEELS = {}
 
@@ -540,6 +544,7 @@ def rover_legs():
     """{name: (parent, RoverPart, role)} for thighs, greaves (shins), boots and the two shin wheels, sides A and B."""
     from rover_parts import RoverPart
     TP = leg_place(); F = np.diag([-1.0, 1, 1, 1]); out = {}
+    out['pelvis'] = ('torso', RoverPart('03_Pelvis', TP), 'torso')
     for sd in 'AB':
         out['thigh_' + sd] = ('torso', RoverPart('07_Thigh_' + sd, TP), 'leg')
         out['shin_' + sd] = ('thigh_' + sd, RoverPart('08_Greave_' + sd, TP), 'leg')
@@ -547,11 +552,47 @@ def rover_legs():
         out['foot_' + sd] = ('shin_' + sd, RoverPart('09_Boot_' + sd, G @ TP), 'leg')
     for wn, key in (('whl1_', '11_UpperWheel'), ('whl2_', '12_LowerWheel')):
         if wn not in WHEELS:
-            WHEELS[wn] = wheel_moves(key, WHEEL_IN[wn])
-        Ti = np.linalg.inv(WHEELS[wn]['T'])
-        out[wn + 'A'] = ('shin_A', RoverPart(key + '_A', Ti @ TP, tyre=True), 'wheel')
-        out[wn + 'B'] = ('shin_B', RoverPart(key + '_B', F @ Ti @ F @ TP, tyre=True), 'wheel')
+            WHEELS[wn] = wheel_moves(key, wn)
+        W = WHEELS[wn]; Ti = np.linalg.inv(W['T'])
+        out[wn + 'A'] = ('shin_A', RoverPart(key + '_A', Ti @ TP @ W['Sk'], tyre=True), 'wheel')
+        out[wn + 'B'] = ('shin_B', RoverPart(key + '_B', F @ Ti @ F @ TP @ F @ W['Sk'] @ F, tyre=True), 'wheel')
     return out
+
+def grown(solid, d=0.5):
+    """Solid grown by about d in every direction (union of six shifted copies): cutting with it leaves a print gap."""
+    return union([solid] + [solid.translate(list(v)) for v in
+                            [(d, 0, 0), (-d, 0, 0), (0, d, 0), (0, -d, 0), (0, 0, d), (0, 0, -d)]])
+
+def thigh_armour(fit):
+    """Blue thigh armour (video 2 toy), rigid on the Rover thigh. Truck mode: the deck side beside the pelvis, with the
+    gold /// panel behind the cab, plus a deck strip over the thigh top. Robot mode: a broad outer thigh plate.
+    `fit` = kit solids it must hug (cut with a 0.5 mm gap)."""
+    P = []
+    side = px(36, 54, [(198, 50), (198, 86), (204, 92.5), (246, 92.5), (250, 88.5), (250, 50), (246, 46), (202, 46)], k=1.6)
+    top = px(20, 38, [(229, 82.6), (229, 89), (232.5, 92.5), (246, 92.5), (250, 88.5), (250, 82.6)], k=1.0)
+    shell = cut(union([side, top]), grown(fit))
+    panel = box(53.2, 55, 206, 242, 55, 84)                                            # recessed gold-stripe panel
+    pockets = [box(40, 51, y, y + 12, 91.4, 94) for y in (208, 226)]                   # square deck pockets (video)
+    grooves = [box(36, 55, y, y + 0.9, 91.8, 94) for y in (221.5, 239.5)]
+    P.append((cut(shell, panel, *pockets, *grooves), BLUE))
+    for k in range(3):                                                                 # gold ///
+        y = 209 + k * 10
+        P.append((hull([(x, yy, z) for x in (53.2, 54.0) for yy, z in ((y, 57), (y + 4, 57), (y + 13, 82), (y + 9, 82))]), GOLD))
+    P.append((bev(53.4, 54.0, 206.6, 241.4, 55.6, 56.6, k=0.2), NAVY))
+    P += [(bolt((53.6, y, z), 'x', 0.8, 0.8), GREY_D) for y in (203, 245) for z in (52, 86)]
+    return P
+
+def calf_armour(fit):
+    """Blue calf plate (video 2 toy deck), rigid on the Rover greave: truck deck over the calf, robot calf armour."""
+    P = []
+    plate = px(18, 57, [(252, 84), (252, 92.5), (255.5, 96), (333, 96), (337, 92.5), (337, 84)], k=1.4)
+    plate = cut(plate, grown(fit))
+    pockets = [box(x - 7, x + 7, y, y + 13, 94.6, 97) for x in (28, 47) for y in (262, 282, 302)]
+    rib = [box(18, 57, 322.5, 323.4, 95, 97)]
+    P.append((cut(plate, *pockets, *rib), BLUE))
+    P += [(bolt((x, y, 95.6), 'z', 0.9, 0.8), GREY_D) for x in (22, 53) for y in (258, 328)]
+    P.append((bev(24, 51, 326, 331, 95.4, 96.6, k=0.4), GOLD))                          # gold tail strip
+    return P
 
 # ================================================================== model
 def build(cavities=True):
@@ -574,6 +615,9 @@ def build(cavities=True):
     for name, (parent, rp_, role) in rover_legs().items():
         m.add(name, parent, [(rp_.solid, BLUE)], role)
         m.parts[name].display = rp_.display
+    fit_t = union([m.parts[n].solid for n in ('pelvis', 'thigh_A', 'shin_A')])
+    m.side('tarm_', 'thigh_', thigh_armour(fit_t), 'leg')
+    m.side('carm_', 'shin_', calf_armour(union([m.parts['shin_A'].solid, m.parts['thigh_A'].solid])), 'leg')
 
     R, S = kin.rot_move, kin.slide_move
     X, Z = (1, 0, 0), (0, 0, 1)
@@ -581,10 +625,9 @@ def build(cavities=True):
     m.stroke('Arms', 'arms slide out of the cab sides', S('clav_', (CLAV_OUT, 0, 0)))
     m.stroke('Arms', 'upper arms telescope shut (suitcase-handle slider, latches)', S('elb_', (0, -ELB_UP, 0)))
     W1, W2 = WHEELS['whl1_'], WHEELS['whl2_']
-    m.stroke('Legs', 'shin wheels slide out on their axles', S('whl1_', (W1['d_out'], 0, 0)), S('whl2_', (W2['d_out'], 0, 0)))
-    m.stroke('Legs', 'shin wheels slide up their rails beside the shins', S('whl1_', (0, 0, W1['dz'])), S('whl2_', (0, 0, W2['dz'])))
-    m.stroke('Legs', 'shin wheels tilt to the Rover camber (8.5°)', R('whl1_', W1['c2'], W1['n'], W1['th']), R('whl2_', W2['c2'], W2['n'], W2['th']))
-    m.stroke('Legs', 'shin wheels slide into their wells (latch)', S('whl1_', W1['v4']), S('whl2_', W2['v4']))
+    m.stroke('Legs', 'shin wheels flip up on their swing arms: square on the road, leaning 8.5° beside the shins',
+             R('whl1_', W1['q'], W1['u'], W1['th']), R('whl2_', W2['q'], W2['u'], W2['th']))
+    m.stroke('Legs', 'shin wheels slide in along their axles into the wells (latch)', S('whl1_', W1['v']), S('whl2_', W2['v']))
     m.stroke('Arms', 'forearms swing down off the cab corners (elbows straighten)', R('farm_', ELBOW, X, -90))
     m.stroke('Arms', 'stacks telescope shut', S('stk2_', (0, 0, -STACK_DROP)))
     m.stroke('Arms', 'gauntlet front plates slide out 6 mm (detent)', S('fplate_', (0, 6, 0)))
