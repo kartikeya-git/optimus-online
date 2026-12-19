@@ -65,9 +65,12 @@ def _apply(T, v):
 
 class RoverPart:
     """One kit part placed by a 4x4 T (kit mm -> model frame, may include uniform scale)."""
-    def __init__(self, key, T, tyre=False):
+    def __init__(self, key, T, tyre=False, warp=None):
+        """warp: optional kit-mm -> kit-mm map applied to every vertex before T (used to grow a part, e.g. the pelvis)."""
         self.key = key
         v, f = _stl_solid(key)
+        if warp is not None:
+            v = warp(v)
         vv = _apply(T, v)
         if np.linalg.det(T[:3, :3]) < 0:
             f = f[:, ::-1]
@@ -80,7 +83,8 @@ class RoverPart:
             ff = np.asarray(m.faces)
             if np.linalg.det(T[:3, :3]) < 0:
                 ff = ff[:, ::-1]
-            self.display.append((_apply(T, np.asarray(m.vertices)), ff, col))
+            mv = np.asarray(m.vertices)
+            self.display.append((_apply(T, mv if warp is None else warp(mv)), ff, col))
 
 def tyre_axis(key):
     """Wheel centre and axle (kit mm, unit vector with +X component) from the tyre surface."""

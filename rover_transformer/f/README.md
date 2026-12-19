@@ -66,7 +66,7 @@ Steps 4–5 and 10–13 are new with the Rover legs. The old steps for the rear 
 
 ## Waist and legs: Rover Mk II parts, swapped in exactly
 
-- Waist = kit `03_Pelvis`, on the torso at the leg scale. It replaces the old blue pelvis band, and in truck mode it fills the deck between the cab and the legs.
+- Waist = kit `03_Pelvis`, on the torso at the leg scale, grown into a housing for the hips (the video's M-shaped skirt): the outer wings are 28% wider beyond |x| = 14 kit mm (the centre block stays put so it clears the thighs), 25% deeper front to back, and 12% taller, hung down from its top edge. It replaces the old blue pelvis band, and in truck mode it fills the deck between the cab and the legs. Limits: any taller and the wing tips hit the greave tops; any wider (above 30%) and the truck-mode forearms hit it.
 
 - Thigh = kit `07_Thigh`, shin = `08_Greave`, foot = `09_Boot`, shin wheels = `11_UpperWheel` and `12_LowerWheel`, sides A and B. These are the kit's own meshes (`rover_parts.py`), not re-modelled: the watertight print STL, moved back into the assembled pose, is the collision solid, and the kit's painted GLB surfaces are what the viewer draws.
 - Scale: uniform 1.15 (hip to sole 160 mm), to fit the current torso. The kit hip axle sits at truck Y 208.

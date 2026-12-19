@@ -25,7 +25,7 @@ ADDED = [
     '<strong>Head</strong>: Rover Mk II helmet (blue, tall raked antennae, silver faceplate, yellow eyes, gold crest stripe, blue ear discs, chin vent), as on the front reference. Hidden in truck mode.',
     '<strong>Chest</strong>: red chest block round the grille; angular red flank plates carrying a silver lamp housing with two stacked gold lamps and three black stripes, as on the front reference. In truck mode they sit under the cab behind the front wheels and pass as the red step under the door. The grille\'s two top knobs are amber.',
     '<strong>Gauntlets</strong>: red cuff band with an amber light (Rover Mk II).',
-    '<strong>Waist</strong>: the Rover Mk II pelvis (03 Pelvis), exact, at the leg scale.',
+    '<strong>Waist</strong>: the Rover Mk II pelvis (03 Pelvis), the skewed M skirt, at the leg scale and grown (wings 28% wider, 25% deeper, 12% taller) so it houses the hips like the skirt in video 2.',
     '<strong>Thigh and calf armour</strong>: new blue plates after the video 2 toy, hugging the kit parts with a 0.5 mm gap: broad outer thigh plates with gold /// panels (the truck deck sides) and calf plates with square pockets (the truck deck).',
     '<strong>Legs and shin wheels</strong>: swapped for the Rover Mk II kit parts exactly (07 Thigh, 08 Greave, 09 Boot, 11 and 12 wheels): the kit\'s own meshes, uniform scale 1.15, kit colours mapped orange to red and green to blue. Robot mode is the kit\'s assembled pose.',
     '<strong>Abdomen and crotch</strong>: grey plates with chiselled grooves and bolts, light-grey crotch.',

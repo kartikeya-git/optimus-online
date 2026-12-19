@@ -30,6 +30,16 @@ WHEEL_OFF = {'whl1_': (6.0, 6.0), 'whl2_': (6.0, -2.0)}   # kit mm: out along th
                                                           # bigger tyres clear each other and the greave)
 WHEEL_IN = {'whl1_': 4.0, 'whl2_': -0.5}    # truck -> robot: after the flip the wheel slides this far along its axle (tandem lines up in truck mode)
 WHEEL_FLIP = {'whl1_': -180.0, 'whl2_': -180.0}
+PEL_XA, PEL_SX, PEL_SY, PEL_SZ, PEL_ZC = 14.0, 1.28, 1.12, 1.25, 4.0   # pelvis (M skirt) growth, kit mm: wings widen beyond |x|=14
+                                                                      # (centre block stays clear of the thighs), taller down
+                                                                      # from the top edge, deeper about z=4
+def pelvis_warp(v):
+    v = np.array(v, float)
+    ax = np.abs(v[:, 0])
+    v[:, 0] = np.sign(v[:, 0]) * np.where(ax <= PEL_XA, ax, PEL_XA + (ax - PEL_XA) * PEL_SX)
+    v[:, 1] = 158.7 - (158.7 - v[:, 1]) * PEL_SY
+    v[:, 2] = PEL_ZC + (v[:, 2] - PEL_ZC) * PEL_SZ
+    return v
 KIT_ANKLE = (45.0, 23.0, 0.0)           # kit ankle axle (motion.py), axis X
 ANKLE_DROP, FOOT_IN, FOOT_FWD = 10.0, 16.0, 28.0   # truck mode: ankle dropped down the shin, boot slid in and forward,
                                                    # folded 90 deg under the greave (sole 11.6 mm off the ground)
@@ -544,7 +554,7 @@ def rover_legs():
     """{name: (parent, RoverPart, role)} for thighs, greaves (shins), boots and the two shin wheels, sides A and B."""
     from rover_parts import RoverPart
     TP = leg_place(); F = np.diag([-1.0, 1, 1, 1]); out = {}
-    out['pelvis'] = ('torso', RoverPart('03_Pelvis', TP), 'torso')
+    out['pelvis'] = ('torso', RoverPart('03_Pelvis', TP, warp=pelvis_warp), 'torso')
     for sd in 'AB':
         out['thigh_' + sd] = ('torso', RoverPart('07_Thigh_' + sd, TP), 'leg')
         out['shin_' + sd] = ('thigh_' + sd, RoverPart('08_Greave_' + sd, TP), 'leg')
