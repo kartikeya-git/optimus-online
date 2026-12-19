@@ -32,6 +32,8 @@ GLINK_P = (0.0, 91.5, 26.0)             # grille link pivot on the chest
 GLINK_E = (0.0, 28.0, 26.0)             # link to grille hinge
 STACK_SLIDE = 30.0
 STRIP_SLIDE = 45.0
+WING_X0, WING_X1, WING_Y0 = 38.0, 64.0, 26.0   # shoulder wing plate on the fender top (side A, pod frame)
+WING_DEG = 80.0
 HEAD_UP = 13.0                          # head pops up out of the chest (robot up = -Y in the torso frame)
 FLIP_PIV = (0.0, 183.0, 60.0)
 STAND_PIV = (0.0, 32.0, 32.0)
@@ -284,9 +286,9 @@ def pod_pieces():
     P.append((inner, RED_D))
     P.append((arch('x', 74, 80, FW[1], FW[2], 33.5, 37.8, deg0=-10, deg1=190, n=16, k=1.0), RED))   # fender flare
     P.append((arch('x', 48.5, 74, FW[1], FW[2], 31.2, 33.7, deg0=-5, deg1=185, n=16, k=0.4), DARK))  # wheel-well liner
-    # chrome hood trim
+    # chrome hood trim (rear part; the front part is on the shoulder wing)
     tp = []
-    for x, y in ((34.5, 27), (38.5, 27), (54.5, 99), (60.5, 99)):
+    for x, y in ((47.0, 66), (51.0, 66), (54.5, 99), (60.5, 99)):
         tp += [(x, y, hood_top(x, y) + 1.2), (x, y, hood_top(x, y) - 1.5)]
     P.append((hull(tp), CHROME))
     # headlamp box: silver frame, red lens with two bars, slatted outer section
@@ -312,6 +314,37 @@ def pod_pieces():
     P += [(bev(78.2, 78.9, y, y + 1.8, 64, 70, k=0.3), DARK) for y in (87.5, 91.2, 94.9, 98.6)]   # hood side louvres
     P.append((hull([(x, y, hood_top(x, y) + dz) for x in (57.4, 58.4) for y in (24, 102) for dz in (-0.6, 0.35)]), DARK))   # hood/fender seam
     P += wheel(FW, FR, FWID)
+    return P
+
+def wing_plane(x, y, lift=1.0):
+    """Plane on the fender top under the wing plate: the chord of the crowned hood from WING_X0 to WING_X1."""
+    z0, z1 = hood_top(WING_X0, 12), hood_top(WING_X1, 12)
+    return z0 + (z1 - z0) * (x - WING_X0) / (WING_X1 - WING_X0) + (y - 12) * 7 / 92 + lift
+
+def wing_hinge():
+    a = np.array([WING_X0, WING_Y0, wing_plane(WING_X0, WING_Y0)])
+    b = np.array([WING_X1, WING_Y0, wing_plane(WING_X1, WING_Y0)])
+    d = (b - a) / np.linalg.norm(b - a)
+    return tuple(a), tuple(d)
+
+def wing_pieces():
+    """Rover Mk II shoulder wing: a red armour plate lying on the fender top in truck mode (it reads as the raised
+    fender panel with its silver blade), hinged at its front edge; it flips up 80 deg into the swept shoulder wing."""
+    P = []
+    outline = [(WING_X0, WING_Y0), (WING_X1, WING_Y0), (WING_X1, 66), (56, 61), (WING_X0, 46)]
+    def slab(poly, lo, hi, inset=0.0):
+        c = np.mean(poly, 0); pts = []
+        for x, y in poly:
+            for t in (lo, hi):
+                k = inset if t == hi else 0.0
+                xx, yy = np.array([x, y]) + (c - np.array([x, y])) * (k / max(1e-6, np.linalg.norm(c - np.array([x, y]))))
+                pts.append((xx, yy, wing_plane(xx, yy, t)))
+        return hull(pts)
+    P.append((slab(outline, 1.0, 3.6, inset=1.2), RED))
+    P.append((slab([(41, 29), (60.5, 29), (60.5, 31.5), (41, 31.5)], 3.4, 4.2), GREY_L))           # front edge band
+    for off in (0.0, 5.5):                                                                      # silver chevrons
+        P.append((slab([(42 + off * 0.4, 36 + off), (46 + off * 0.4, 36 + off), (62, 58.5 + off * 0.2), (62, 62 + off * 0.2)][:4], 3.4, 4.3), CHROME))
+    P.append((slab([(58.5, 33), (62, 33), (62, 50), (58.5, 48)], 3.4, 4.1), DARK))                  # vent slot
     return P
 
 def clav_pieces():
@@ -475,6 +508,8 @@ def toe_pieces():
     plate = hull([(x, y, z) for x in (6, 44) for y, z in ((358, 22), (366, 22), (366, -27), (361, -27), (358, -21))])
     P.append((plate, GREY_D))
     P.append((bev(22, 28, 357.4, 358.4, -15, 12, k=0.3), AMBER))
+    for x0 in (8, 35):                                                                    # Rover toe stripes
+        P.append((bev(x0, x0 + 7, 357.5, 358.4, -24, 4, k=0.3), GREY_L))
     P.append((hull([(x, y, z) for x in (7, 43) for y, z in ((361.2, -27.6), (366, -27.6), (366, -19), (358.8, -19))]), BLUE))
     T = about((0, SOLE, 22), (1, 0, 0), -90)
     return [(xform(s, T), c) for s, c in P]
@@ -489,6 +524,7 @@ def build(cavities=True):
     m.add('glink', 'torso', glink_pieces(), 'link')
     m.add('grille', 'glink', grille_pieces(), 'grille')
     m.side('pod_', 'torso', pod_pieces(), 'pod')
+    m.side('wing_', 'pod_', wing_pieces(), 'pod')
     m.side('clav_', 'torso', clav_pieces(), 'arm')
     m.side('uarm_', 'clav_', uarm_pieces(), 'arm')
     m.side('farm_', 'uarm_', farm_pieces(), 'arm')
@@ -514,6 +550,8 @@ def build(cavities=True):
     m.stroke('Legs', 'feet unfold', R('toe_', (25, SOLE, 22), X, 90))
     m.stroke('Chest', 'grille swings out and over onto the chest', R('glink', GLINK_P, X, 180), R('grille', GLINK_E, X, -90))
     m.stroke('Back', 'hood centre panel slides into the cab', S('strip', (0, STRIP_SLIDE, 0)))
+    WH, WD = wing_hinge()
+    m.stroke('Shoulders', 'shoulder wings flip up (Rover Mk II)', R('wing_', WH, WD, WING_DEG))
     m.stroke('Head', 'head pops up out of the chest', S('head', (0, -HEAD_UP, 0)))
     m.stroke('Stand', 'stand up: robot mode', R('torso', STAND_PIV, X, 90))
     if cavities:

@@ -2,14 +2,14 @@
 
 Model F starts clean from the toy truck reference sheet. The truck is modelled first, part by part, then transformed the way video 2 does it. After that, a few parts are restyled so the robot reads as Rover Mk II.
 
-Open `Truck_to_Rover.html` in a browser for the interactive viewer. It has a slider over the 14 steps, paint and part-group modes, and tables showing where each part goes.
+Open `Truck_to_Rover.html` in a browser for the interactive viewer. It has a slider over the 15 steps, paint and part-group modes, and tables showing where each part goes.
 
 ## Files
 
 | file | what it is |
 |---|---|
 | `geom.py` | frame, palette and sculpting helpers (prisms, ribs, rods, the detailed wheel) |
-| `model_f.py` | every part in truck pose, the 14 strokes, and the swept-pocket carve for the shoulders |
+| `model_f.py` | every part in truck pose, the 15 strokes, and the swept-pocket carve for the shoulders |
 | `viewer_f.py` | builds `Truck_to_Rover.html` and runs the collision checks |
 | `viewer_f_template.html` | WebGL2 viewer template |
 | `f_text.py` | viewer words: part mapping, Rover touches, joints, notes |
@@ -53,8 +53,9 @@ In truck mode the robot lies face down: robot up is −Y and robot front is −Z
 10. The toe flaps unfold from under the shins. The rear gold blocks are the heels.
 11. The grille swings out and over onto the chest on two links (180° and 90°).
 12. The hood centre panel slides 45 mm into the cab.
-13. The head pops 13 mm up out of the chest on a captive neck post.
-14. Stand up. The cab is the backpack.
+13. The shoulder wings (red plates lying on the fender tops) flip up 80° into Rover Mk II shoulder wings.
+14. The head pops 13 mm up out of the chest on a captive neck post.
+15. Stand up. The cab is the backpack.
 
 ## Truck details (matched to the reference photos)
 
@@ -85,6 +86,8 @@ In truck mode the robot lies face down: robot up is −Y and robot front is −Z
 
 ## Rover Mk II touches
 
+- Shoulder wings: hinged red plates with silver chevrons that lie flat as fender panels in truck mode and flip up into swept wings.
+- Toes: light-grey stripes either side of the amber bar.
 - Helmet: blue, with tall raked antennae, a silver faceplate, a cyan visor and amber ear lamps.
 - Chest: angular red flank plates around the grille, with a light-grey collar edge, amber strips and vents.
 - Gauntlets: red cuff and front armour.

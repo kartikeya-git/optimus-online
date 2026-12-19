@@ -3,7 +3,7 @@
 BLURB = ('Started clean from the reference truck sheet: the truck is modelled first, part by part, and transformed '
          'the way video 2 does it. The fenders become the shoulders, the arms come out of the cab sides, the rear '
          'chassis splits into the legs, the toy is turned over, the feet unfold, the grille swings onto the chest and '
-         'the head pops up and it stands up. A few hidden faces and the head are then styled after Rover Mk II.')
+         'the shoulder wings flip up, the head pops up and it stands up. A few hidden faces and the head are then styled after Rover Mk II.')
 
 WHERE = [
     ['Nose halves (hood half, fender, front wheel, headlamp box, bumper half)', 'Slide out 28 mm and forward 6 mm, flip up 90°, close in 12 mm: the shoulders. Hood on top, headlamp and tow pins facing forward, wheel behind the shoulder like the Rover.'],
@@ -19,6 +19,7 @@ WHERE = [
 ]
 
 ADDED = [
+    '<strong>Shoulder wings</strong>: hinged red armour plates with silver chevrons. In truck mode they lie on the fender tops as the raised fender panels; in robot mode they flip up 80° into the swept Rover Mk II shoulder wings.',
     '<strong>Head</strong>: Rover Mk II helmet (blue, tall raked antennae, silver faceplate, cyan visor, amber ear lamps). Hidden in truck mode.',
     '<strong>Chest</strong>: angular red flank plates with a light-grey collar edge, amber light strips and vents, sweeping up and out beside the grille as on the Rover. In truck mode they sit under the cab behind the front wheels and pass as the red step under the door. The grille\'s two top knobs are amber.',
     '<strong>Gauntlets</strong>: red cuff and front armour with an amber light, silver clamps, the clear stacks as barrels.',
@@ -29,7 +30,7 @@ ADDED = [
 
 JOINTS = [
     ['Prismatic slider (dovetail / T-slot)', 'Fender carriages (28 mm out, 12 mm back in, detents at both ends), arm carriages in the chest (31 mm), hood panel into the cab (45 mm), stacks on the gauntlets (30 mm). 60° dovetail, 0.3 mm per side, rails printed flat, snap bumps as end stops.'],
-    ['Knuckle (clevis + pin)', 'Fender flip (90°), elbows (90°, clevis ears on the upper arm), grille links at both ends (180° and 90°), wheel pivot arms (180°), toe flaps (90°), knees and ankles for posing. 0.35 mm radial gap, 0.5 mm end float, 45° chamfered pin ends, printed pin-flat.'],
+    ['Knuckle (clevis + pin)', 'Fender flip (90°), shoulder wings (80°), elbows (90°, clevis ears on the upper arm), grille links at both ends (180° and 90°), wheel pivot arms (180°), toe flaps (90°), knees and ankles for posing. 0.35 mm radial gap, 0.5 mm end float, 45° chamfered pin ends, printed pin-flat.'],
     ['Universal (cross and bearing)', 'Hips: 6° split plus the walking pitch. Shoulders: the 6° swing-out plus the raise. Cross block with two orthogonal pins, 0.35 mm gap, cone-ended pins printed upright.'],
     ['Captive slider (post in bore)', 'Neck: Ø11 post slides 13 mm up in a Ø12.6 bore; a Ø14 stop collar in a Ø15.6 pocket keeps it captive (0.8 mm gaps). A small rib detent holds it up.'],
     ['Rzeppa / CV ball in cage', 'Optional upgrade at the top of the neck post: head turn and nod for posing. Ø14 ball, 3-finger cage, 0.4 mm gap.'],
