@@ -2,14 +2,14 @@
 
 Model F starts clean from the toy truck reference sheet. The truck is modelled first, part by part, then transformed the way video 2 does it. After that, a few parts are restyled so the robot reads as Rover Mk II.
 
-Open `Truck_to_Rover.html` in a browser for the interactive viewer. It has a slider over the 17 steps, paint and part-group modes, and tables showing where each part goes.
+Open `Truck_to_Rover.html` in a browser for the interactive viewer. It has a slider over the 18 steps, paint and part-group modes, and tables showing where each part goes.
 
 ## Files
 
 | file | what it is |
 |---|---|
 | `geom.py` | frame, palette and sculpting helpers (prisms, ribs, rods, the detailed wheel) |
-| `model_f.py` | every part in truck pose, the 17 strokes, and the swept-pocket carve for the shoulders |
+| `model_f.py` | every part in truck pose, the 18 strokes, and the swept-pocket carve for the shoulders |
 | `viewer_f.py` | builds `Truck_to_Rover.html` and runs the collision checks |
 | `viewer_f_template.html` | WebGL2 viewer template |
 | `f_text.py` | viewer words: part mapping, Rover touches, joints, notes |
@@ -52,12 +52,13 @@ In truck mode the robot lies face down: robot up is −Y and robot front is −Z
 9. The forearm front plates slide 6 mm out of the gauntlets and lock (suitcase-handle slider).
 10. Turn the toy over: the underside is the robot front.
 11. The toe flaps unfold from under the shins. The rear gold blocks are the heels.
-12. The grille swings out and over onto the chest on two links (180° and 90°).
-13. The hood centre panel slides 45 mm into the cab.
-14. The head pops 6 mm up out of the chest on a captive neck post.
-15. Stand up. The cab is the backpack.
-16. The shoulders close in 6 mm beside the head.
-17. The shoulders drop 37 mm over the upper arms. The nose halves keep their truck orientation, as on the video 2 toy: bumper and tow hooks on top, wheel on the outer face, hood and its chevrons at the back, the red lower fascia (slots and sockets) at the front.
+12. The ankle plates slide 6.4 mm out of the shins over the empty toe pockets and click into a detent (suitcase-handle slider).
+13. The grille swings out and over onto the chest on two links (180° and 90°).
+14. The hood centre panel slides 45 mm into the cab.
+15. The head pops 6 mm up out of the chest on a captive neck post.
+16. Stand up. The cab is the backpack.
+17. The shoulders close in 6 mm beside the head.
+18. The shoulders drop 37 mm over the upper arms. The nose halves keep their truck orientation, as on the video 2 toy: bumper and tow hooks on top, wheel on the outer face, hood and its chevrons at the back, the red lower fascia (slots and sockets) at the front.
 
 ## Torso and legs (matched to the front reference photos)
 
@@ -67,6 +68,9 @@ In truck mode the robot lies face down: robot up is −Y and robot front is −Z
 - Thighs: a slim silver thigh with chiselled rings and a piston, a blue hip-skirt panel with a gold stripe on the outer side, and a blue inner strip.
 - Legs: they slide apart on hip rails, so there is a gap between them as on the reference.
 - Knees: a sculpted blue kneecap stands proud of each shin.
+- Shins: a faceted blue shin guard with a V ridge that flares toward the ankle, with the silver mesh pad set into it and three square vents cut through.
+- Ankles: a blue plate stored inside each shin slides out over the toe pocket, so the ankle is solid instead of hollow; it has cut-in grooves, a round boss and recessed bolts.
+- Feet: a raised toe cap over a lowered instep, a wide outer instep block (it stows in a wider slot under the truck's rear), and an angled ankle guard on the outer corner.
 
 ## Arms and shoulders (matched to video 2, frames 33–75 s)
 

@@ -34,6 +34,7 @@ GLINK_P = (0.0, 87.5, 26.0)             # grille link pivot on the chest (robot 
 GLINK_E = (0.0, 28.0, 26.0)             # link to grille hinge
 STACK_DROP = 35.4                       # upper stack tubes telescope into the lower ones
 STRIP_SLIDE = 45.0
+ANKLE_OUT = 6.4                         # ankle plates slide out of the shins over the empty toe pockets
 HIP_OUT = 3.4                           # legs slide apart on the hip rails (suitcase-handle slider, latch)
 WING_X0, WING_X1, WING_Y0 = 38.0, 64.0, 26.0   # raised fender panel on the hood half (side A, pod frame)
 HEAD_UP = 6.0                           # head pops up out of the chest (robot up = -Y in the torso frame)
@@ -550,7 +551,7 @@ def shin_pieces():
     P = []
     core = py(250.6, 343, _deck_poly(24, 90), k=1.6)
     core = cut(core, box(2, 49, 322, 344, 82, 91), box(8, 44, 255, 316, 89.2, 91), cyl((23, 276, 90), 'z', 3.2, 10, 18),
-               box(5.5, 44.5, 315, 344, 21, 30.7), box(47, 49, 268, 296, 62, 79), box(47, 49, 303, 319, 62, 79),
+               box(5.5, 44.5, 315, 344, 21, 30.7), box(6, 44, 315.6, 344, 30.5, 37.5), box(47, 49, 268, 296, 62, 79), box(47, 49, 303, 319, 62, 79),
                box(46.9, 49, 256, 341, 58.4, 60.2))
     P.append((core, BLUE))
     P += [(r, BLUE) for r in ribs('z', 88.4, 89.5, 8.5, 43.5, 256, 315, n=6, along='v', k=0.3)]
@@ -565,10 +566,14 @@ def shin_pieces():
     knee = cut(knee, box(8, 43, 273.2, 274.0, 15, 19.4), box(25.1, 25.9, 266, 273.4, 15, 19.4))
     P.append((knee, BLUE))                                                                # sculpted kneecap
     P += [(bolt((x, 280.5, 20.4), 'z', 0.8, 0.6), GREY_D) for x in (13, 38)]
-    P.append((bev(11, 40, 286.5, 307.5, 21.6, 24.4, k=1.0), BLUE))                      # pad frame
+    # faceted shin guard (reference): V ridge down the lower shin, flaring toward the ankle, mesh pad inset, three vents
+    def gsec(y, f):
+        return [(3.6 - f * 0.4, y, 24.4), (3.6 - f * 0.4, y, 22.2 - f), (14, y, 19.6 - f), (25.5, y, 18.6 - f),
+                (37, y, 19.6 - f), (47.4 + f * 0.2, y, 22.2 - f), (47.4 + f * 0.2, y, 24.4)]
+    guard = hull(gsec(286.2, 0.0) + gsec(314.4, 1.2))
+    guard = cut(guard, box(12.6, 38.4, 287.6, 306.4, 15, 22.0), *[box(x, x + 5.6, 309.8, 313.4, 15, 22.6) for x in (13.5, 22.7, 31.9)])
+    P.append((guard, BLUE))
     P.append((mesh_z(13, 38, 288, 306, 20.6, 22.0, pitch=1.6), SILVER))                   # chiselled mesh pad
-    vb = cut(bev(9, 42, 308.5, 314.6, 21.0, 24.4, k=1.0), *[box(x, x + 5.6, 309.8, 313.4, 20.5, 22.6) for x in (13.5, 22.7, 31.9)])
-    P.append((vb, BLUE))
     P += [(box(x, x + 5.6, 309.8, 313.4, 22.6, 23.2), BLACK) for x in (13.5, 22.7, 31.9)]
     P += [(bev(x, x + 0.7, 263, 314, 23.6, 24.4, k=0.1), NAVY) for x in (6.2, 44.2)]   # chiselled shin edges
     P.append((cyl((25.5, 257.5, 22.5), 'x', 5.6, 34, 28), GREY))                         # knee cylinder (video 2)
@@ -599,9 +604,10 @@ def _pill(x0, x1, y0, y1, r, n=5):
 
 def foot_pieces():
     P = []
-    toe_slot = box(5.5, 44.5, 315, 367, 21, 30.7)
+    toe_slot = union([box(5.5, 44.5, 315, 367, 21, 30.7), box(44, 63, 342.6, 367, 21, 30.7)])
+    pocket = box(6, 44, 342, 356.8, 30.5, 37.5)                                      # ankle plate stored here (truck)
     port = cyl((0, 362, 53), 'y', 6.2, 16, 24)
-    body = cut(bev(3, 62, 343, 358.5, 22.5, 82, k=2), toe_slot)
+    body = cut(bev(3, 62, 343, 358.5, 22.5, 82, k=2), toe_slot, pocket)
     P.append((body, BLUE))
     P.append((bev(58, 71, 343, 359.5, 38, 88, k=1.5), BLUE))                            # rear corner guard
     # gold radiator: rounded finned block standing 8 mm proud of the rear face (the robot heel)
@@ -623,16 +629,39 @@ def foot_pieces():
     P.append((cut(box(2.6, 7, 350, 351.5, 46, 60), box(-20, 2.6, 340, 370, 0, 100)), BLACK))
     P.append((bev(3, 19.5, 352, 363.6, 31.4, 38, k=0.8), BLACK))
     P.append((bev(6, 16, 362.8, 364.4, 32.8, 36.6, k=0.4), GREY_D))
+    # ankle guard on the outer corner (robot front, above the wide instep)
+    ag = hull([(x, y, z) for x in (57.2, 69.6) for y, z in ((344.4, 37.6), (357.6, 37.6), (357.6, 31.4), (344.4, 35.2))])
+    P.append((cut(ag, box(56, 71, 350.6, 351.4, 30, 36.2)), BLUE))
+    P.append((bolt((63.4, 354.6, 31.6), 'z', 0.9, 0.6), GREY_D))
+    P = [(cut(s_, pocket), c) for s_, c in P]
+    return [(s_, c) for s_, c in P if s_.volume() > 1e-3]
+
+def ankle_pieces():
+    """Ankle plate: stored in a pocket over the toe slot (truck), slides 6.4 mm out over the empty toe pocket in robot
+    mode so the ankle reads solid (suitcase-handle slider, detent). Chisel detail is cut in, nothing stands proud."""
+    P = []
+    pl = bev(6.4, 43.6, 316.4, 356.4, 31.1, 37.1, k=1.0)
+    pl = cut(pl, box(5, 45, 329.6, 330.4, 30, 31.8), box(5, 45, 343.6, 344.4, 30, 31.8),
+             box(14.6, 15.4, 317, 329.6, 30, 31.8), box(34.6, 35.4, 317, 329.6, 30, 31.8),
+             cyl((25, 350.2, 31.1), 'z', 5.0, 1.6, 24) - cyl((25, 350.2, 31.1), 'z', 4.2, 2, 24),
+             *[cyl((x, 337, 31.1), 'z', 1.1, 1.6, 10) for x in (11, 39)])
+    P.append((pl, BLUE))
+    P.append((cyl((25, 350.2, 31.6), 'z', 3.6, 0.6, 24), GREY))                          # round boss (recessed)
+    P += [(cyl((x, 337, 31.8), 'z', 0.8, 0.6, 8), GREY_D) for x in (11, 39)]               # recessed bolts
     return P
 
 def toe_pieces():
     """Toe flap authored in robot pose (sticking forward), stored flat under the shin for the truck."""
     P = []
     plate = hull([(x, y, z) for x in (6, 44) for y, z in ((358, 22), (366, 22), (366, -27), (361, -27), (358, -21))])
-    plate = cut(plate, *[box(x, x + 0.8, 357, 358.6, -24, 10) for x in (17, 32.2)], box(9, 41, 357, 358.6, -10.4, -9.6))
+    plate = cut(plate, box(5, 45, 356, 359.4, -12, 18),                                 # instep lowered: toe cap stands proud
+                *[box(x, x + 0.8, 357, 358.7, -21, -12) for x in (17, 32.2)], box(9, 41, 359, 360.1, 4, 4.8))
     P.append((plate, BLUE))                                                               # blue feet (reference)
-    P.append((bev(20, 30, 357.4, 358.4, -6, 8, k=0.4), GREY))
-    P += [(bolt((x, 357.6, 4), 'y', 0.8, 0.7), GREY_D) for x in (11, 39)]
+    P.append((bev(20, 30, 358.8, 359.8, -8, 12, k=0.4), GREY))
+    P += [(bolt((x, 357.9, -16.5), 'y', 0.8, 0.6), GREY_D) for x in (10.5, 39.5)]
+    wide = hull([(x, y, z) for x in (44, 57.4) for y, z in ((358, 22), (358, 5))] + [(x, y, z) for x in (44, 58.6) for y, z in ((366, 22), (366, 0))])
+    P.append((cut(wide, box(43, 60, 357, 359.0, 9, 9.8)), BLUE))                          # wide outer instep
+    P.append((bolt((51.5, 358.0, 15), 'y', 0.8, 0.6), GREY_D))
     P.append((hull([(x, y, z) for x in (7, 43) for y, z in ((361.2, -27.6), (366, -27.6), (366, -19), (358.8, -19))]), BLUE))
     T = about((0, SOLE, 22), (1, 0, 0), -90)
     return [(xform(s, T), c) for s, c in P]
@@ -661,6 +690,7 @@ def build(cavities=True):
     m.side('whl2_', 'shin_', rwheel_pieces(RW2), 'wheel')
     m.side('foot_', 'shin_', foot_pieces(), 'leg')
     m.side('toe_', 'foot_', toe_pieces(), 'leg')
+    m.side('ankle_', 'shin_', ankle_pieces(), 'leg')
 
     R, S = kin.rot_move, kin.slide_move
     X, Z = (1, 0, 0), (0, 0, 1)
@@ -675,6 +705,7 @@ def build(cavities=True):
     m.stroke('Arms', 'gauntlet front plates slide out 6 mm (detent)', S('fplate_', (0, 6, 0)))
     m.stroke('Flip', 'turn it over: the underside is the robot front', R('torso', FLIP_PIV, X, 180))
     m.stroke('Legs', 'feet unfold', R('toe_', (25, SOLE, 22), X, 90))
+    m.stroke('Legs', 'ankle plates slide out over the toe pockets (detent)', S('ankle_', (0, 0, -ANKLE_OUT)))
     m.stroke('Chest', 'grille swings out and over onto the chest', R('glink', GLINK_P, X, 180), R('grille', GLINK_E, X, -90))
     m.stroke('Back', 'hood centre panel slides into the cab', S('strip', (0, STRIP_SLIDE, 0)))
     m.stroke('Head', 'head pops up out of the chest', S('head', (0, -HEAD_UP, 0)))
