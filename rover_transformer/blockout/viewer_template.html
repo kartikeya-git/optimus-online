@@ -276,9 +276,9 @@ function draw(){
  gl.viewport(0,0,canvas.width,canvas.height);gl.scissor(0,0,canvas.width,canvas.height);
  gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
  if(compare){
-  const W3=canvas.width/3;
-  C.forEach((c,i)=>{const sv=p*(c.N+1);drawConcept(c,sv,[Math.round(i*W3),0,Math.round(W3),canvas.height],w/3,h);
-   const L=label(c,sv),el_=$('panes').children[i];el_.style.left=(i*100/3)+'%';el_.style.width=(100/3)+'%';
+  const n=C.length,Wn=canvas.width/n;
+  C.forEach((c,i)=>{const sv=p*(c.N+1);drawConcept(c,sv,[Math.round(i*Wn),0,Math.round(Wn),canvas.height],w/n,h);
+   const L=label(c,sv),el_=$('panes').children[i];el_.style.left=(i*100/n)+'%';el_.style.width=(100/n)+'%';
    el_.innerHTML='<strong>'+c.name+'</strong><span>'+L[0]+'<br>'+L[1]+'</span>';});
  }else{
   const c=C[cur];drawConcept(c,s,[0,0,canvas.width,canvas.height],w,h);
@@ -293,7 +293,7 @@ buttons('concepts',C.map(c=>c.key),i=>{selectConcept(i)});
 buttons('mode',MODES,i=>{mode=i;legend();repaint()});
 const views={'3D':[29,14],'Rear ¾':[205,20],Front:[0,0],Side:[90,0],Back:[180,0],Top:[0,90]};
 buttons('views',Object.keys(views),(i,k)=>{[az,el]=views[k];pick('views',i);fit()});
-$('panes').innerHTML='<div></div><div></div><div></div>';
+$('panes').innerHTML=C.map(()=>'<div></div>').join('');
 function selectConcept(i){
  const prev=C[cur],frac=s/(prev.N+1);
  if(compare){compare=false;document.body.classList.remove('compare');s=p*(C[i].N+1)}
@@ -346,12 +346,12 @@ function metrics(){
   ['Collisions (robot / truck / strokes)',c=>c.metrics.clashes.replaceAll(' ','')]];
  let h='<tr><th></th>'+C.map((c,i)=>'<th class="num'+(i===cur&&!compare?' on':'')+'">'+c.key+'</th>').join('')+'</tr>';
  rows.forEach(([t,f])=>{h+='<tr><td>'+t+'</td>'+C.map((c,i)=>'<td class="num'+(i===cur&&!compare?' on':'')+'">'+f(c)+'</td>').join('')+'</tr>'});
- $('metrics').innerHTML=h+'<tr><td colspan="4"><small>mm at ×1.6. Depth is chest to back without the legs.</small></td></tr>';
+ $('metrics').innerHTML=h+'<tr><td colspan="'+(C.length+1)+'"><small>mm at ×1.6. Depth is chest to back without the legs.</small></td></tr>';
  let w='<tr><th>Rover part</th>'+C.map((c,i)=>'<th'+(i===cur&&!compare?' class="on"':'')+'>'+c.key+'</th>').join('')+'</tr>';
  D.where.forEach(([r,name,...cells])=>{w+='<tr><td><span class="chip" style="background:rgb('+D.regions[r].join(',')+')"></span> '+name+'</td>'+cells.map((t,i)=>'<td class="'+(t==='same as A'?'same':'')+(i===cur&&!compare?' on':'')+'">'+t+'</td>').join('')+'</tr>'});
  w+='<tr><td><span class="chip" style="background:rgb('+D.new_rgb.join(',')+')"></span> New parts</td>'+C.map((c,i)=>'<td'+(i===cur&&!compare?' class="on"':'')+'>'+c.newparts+'</td>').join('')+'</tr>';
  $('where').innerHTML=w;
- const sc=C[0].scale;$('scales').textContent='Squeeze factors (X, Y): '+Object.entries(sc).filter(([k,v])=>v[0]<.995||v[1]<.995).map(([k,v])=>k+' '+v.map(x=>Math.round(x*100)+'%').join('/')).join(', ')+'.';
+ const sc=C[cur].scale;$('scales').textContent=C[cur].key+' squeeze factors (X, Y): '+Object.entries(sc).filter(([k,v])=>v[0]<.995||v[1]<.995).map(([k,v])=>k+' '+v.map(x=>Math.round(x*100)+'%').join('/')).join(', ')+'.';
 }
 // ------------------------------------------------------------------ transport
 function stop(){anim=null}

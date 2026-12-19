@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import kin, overlay, concept_a, concept_b, run
+import kin, overlay, concept_a, concept_a2, run
 from palette import *
 
 OUT = HERE / 'Transformation_Viewer.html'
@@ -25,44 +25,37 @@ def colmajor(T):
 
 # ---------------------------------------------------------------- what each concept does, in words
 CONCEPTS = [
-    dict(key='A', build=concept_a.build,
-         blurb='Backpack cab. The upper body turns 180° at the waist and the hollow backpack slides down the back to become the cab. The chest flips up and slides down the nose as the grille.',
-         notes=['Cab is a rigid hollow backpack: it adds 52 mm behind the robot\'s back.',
-                'Stacks ride inside the hollow cab in robot mode, then plug in behind it.',
-                'Closed cab, continuous long hood, fenders with flares, fuel boxes from the forearms.',
-                '19 strokes, none coupled.']),
-    dict(key='A+', build=lambda: concept_a.build(collapsible=True),
-         blurb='Telescoping backpack cab. Same as A, but the cab is two nested shells: the roof shell pulls out 34 mm only in truck mode, so the robot\'s backpack is 34 mm thinner.',
-         notes=['Only change from A: the cab, and where the stacks live.',
-                'Robot is 34 mm slimmer than A (upper body 118 deep vs 152).',
-                'Stacks stand upright on the backpack corners in robot mode.',
-                '20 strokes (one extra: pull the roof shell out). Recommended at M0.']),
-    dict(key='B', build=concept_b.build,
-         blurb='Chest cab. The torso stays upright and is the cab. The chest slides forward on rails and pulls three nested hood shells out; the pods swing to the front axle on parallel links; the legs swing back.',
-         notes=['No waist turn: the Rover torso itself is the cab, upright.',
-                'Slimmest robot (upper body 100 deep), fewest strokes (16), 4 coupled.',
-                'Truck: open windscreen, head under a roof hole, stepped hood, links and thighs on show.',
-                'Arms fold behind the cab as pods wider than the cab.']),
+    dict(key='A+ M0', build=lambda: concept_a.build(collapsible=True),
+         blurb='A+ as it was at M0: the telescoping backpack cab, with the Rover parts on the block-out. The truck has the right layout but does not look like the references.',
+         notes=['Shoulder pads sit on the ground with the wheels buried in them; their claws face forward.',
+                'Hood is a thin plate below the chest; white blades stick out as boards.',
+                'Robot backs (torso, shoulders, knee armour, boot soles) face outward.',
+                'Rover pelvis drops below the ground; forearms run through the tandem wheels.']),
+    dict(key='A+ v2', build=concept_a2.build,
+         blurb='A+ with the truck re-worked to match the references. Same backpack-cab transformation, plus truck panels that stay hidden in robot mode and fold out at the end.',
+         notes=['Long hood shell on the torso back: hidden inside the backpack in robot mode.',
+                'Front wheels drop out of the shoulder pads; fender flaps stored on the shoulder backs swing over the crowns and sides.',
+                'Knee shields are full deck plates with the 5th wheel; long tandem fenders; tail lamps on the boot soles.',
+                'Fuel tanks on the forearms, steps on the biceps, bumper bar on the chest; 23 strokes, all clear.']),
 ]
 
-# Rover region -> what it becomes, per concept (A, A+, B)
+# Rover region -> what it becomes, per concept
 WHERE = [
-    ('chest', 'Chest (radiator)', 'flips up, slides down the nose: grille and bumper', 'same as A', 'slides out on rails: grille and bumper, pulls the hood shells'),
-    ('torso', 'Torso', 'turns 180° at the waist: under the hood', 'same as A', 'stays upright: the cab'),
-    ('head', 'Head', 'drops into the torso, hidden under the hood', 'same as A', 'drops into the cab, seen through the windscreen'),
-    ('shoulder', 'Shoulder pads', 'slide down and in on a rail: front fenders', 'same as A', 'swing on parallel links: front fenders'),
-    ('wheel', 'Shoulder wheels', 'front wheels', 'same as A', 'front wheels'),
-    ('arm', 'Arms', 'lie along the frame under the cab: fuel boxes', 'same as A', 'fold behind the cab: sleeper pods'),
-    ('pelvis', 'Pelvis', 'under the cab', 'same as A', 'slides up into the cab'),
-    ('thigh', 'Thighs', 'under the cab (the cab slides over them)', 'same as A', 'swing back 90°, on show behind the cab'),
-    ('shin', 'Shins', 'lie face-up: rear deck', 'same as A', 'swing back 90°: rear deck'),
-    ('knee', 'Knee plates', 'swivel 180° to show the 5th wheel', 'same as A', 'stay on the shins (5th wheel on the calves)'),
-    ('wheel', 'Shin wheels', 'rear tandem', 'same as A', 'rear tandem (slide forward in slots)'),
-    ('foot', 'Feet', 'heels are the rear bumper, toes retract', 'same as A', 'same as A'),
+    ('chest', 'Chest (radiator)', 'grille, with nothing around it', 'grille, framed by the hood, fender fronts and bumper bar'),
+    ('torso', 'Torso', 'under a thin hood plate', 'under the hood shell'),
+    ('head', 'Head', 'hidden under the hood', 'hidden under the hood'),
+    ('shoulder', 'Shoulder pads', 'sit on the ground over the wheels, claws forward', 'raised to fender height, covered by the fender flaps'),
+    ('wheel', 'Shoulder wheels', 'front wheels, buried in the pads', 'front wheels, dropped out of the pads'),
+    ('arm', 'Arms', 'along the frame, forearms into the rear wheels', 'along the frame, inside fuel tanks and steps'),
+    ('pelvis', 'Pelvis', 'under the cab, below the ground', 'inside the cab (squeezed to its envelope)'),
+    ('thigh', 'Thighs', 'stick out beside the frame', 'under the cab'),
+    ('shin', 'Shins', 'rear deck, knee armour on top', 'under the deck plates'),
+    ('knee', 'Knee plates', 'small shields on top of the deck', 'whole shin front: faces down under the deck plates'),
+    ('wheel', 'Shin wheels', 'rear tandem', 'rear tandem, 8 out, under full-width fenders'),
+    ('foot', 'Feet', 'boots as black blocks at the back', 'toes in, heels 20 into the shins; soles carry the tail lamps'),
 ]
-NEW_PARTS = {'A': 'hollow cab, hood plate, chest arm, shoulder hubs, deck wings, blades, stacks',
-             'A+': 'two-shell cab, hood plate, chest arm, shoulder hubs, deck wings, blades, stacks',
-             'B': 'three hood shells, pod links, shoulder hubs, deck wings, blades, stacks'}
+NEW_PARTS = {'A+ M0': 'two-shell cab, hood plate, chest arm, shoulder hubs, deck wings, blades, stacks',
+             'A+ v2': 'two-shell cab with visor, hood shell, bumper bar, fender tops and flaps, fuel tanks, steps, deck plates, tandem fenders, sole panels, stacks'}
 
 def setdown_tips(S):
     """Rotations (axis, deg) that, applied in order about the origin, give S's rotation."""

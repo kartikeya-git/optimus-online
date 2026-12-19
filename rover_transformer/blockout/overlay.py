@@ -27,7 +27,7 @@ CHEST_Y = -21.0       # 01_Cab: faces in front of this go with the chest (radiat
 SHOULDER_Z = 281.0    # 04_UpperArm: faces above this go with the shoulder pod (wheel housing, crown)
 TOE_Y = -24.0         # 09_Boot: faces in front of this are the toe
 KNEE_Y = -29.0        # 08_Greave: front armour plate in front of this, above KNEE_Z, is the knee shield
-KNEE_Z = 96.0
+KNEE_Z = 40.0
 
 # Rover print -> pieces: (piece, block-out part, cut by PLANES?); the last entry takes the rest
 CUTS = {
@@ -65,15 +65,16 @@ NEW_RGB = (0.80, 0.84, 0.88)
 # wheel. 'z' in the flags also centres the group in Z (otherwise Rover heights are kept).
 MIN_SCALE = 0.65
 GROUPS = {
-    'leg':      (('thigh', 'greave', 'kneeplate', 'heel', 'toe', 'wheel1', 'wheel2'),
-                 ('thigh_', 'greave_', 'knee_', 'heel_', 'toe_', 'wheel1_', 'wheel2_'), ''),
+    'leg':      (('greave', 'kneeplate', 'heel', 'toe', 'wheel1', 'wheel2'),
+                 ('greave_', 'knee_', 'heel_', 'toe_', 'wheel1_', 'wheel2_'), ''),
+    'thigh':    (('thigh',), ('thigh_',), ''),
     'arm':      (('bicep', 'gauntlet', 'fist'), ('bicep_', 'gauntlet_', 'fist_'), 'z'),
     'shoulder': (('shoulder', 'fwheel'), ('pod_', 'fwheel_'), 'z'),
     'body':     (('torso', 'chest'), ('torso', 'chest'), ''),
     'head':     (('head',), ('head',), ''),
-    'pelvis':   (('pelvis',), ('pelvis',), 'noscale'),
+    'pelvis':   (('pelvis',), ('pelvis',), ''),
 }
-POD_BOX = (np.array([86., -16, 279]), np.array([118., 47, 362]))   # crown + back plate + wheel
+POD_BOX = (np.array([83., -16, 279]), np.array([128., 47, 362]))   # shoulder pad envelope: crown, back plate, wheel
 def _b64(s, t):
     return np.frombuffer(base64.b64decode(s), t)
 
@@ -213,7 +214,7 @@ def pieces(model):
         return lo, hi
     out = []
     for gname, (members, parts, flags) in GROUPS.items():
-        for suf in ('A', 'B') if gname in ('leg', 'arm', 'shoulder') else ('',):
+        for suf in ('A', 'B') if gname in ('leg', 'thigh', 'arm', 'shoulder') else ('',):
             mine = [r for r in _RAW if r[0] in members and r[3] == suf]
             if not mine:
                 continue
