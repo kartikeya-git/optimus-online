@@ -2,9 +2,10 @@
 
 BLURB = ('Started clean from the reference truck sheet: the truck is modelled first, part by part, and transformed '
          'the way video 2 does it. The nose halves pull out and become the shoulders exactly as on the toy (bumper hooks '
-         'on top, wheel on the outer face, hood at the back), the arms swing down off the cab corners, the rear chassis '
-         'splits into the legs, the toy is turned over, the feet unfold, the grille swings onto the chest, the head pops up, '
-         'it stands up and the shoulders drop into place over the arms. A few hidden faces and the head are then styled after Rover Mk II.')
+         'on top, wheel on the outer face, hood at the back), the shin wheels lift into their wells, the arms swing down off the cab corners, '
+         'the toy is turned over, the feet unfold, the grille swings onto the chest, the head pops up, it stands up and the '
+         'shoulders drop into place over the arms. The robot parts are now being swapped one by one for the real Rover Mk II '
+         'kit parts: the legs and shin wheels are done (exact kit meshes, scaled 1.15, orange to red, green to blue).')
 
 WHERE = [
     ['Nose halves (hood half, fender, front wheel, headlamp box, bumper half)', 'Slide out 28 mm and forward 6 mm; in robot mode they close in 6 mm and drop 37 mm over the upper arms: the shoulders. They keep their truck orientation, as on the toy: bumper and tow hooks on top, wheel on the outer face, hood and its chevrons at the back, the red lower fascia (slots and sockets) as the shoulder front.'],
@@ -13,31 +14,30 @@ WHERE = [
     ['Cab', 'Stays on the torso: the backpack, roof and beacon facing back.'],
     ['Red steps under the doors', 'The upper arms. They slide 11 mm out of the cab sides, then telescope 28 mm shut (suitcase handle) so the elbow sits just under the shoulder; only a short red bicep shows below it.'],
     ['Blue panels behind the cab with the stacks', 'The forearms. They swing down 90° off the cab corners; the upper stack tubes telescope 35 mm into the lower ones, so the stacks run down the outer side of each gauntlet to the fist, on their blue bracket.'],
-    ['Rear deck and chassis', 'The legs: deck = backs of the thighs and calves, underside = the robot front, gold side panels on the thighs. Legs slide 3.4 mm apart on hip rails, then the hips open 6° each.'],
-    ['Rear tandem wheels', 'Pivot 180° on short arms so they sit mid-depth on the knees and shins.'],
-    ['Rear end (gold ribbed blocks, tail lamps)', 'The heels. Toe flaps fold out from under the shins.'],
+    ['Rear deck and chassis', 'The legs: Rover Mk II thighs and greaves, the exact kit parts. Deck = the greave backs, underside = the robot front. The legs stay straight; no split.'],
+    ['Rear tandem wheels', 'The Rover Mk II shin wheels (exact kit parts). They slide out along their axles, ride up rails beside the shins, tilt 8.5° to the Rover camber and slide into their wells.'],
+    ['Rear end', 'The Rover Mk II boots (exact kit parts), folded 90° under the greaves with the heels at the back. After the flip they unfold, slide out and back on an ankle L-track, and the ankles retract 10 mm up into the greaves.'],
     ['Under the hood', 'The head, lying face down. Once the grille is on the chest, it pops 6 mm up out of the chest on a captive neck post, chin just over the grille top.'],
 ]
 
 ADDED = [
     '<strong>Forearms</strong>: wide blue gauntlets like the toy (video 2): a front plate that slides 6 mm out of a pocket on two printed rails (detent bumps) and carries the light plate with the yellow disc, a grey fist with a through-hole, an outer guard that reaches up past the elbow, and the stacks on a blue bracket down the outer side.',
-    '<strong>Thighs and hips</strong>: grey rounded thigh columns with a hex plate, a blue hip skirt with gold stripes, and a grey knee cylinder across each shin, as on the toy.',
     '<strong>Head</strong>: Rover Mk II helmet (blue, tall raked antennae, silver faceplate, yellow eyes, gold crest stripe, blue ear discs, chin vent), as on the front reference. Hidden in truck mode.',
     '<strong>Chest</strong>: red chest block round the grille; angular red flank plates carrying a silver lamp housing with two stacked gold lamps and three black stripes, as on the front reference. In truck mode they sit under the cab behind the front wheels and pass as the red step under the door. The grille\'s two top knobs are amber.',
     '<strong>Gauntlets</strong>: red cuff band with an amber light (Rover Mk II).',
-    '<strong>Legs</strong>: grey thigh columns; blue knee armour, a chiselled silver mesh pad and a blue vent block with three square holes, set in a faceted V-ridged shin guard (the truck underside); sliding ankle plates; blue feet with a raised toe cap, a wide outer instep and an angled ankle guard.',
+    '<strong>Legs and shin wheels</strong>: swapped for the Rover Mk II kit parts exactly (07 Thigh, 08 Greave, 09 Boot, 11 and 12 wheels): the kit\'s own meshes, uniform scale 1.15, kit colours mapped orange to red and green to blue. Robot mode is the kit\'s assembled pose.',
     '<strong>Abdomen and crotch</strong>: grey plates with chiselled grooves and bolts, light-grey crotch.',
-    'Truck-visible changes from the reference: none in colour. The stacks are two-part (thick lower tube, slimmer upper tube) so they can telescope, and they stand on a blue bracket and backing panel as in the photos.',
+    'Truck-visible changes from the reference: the rear is now the Rover greave ends and boot heels, the rear wheels are the smaller Rover shin wheels, and the deck is open over the slim Rover thighs; the gold radiators and tail lamps went with the old legs. The stacks are two-part (thick lower tube, slimmer upper tube) so they can telescope, and they stand on a blue bracket and backing panel as in the photos.',
 ]
 
 JOINTS = [
-    ['Prismatic slider (dovetail / T-slot)', 'Shoulder carriages: 28 mm out (and 6 forward) in truck mode, 6 mm back in and 37 mm down in robot mode, on an L-shaped rail with detents at the corners. Arm bars in the chest (11 mm), hood panel into the cab (45 mm). 60° dovetail, 0.3 mm per side, rails printed flat, snap bumps as end stops.'],
-    ['Telescoping lock slider (suitcase handle)', 'Hip rails: the legs slide 3.4 mm apart and latch. Ankle plates: slide 6.4 mm out of the shins over the toe pockets (detent). Upper arms: two Ø3.6 rails on the elbow carriage slide 28 mm up through bores in the shoulder block (Ø4.2, 0.3 mm gap) and into the hollow shoulder; a flex-finger latch clicks into notches at both ends and holds against 20 N; press it through a 3 mm window to release. Stacks: the upper tubes slide 35 mm into the bored lower tubes (0.3 mm gap) with a detent ring. Forearm plates (6 mm) and the neck use the same latch.'],
-    ['Knuckle (clevis + pin)', 'Elbows (90°, clevis ears on the telescoping carriage, knuckle on the forearm), grille links at both ends (180° and 90°), wheel pivot arms (180°), toe flaps (90°), knees and ankles for posing. 0.35 mm radial gap, 0.5 mm end float, 45° chamfered pin ends, printed pin-flat.'],
-    ['Universal (cross and bearing)', 'Hips: 6° split plus the walking pitch. Shoulder joint (where the arm bar meets the shoulder block): arm raise and swing for posing. Cross block with two orthogonal pins, 0.35 mm gap, cone-ended pins printed upright.'],
+    ['Prismatic slider (dovetail / T-slot)', 'Shoulder carriages: 28 mm out (and 6 forward) in truck mode, 6 mm back in and 37 mm down in robot mode, on an L-shaped rail with detents at the corners. Arm bars in the chest (11 mm), hood panel into the cab (45 mm). Shin wheels: a carriage on a rail beside each shin lifts the wheel 54–59 mm from the road to its well, then the axle slides 4–14 mm in along its own line. Ankle L-track: the boot\'s hinge block slides 16 mm sideways and 28 mm front to back under the greave. 60° dovetail, 0.3 mm per side, rails printed flat, snap bumps as end stops.'],
+    ['Telescoping lock slider (suitcase handle)', 'Ankles: the ankle post drops 10 mm out of the greave and latches at both ends. Upper arms: two Ø3.6 rails on the elbow carriage slide 28 mm up through bores in the shoulder block (Ø4.2, 0.3 mm gap) and into the hollow shoulder; a flex-finger latch clicks into notches at both ends and holds against 20 N; press it through a 3 mm window to release. Stacks: the upper tubes slide 35 mm into the bored lower tubes (0.3 mm gap) with a detent ring. Forearm plates (6 mm) and the neck use the same latch.'],
+    ['Knuckle (clevis + pin)', 'Elbows (90°, clevis ears on the telescoping carriage, knuckle on the forearm), grille links at both ends (180° and 90°), shin-wheel camber knuckles (8.5°), ankles (90° fold about the kit\'s ankle axle; the kit allows 40°), knees for posing. 0.35 mm radial gap, 0.5 mm end float, 45° chamfered pin ends, printed pin-flat.'],
+    ['Universal (cross and bearing)', 'Hips: walking pitch for posing. Shoulder joint (where the arm bar meets the shoulder block): arm raise and swing for posing. Cross block with two orthogonal pins, 0.35 mm gap, cone-ended pins printed upright.'],
     ['Captive slider (post in bore)', 'Neck: Ø11 post slides 6 mm up in a Ø12.6 bore; a Ø14 stop collar in a Ø15.6 pocket keeps it captive (0.8 mm gaps). A small rib detent holds it up.'],
     ['Rzeppa / CV ball in cage', 'Optional upgrade at the top of the neck post: head turn and nod for posing. Ø14 ball, 3-finger cage, 0.4 mm gap.'],
-    ['Pin and axle', 'All six wheels: printed captive axles, 0.35 mm gap, mushroom heads.'],
+    ['Pin and axle', 'Front wheels and the four Rover shin wheels: printed captive axles, 0.35 mm gap, mushroom heads.'],
     ['Not used', 'Tripod, screw and drop-down joints: no stroke needs them.'],
 ]
 
@@ -45,8 +45,7 @@ NOTES = [
     'Truck and transformation follow the reference sheet and video 2. The Rover look is applied to the head and to faces the truck hides (underside, insides of the fenders, gauntlet fronts).',
     'The nose halves are hollow under the hood, as on the toy; the upper arm and its rails telescope up into that space in robot mode. Any clearance cuts are made automatically from the arms\' swept path, so they are exactly as big as the motion needs, and all are hidden in truck mode.',
     'Truck details matched to the reference photos: round bumper tubes with angular end blocks and chunky C tow hooks (the hooks on the shoulder tops in robot mode), a deep chrome grille '
-    'frame with two knobs over five bars, faceted fenders, chrome headlamp brows, a silver chevron where the hood meets the grille, finned gold '
-    'radiators with tail-lamp bars and a round tow port, a panelled cab back, a chrome grid box behind the step, raked door windows with badges, '
+    'frame with two knobs over five bars, faceted fenders, chrome headlamp brows, a silver chevron where the hood meets the grille, a panelled cab back, a chrome grid box behind the step, raked door windows with badges, '
     'chiselled mesh heat shields on the stacks with a chrome clamp, chrome wheel rims and lugged tyre shoulders.',
     'Every joint recipe here is design, not yet printed or tested.',
 ]

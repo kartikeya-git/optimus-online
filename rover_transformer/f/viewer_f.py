@@ -14,8 +14,14 @@ def colmajor(T): return [round(float(x), 5) for x in np.asarray(T, float).T.resh
 def part_mesh(m, n):
     V, F, AO, C, pal = [], [], [], [], []
     off = 0
-    for solid, rgb in m.parts[n].pieces:
-        mm = solid.to_mesh(); v = np.asarray(mm.vert_properties)[:, :3]; f = np.asarray(mm.tri_verts)
+    part = m.parts[n]
+    if getattr(part, 'display', None):                      # kit parts: painted surfaces (collision uses part.solid)
+        src = [(np.asarray(v, float), np.asarray(f), rgb) for v, f, rgb in part.display]
+    else:
+        src = []
+        for solid, rgb in part.pieces:
+            mm = solid.to_mesh(); src.append((np.asarray(mm.vert_properties)[:, :3], np.asarray(mm.tri_verts), rgb))
+    for v, f, rgb in src:
         if not len(f): continue
         key = tuple(int(round(x * 255)) for x in rgb)
         if key not in pal: pal.append(key)
