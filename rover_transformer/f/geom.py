@@ -53,6 +53,34 @@ def prism(axis, a0, a1, poly, k=0.0):
     s = _shrink(poly, k)
     return hull(pts(a0, s) + pts(a0 + k, poly) + pts(a1 - k, poly) + pts(a1, s))
 
+def offset_in(poly, d):
+    """Convex polygon [(u, v)] (counter-clockwise or clockwise) moved inward by d along every edge normal."""
+    p = np.asarray(poly, float); n = len(p)
+    area = 0.5 * np.sum(p[:, 0] * np.roll(p[:, 1], -1) - np.roll(p[:, 0], -1) * p[:, 1])
+    sgn = 1 if area > 0 else -1
+    lines = []
+    for i in range(n):
+        a, b = p[i], p[(i + 1) % n]; t = (b - a) / np.linalg.norm(b - a)
+        nin = sgn * np.array([-t[1], t[0]])
+        lines.append((a + nin * d, t))
+    out = []
+    for i in range(n):
+        (p0, t0), (p1, t1) = lines[i - 1], lines[i]
+        A = np.array([t0, -t1]).T
+        s_ = np.linalg.solve(A, p1 - p0)
+        out.append(tuple(p0 + t0 * s_[0]))
+    return out
+
+def rprism(axis, a0, a1, poly, r, n=6):
+    """Convex polygon extruded a0..a1 along axis with both end-cap edges ROUNDED by radius r (true arc sections)."""
+    i = 'xyz'.index(axis); pts = []
+    for ang in np.linspace(0, np.pi / 2, n):
+        d = r * (1 - np.cos(ang)); e = r * (1 - np.sin(ang))
+        for a in (a0 + e, a1 - e):
+            for u, v in offset_in(poly, d) if d > 1e-6 else poly:
+                q = [u, v]; q.insert(i, a); pts.append(q)
+    return hull(pts)
+
 def px(x0, x1, poly, k=0.0): return prism('x', x0, x1, poly, k)
 def py(y0, y1, poly, k=0.0): return prism('y', y0, y1, poly, k)
 def pz(z0, z1, poly, k=0.0): return prism('z', z0, z1, poly, k)

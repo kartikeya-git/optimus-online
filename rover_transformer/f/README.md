@@ -64,13 +64,14 @@ In truck mode the robot lies face down: robot up is −Y and robot front is −Z
   - round bumper tubes with angular end blocks and sideways tow stubs
   - a deep chrome grille frame with two knobs over five rounded bars
   - a push-bar centre with tow hooks
-  - faceted fenders and chrome headlamp brows
+  - fenders with a rounded shoulder (true arc) and chrome headlamp brows
   - a silver chevron where the hood meets the grille
 - Rear:
   - finned gold radiators standing 8 mm proud
   - tail-lamp bars
   - a round tow port and tow box between the leg halves
   - a cab back made of rows of sculpted red panels
+  - a cab body and roof cap with rounded edges, and leg halves with a rounded outer top edge
 - Sides:
   - a chrome grid box behind the red step
   - raked door windows with silver badges

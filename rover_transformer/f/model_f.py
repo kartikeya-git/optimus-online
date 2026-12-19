@@ -8,7 +8,7 @@ panel slides into the cab, and the robot stands up.
     python model_f.py        prints the collision report
 """
 import numpy as np
-from geom import (M, box, cyl, rod, about, xform, hull, bev, arch, px, py, pz, union, cut, ribs, wheel, R2T,
+from geom import (M, box, cyl, rod, rprism, about, xform, hull, bev, arch, px, py, pz, union, cut, ribs, wheel, R2T,
                   RED, RED_D, BLUE, NAVY, SILVER, CHROME, GOLD, GREY_L, GREY, GREY_D, DARK, BLACK, GLASS,
                   AMBER, YELLOW, LAMP_R, CYAN, CLEAR, WHITE, GOLD_D)
 import kin
@@ -118,7 +118,7 @@ def head_pieces():
 
 def cab_pieces():
     P = []
-    outer = px(-46, 46, [(104, 52), (157, 52), (157, 111), (113, 111), (104, 89)], k=2.5)
+    outer = rprism('x', -46, 46, [(104, 52), (157, 52), (157, 111), (113, 111), (104, 89)], 5.5, n=7)   # rounded cab body
     inner = px(-43, 43, [(107, 47), (154, 47), (154, 108), (114.6, 108), (107, 91.5)])
     slot = box(-31.6, 31.6, 101, 109, 73.4, 90.4)
     seams = [box(s * 45.3 - 0.8, s * 45.3 + 0.8, y, y + 0.8, 55, 109) for s in (1, -1) for y in (113.5, 150.5)]
@@ -126,7 +126,7 @@ def cab_pieces():
     neck_notch = box(-7.5, 7.5, 103, 108, 50, 54)                                    # head neck post travel
     shell = cut(outer, inner, slot, neck_notch, *seams)
     P.append((shell, RED))
-    P.append((bev(-44, 44, 112, 157, 110.4, 116, k=3.2), RED))                         # roof cap
+    P.append((rprism('x', -44, 44, [(112, 110.4), (157, 110.4), (157, 116), (114.5, 116)], 4.5, n=6), RED))   # rounded roof cap
     # cab back = robot backpack: rows of raised red panels with recessed detail (truck shows the top two rows)
     cols = ((-44.2, -15.6), (-14.4, 14.4), (15.6, 44.2))
     rows = ((55.5, 71.6), (72.8, 89.2), (90.6, 99.8), (101.0, 110.0))
@@ -248,8 +248,11 @@ def pod_pieces():
     # fender block with rounded outer top edge, minus the wheel arch
     fpts = []
     for y, xo, dz in ((HOOD_Y0 + 1, 73.0, 2.5), (21, 78.5, 0.0), (HOOD_Y1, 78.5, 0.0)):
-        fpts += [(58, y, hood_top(58, y) - dz), (69, y, hood_top(69, y) - dz - 0.6),
-                 (xo, y, hood_top(78, y) - 7.5 - dz), (xo, y, 26), (58, y, 26)]
+        rr = 10.0 if xo > 75 else 6.5                                   # rounded fender shoulder (true arc)
+        top = hood_top(68, y) - dz
+        fpts += [(58, y, hood_top(58, y) - dz)]
+        fpts += [(xo - rr + rr * np.sin(t), y, top - rr + rr * np.cos(t)) for t in np.linspace(0, np.pi / 2, 7)]
+        fpts += [(xo, y, 26), (58, y, 26)]
     fender = hull(fpts)
     fender = cut(fender, cyl((70, FW[1], FW[2]), 'x', 33.6, 22, 64))
     inner = box(31, 34.5, 21, 93, 40, hood_top(31, 21) - 7.5)
@@ -341,10 +344,15 @@ def stack_pieces():
         P.append((cyl((72, y, 75.2), 'z', r + 1.4, 1.6, 24), CHROME))
     return P
 
+def _deck_poly(z0, z1, r=5.0, n=7):
+    """X-Z section of a leg half: inner edge X 3, outer edge X 48, outer top edge rounded by r."""
+    arc = [(48 - r + r * np.cos(t), z1 - r + r * np.sin(t)) for t in np.linspace(0, np.pi / 2, n)]
+    return [(3, z0), (48, z0)] + arc + [(3, z1)]
+
 def thigh_pieces():
     P = []
     P.append((bev(6, 45, 197.5, 250, 25, 82, k=2), GREY))
-    deck = cut(bev(3, 48, 197.2, 249.2, 76, 90, k=1.6), box(8, 44, 201, 245, 89.2, 91), cyl((23, 227, 90), 'z', 3.2, 10, 18))
+    deck = cut(py(197.2, 249.2, _deck_poly(76, 90), k=1.2), box(8, 44, 201, 245, 89.2, 91), cyl((23, 227, 90), 'z', 3.2, 10, 18))
     P.append((deck, BLUE))
     P += [(r, BLUE) for r in ribs('z', 88.4, 89.5, 8.5, 43.5, 202, 244, n=5, along='v', k=0.3)]
     P.append((cyl((23, 227, 85.5), 'z', 3.2, 1.2, 18), BLACK))
@@ -352,7 +360,7 @@ def thigh_pieces():
     P += [(bev(3.6, 8.0, y, y + 2.4, 92.6, 93.4, k=0.3), GREY_D) for y in (205, 220, 235)]
     P.append((cyl((41, 203, 92.8), 'z', 3.2, 6, 18), BLUE))
     P.append((cyl((41, 203, 96.0), 'z', 4.0, 1.4, 18), BLUE))
-    P.append((bev(44, 48, 197.2, 250, 26, 86, k=1.2), BLUE))
+    P.append((bev(44, 48, 197.2, 250, 26, 84.5, k=1.2), BLUE))
     P.append((bev(3, 7, 197.2, 250, 26, 86, k=1.0), BLUE))
     gold = px(47.4, 48.4, [(199, 56), (240, 56), (240, 76), (206, 76)])
     gold = cut(gold, *[px(48.0, 48.6, [(y0, 56.5), (y0 + 2.2, 56.5), (y0 + 8.2, 75.5), (y0 + 6, 75.5)]) for y0 in (207, 215, 223, 231)])
@@ -369,7 +377,7 @@ def thigh_pieces():
 
 def shin_pieces():
     P = []
-    core = bev(3, 48, 250.6, 343, 24, 90, k=2)
+    core = py(250.6, 343, _deck_poly(24, 90), k=1.6)
     core = cut(core, box(2, 49, 322, 344, 82, 91), box(8, 44, 255, 316, 89.2, 91), cyl((23, 276, 90), 'z', 3.2, 10, 18),
                box(5.5, 44.5, 315, 344, 21, 30.7), box(47, 49, 268, 296, 62, 79), box(47, 49, 303, 319, 62, 79),
                box(46.9, 49, 256, 341, 58.4, 60.2))
