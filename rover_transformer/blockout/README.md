@@ -18,6 +18,45 @@ Three layouts were built:
 
 ![Comparison of A, A+ and B](compare.png)
 
+## With the real Rover parts
+
+**[Transformation_Viewer.html](Transformation_Viewer.html)** puts the real Rover Mk II meshes (×1.6) on the block-out and plays all three transformations. Download it and open it in a browser; it is one file and needs no network.
+
+What you can do in it:
+
+- **Pick a concept** (A, A+ or B), or press **Compare all three** to play them side by side.
+- **Play the transformation.** Use Play, step one stroke at a time (← →, or click a stroke in the list), or drag the slider. Parts are tinted blue while they move.
+- **Change the display.** The four modes are:
+  - **Rover:** Rover parts in their own paint. Red, blue, silver and white parts are new, i.e. not on the Rover.
+  - **Part map:** one colour per Rover body region, so you can follow where each region ends up.
+  - **Block-out:** the bare M0 boxes.
+  - **Overlay:** Rover parts inside glass block-out boxes.
+- **Read the Differences panel.** It shows the metrics side by side and a "where each Rover part goes" table for A, A+ and B.
+
+How the Rover parts are attached (`overlay.py`):
+
+- **Cuts.** Each print is cut where a concept needs a new joint: chest from torso, shoulder pad from upper arm, knee plate from shin, toe from boot.
+- **Riding along.** Each piece rides on one block-out part, so it follows that part's strokes exactly.
+- **Straightening.** The legs are straightened (the Rover stands with a 15.9° splay) and the wheel axles are levelled.
+- **Squeezing.** Where a print is wider or deeper than its block-out part, it is squeezed in X and Y, never below 65%. Heights stay the Rover's own.
+- **True sizes.** Tick **True Rover sizes** in the viewer to turn the squeeze off and see where the real prints would stick out.
+
+Still renders, taken from the viewer by `capture.js`:
+
+- [`renders/compare_rover.jpg`](renders/compare_rover.jpg): robot (front and back) and truck (three-quarter, rear, side) for all three concepts, in Rover paint.
+- [`renders/compare_partmap.jpg`](renders/compare_partmap.jpg): the same views coloured by Rover body region.
+- [`renders/compare_sequence.jpg`](renders/compare_sequence.jpg): the three sequences side by side at 0, 20, 40, 60, 80 and 100 %.
+- [`renders/storyboard_A.jpg`](renders/storyboard_A.jpg), [`storyboard_A_plus.jpg`](renders/storyboard_A_plus.jpg) and [`storyboard_B.jpg`](renders/storyboard_B.jpg): every stroke of each concept, with the parts that moved tinted blue.
+
+![A, A+ and B with the Rover parts](renders/compare_rover.jpg)
+
+What the overlay adds to the M0 findings:
+
+- **Robot.** From the front, all three are clearly the Rover. A and A+ show the red backpack cab between the shoulder pads; in A+ the stacks also stand up behind the shoulders. B's back stays the Rover's own.
+- **Truck, A and A+.** The Rover chest reads as the grille and bumper. The orange shoulder pads read as the front fenders, the forearms lie along the frame as fuel boxes, and the green shins make the rear deck. The heels are dark blocks at the very back. They are the least truck-like part, and they need the planned 20 mm slide into the greaves.
+- **Truck, B.** The dark Rover torso is the cab. The head shows through the open windscreen, the red hood shells step down in front of it, and the folded arms stick out behind the cab.
+- **Sizes M1 has to fix.** Some prints are bigger than their block-out parts: shoulder pads 65% × 82%, arms 70% × 65%, legs 88% × 81%, head 90% × 79% (X × Y squeeze). The shoulder pads and arms are still too big at the 65% floor. With true sizes on, the shoulder pads stick out past the front of the truck and the arms past its sides. The same prints are used in all three concepts, so this does not change which concept is best. It sets the slimming work for M1.
+
 ## Results
 
 From [`report.md`](report.md), which lists every stroke and its swept check:
@@ -84,6 +123,18 @@ python run.py
 
 It rewrites `report.md` and the four PNGs in about 3 seconds.
 
+The viewer and its renders are built separately:
+
+```bash
+python viewer.py
+```
+
+```bash
+node capture.js
+```
+
+`viewer.py` writes `Transformation_Viewer.html` from `viewer_template.html` in about 3 seconds. It reads the Rover meshes from `optimus-robot/Rover_MkII_Viewer.html`. `capture.js` needs Node and Playwright with Chromium; these are not in `requirements.txt`. It rewrites the six JPEGs in `renders/`.
+
 | File | Contents |
 |---|---|
 | `kin.py` | The kit: parts built from manifold3d solids, strokes (hinge, slide, re-plug, and coupled strokes), mirrored left and right parts, swept collision checks, meshes for drawing |
@@ -93,5 +144,8 @@ It rewrites `report.md` and the four PNGs in about 3 seconds.
 | `sheets.py` | Matplotlib sheets |
 | `run.py` | Checks, report and figures |
 | `palette.py` | Colours taken from the truck references |
+| `overlay.py` | Cuts the Rover meshes into pieces, straightens the legs, levels the axles and fits each piece to its block-out part |
+| `viewer.py`, `viewer_template.html` | Build the interactive viewer |
+| `capture.js` | Still renders from the viewer |
 
 Coordinates are authored in robot mode: X across the body, −Y is the robot's front, Z is up, and the feet are on Z = 0. Each layout's set-down transform `m.S` maps the final pose into truck coordinates, where −Y is forward and the wheels sit on Z = 0.
