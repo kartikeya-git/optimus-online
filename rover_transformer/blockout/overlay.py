@@ -24,6 +24,7 @@ LIFT = 14.0                                   # straight legs: raise so the boot
 
 # where the Rover prints are cut (in the straightened, scaled frame)
 CHEST_Y = -21.0       # 01_Cab: faces in front of this go with the chest (radiator)
+FIN_Z = 338.0         # ... and those above this are the chest's top fins (cut off where a rebuild drops them)
 SHOULDER_Z = 281.0    # 04_UpperArm: faces above this go with the shoulder pod (wheel housing, crown)
 TOE_Y = -24.0         # 09_Boot: faces in front of this are the toe
 KNEE_Y = -29.0        # 08_Greave: front armour plate in front of this, above KNEE_Z, is the knee shield
@@ -31,7 +32,7 @@ KNEE_Z = 40.0
 
 # Rover print -> pieces: (piece, block-out part, cut by PLANES?); the last entry takes the rest
 CUTS = {
-    '01_Cab':           [('chest', 'chest', True), ('torso', 'torso', False)],
+    '01_Cab':           [('fins', 'chest', True), ('chest', 'chest', True), ('torso', 'torso', False)],
     '02_Helmet':        [('head', 'head', False)],
     '03_Pelvis':        [('pelvis', 'pelvis', False)],
     '04_UpperArm':      [('shoulder', 'pod_', True), ('bicep', 'bicep_', False)],
@@ -49,7 +50,7 @@ LEG = ('07_Thigh', '08_Greave', '09_Boot', '11_UpperWheel', '12_LowerWheel')
 WHEEL = ('10_ShoulderWheel', '11_UpperWheel', '12_LowerWheel')
 
 # body region of each piece, for the "where parts go" colouring
-REGION = {'torso': 'torso', 'chest': 'chest', 'head': 'head', 'pelvis': 'pelvis',
+REGION = {'torso': 'torso', 'chest': 'chest', 'fins': 'chest', 'head': 'head', 'pelvis': 'pelvis',
           'shoulder': 'shoulder', 'bicep': 'arm', 'gauntlet': 'arm', 'fist': 'arm', 'fwheel': 'wheel',
           'thigh': 'thigh', 'greave': 'shin', 'kneeplate': 'knee', 'toe': 'foot', 'heel': 'foot',
           'wheel1': 'wheel', 'wheel2': 'wheel'}
@@ -70,13 +71,22 @@ GROUPS = {
     'thigh':    (('thigh',), ('thigh_',), ''),
     'arm':      (('bicep', 'gauntlet', 'fist'), ('bicep_', 'gauntlet_', 'fist_'), 'z'),
     'shoulder': (('shoulder', 'fwheel'), ('pod_', 'fwheel_'), 'z'),
-    'body':     (('torso', 'chest'), ('torso', 'chest'), ''),
+    'body':     (('torso', 'chest', 'fins'), ('torso', 'chest'), ''),
     'head':     (('head',), ('head',), ''),
     'pelvis':   (('pelvis',), ('pelvis',), ''),
 }
 POD_BOX = (np.array([83., -16, 279]), np.array([128., 47, 362]))   # shoulder pad envelope: crown, back plate, wheel
 def _b64(s, t):
     return np.frombuffer(base64.b64decode(s), t)
+
+# The Rover viewer carries the orange/green paint. Orange/green and red/blue are two schemes for
+# the same robot and never mix: every Rover colour is mapped to the red/blue (Optimus) scheme.
+# Greys, white, gold trim, lamps and the eye stay as they are.
+RED_BLUE = {(236, 114, 45): (199, 31, 26), (171, 73, 30): (132, 20, 18),
+            (38, 100, 79): (34, 66, 158), (18, 56, 46): (18, 32, 86)}
+
+def _scheme(c):
+    return np.array([RED_BLUE.get(tuple(int(x) for x in col), tuple(col)) for col in c], float) / 255
 
 def rover_prints():
     """{name: dict(v, f, ao, ci, c)} for the 21 printed Rover parts, scaled x1.6."""
@@ -89,7 +99,7 @@ def rover_prints():
         v = _b64(p['v'], np.int16).reshape(-1, 3) / 128.0 * K
         out[p['name']] = dict(v=v, f=_b64(p['f'], np.uint16).reshape(-1, 3).astype(np.int64),
                               ao=_b64(p['ao'], np.uint8).astype(float) / 255, ci=_b64(p['i'], np.uint8),
-                              c=np.array(p['c'], float) / 255)
+                              c=_scheme(p['c']))
     return out
 
 def _xf(T, v):
@@ -157,6 +167,7 @@ def _compact(mesh):
 
 # cuts as half-space lists (n, d): the piece is where n.x >= d for every plane (side A frame)
 PLANES = {
+    'fins':      [((0, -1, 0), -CHEST_Y), ((0, 0, 1), FIN_Z)],
     'chest':     [((0, -1, 0), -CHEST_Y)],
     'shoulder':  [((0, 0, 1), SHOULDER_Z)],
     'toe':       [((0, -1, 0), -TOE_Y)],
@@ -229,7 +240,7 @@ def pieces(model):
             Tru = move(t)
             for piece, part, name, s_, mesh in mine:
                 target = part + suf if part.endswith('_') else part
-                if target not in model.parts:
+                if target not in model.parts or piece in getattr(model, 'rebuilt', ()):
                     continue
                 v, f, ao, ci = mesh
                 fit, tru = Fit, Tru

@@ -157,8 +157,10 @@ Coordinates are authored in robot mode: X across the body, −Y is the robot's f
 - backpack = cab;
 - chest = grille, on a rail at the front of the hood;
 - the collar and the torso back plate = the hood;
-- shoulder pads = front fenders, with their own wheels;
-- legs = chassis, with the shin wheels as the tandem.
+- shoulder pads = front fenders, with their own wheels (rebuilt: new pads designed as fenders, sliding on a rail);
+- legs = chassis, with the shin wheels as the tandem; the calf backs are rebuilt as flat deck plates.
+
+Rover parts that a concept replaces are listed in its `model.rebuilt` and left out of the overlay. All Rover paint is shown in the red/blue scheme (`overlay.RED_BLUE`); orange/green is the alternate scheme and is never mixed in.
 
 See `../HYBRID.md` for the plan, the proportions and the to-do list. The viewer and `capture.js` now compare A+ M0 with C:
 

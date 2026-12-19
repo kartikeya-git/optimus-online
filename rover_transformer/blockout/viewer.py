@@ -34,8 +34,9 @@ CONCEPTS = [
          blurb='Hybrid of the two videos. The robot lies face down, head forward (video 2): backpack = cab, chest = grille and hood front, shoulder pads = front fenders with the front wheels, legs = chassis with the tandem. Nothing turns at the waist.',
          notes=['Backpack cab: windscreen on top of the backpack, behind the head; roof shell telescopes out, cab slides down the back.',
                 'Chest flips 90 at the collar and rides a rail to the front of the hood; bumper wings telescope out of it. The collar behind the head is the hood front.',
-                'Shoulder pads swing forward 90 over their own wheels; fender noses telescope out and the headlamp faces fold down.',
-                'Legs face down and side by side; shin wheels swing down in slots, deck wings unfold, boot soles carry the tail lamps.',
+                'Shoulder pads rebuilt as fenders: each pad slides forward on a rail (no swing) over its own wheel; the fender nose telescopes out and the headlamp face folds down onto the bumper.',
+                'Legs face down and side by side; calf backs rebuilt as flat deck plates with the 5th-wheel halves; shin wheels swing down in slots, mudguard wings unfold, boot soles carry the tail lamps.',
+                'Red/blue scheme only: the Rover\'s orange/green paint is shown in its red/blue variant. Chest top fins trimmed to the hood line.',
                 'Forearms are the fuel tanks under the cab; the stacks unplug from the backpack and plug in behind the cab.']),
 ]
 
@@ -44,18 +45,18 @@ WHERE = [
     ('chest', 'Chest (radiator)', 'grille, with nothing around it', 'grille at the front of the hood'),
     ('torso', 'Torso', 'under a thin hood plate', 'rear half of the hood (its back plate is the hood top)'),
     ('head', 'Head', 'hidden under the hood', 'ducks into the torso, under the hood'),
-    ('shoulder', 'Shoulder pads', 'sit on the ground over the wheels, claws forward', 'front fenders: crown on top, claws forward'),
+    ('shoulder', 'Shoulder pads', 'sit on the ground over the wheels, claws forward', 'rebuilt: fender pads (pad back = fender top, crown = front, outer face = side)'),
     ('wheel', 'Shoulder wheels', 'front wheels, buried in the pads', 'front wheels, inside the fenders'),
     ('arm', 'Arms', 'along the frame, forearms into the rear wheels', 'along the frame under the cab: forearms are the fuel tanks'),
     ('pelvis', 'Pelvis', 'under the cab, below the ground', 'under the cab'),
     ('thigh', 'Thighs', 'stick out beside the frame', 'frame under the cab, face down'),
-    ('shin', 'Shins', 'rear deck, knee armour on top', 'chassis rails, face down; calf backs are the deck'),
+    ('shin', 'Shins', 'rear deck, knee armour on top', 'chassis rails, face down; rebuilt calf backs = flat deck plates'),
     ('knee', 'Knee plates', 'small shields on top of the deck', 'underside (face down)'),
     ('wheel', 'Shin wheels', 'rear tandem', 'rear tandem, swung down in their slots'),
     ('foot', 'Feet', 'boots as black blocks at the back', 'rear end: toes in, soles carry the tail lamps'),
 ]
 NEW_PARTS = {'A+ M0': 'two-shell cab, hood plate, chest arm, shoulder hubs, deck wings, blades, stacks',
-             'C hybrid': 'two-shell backpack cab with visor, collar (hood front), hood back plate, chest rail, bumper wings, fender noses and faces, deck wings, 5th wheel halves, sole panels, stacks'}
+             'C hybrid': 'two-shell backpack cab with visor, collar (hood front), hood back plate, chest rail, fender pads (replace the Rover shoulder pads), fender noses and faces, calf deck plates, mudguard wings, 5th wheel halves, sole panels, stacks'}
 
 def setdown_tips(S):
     """Rotations (axis, deg) that, applied in order about the origin, give S's rotation."""

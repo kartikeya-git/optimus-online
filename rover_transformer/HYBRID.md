@@ -53,7 +53,7 @@ Key frames: `blockout/renders/video_keyframes.jpg`.
 
 ## Built: concept C (`blockout/concept_c.py`)
 
-22 strokes, with no collisions in robot mode, truck mode or during any stroke (swept check, 8 samples per stroke). The viewer shows it next to A+ M0.
+21 strokes, with no collisions in robot mode, truck mode or during any stroke (swept check, 8 samples per stroke). The viewer shows it next to A+ M0.
 
 **Truck proportions, against reference 3**
 
@@ -69,10 +69,17 @@ Key frames: `blockout/renders/video_keyframes.jpg`.
 
 **Forearms.** The plan was stack towers behind the cab (video 2). With the robot lying down, the Rover's arm length puts the elbows under the cab, so the forearms became the fuel tanks instead. The stacks still unplug from the backpack and plug in behind the cab.
 
+**Rebuild 1: parts redesigned so the truck reads properly**
+
+- **Shoulder pads → fender pads.** The Rover pads (crown, claws) are replaced by new pads designed as the fender in truck mode. Pad back = fender top, crown = fender front, outer face = fender side, with an inner arch wall and a rear mudguard. The pad no longer swings 90°. It slides forward on a straight rail (−29 mm, +22 mm) to sit over its wheel. The fender nose telescopes 48 mm out of the pad, and its face (headlamp, silver bumper end) folds down. The torso's shoulder sockets open forward to let the link through.
+- **Calf backs → deck plates.** Each shin back is a flat blue plate carrying half of the 5th wheel. The mudguard wing folds flat on it and swings out over the tandem.
+- **Chest top fins** are trimmed at the hood line, so nothing stands above the hood in truck mode.
+- **One colour scheme.** The Rover viewer data is painted in the orange/green variant. The overlay now maps it to the red/blue variant (orange → red, green → blue) everywhere, so the two schemes are never mixed.
+
 **Still to do (M1)**
 
-- Fender fronts are narrow upright faces. They need to widen and sweep down into the wheel arch.
-- The Rover shoulder claws flare out beside the fenders. They need a fold-back hinge, as in video 2.
+- Fender fronts are upright faces. They could sweep down into the wheel arch.
 - In robot mode the backpack cab and the collar make a large red box behind the head. Slim it, or style it as Optimus's cab-roof collar.
-- The shoulder crowns must be printed hollow, because the fender noses telescope out of them.
-- The deck wings show as blue panels on the calf backs in robot mode.
+- The Rover torso shell needs the forward-open shoulder slots cut into it, as the block-out has, for the fender links and hood skirts.
+- The Rover heel backs reach about 7 mm past the deck plate when the heels slide up. Trim them, or deepen the plate.
+- The fender pads hang on a bare dark link in robot mode. It wants a cover.

@@ -34,10 +34,10 @@ SET_DOWN[:3, :3] = [[1, 0, 0], [0, 0, -1], [0, 1, 0]]
 SET_DOWN[:3, 3] = [0, 400, 45]
 
 CHEST_PIVOT = (0, -21, 341)     # collar hinge at the chest's top back edge
-POD_PIVOT = (0, 7.5, 331.5)     # shoulder hub pivot: the pad swings 90 forward
-NOSE_SLIDE = 42
+POD_SLIDE = (0, -29, 22)        # shoulder pad rail: down (truck) onto the wheel and forward
+CORNER_SLIDE = 48
 CWALL_HINGE = (55.5, 31, 0)
-WING_PIVOT = (50, 26.25, 0)
+WING_PIVOT = (50, 30, 0)
 
 def chest_pieces():
     """Rover radiator chest with a hollow bumper bar (the bumper wings live inside it)."""
@@ -53,15 +53,18 @@ def chest_pieces():
 def legs(m):
     m.add('pelvis', None, [(box(-36, 36, -26, 26, 207, 249), DARK)])
     m.side('thigh_', 'pelvis', [(box(4, 40, -20, 20, 152, 203), GREY)])
-    disc = cyl((0, 24.75, 120), 'y', 24, 1.5) ^ box(1, 24, 24, 25.5, 90, 150)
     m.side('greave_', 'thigh_', [(box(1, 50, -28, 24, 56, 148), BLUE),
-                                 (box(1, 5, -28, 24, 36, 56), BLUE), (box(47, 50, -28, 24, 36, 56), BLUE),
-                                 (disc, DARK)])
+                                 (box(1, 5, -28, 24, 36, 56), BLUE), (box(47, 50, -28, 24, 36, 56), BLUE)])
+    # rebuilt calf back: a flat deck plate (closing panel) with the 5th wheel half
+    disc = cyl((0, 30.75, 120), 'y', 24, 1.5) ^ box(1, 24, 30, 31.5, 90, 150)
+    m.side('deck_', 'greave_', [(box(1, 50, 26.5, 30, 37, 148), BLUE), (disc, DARK),
+                                (box(1, 24, 30, 30.4, 60, 64), SILVER)])
     m.side('knee_', 'greave_', [(box(6, 46, -36, -28, 96, 166), WHITE)])
     for n, z in (('wheel1_', 121), ('wheel2_', 64)):
         m.side(n, 'greave_', [(cyl((67, 11, z), 'x', 27, 22), TYRE), (cyl((67, 11, z), 'x', 13, 23), SILVER)], role='wheel')
-    m.side('wing_', 'greave_', [(box(24.5, 50, 24.5, 28, 37, 148), BLUE),
-                                (box(24.1, 24.5, 24.5, 28, 50, 135), LAMP)])
+    # mudguard wing: folded on the deck plate, swings out over the tandem
+    m.side('wing_', 'greave_', [(box(24.5, 50, 30, 33.5, 37, 148), BLUE),
+                                (box(24.1, 24.5, 30, 33.5, 50, 135), LAMP)])
     m.side('heel_', 'greave_', [(shell((6, 46, -20, 26, 1, 34), (10, 42, -21, 22, 4, 31)), SILVER)])
     sole = box(6, 46, -20, 26, -1.5, 1)
     lamps = [box(9, 21, 8, 20, -1.6, 1), box(30, 43, 8, 20, -1.6, 1)]
@@ -69,25 +72,34 @@ def legs(m):
                               (box(6, 46, -20, -12, -1.7, 1), GREY)])
     m.side('toe_', 'heel_', [(box(12, 40, -62, -21, 5, 24), RED)])
 
+def tb(x0, x1, y0, y1, z0, z1):
+    """A box given in truck coordinates (+X side), authored on the shoulder pad: the pad's final
+    move is the hub slide (-24 X) and the pad rail (POD_SLIDE), both pure translations."""
+    return box(x0 + 24, x1 + 24, z0 - 45 - POD_SLIDE[1], z1 - 45 - POD_SLIDE[1],
+               400 - y1 - POD_SLIDE[2], 400 - y0 - POD_SLIDE[2])
+
 def pod(m, parent):
-    """Shoulder pad: wheel carrier, hollow crown (fender top), back plate (mudguard)."""
-    crown = [box(86, 116, -12, 40, 359, 362), box(113, 116, -12, 40, 337, 359)]
-    m.side('pod_', parent, [(box(84, 90, -14, 34, 284, 330), DARK),
-                            (crown[0], RED), (crown[1], RED),
-                            (box(86, 118, 41, 47, 280, 334), RED)])
+    """Rebuilt shoulder pad = front fender (video 2). Designed as the fender in truck mode: the
+    pad's back is the fender top, its outer face the fender side, its top the fender front, and
+    its own wheel sits in the arch. In robot mode it is a red shoulder shell with the wheel showing
+    at the front and side. The fender front telescopes out of the pad and its face (headlamp,
+    bumper end) folds down."""
+    m.side('pod_', parent, [(box(58, 82, -8, 8, 297, 323), DARK),
+                            (tb(58, 94, 33, 95, 64, 68), RED),          # fender top (shoulder back)
+                            (tb(91, 94, 33, 95, 44, 64), RED),          # fender side (shoulder outer face)
+                            (tb(94, 94.4, 33, 95, 44, 48), SILVER),
+                            (tb(58, 61, 33, 95, 30, 64), RED),          # inner arch wall
+                            (tb(58, 94, 95, 99, 30, 68), RED)])         # mudguard
     m.side('fwheel_', 'pod_', [(cyl((102, 11, 306), 'x', 27, 22), TYRE), (cyl((102, 11, 306), 'x', 13, 23), SILVER)], role='wheel')
-    # fender nose: telescopes out of the crown (top plate and outer wall)
-    m.side('fnose_', 'pod_', [(box(86.5, 112.5, -12, 36, 355.5, 358.5), RED),
-                              (box(109.5, 112.5, -12, 36, 341, 355.5), RED)])
-    # second stage, nested in the first
-    m.side('fnose2_', 'fnose_', [(box(87, 109, -12, 32, 352, 355), RED),
-                                 (box(106, 109, -12, 32, 344, 352), RED)])
+    c = CORNER_SLIDE
+    m.side('fcorner_', 'pod_', [(tb(61.5, 90.5, -15 + c, 38 + c, 60.5, 63.5), RED),
+                                (tb(87.5, 90.5, -15 + c, 38 + c, 56, 60.5), RED)])
 
 def base():
     m = Model('C: hybrid (videos 1 + 2)')
     legs(m)
     torso = box(-50, 50, -20, 44, 257, 336) - box(-23, 23, -21, 31, 268, 337) \
-        - box(26, 51, -16, 16, 295, 325) - box(-51, -26, -16, 16, 295, 325)
+        - box(26, 51, -21, 16, 295, 347) - box(-51, -26, -21, 16, 295, 347)   # hub slots, open forward for the pad link
     m.add('torso', 'pelvis', [(torso, RED)])
     m.add('head', 'torso', [(box(-19, 19, -18, 18, 331, 376), BLUE), (box(-8, 8, -19, -18, 352, 362), LAMP)])
     # hood, rear half: the torso back plate (inside the backpack cab in robot mode)
@@ -138,25 +150,24 @@ def base():
     m.stroke('Nose', 'run the chest back over the collar: grille at the front of the hood', S('chest_arm', (0, 79, 0)))
     m.stroke('Arms', 'extend the shoulders (arms drop 24)', S('bicep_', (0, 0, -24)))
     m.stroke('Arms', 'slide the shoulder hubs into the torso (24)', S('hub_', (-24, 0, 0)))
+    m.stroke('Fenders', 'run the shoulder pads down their rails onto the front wheels: fenders', S('pod_', POD_SLIDE))
     m.stroke('Hood', 'slide the lower hood skirts down (32)', S('skirt_', (0, -32, 0)))
-    m.stroke('Fenders', 'swing the shoulder pads forward 90: fenders over the front wheels',
-             R('pod_', POD_PIVOT, (1, 0, 0), -90))
-    m.stroke('Fenders', 'telescope the fender noses out of the crowns', S('fnose_', (0, -NOSE_SLIDE, 0)))
-    m.stroke('Fenders', 'telescope the second nose stage out (22)', S('fnose2_', (0, -22, 0)))
+    m.stroke('Fenders', f'telescope the fender fronts out of the pads ({CORNER_SLIDE})', S('fcorner_', (0, 0, CORNER_SLIDE)))
     m.stroke('Rear', 'swing the shin wheels down in their slots (29)', S('wheel1_', (0, -29, 0)), S('wheel2_', (0, -29, 0)))
-    m.stroke('Rear', 'unfold the deck wings over the tandem', R('wing_', WING_PIVOT, (0, 0, 1), -180))
+    m.stroke('Rear', 'unfold the mudguard wings off the deck plates, over the tandem', R('wing_', WING_PIVOT, (0, 0, 1), -180))
     m.stroke('Rear', 'retract the toes into the heels', S('toe_', (0, 41, 0)))
     m.stroke('Rear', 'slide the heels 20 into the shins', S('heel_', (0, 0, 20)))
     m.S = SET_DOWN
+    m.rebuilt = {'shoulder', 'fins'}   # Rover shoulder pads -> fender pads; chest fins trimmed to the hood line
     return m
 
 def build():
     m = base()
     F = kin.run(m)[-1]
     # fender front faces: headlamp, folded flat under the nose top in robot mode
-    flap(m, F, 'fface_', 'fnose2_',
-         [(box(62, 81.5, -18, -15, 36, 72), RED), (box(62, 81.5, -18, -15, 18, 36), SILVER),
-          (box(65, 78, -18.5, -18, 55, 66), LAMP), (box(64, 72, -18.5, -18, 24, 30), LAMP)],
-         hinge=(0, -15, 72), axis=(1, 0, 0), deg=-90, phase='Fenders',
+    flap(m, F, 'fface_', 'fcorner_',
+         [(box(61.5, 87.5, -18, -15, 30, 60.5), RED), (box(61.5, 87.5, -18, -15, 18, 30), SILVER),
+          (box(64, 80, -18.5, -18, 42, 54), LAMP), (box(83, 87, -18.5, -18, 44, 52), LAMP)],
+         hinge=(0, -15, 60.5), axis=(1, 0, 0), deg=-90, phase='Fenders',
          label='fold the fender front faces down onto the bumper: headlamps')
     return m
