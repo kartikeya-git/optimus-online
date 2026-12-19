@@ -76,6 +76,26 @@ Key frames: `blockout/renders/video_keyframes.jpg`.
 - **Chest top fins** are trimmed at the hood line, so nothing stands above the hood in truck mode.
 - **One colour scheme.** The Rover viewer data is painted in the orange/green variant. The overlay now maps it to the red/blue variant (orange → red, green → blue) everywhere, so the two schemes are never mixed.
 
+**Rebuild 2: the new parts are sculpted like Relay Prime**
+
+The new parts were flat boxes, so they looked out of place next to the Rover armour. They are now built the way `optimus_new/relay/kit.py` builds Relay Prime, with a small kit in `blockout/sculpt.py` (convex-hull lofts on manifold3d):
+
+- `bev`: chamfered slabs.
+- `crown`: crowned sections.
+- `arch`: wheel-arch flares.
+- `vents`: vent packs.
+- `seams`: engraved panel lines.
+- `bolt`: bolts.
+
+Every part keeps its old envelope, so the transformation is unchanged and still collision-free in robot mode, truck mode and every stroke.
+
+- **Fender pads.** Chamfered crown with a raised relief tier, a wheel arch cut into the side with a white flare (as on Relay Prime), an amber marker lamp and a chamfered mudguard. The fender noses get chamfered tops and turn signals. The front faces get a dark headlamp bezel with twin amber lenses, and a silver bumper corner with a fog-lamp slot.
+- **Hood.** The collar and the torso back plate are crowned panels with a raised blue centre stripe, white pinstripes and vent packs. The sides carry an engraved character line, louvres near the cab, and the cab's blue beltline as a flush inlay. Cab and hood now share one continuous stripe.
+- **Cab.** Chamfered shells, windscreen and side windows recessed in raised dark frames, engraved door seams, a rear window, a rear roof fairing, roof relief tiers, a hatch and clearance lamps. In robot mode the roof is the backpack's back, so the tiers and fairing detail the robot too.
+- **Deck plates.** Chamfered, with half of a real 5th-wheel saddle on each: silver rim, kingpin throat and V mouth facing the rear, bolts. A ribbed tread plate sits below it. In robot mode these are tiered calf armour.
+- **Mudguard wings.** Chamfered blue plate with a white down-turned outer lip: an angular arch flare over the tandem in truck mode, a spine ridge on the calf in robot mode.
+- **Bumper bar, heels and shoulder hubs** are chamfered.
+
 **Still to do (M1)**
 
 - Fender fronts are upright faces. They could sweep down into the wheel arch.

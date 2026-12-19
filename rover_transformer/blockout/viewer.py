@@ -37,6 +37,7 @@ CONCEPTS = [
                 'Shoulder pads rebuilt as fenders: each pad slides forward on a rail (no swing) over its own wheel; the fender nose telescopes out and the headlamp face folds down onto the bumper.',
                 'Legs face down and side by side; calf backs rebuilt as flat deck plates with the 5th-wheel halves; shin wheels swing down in slots, mudguard wings unfold, boot soles carry the tail lamps.',
                 'Red/blue scheme only: the Rover\'s orange/green paint is shown in its red/blue variant. Chest top fins trimmed to the hood line.',
+                'New parts are sculpted like Relay Prime (sculpt.py): chamfered slabs with relief tiers, crowned hood with blue stripe and vents, white wheel-arch flares, headlamp bezels, framed glass, a real 5th-wheel saddle, and the cab\'s blue beltline carried along the hood sides.',
                 'Forearms are the fuel tanks under the cab; the stacks unplug from the backpack and plug in behind the cab.']),
 ]
 
