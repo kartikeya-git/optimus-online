@@ -46,6 +46,10 @@ def build():
     # ---- new parts, authored in the truck frame and carried to the stowed robot frame
     C0 = C.to_robot(True)
     m.add('cab', 'torso', [(xform(s_, C0), rgb) for s_, rgb in C.cab()])
+    Tup = C0 @ kin.move([0, 0, C.SKIRT_DROP])
+    for s_, sg in (('A', 1), ('B', -1)):
+        pcs = [(xform(sol, Tup), rgb) if sg > 0 else (xform(sol.mirror([1, 0, 0]), Tup), rgb) for sol, rgb in C.skirt()]
+        m.add('skirt_' + s_, 'cab', pcs)
     for s_, sg in (('A', 1), ('B', -1)):
         T0 = C0 @ C.stack_T(False, sg)
         m.add('stack_' + s_, 'cab', [(xform(sol, T0), rgb) for sol, rgb in C.stack_local()])
@@ -64,6 +68,7 @@ def build():
     m.stroke('Rear', 'pull the boots out of the ankle forks', S('boot_', (0, 0, -BOOT_PULL)))
     m.stroke('Rear', 'turn the boots out across the rear: steps', R('boot_', tuple(ANKLE - [0, 0, BOOT_PULL]), LEG_AXIS, 90))
     m.stroke('Cab', 'slide the cab down the back onto the pelvis', S('cab', (0, 0, -C.STOW)))
+    m.stroke('Cab', 'drop the side skirts out of the doors', S('skirt_', (0, -C.SKIRT_DROP, 0)))
     moves = []
     for sg in (1, -1):
         T0 = C.stack_T(False, sg); T1 = C.stack_T(True, sg)
