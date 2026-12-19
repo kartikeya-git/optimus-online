@@ -1,9 +1,11 @@
 """Model F: the reference toy truck first, transformed the way video 2 does it, then restyled to read as Rover Mk II.
 
 Every part is authored where it sits in TRUCK mode (geom.py frame). The strokes run truck -> robot:
-fenders slide out and flip up into shoulders, the arms come out of the cab sides into them, the tandem wheels
-pivot, the legs split, the toy is turned over, the feet unfold, the grille swings onto the chest, the hood
-panel slides into the cab, and the robot stands up.
+the nose halves slide out, the arms slide out of the cab sides and their upper arms telescope shut, the tandem
+wheels pivot, the forearms swing down off the cab corners, the legs split, the stacks telescope, the toy is turned
+over, the feet unfold, the grille swings onto the chest, the hood panel slides into the cab, the head pops up, the
+robot stands up and the nose halves close in and drop over the upper arms as the shoulders (truck orientation kept,
+as on the video 2 toy: bumper hooks up, wheel outboard, hood at the back).
 
     python model_f.py        prints the collision report
 """
@@ -23,17 +25,16 @@ WPIV_Z = 43.25                          # rear wheel pivot height: wheel centre 
 KNEE = 250.0
 SOLE = 366.0                            # robot sole plane (truck Y): gold blocks and toe bottoms
 
-POD_OUT, POD_FWD, POD_IN = 28.0, 6.0, 12.0
-POD_PIV = (0.0, 74.0, 86.0)             # fender flip axis (X) after the slide
-CLAV_OUT = 31.0
-SHOULDER = (51.0, 112.0, 35.0)          # side A, truck pose
-ELBOW = (51.0, 178.0, 34.0)
+POD_OUT, POD_FWD = 28.0, 6.0           # nose halves slide out of the nose (and 6 forward)
+POD_IN, POD_DROP = 6.0, 37.0            # robot mode: shoulders close in, then drop over the upper arms
+CLAV_OUT = 11.0                         # arms slide out of the cab sides
+ELB_UP = 28.0                           # upper arm telescopes shut (suitcase-handle slider)
+ELBOW = (51.0, 178.0, 34.0)             # side A, truck pose (before the telescope closes)
 GLINK_P = (0.0, 91.5, 26.0)             # grille link pivot on the chest
 GLINK_E = (0.0, 28.0, 26.0)             # link to grille hinge
-STACK_SLIDE = 30.0
+STACK_DROP = 35.4                       # upper stack tubes telescope into the lower ones
 STRIP_SLIDE = 45.0
-WING_X0, WING_X1, WING_Y0 = 38.0, 64.0, 26.0   # shoulder wing plate on the fender top (side A, pod frame)
-WING_DEG = 80.0
+WING_X0, WING_X1, WING_Y0 = 38.0, 64.0, 26.0   # raised fender panel on the hood half (side A, pod frame)
 HEAD_UP = 13.0                          # head pops up out of the chest (robot up = -Y in the torso frame)
 FLIP_PIV = (0.0, 183.0, 60.0)
 STAND_PIV = (0.0, 32.0, 32.0)
@@ -287,9 +288,14 @@ def pod_pieces():
     body = union([hood, face, fender])
     P.append((body, RED))
     P.append((inner, RED_D))
+    # lower fascia under the headlamp (truck) = front face of the shoulder (robot): slots and sockets as on the toy
+    P.append((bev(31, 48, 22, 94, 10, 27, k=2.0), RED))
+    P += [(bev(34, 45, y, y + 2.2, 9.4, 10.4, k=0.3), DARK) for y in (34, 40, 46)]
+    P += [(cyl((39.5, y, 9.9), 'z', 2.4, 1.0, 16), DARK) for y in (60, 72)]
+    P.append((bev(33, 46, 80, 93, 9.6, 10.6, k=0.6), RED_D))
     P.append((arch('x', 74, 80, FW[1], FW[2], 33.5, 37.8, deg0=-10, deg1=190, n=16, k=1.0), RED))   # fender flare
     P.append((arch('x', 48.5, 74, FW[1], FW[2], 31.2, 33.7, deg0=-5, deg1=185, n=16, k=0.4), DARK))  # wheel-well liner
-    # chrome hood trim (rear part; the front part is on the shoulder wing)
+    # chrome hood trim (rear part; the front part is on the raised fender panel)
     tp = []
     for x, y in ((47.0, 66), (51.0, 66), (54.5, 99), (60.5, 99)):
         tp += [(x, y, hood_top(x, y) + 1.2), (x, y, hood_top(x, y) - 1.5)]
@@ -331,8 +337,8 @@ def wing_hinge():
     return tuple(a), tuple(d)
 
 def wing_pieces():
-    """Rover Mk II shoulder wing: a red armour plate lying on the fender top in truck mode (it reads as the raised
-    fender panel with its silver blade), hinged at its front edge; it flips up 80 deg into the swept shoulder wing."""
+    """Raised fender panel with its silver chevrons on the hood half. Rigid with the nose half: in robot mode it is on
+    the back of the shoulder, where the toy shows its chevron trims."""
     P = []
     outline = [(WING_X0, WING_Y0), (WING_X1, WING_Y0), (WING_X1, 66), (56, 61), (WING_X0, 46)]
     def slab(poly, lo, hi, inset=0.0):
@@ -351,72 +357,107 @@ def wing_pieces():
     return P
 
 def clav_pieces():
-    return [(bev(14, 42.6, 104.5, 119.5, 28, 44, k=1.5), GREY_D)]
+    """Shoulder bar: slides 11 mm out of the torso slot; in robot mode it is the joint between chest and shoulder."""
+    return [(bev(14, 44.4, 104.5, 119.5, 28, 44, k=1.5), GREY_D)]
+
+RAILS = ((48.5, 37.0), (53.5, 37.0))     # upper-arm telescope rails (X, Z)
 
 def uarm_pieces():
+    """Upper arm, fixed half: shoulder block with the two rail bores and the red outer cover (the truck's step).
+    The rails and the elbow carriage slide up through it (suitcase handle)."""
     P = []
-    P.append((cut(bev(44.5, 57.5, 104, 164, 25, 44.5, k=2.5), box(46.6, 55.4, 160.6, 165, 20, 50)), RED))     # thick red upper arm (video 2)
-    P.append((bev(44, 58, 104, 117, 24.5, 45.5, k=2.5), GREY_D))
-    P.append((bev(57, 59.6, 108, 152, 26, 44, k=1.2), RED))                             # outer plate (the truck's step)
-    P.append((bev(55.5, 60.4, 124, 142, 22.5, 30, k=1.0), RED))
-    P.append((bev(44, 47, 156, 184.5, 27, 41, k=1.0), GREY_D))                           # elbow clevis ears
-    P.append((bev(55, 58, 156, 184.5, 27, 41, k=1.0), GREY_D))
-    P.append((cyl(ELBOW, 'x', 2.5, 14, 14), SILVER))
-    grid = cut(bev(58, 60.6, 153, 176, 27, 42, k=0.8), *[box(59.6, 61, 155, 174, z, z + 1.3) for z in (29.6, 32.6, 35.6, 38.6)])
-    P.append((grid, CHROME))
-    P.append((box(58.8, 59.7, 155, 174, 29, 40.5), DARK))
+    blk = cut(bev(44.5, 57.5, 104, 117, 28.5, 43.5, k=2.0), *[cyl((x, 110, z), 'y', 2.1, 20, 16) for x, z in RAILS])
+    P.append((blk, GREY_D))
+    P.append((cut(bev(45.5, 56.5, 103.4, 104.4, 30, 42, k=0.4), *[cyl((x, 104, z), 'y', 2.1, 4, 16) for x, z in RAILS]), GREY))   # bore collar
+    P.append((bev(57.6, 59.4, 104, 148, 28.5, 41.5, k=0.6), RED))                        # outer cover / step
+    P.append((bev(59.0, 59.4, 128.5, 145, 30.5, 39.5, k=0.3), DARK))                     # step tread
+    P += [(bev(59.2, 59.6, y, y + 1.4, 31, 39, k=0.2), CHROME) for y in (129.5, 133.5, 137.5, 141.5)]
+    return P
+
+def elb_pieces():
+    """Upper arm, sliding half: two rails, the red sleeve and the elbow clevis. Slides 30 mm up the block in robot
+    mode (flex-finger latch at both ends), so the elbow sits just under the shoulder like the toy's."""
+    P = []
+    P += [(cyl((x, 127, z), 'y', 1.8, 46, 16), SILVER) for x, z in RAILS]                 # rails Y 104..150
+    P.append((bev(44.6, 57.3, 148.4, 166, 28.5, 43.5, k=2.2), RED))                      # red sleeve (bicep)
+    P.append((bev(46, 56, 147.2, 148.6, 30, 42, k=0.4), GREY_D))                         # latch collar
+    P.append((bev(44.2, 47, 158, 184.5, 27.5, 40.5, k=1.0), GREY_D))                     # elbow clevis ears
+    P.append((bev(55, 57.2, 158, 184.5, 27.5, 40.5, k=1.0), GREY_D))
+    P.append((cyl(ELBOW, 'x', 2.5, 13.4, 14), SILVER))
     return P
 
 def farm_pieces():
-    """Gauntlet authored in robot pose (pointing +Y from the elbow), then folded up 90 deg for the truck."""
+    """Forearm authored in robot pose (pointing +Y from the elbow), then folded up 90 deg for the truck.
+    Wide blue gauntlet, grey fist with a through-hole (video 2), red cuff (Rover Mk II)."""
     P = []
-    neck = cut(bev(47.4, 54.6, 164, 190, 26, 42, k=1.0), cyl(ELBOW, 'x', 2.9, 9, 14))
-    P.append((neck, GREY_D))
-    block = cut(bev(43, 62.4, 188.2, 224, 17.0, 50.5, k=2.5), box(45.2, 60.2, 196.6, 220.8, 16, 29.2))   # pocket for the telescoping plate
-    P.append((block, BLUE))                                                                          # big blue forearm block (video 2)
-    P.append((bev(45.2, 46.0, 196.6, 220.8, 17.0, 26.8, k=0.2), DARK))                                 # slide rails (printed guides)
-    P.append((bev(59.4, 60.2, 196.6, 220.8, 17.0, 26.8, k=0.2), DARK))
-    P.append((bev(43.4, 62.6, 189, 196, 16.0, 51.0, k=1.6), RED))                      # red cuff band (Rover gauntlet)
-    P.append((bev(50, 56, 192, 197, 17.8, 18.8, k=0.3), AMBER))
-    P.append((bev(46, 60, 221, 225, 23, 49, k=0.8), DARK))
-    fist = cut(bev(46.5, 59.5, 224, 241, 24.5, 47.5, k=2.5), *[box(46, 60, y, y + 0.9, 24, 26.2) for y in (229.5, 233.5, 237.5)])
-    P.append((fist, GREY_D))
-    P.append((bev(43.8, 47, 226, 236, 30, 40, k=1.0), GREY_D))
-    P.append((bev(62, 64.9, 192, 199, 27, 45, k=0.6), SILVER))
-    P.append((bev(62, 64.9, 211, 218, 27, 45, k=0.6), SILVER))
-    T = about(ELBOW, (1, 0, 0), 90)
-    return [(xform(s, T), c) for s, c in P]
-
-def fplate_pieces():
-    """Telescoping forearm front plate (suitcase-handle slider). Retracted it sits in the pocket of the forearm block;
-    in robot mode it slides 9 mm out the robot front, so the gauntlet is deeper and carries the yellow disc."""
-    P = []
-    P.append((bev(46.2, 59.0, 197.0, 220.4, 17.2, 26.6, k=1.0), BLUE))
-    P.append((bev(46.2, 59.0, 197.0, 220.4, 16.0, 19.0, k=1.2), RED))                  # red armour face
-    P.append((cyl((52.6, 208, 15.7), 'z', 3.7, 1.6, 20), GOLD))                         # yellow disc
-    P.append((cyl((52.6, 208, 14.9), 'z', 1.4, 0.8, 12), DARK))                         # screw slot
-    P.append((bev(49.6, 55.6, 213.4, 219, 15.2, 16.2, k=0.3), AMBER))                   # amber light
-    P.append((bev(46.2, 59.0, 197.0, 199.0, 15.4, 16.4, k=0.3), GREY_L))                # lower lip
-    P.append((bev(47.6, 49.2, 200.5, 220.4, 26.6, 28.0, k=0.3), GREY_D))                # detent bumps (printed latch)
-    P.append((bev(55.8, 57.4, 200.5, 220.4, 26.6, 28.0, k=0.3), GREY_D))
+    P.append((cut(bev(47.4, 54.6, 170, 190, 27, 41, k=1.0), cyl(ELBOW, 'x', 2.9, 9, 14)), GREY_D))      # elbow knuckle
+    blk = cut(bev(42.6, 66.8, 188, 222, 20, 51, k=2.5), box(46.5, 64.5, 193.6, 218.8, 19, 29.2))       # pocket: sliding plate
+    P.append((blk, BLUE))
+    P.append((bev(59.8, 66.8, 168, 190, 20, 50, k=2.0), BLUE))                             # outer elbow guard
+    P.append((bev(46.5, 47.2, 193.6, 218.8, 20, 28.6, k=0.2), DARK))                      # slide rails (printed guides)
+    P.append((bev(63.8, 64.5, 193.6, 218.8, 20, 28.6, k=0.2), DARK))
+    P.append((bev(42.2, 66.8, 188.6, 193.4, 19.4, 51.4, k=1.4), RED))                     # red cuff band
+    P.append((bev(52, 59, 189.6, 192.6, 18.8, 19.6, k=0.3), AMBER))
+    P.append((bev(42.0, 42.6, 199, 208, 25, 46, k=0.2), DARK))                            # inner panel line
+    P.append((bev(42.6, 46.5, 216.5, 217.5, 20.6, 50, k=0.2), DARK))
+    P.append((bev(66.8, 67.0, 199, 216, 34, 46, k=0.1), DARK))
+    P.append((bev(44.5, 65.5, 221.5, 224, 21, 49, k=0.6), DARK))                          # wrist ring
+    fist = cut(bev(45.5, 65.5, 223, 241.5, 20.5, 47.5, k=3.0), cyl((55.5, 232.5, 34), 'z', 3.8, 30, 20),
+               *[box(45, 66, y, y + 0.9, 20, 22.4) for y in (228.5, 232.5, 236.5)])
+    P.append((fist, GREY))
+    P.append((cyl((55.5, 232.5, 20.3), 'z', 5.0, 0.8, 20) - cyl((55.5, 232.5, 20.3), 'z', 3.8, 2, 20), GREY_D))
+    P.append((bev(43.6, 46.0, 226, 237, 28, 41, k=0.9), GREY))                            # thumb
     T = about(ELBOW, (1, 0, 0), 90)
     return [(xform(s_, T), c) for s_, c in P]
 
-def stack_pieces():
-    """Twin clear exhaust stacks on a bracket, in truck pose on the gauntlet's outer face."""
+def fplate_pieces():
+    """Sliding front plate (suitcase-handle slider with a detent). Retracted it sits in the gauntlet's pocket; in robot
+    mode it slides 6 mm out of the front and carries the light plate with the yellow disc, as on the toy."""
     P = []
-    P.append((cut(bev(65.3, 79, 163, 191, 50, 60, k=1.2), *[box(78, 80, y, y + 1.6, 52, 58) for y in (165.5, 169.5, 185, 189)]), CLEAR))
-    for a, b in (((72, 171, 101), (72, 183, 113)), ((72, 171, 113), (72, 183, 101)), ((72, 171, 101), (72, 183, 101)), ((72, 171, 113), (72, 183, 113))):
-        P.append((rod(a, b, 1.2, 10), CLEAR))                                             # lattice brace
-    for y, top, r in ((171, 137, 4.9), (183, 127, 4.5)):
-        t = cyl((72, y, (58 + top) / 2), 'z', r, top - 58, 24)
-        cap = xform(box(60, 84, y - 8, y + 8, top, top + 12), about((72, y, top), (1, 0, 0), -25))
+    P.append((bev(47.4, 63.6, 194, 218.4, 19.6, 27.6, k=1.0), BLUE))
+    P.append((bev(47.4, 63.6, 194, 218.4, 18.6, 21.0, k=1.2), BLUE))                         # blue face
+    P.append((bev(49.5, 61.5, 196.5, 207.5, 17.8, 18.8, k=0.5), GREY_L))                  # light plate
+    P.append((cyl((55.5, 202, 17.5), 'z', 3.8, 1.4, 22), GOLD))                            # yellow disc
+    P.append((bev(53.0, 58.0, 201.4, 202.6, 16.6, 17.0, k=0.1), DARK))                     # screw slot
+    P.append((bev(52, 59, 211, 216, 17.8, 18.8, k=0.3), AMBER))                            # amber light
+    P.append((bev(48.4, 50.0, 197.5, 218.4, 27.6, 28.8, k=0.3), GREY_D))                   # detent bumps
+    P.append((bev(61.0, 62.6, 197.5, 218.4, 27.6, 28.8, k=0.3), GREY_D))
+    T = about(ELBOW, (1, 0, 0), 90)
+    return [(xform(s_, T), c) for s_, c in P]
+
+STK_X = 74.3
+STK = ((171.0, 5.4, 4.2, 131.0), (183.0, 5.0, 3.8, 123.0))    # (Y, lower tube r, upper tube r, top Z)
+
+def stack_pieces():
+    """Twin clear exhaust stacks, lower half: bracket on the gauntlet's outer face, thick lower tubes (bored for
+    the upper tubes), heat-shield sleeves and chrome rings. Truck pose."""
+    P = []
+    X = STK_X
+    bores = [cyl((X, y, 77), 'z', ri + 0.3, 42, 24) for y, ro, ri, _ in STK]
+    P.append((cut(bev(67.6, 81.3, 163, 191, 50, 60, k=1.2), *[box(80.3, 82.3, y, y + 1.6, 52, 58) for y in (165.5, 169.5, 185, 189)], *bores), BLUE))
+    P.append((bev(67.6, 81.3, 162.2, 165.0, 59, 93, k=0.8), BLUE))                        # backing plate (blue panel behind the stacks)
+    P += [(bev(69.5, 79.4, 161.6, 162.3, z, z + 1.2, k=0.2), DARK) for z in (66, 74, 82)]
+    P.append((bev(80.6, 81.3, 163, 191, 50.8, 59.2, k=0.2), GREY_D))
+    clamp = cut(bev(X - 2.2, X + 2.2, 168, 186, 86, 90, k=0.6), *bores)
+    P.append((clamp, CHROME))                                                            # tube clamp
+    for y, ro, ri, top in STK:
+        P.append((cut(cyl((X, y, 75), 'z', ro, 42, 24), cyl((X, y, 77), 'z', ri + 0.3, 42, 24)), CLEAR))   # lower tube Z 54..96
+        P.append((cut(cyl((X, y, 62), 'z', ro + 0.8, 5, 24), *bores), CLEAR))
+        P.append((cut(cyl((X, y, 84), 'z', ro + 0.5, 18, 24), cyl((X, y, 84), 'z', ri + 0.3, 20, 24)), CLEAR))   # heat-shield sleeve
+        for z in (72, 95.2):
+            P.append((cut(cyl((X, y, z), 'z', ro + 0.6, 2.4, 24), cyl((X, y, z), 'z', ri + 0.3, 3, 24)), CHROME))
+        P.append((cut(cyl((X, y, 75.2), 'z', ro + 1.0, 1.6, 24), cyl((X, y, 75.2), 'z', ri + 0.3, 2, 24)), CHROME))
+    return P
+
+def stack_top_pieces():
+    """Upper stack tubes with the slanted caps: slide 35 mm down into the lower tubes (telescoping, detent ring)."""
+    P = []
+    X = STK_X
+    for y, ro, ri, top in STK:
+        t = cyl((X, y, (92 + top) / 2), 'z', ri, top - 92, 24)
+        cap = xform(box(X - 12, X + 12, y - 8, y + 8, top, top + 12), about((X, y, top), (1, 0, 0), -25))
         P.append((t - cap, CLEAR))
-        for z in (72, 96):
-            P.append((cyl((72, y, z), 'z', r + 0.9, 2.4, 24), CHROME))
-        P.append((cyl((72, y, 62), 'z', r + 1.3, 5, 24), CLEAR))
-        P.append((cyl((72, y, 84), 'z', r + 0.9, 18, 24), CLEAR))                          # heat-shield sleeve
-        P.append((cyl((72, y, 75.2), 'z', r + 1.4, 1.6, 24), CHROME))
+        P.append((cyl((X, y, top - 9), 'z', ri + 0.2, 1.4, 24), CHROME))                   # top band
     return P
 
 def _deck_poly(z0, z1, r=5.0, n=7):
@@ -548,9 +589,11 @@ def build(cavities=True):
     m.side('wing_', 'pod_', wing_pieces(), 'pod')
     m.side('clav_', 'torso', clav_pieces(), 'arm')
     m.side('uarm_', 'clav_', uarm_pieces(), 'arm')
-    m.side('farm_', 'uarm_', farm_pieces(), 'arm')
+    m.side('elb_', 'uarm_', elb_pieces(), 'arm')
+    m.side('farm_', 'elb_', farm_pieces(), 'arm')
     m.side('fplate_', 'farm_', fplate_pieces(), 'arm')
     m.side('stack_', 'farm_', stack_pieces(), 'stack')
+    m.side('stk2_', 'stack_', stack_top_pieces(), 'stack')
     m.side('thigh_', 'torso', thigh_pieces(), 'leg')
     m.side('shin_', 'thigh_', shin_pieces(), 'leg')
     m.side('whl1_', 'shin_', rwheel_pieces(RW1), 'wheel')
@@ -560,26 +603,25 @@ def build(cavities=True):
 
     R, S = kin.rot_move, kin.slide_move
     X, Z = (1, 0, 0), (0, 0, 1)
-    m.stroke('Fenders', 'front fenders slide out of the nose', S('pod_', (POD_OUT, -POD_FWD, 0)))
-    m.stroke('Fenders', 'fenders flip up 90° into shoulders', R('pod_', POD_PIV, X, 90))
-    m.stroke('Arms', 'arms slide out of the cab sides into the shoulders, shoulders close in', S('clav_', (CLAV_OUT, 0, 0)), S('pod_', (-POD_IN, 0, 0)))
+    m.stroke('Shoulders', 'nose halves slide out of the nose', S('pod_', (POD_OUT, -POD_FWD, 0)))
+    m.stroke('Arms', 'arms slide out of the cab sides', S('clav_', (CLAV_OUT, 0, 0)))
+    m.stroke('Arms', 'upper arms telescope shut (suitcase-handle slider, latches)', S('elb_', (0, -ELB_UP, 0)))
     m.stroke('Legs', 'tandem wheels pivot 180° to the middle of the legs', R('whl1_', (RX, RW1, WPIV_Z), X, -180), R('whl2_', (RX, RW2, WPIV_Z), X, -180))
-    m.stroke('Arms', 'elbows straighten', R('farm_', ELBOW, X, -90))
-    m.stroke('Arms', 'arms swing out 6°', R('uarm_', SHOULDER, Z, -6))
+    m.stroke('Arms', 'forearms swing down off the cab corners (elbows straighten)', R('farm_', ELBOW, X, -90))
     m.stroke('Legs', 'rear chassis splits into two legs', R('thigh_', (25, 190, 45), Z, -6))
-    m.stroke('Arms', 'forearm plates telescope 9 mm out of the gauntlets (locks with a detent)', S('fplate_', (0, 9, 0)))
-    m.stroke('Arms', 'stacks slide down the gauntlets', S('stack_', (0, 0, -STACK_SLIDE)))
+    m.stroke('Arms', 'gauntlet front plates slide out 6 mm (detent)', S('fplate_', (0, 6, 0)))
+    m.stroke('Arms', 'stacks telescope shut', S('stk2_', (0, 0, -STACK_DROP)))
     m.stroke('Flip', 'turn it over: the underside is the robot front', R('torso', FLIP_PIV, X, 180))
     m.stroke('Legs', 'feet unfold', R('toe_', (25, SOLE, 22), X, 90))
     m.stroke('Chest', 'grille swings out and over onto the chest', R('glink', GLINK_P, X, 180), R('grille', GLINK_E, X, -90))
     m.stroke('Back', 'hood centre panel slides into the cab', S('strip', (0, STRIP_SLIDE, 0)))
-    WH, WD = wing_hinge()
-    m.stroke('Shoulders', 'shoulder wings flip up (Rover Mk II)', R('wing_', WH, WD, WING_DEG))
     m.stroke('Head', 'head pops up out of the chest', S('head', (0, -HEAD_UP, 0)))
-    m.stroke('Stand', 'stand up: robot mode', R('torso', STAND_PIV, X, 90))
+    m.stroke('Stand', 'stand up', R('torso', STAND_PIV, X, 90))
+    m.stroke('Shoulders', 'shoulders close in beside the head', S('pod_', (-POD_IN, 0, 0)))
+    m.stroke('Shoulders', 'shoulders drop over the upper arms: robot mode', S('pod_', (0, POD_DROP, 0)))
     if cavities:
-        carve(m, 'pod_A', ['clav_A', 'uarm_A', 'farm_A'])
-        carve(m, 'pod_B', ['clav_B', 'uarm_B', 'farm_B'])
+        for sd in 'AB':
+            carve(m, 'pod_' + sd, [n + sd for n in ('clav_', 'uarm_', 'elb_', 'farm_', 'fplate_', 'stack_', 'stk2_')])
     return m
 
 def carve(m, target, movers, clear=0.8, samples=8):

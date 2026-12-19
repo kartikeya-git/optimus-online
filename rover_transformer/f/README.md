@@ -41,22 +41,29 @@ In truck mode the robot lies face down: robot up is −Y and robot front is −Z
 
 ## Transformation (video 2)
 
-1. The nose halves (fender, front wheel, headlamp box, bumper half) slide out 28 mm.
-2. The nose halves flip up 90° to become the shoulders.
-3. The upper arms (the red steps under the doors) slide 31 mm out of the cab sides into the shoulders, and the shoulders close in 12 mm.
+1. The nose halves (fender, front wheel, headlamp box, bumper half) slide out 28 mm and forward 6 mm, as the toy's do.
+2. The arm bars slide 11 mm out of the cab sides.
+3. The upper arms (the red steps under the doors) telescope 28 mm shut, like a suitcase handle: two rails on the elbow carriage slide up through the shoulder block and latch.
 4. The rear tandem wheels pivot 180° to the middle of the legs.
-5. The elbows straighten.
-6. The arms swing out 6°.
-7. The rear chassis splits into the legs (6° per hip).
-8. The forearm front plates telescope 9 mm out of the gauntlets and lock (new, suitcase-handle slider).
-9. The clear stacks slide 30 mm down the gauntlets.
-10. Turn the toy over: the underside is the robot front.
-11. The toe flaps unfold from under the shins. The rear gold blocks are the heels.
-12. The grille swings out and over onto the chest on two links (180° and 90°).
-13. The hood centre panel slides 45 mm into the cab.
-14. The shoulder wings (red plates lying on the fender tops) flip up 80° into Rover Mk II shoulder wings.
-15. The head pops 13 mm up out of the chest on a captive neck post.
-16. Stand up. The cab is the backpack.
+5. The forearms (the blue panels behind the cab, carrying the stacks) swing down 90° off the cab corners.
+6. The rear chassis splits into the legs (6° per hip).
+7. The forearm front plates slide 6 mm out of the gauntlets and lock (suitcase-handle slider).
+8. The stacks telescope: the slim upper tubes slide 35 mm into the thick lower tubes.
+9. Turn the toy over: the underside is the robot front.
+10. The toe flaps unfold from under the shins. The rear gold blocks are the heels.
+11. The grille swings out and over onto the chest on two links (180° and 90°).
+12. The hood centre panel slides 45 mm into the cab.
+13. The head pops 13 mm up out of the chest on a captive neck post.
+14. Stand up. The cab is the backpack.
+15. The shoulders close in 6 mm beside the head.
+16. The shoulders drop 37 mm over the upper arms. The nose halves keep their truck orientation, as on the video 2 toy: bumper and tow hooks on top, wheel on the outer face, hood and its chevrons at the back, the red lower fascia (slots and sockets) at the front.
+
+## Arms and shoulders (matched to video 2, frames 33–75 s)
+
+- Shoulders: the whole nose half, upright, wheel outboard, bumper end on top with the tow hooks at the outer corner. The red lower fascia under each headlamp (new; in truck mode it is the red panel between the grille and the wheel, as in the photos) is the shoulder's front face, with three dark slots and two sockets.
+- Upper arm: hidden inside the hollow nose half except a short red bicep and the grey elbow clevis.
+- Forearm: wide blue gauntlet with a light plate and yellow disc on its sliding front plate, an amber light, a grey fist with a through-hole for a weapon, and an outer guard that reaches up past the elbow.
+- Stacks: on a blue bracket and backing plate down the outer side of each gauntlet, caps at the fist. In truck mode the bracket and plate are the blue panel the stacks stand on.
 
 ## Truck details (matched to the reference photos)
 
@@ -82,16 +89,15 @@ In truck mode the robot lies face down: robot up is −Y and robot front is −Z
   - recessed panels and a groove on the deck sides, hood-side louvres
   - a raised centre spine down the deck that hides the seam between the leg halves
 - Stacks and wheels:
-  - stack heat shields with a lattice brace
+  - two-part stacks (thick lower tube, slim upper tube) with heat shields and a chrome clamp, on a blue panel
   - lugged tyre shoulders, rim lips and lug nuts
 
 ## Rover Mk II touches
 
-- Shoulder wings: hinged red plates with silver chevrons that lie flat as fender panels in truck mode and flip up into swept wings.
 - Toes: light-grey stripes either side of the amber bar.
 - Helmet: blue, with tall raked antennae, a silver faceplate, a cyan visor and amber ear lamps.
 - Chest: angular red flank plates around the grille, with a light-grey collar edge, amber strips and vents.
-- Gauntlets: big blue forearm blocks with a telescoping red armour plate and yellow disc, as on the toy.
+- Gauntlets: red cuff band with an amber light.
 - Thighs and hips: grey rounded thigh columns, a blue hip skirt with gold stripes, grey knee cylinders.
 - Legs: light-grey thigh plates and chevron-V shin armour with amber stripes.
 - Abdomen: blue and grey plates.
@@ -103,9 +109,9 @@ Red/blue only.
 - Swept collision check, 8 samples per stroke, 2 mm³ tolerance: clear.
 - Truck mode contacts: none.
 - Robot mode contacts: none.
-- Truck: 365 L × 164 W × 132 H mm (137 mm to the stack tops).
-- Robot: 245 W × 159 D × 331 H mm.
+- Truck: 365 L × 164 W × 132 H mm (132 mm to the stack tops).
+- Robot: 208 W × 159 D × 335 H mm.
 
-The joint recipes (dovetail sliders, knuckles, universals, captive neck slider, wheel axles) are listed in the viewer. They are design only: nothing has been printed or tested yet.
+The joint recipes (dovetail sliders, suitcase-handle telescopes with latches, knuckles, universals, captive neck slider, wheel axles) are listed in the viewer. They are design only: nothing has been printed or tested yet.
 
 The viewer shades chrome and silver as reflective metal, and gives the red, blue and gold paint a glossy clear coat.
