@@ -6,6 +6,13 @@ This document records what was measured and what it implies. It also proposes a 
 
 All dimensions are in mm. "×1.6" means the Rover scaled to the Relay robot's height (235 → 377 mm).
 
+**Update (M0).** The follow-up work is in two documents:
+
+- [MECHANISMS.md](MECHANISMS.md): a catalogue of joints, hollow housings, folding and nesting sheets, multi-joint parts and coupled motions, with FDM print-in-place clearances and a truck specification mixed from the three supplied references.
+- [blockout/README.md](blockout/README.md): the M0 block-out of three layouts (backpack cab, telescoping backpack cab, chest cab), each with a swept collision check of every stroke.
+
+The recommendation is now the telescoping backpack cab (A+).
+
 ## 1. The two designs
 
 | | Rover Mk II | Relay Prime v17 |
@@ -167,8 +174,11 @@ Matplotlib handles quick checks during M0; Sculta or Crucible handle the review 
 
 ## 11. Open decisions
 
-1. **Scale.** Recommended: ×1.6 (robot about 377). The alternative is to keep 235, which makes the joints fragile.
-2. **Cab.** Recommended: a backpack cab on a mast, hidden behind the blades. The alternative is a chest-cab, which would replace the Rover's radiator face.
-3. **Exhaust stacks.** Keep them, standing behind the shoulders in robot mode, or leave them out for a cleaner robot.
-4. **Truck style.** Recommended: conventional long nose, as in the Relay truck. The alternative is a cab-over.
-5. **Truck reference images.** None are in the repo apart from the Relay renders. The "supplied multi-view sheet" mentioned in the v17 README was not committed.
+1. **Scale.** Decided: ×1.6, robot about 377 tall.
+2. **Cab.** Tested in the M0 block-out ([blockout/README.md](blockout/README.md)):
+   - The backpack cab gives the clean truck.
+   - The chest cab gives the slimmest robot but a weaker truck, and its mechanisms travel further on fewer supports.
+   - Recommended: the telescoping backpack cab (A+). To be confirmed before M1.
+3. **Exhaust stacks.** Decided: kept, and removable. A+ plugs them onto the backpack corners in robot mode and behind the cab in truck mode.
+4. **Truck style.** Decided: conventional long nose.
+5. **Truck reference images.** Three references were supplied in chat; they are summarised in MECHANISMS.md section 8. They are not committed to the repository.
