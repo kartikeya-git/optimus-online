@@ -1,0 +1,77 @@
+# Model F: reference truck → Rover Mk II
+
+Model F starts clean from the toy truck reference sheet. The truck is modelled first, part by part, then transformed the way video 2 does it. After that, a few parts are restyled so the robot reads as Rover Mk II.
+
+Open `Truck_to_Rover.html` in a browser for the interactive viewer. It has a slider over the 14 steps, paint and part-group modes, and tables showing where each part goes.
+
+## Files
+
+| file | what it is |
+|---|---|
+| `geom.py` | frame, palette and sculpting helpers (prisms, ribs, rods, the detailed wheel) |
+| `model_f.py` | every part in truck pose, the 14 strokes, and the swept-pocket carve for the shoulders |
+| `viewer_f.py` | builds `Truck_to_Rover.html` and runs the collision checks |
+| `viewer_f_template.html` | WebGL2 viewer template |
+| `f_text.py` | viewer words: part mapping, Rover touches, joints, notes |
+| `shots.js` | stills from the viewer (Playwright) |
+| `dbg.py` | part boxes and overlap boxes at any step |
+| `renders/` | truck vs reference sheet, robot views vs Rover Mk II, step sequence |
+
+To rebuild:
+
+```bash
+python viewer_f.py
+```
+
+To render stills:
+
+```bash
+NODE_PATH=$(npm root -g) node shots.js Truck_to_Rover.html out t3q:T:29:14 r3q:R:30:8
+```
+
+## Frame
+
+All parts are authored in truck pose, in mm:
+
+- X is lateral, with +X = side A.
+- Y = 0 at the front bumper and increases toward the rear.
+- Z = 0 on the ground.
+
+In truck mode the robot lies face down: robot up is −Y and robot front is −Z.
+
+## Transformation (video 2)
+
+1. The nose halves (fender, front wheel, headlamp box, bumper half) slide out 28 mm.
+2. The nose halves flip up 90° to become the shoulders.
+3. The upper arms (the red steps under the doors) slide 31 mm out of the cab sides into the shoulders, and the shoulders close in 12 mm.
+4. The rear tandem wheels pivot 180° to the middle of the legs.
+5. The elbows straighten.
+6. The arms swing out 6°.
+7. The rear chassis splits into the legs (6° per hip).
+8. The clear stacks slide 30 mm down the gauntlets.
+9. Turn the toy over: the underside is the robot front.
+10. The toe flaps unfold from under the shins. The rear gold blocks are the heels.
+11. The grille swings out and over onto the chest on two links (180° and 90°).
+12. The hood centre panel slides 45 mm into the cab.
+13. The head pops 13 mm up out of the chest on a captive neck post.
+14. Stand up. The cab is the backpack.
+
+## Rover Mk II touches
+
+- Helmet: blue, with tall raked antennae, a silver faceplate, a cyan visor and amber ear lamps.
+- Chest: angular red flank plates around the grille, with a light-grey collar edge, amber strips and vents.
+- Gauntlets: red cuff and front armour.
+- Legs: light-grey thigh plates and chevron-V shin armour with amber stripes.
+- Abdomen: blue and grey plates.
+
+Red/blue only.
+
+## Checks (from `viewer_f.py`)
+
+- Swept collision check, 8 samples per stroke, 2 mm³ tolerance: clear.
+- Truck mode contacts: none.
+- Robot mode contacts: none.
+- Truck: 368 L × 160 W × 132 H mm (137 mm to the stack tops).
+- Robot: 245 W × 159 D × 331 H mm.
+
+The joint recipes (dovetail sliders, knuckles, universals, captive neck slider, wheel axles) are listed in the viewer. They are design only: nothing has been printed or tested yet.

@@ -1,0 +1,463 @@
+"""Model F: the reference toy truck first, transformed the way video 2 does it, then restyled to read as Rover Mk II.
+
+Every part is authored where it sits in TRUCK mode (geom.py frame). The strokes run truck -> robot:
+fenders slide out and flip up into shoulders, the arms come out of the cab sides into them, the tandem wheels
+pivot, the legs split, the toy is turned over, the feet unfold, the grille swings onto the chest, the hood
+panel slides into the cab, and the robot stands up.
+
+    python model_f.py        prints the collision report
+"""
+import numpy as np
+from geom import (M, box, cyl, about, xform, hull, bev, arch, px, py, pz, union, cut, ribs, wheel, R2T,
+                  RED, RED_D, BLUE, NAVY, SILVER, CHROME, GOLD, GREY_L, GREY, GREY_D, DARK, BLACK, GLASS,
+                  AMBER, YELLOW, LAMP_R, CYAN, CLEAR, WHITE)
+import kin
+
+# ------------------------------------------------------------------ key dimensions (truck frame, mm)
+HOOD_Y0, HOOD_Y1 = 13.0, 104.0          # hood front / windshield base
+FW = (62.5, 73.0, 29.0)                 # front wheel centre (side A)
+FR, FWID = 29.0, 25.0
+RW1, RW2 = 250.0, 313.0                 # rear wheel centres (Y)
+RR, RWID, RX = 29.5, 25.0, 62.0
+WPIV_Z = 43.25                          # rear wheel pivot height: wheel centre goes 29.5 -> 57 (180 deg)
+KNEE = 250.0
+SOLE = 366.0                            # robot sole plane (truck Y): gold blocks and toe bottoms
+
+POD_OUT, POD_FWD, POD_IN = 28.0, 6.0, 12.0
+POD_PIV = (0.0, 74.0, 86.0)             # fender flip axis (X) after the slide
+CLAV_OUT = 31.0
+SHOULDER = (51.0, 112.0, 35.0)          # side A, truck pose
+ELBOW = (51.0, 178.0, 34.0)
+GLINK_P = (0.0, 91.5, 26.0)             # grille link pivot on the chest
+GLINK_E = (0.0, 28.0, 26.0)             # link to grille hinge
+STACK_SLIDE = 30.0
+STRIP_SLIDE = 45.0
+HEAD_UP = 13.0                          # head pops up out of the chest (robot up = -Y in the torso frame)
+FLIP_PIV = (0.0, 183.0, 60.0)
+STAND_PIV = (0.0, 32.0, 32.0)
+
+def hood_top(x, y):
+    """Top surface of the nose: centre panel flat across, crease at x 58, fender tops falling to the edge."""
+    x = abs(x)
+    if x <= 31: z = 81.0
+    elif x <= 58: z = 81.0 - (x - 31) * 3 / 27
+    else: z = 78.0 - (x - 58) * 5 / 20
+    return z + (y - 12) * 7 / 92
+
+# ================================================================== truck-visible + robot parts
+def torso_pieces():
+    P = []
+    chest = bev(-40, 40, 95, 150, 22, 70, k=3)
+    waist = bev(-28, 28, 148, 178, 26, 64, k=2)
+    pelvis = union([bev(-40, 40, 176, 190, 24, 66, k=2.5), bev(-30, 30, 186, 196, 24, 66, k=2.5)])
+    core = union([chest, waist, pelvis])
+    slots = union([box(14, 40.6, 103.5, 120.5, 27.5, 44.5), box(-40.6, -14, 103.5, 120.5, 27.5, 44.5)])
+    recess = box(-17, 17, 86, 167, 17.5, 31.5)                       # grille links + lugs lie here in robot mode
+    neck_bore = union([cyl((0, 98.5, 47), 'y', 6.3, 25, 32), cyl((0, 102.5, 47), 'y', 7.8, 17, 32)])
+    P.append((cut(core, slots, recess, neck_bore), GREY_D))
+    # link pivot lugs (P) on the chest top edge
+    for x0, x1 in ((3, 7), (12, 16), (-7, -3), (-16, -12)):
+        P.append((bev(x0, x1, 86, 97, 21.5, 30, k=0.8), DARK))
+    P.append((cyl((0, 91.5, 26), 'x', 1.8, 33, 12), SILVER))
+    # robot chest: red side panels with amber lamps (truck underside)
+    for s in (1, -1):
+        P.append((bev(*sorted((s * 32, s * 41.5)), 97, 143, 14, 23, k=1.6), RED))
+        P.append((bev(*sorted((s * 34, s * 39.5)), 100, 113, 13.0, 14.6, k=0.4), AMBER))
+        P.append((bev(*sorted((s * 34, s * 39.5)), 130, 139, 13.6, 14.6, k=0.3), DARK))
+    P.append((cut(bev(-9.5, 9.5, 92.4, 98.5, 36, 58, k=1.2), neck_bore), GREY))   # neck collar
+    # Rover Mk II chest flanks: angular plates that sweep up and out to the shoulders beside the grille
+    # (truck underside behind the front wheels, so they never show in truck mode)
+    back = [(31.8, 100), (46.2, 95.5), (46.2, 119), (37, 137), (31.8, 137)]
+    face = [(34, 102.6), (44, 99.0), (44, 118), (36.4, 133.4), (34, 133.4)]
+    for s in (1, -1):
+        P.append((hull([(s * x, y, z) for x, y in back for z in (12, 21)] + [(s * x, y, 4.6) for x, y in face]), RED))
+        P.append((hull([(s * x, y, z) for x, y in ((31.8, 99.4), (46.2, 94.9), (46.2, 98.6), (31.8, 103.1)) for z in (5.4, 14)]), GREY_L))
+        P.append((hull([(s * x, y, z) for x, y in ((35.4, 106.4), (42.6, 103.8), (42.6, 106.4), (35.4, 109.0)) for z in (3.9, 4.9)]), AMBER))
+        for y0 in (113, 118.5, 124):
+            P.append((hull([(s * x, y, z) for x, y in ((36.2, y0 + 1.2), (42.6, y0 - 1.0), (42.6, y0 + 0.6), (36.2, y0 + 2.8)) for z in (4.0, 4.8)]), DARK))
+    # abdomen (robot front of the waist) and crotch
+    for s in (1, -1):
+        P.append((bev(*sorted((s * 13, s * 27)), 170.4, 178, 19.5, 27, k=1.2), BLUE))
+        P.append((bev(*sorted((s * 16, s * 24)), 172.5, 175.5, 18.8, 19.8, k=0.3), AMBER))
+    P.append((bev(-12, 12, 170.4, 178, 21, 27, k=1), GREY))
+    P.append((bev(-13, 13, 178, 196.2, 18, 25, k=1.6), GREY_L))
+    for x0 in (-7.5, 4.5):
+        P.append((bev(x0, x0 + 3, 184, 196, 17.2, 18.4, k=0.3), AMBER))
+    # butt plate: the short deck between the cab and the legs in truck mode
+    butt = bev(-42, 42, 159, 192, 66, 90, k=2)
+    butt = cut(butt, box(-38, 38, 163, 189, 89.2, 91))
+    P.append((butt, BLUE))
+    P += [(r, BLUE) for r in ribs('z', 88.4, 89.6, -38, 38, 164, 188, n=4, along='v', k=0.3)]
+    return P
+
+def head_pieces():
+    """Rover-style helmet, authored standing (x right, -y front, z up) and laid face down at the neck."""
+    H = []
+    sec = lambda z, xw, yf, yb, c=2.5: [(sx * xw, yf + c, z) for sx in (1, -1)] + [(sx * (xw - c), yf, z) for sx in (1, -1)] + \
+                                        [(sx * xw, yb - c, z) for sx in (1, -1)] + [(sx * (xw - c), yb, z) for sx in (1, -1)]
+    helmet = hull(sec(3.5, 14.5, -11, 16) + sec(21, 15.8, -13.5, 17.5) + sec(29, 14, -11, 15, 3) + sec(34, 10, -6, 10, 3))
+    helmet = cut(helmet, box(-10.2, 10.2, -20, -5, 1, 23.5))
+    H.append((helmet, BLUE))
+    H.append((cyl((0, 1, -5.5), 'z', 5.5, 19, 24), GREY))                              # neck post (pops up HEAD_UP)
+    H.append((cyl((0, 1, -14), 'z', 7.0, 2, 24), GREY_D))                              # stop collar, captive in the chest
+    face = bev(-9.2, 9.2, -15.5, -6, 2.5, 17.5, k=2)
+    face = cut(face, box(-5.5, 5.5, -16, -15, 6.5, 7.3), box(-5.5, 5.5, -16, -15, 9.3, 10.1), box(-4, 4, -16, -14.5, 12.1, 12.9))
+    H.append((face, SILVER))
+    H.append((bev(-10.4, 10.4, -14.6, -8, 17.4, 21.6, k=0.8), CYAN))                    # visor
+    H.append((bev(-11.2, 11.2, -15.2, -8, 21.4, 24.8, k=1.2), BLUE))                    # brow
+    H.append((hull([(sx * 2.6, -15.6, 22) for sx in (1, -1)] + [(sx * 2.6, -13, 31.5) for sx in (1, -1)] +
+                   [(sx * 2.0, 7, 34.6) for sx in (1, -1)] + [(sx * 2.0, -4, 36.2) for sx in (1, -1)]), BLUE))   # crest
+    H.append((bev(-1.8, 1.8, -16, -14.5, 23.5, 27.5, k=0.4), CYAN))
+    for s in (1, -1):
+        ant = hull([(s * 13.2, -3, 21), (s * 16.4, -3, 21), (s * 13.2, 5, 21), (s * 16.4, 5, 21),
+                    (s * 15.4, 1.5, 46), (s * 16.8, 1.5, 46), (s * 15.4, 5.5, 45), (s * 16.8, 5.5, 45)])
+        H.append((ant, BLUE))
+        H.append((bev(*sorted((s * 10, s * 15.2)), -13, -3, 3, 15, k=1.2), BLUE))       # cheek guards
+        H.append((cyl((s * 16.0, 2, 12.5), 'x', 4.0, 2.6, 16), AMBER))                  # ear lamps
+    return [(R2T(s, 0, 95, 46), c) for s, c in H]
+
+def cab_pieces():
+    P = []
+    outer = px(-46, 46, [(104, 52), (157, 52), (157, 111), (113, 111), (104, 89)], k=2.5)
+    inner = px(-43, 43, [(107, 47), (154, 47), (154, 108), (114.6, 108), (107, 91.5)])
+    slot = box(-31.6, 31.6, 101, 109, 73.4, 90.4)
+    seams = [box(s * 45.3 - 0.8, s * 45.3 + 0.8, y, y + 0.8, 55, 109) for s in (1, -1) for y in (113.5, 150.5)]
+    seams += [box(-44, 44, 156.3, 158, 82, 82.8), box(14.6, 15.4, 156.3, 158, 55, 110), box(-15.4, -14.6, 156.3, 158, 55, 110)]
+    neck_notch = box(-7.5, 7.5, 103, 108, 50, 54)                                    # head neck post travel
+    shell = cut(outer, inner, slot, neck_notch, *seams)
+    P.append((shell, RED))
+    P.append((bev(-44, 44, 112, 157, 110.4, 116, k=2), RED))                           # roof cap
+    for s in (1, -1):
+        a, b = sorted((s * 2.6, s * 40.5))
+        n = np.array([-22, 9.0]) / np.hypot(22, 9)
+        q0, q1 = np.array([104.6, 90.4]), np.array([112.4, 109.4])
+        P.append((px(a, b, [tuple(q0), tuple(q1), tuple(q1 + 0.7 * n), tuple(q0 + 0.7 * n)]), GLASS))   # windshield
+        x0, x1 = sorted((s * 45.7, s * 46.6))
+        P.append((box(x0, x1, 117, 147, 90, 107.5), GLASS))                            # door window
+        x0, x1 = sorted((s * 45.9, s * 47.3))
+        P.append((bev(x0, x1, 140, 146, 85.5, 87.5, k=0.3), SILVER))                   # handle
+    # roof lamp bar with four amber domes, centre housing and the blue beacon
+    P.append((bev(-34, 34, 108.5, 118, 114.5, 119.6, k=1.2), RED))
+    for x in (-29, -20.5, 20.5, 29):
+        P.append((M.sphere(3.7, 18).scale([1, 1, 0.85]).translate([x, 111.6, 119.8]), YELLOW))
+    ch = cut(bev(-13, 13, 108, 124, 114.5, 123, k=1.5), box(-10, 10, 107, 109.6, 116, 121.2))
+    P.append((ch, RED))
+    P += [(r, SILVER) for r in ribs('y', 108.4, 109.6, -10, 10, 116, 121.2, n=3, along='v', k=0.25)]
+    P.append((bev(-8.5, 8.5, 110, 122, 122.6, 124.4, k=0.8), BLUE))
+    P.append((cyl((0, 116, 127.4), 'z', 5.0, 6.4, 20), BLUE))
+    P.append((cyl((0, 116, 131.0), 'z', 3.6, 1.0, 20), NAVY))
+    # gold box with the emblem at the roof rear
+    P.append((bev(-14, 14, 132, 152, 115.6, 119.6, k=1.2), GOLD))
+    P.append((bev(-6, 6, 136, 148, 119.3, 120.4, k=0.4), RED))
+    return P
+
+def strip_pieces():
+    """Centre hood panel (raised centre, Autobot emblem). Slides 45 mm into the cab for robot mode."""
+    P = []
+    def sec(x, bump):
+        t0, t1 = hood_top(0, 24) + bump, hood_top(0, 104) + bump
+        return [(x, 24, t0 - 7), (x, 104, t1 - 8.4), (x, 104, t1), (x, 26.5, t0), (x, 24, t0 - 1.8)]
+    strip = hull(sec(-31, 0) + sec(-14, 1.6) + sec(14, 1.6) + sec(31, 0))
+    P.append((strip, RED))
+    def on_top(poly, lift, th=0.7):
+        pts = []
+        for x, y in poly:
+            z = hood_top(0, y) + 1.6 + lift
+            pts += [(x, y, z), (x, y, z - th - 1.0)]
+        return hull(pts)
+    P.append((on_top([(-11, 33), (-11, 41), (-6, 47), (6, 47), (11, 41), (11, 33), (6, 30), (-6, 30)], 0.7), WHITE))
+    P.append((on_top([(-7, 34), (-7, 40), (-3.5, 44), (3.5, 44), (7, 40), (7, 34), (3, 32), (-3, 32)], 1.2), RED))
+    P.append((on_top([(-5, 38.6), (5, 38.6), (5, 40.2), (-5, 40.2)], 1.6), WHITE))
+    for s in (1, -1):
+        a, b = sorted((s * 24, s * 29))
+        P.append((on_top([(a, 52), (b, 52), (b, 96), (a, 96)], 0.4, th=0.4), DARK))   # intake slots
+    return P
+
+def grille_pieces():
+    P = []
+    frame = py(8, 20, [(-31, 40), (31, 40), (31, 74), (25, 81), (-25, 81), (-31, 74)], k=1.0)
+    frame = cut(frame, py(7, 17.6, [(-25.5, 45), (25.5, 45), (25.5, 68.5), (21.5, 72.5), (-21.5, 72.5), (-25.5, 68.5)]))
+    P.append((frame, CHROME))
+    P += [(bev(-25.5, 25.5, 11.2, 17.6, z, z + 2.7, k=0.55), CHROME) for z in (46.6, 51.1, 55.6, 60.1, 64.6)]
+    P.append((bev(-25, 25, 17.0, 24, 44, 73, k=0.5), BLACK))
+    P.append((bev(-30, 30, 19.5, 23.8, 14, 80, k=1), DARK))                             # back plate
+    for s in (1, -1):
+        P.append((cyl((s * 11, 7.3, 76.6), 'y', 2.5, 1.8, 16), AMBER))                   # chest lamps
+    bc = cut(bev(-31, 31, 2, 20, 22, 40, k=1.5), box(-15, 15, 1, 7, 25.5, 37.5))
+    P.append((bc, SILVER))
+    P.append((box(-15, 15, 6, 7.4, 25.5, 37.5), BLACK))
+    for s in (1, -1):
+        P.append((cyl((s * 6.5, 3.6, 31.5), 'y', 2.4, 6.6, 14), SILVER))                # tow pins
+        P.append((bev(*sorted((s * 24, s * 29.5)), 4, 10, 11.5, 24, k=0.8), SILVER))   # lower U-bar posts
+    P.append((bev(-3.5, 3.5, 2.8, 7, 26, 29.5, k=0.6), SILVER))
+    P.append((bev(-29.5, 29.5, 4, 10, 11.5, 17, k=1.2), SILVER))                       # lower U-bar
+    for x0, x1 in ((3, 7), (12, 16), (-7, -3), (-16, -12)):                             # hinge lugs (E)
+        P.append((bev(x0, x1, 21, 31.5, 21.5, 30.5, k=0.8), DARK))
+    return P
+
+def glink_pieces():
+    P = []
+    for s in (1, -1):
+        a, b = sorted((s * 7.6, s * 11.4))
+        bar = M.batch_hull([cyl(((a + b) / 2, 28, 26), 'x', 3.0, b - a, 16), cyl(((a + b) / 2, 91.5, 26), 'x', 3.0, b - a, 16)])
+        P.append((cut(bar, cyl((0, 91.5, 26), 'x', 2.1, 40, 12)), GREY))
+    return P
+
+def pod_pieces():
+    """Side A nose half: hood half, fender with its wheel, headlamp box and bumper half. The shoulder in robot mode."""
+    P = []
+    def top_pts(x, ys, drop=0.0):
+        return [(x, y, hood_top(x, y) - drop) for y in ys]
+    # hood half (crowned, chamfered front lip)
+    pts = []
+    for x in (31, 44, 58):
+        pts += [(x, HOOD_Y0, hood_top(x, HOOD_Y0) - 3), (x, HOOD_Y0 + 2.5, hood_top(x, HOOD_Y0 + 2.5)), (x, HOOD_Y1, hood_top(x, HOOD_Y1)),
+                (x, HOOD_Y1, hood_top(x, HOOD_Y1) - 8), (x, HOOD_Y0, hood_top(x, HOOD_Y0) - 8)]
+    hood = hull(pts)
+    # front face below the hood lip
+    face = hull([(x, y, z) for x in (31, 60) for y in (17, 21) for z in (40, hood_top(x, 17) - 1)])
+    # fender block with rounded outer top edge, minus the wheel arch
+    fpts = []
+    for y in (HOOD_Y0 + 1, 18, HOOD_Y1):
+        for x in (58, 74.5):
+            fpts.append((x, y, hood_top(x, y) - (2 if y < 16 else 0)))
+        fpts += [(78, y, hood_top(78, y) - 3.5), (78, y, 26), (58, y, 26)]
+    fender = hull(fpts)
+    fender = cut(fender, cyl((70, FW[1], FW[2]), 'x', 33.6, 22, 64))
+    inner = box(31, 34.5, 21, 93, 40, hood_top(31, 21) - 7.5)
+    body = union([hood, face, fender])
+    P.append((body, RED))
+    P.append((inner, RED_D))
+    P.append((arch('x', 74, 80, FW[1], FW[2], 33.5, 37.8, deg0=-10, deg1=190, n=16, k=1.0), RED))   # fender flare
+    P.append((arch('x', 48.5, 74, FW[1], FW[2], 31.2, 33.7, deg0=-5, deg1=185, n=16, k=0.4), DARK))  # wheel-well liner
+    # chrome hood trim
+    tp = []
+    for x, y in ((35.5, 28), (38.5, 28), (55.5, 98), (58.5, 98)):
+        tp += [(x, y, hood_top(x, y) + 0.9), (x, y, hood_top(x, y) - 1.5)]
+    P.append((hull(tp), CHROME))
+    # headlamp box: silver frame, red lens with two bars, slatted outer section
+    hl = cut(bev(39, 64, 15, 32, 45, 64, k=1.0), box(41, 57.6, 14, 18, 47, 62), box(58.6, 62.4, 14, 17.6, 47, 62))
+    P.append((hl, SILVER))
+    P.append((box(41, 57.6, 17, 18.3, 47, 62), LAMP_R))
+    P += [(box(x, x + 2, 15.8, 18, 47, 62), SILVER) for x in (45.3, 51.2)]
+    P += [(r, SILVER) for r in ribs('y', 15.4, 17.7, 58.6, 62.4, 47.4, 61.6, n=5, along='v', k=0.2)]
+    P.append((box(58.6, 62.4, 17.4, 17.8, 47, 62), DARK))
+    # bumper half: bar, post, end plate, two tow pins
+    P.append((bev(31, 76, 2, 16, 27, 37, k=1.5), SILVER))
+    P.append((bev(46, 63, 0, 19, 16, 45, k=1.8), SILVER))
+    P.append((bev(64, 77.5, 3, 17, 15, 41, k=1.5), SILVER))
+    P.append((cyl((71, 4.5, 32), 'y', 3.5, 12, 18), CHROME))
+    P.append((cyl((71, 5.5, 20.5), 'y', 3.5, 11, 18), CHROME))
+    P += wheel(FW, FR, FWID)
+    return P
+
+def clav_pieces():
+    return [(bev(14, 42.6, 104.5, 119.5, 28, 44, k=1.5), GREY_D)]
+
+def uarm_pieces():
+    P = []
+    P.append((cut(bev(44.5, 57.5, 104, 164, 25.5, 44.5, k=2.5), box(46.6, 55.4, 160.6, 165, 20, 50)), GREY))   # clevis slot
+    P.append((bev(44, 58, 104, 117, 24.5, 45.5, k=2.5), GREY_D))
+    P.append((bev(57, 59.6, 108, 152, 26, 44, k=1.2), RED))                             # outer plate (the truck's step)
+    P.append((bev(55.5, 60.4, 124, 142, 22.5, 30, k=1.0), RED))
+    P.append((bev(44, 47, 156, 184.5, 27, 41, k=1.0), GREY_D))                           # elbow clevis ears
+    P.append((bev(55, 58, 156, 184.5, 27, 41, k=1.0), GREY_D))
+    P.append((cyl(ELBOW, 'x', 2.5, 14, 14), SILVER))
+    return P
+
+def farm_pieces():
+    """Gauntlet authored in robot pose (pointing +Y from the elbow), then folded up 90 deg for the truck."""
+    P = []
+    neck = cut(bev(47.4, 54.6, 164, 190, 26, 42, k=1.0), cyl(ELBOW, 'x', 2.9, 9, 14))
+    P.append((neck, GREY_D))
+    P.append((bev(44, 62, 188, 222, 21, 51, k=2.5), BLUE))
+    P.append((bev(43.4, 62.6, 189, 201, 18.5, 51, k=2.2), RED))                        # cuff armour (Rover gauntlet)
+    P.append((bev(45, 61, 200, 220, 17.5, 22, k=1.5), RED))                             # front plate
+    P.append((hull([(45.5, 202, 17.4), (60.5, 202, 17.4), (45.5, 218, 17.4), (60.5, 218, 17.4), (49, 205, 15.6), (57, 205, 15.6),
+                    (49, 215, 15.6), (57, 215, 15.6)]), RED))
+    P.append((bev(50, 56, 192, 197, 17.8, 18.8, k=0.3), AMBER))
+    P.append((bev(46, 60, 221, 225, 23, 49, k=0.8), DARK))
+    fist = cut(bev(46.5, 59.5, 224, 241, 24.5, 47.5, k=2.5), *[box(46, 60, y, y + 0.9, 24, 26.2) for y in (229.5, 233.5, 237.5)])
+    P.append((fist, GREY_D))
+    P.append((bev(43.8, 47, 226, 236, 30, 40, k=1.0), GREY_D))
+    P.append((bev(62, 64.9, 192, 199, 27, 45, k=0.6), SILVER))
+    P.append((bev(62, 64.9, 211, 218, 27, 45, k=0.6), SILVER))
+    T = about(ELBOW, (1, 0, 0), 90)
+    return [(xform(s, T), c) for s, c in P]
+
+def stack_pieces():
+    """Twin clear exhaust stacks on a bracket, in truck pose on the gauntlet's outer face."""
+    P = []
+    P.append((bev(65.3, 79, 163, 191, 50, 60, k=1.2), CLEAR))
+    for y, top, r in ((171, 137, 4.9), (183, 127, 4.5)):
+        t = cyl((72, y, (58 + top) / 2), 'z', r, top - 58, 24)
+        cap = xform(box(60, 84, y - 8, y + 8, top, top + 12), about((72, y, top), (1, 0, 0), -25))
+        P.append((t - cap, CLEAR))
+        for z in (72, 96):
+            P.append((cyl((72, y, z), 'z', r + 0.9, 2.4, 24), CHROME))
+        P.append((cyl((72, y, 62), 'z', r + 1.3, 5, 24), CLEAR))
+    return P
+
+def thigh_pieces():
+    P = []
+    P.append((bev(6, 45, 197.5, 250, 25, 82, k=2), GREY))
+    deck = cut(bev(3, 48, 197.2, 249.2, 76, 90, k=1.6), box(8, 44, 201, 245, 89.2, 91), cyl((23, 227, 90), 'z', 3.2, 10, 18))
+    P.append((deck, BLUE))
+    P += [(r, BLUE) for r in ribs('z', 88.4, 89.5, 8.5, 43.5, 202, 244, n=5, along='v', k=0.3)]
+    P.append((cyl((23, 227, 85.5), 'z', 3.2, 1.2, 18), BLACK))
+    P.append((cyl((41, 203, 92.8), 'z', 3.2, 6, 18), BLUE))
+    P.append((cyl((41, 203, 96.0), 'z', 4.0, 1.4, 18), BLUE))
+    P.append((bev(44, 48, 197.2, 250, 26, 86, k=1.2), BLUE))
+    P.append((bev(3, 7, 197.2, 250, 26, 86, k=1.0), BLUE))
+    gold = px(47.4, 48.4, [(199, 56), (240, 56), (240, 76), (206, 76)])
+    gold = cut(gold, *[px(48.0, 48.6, [(y0, 56.5), (y0 + 2.2, 56.5), (y0 + 8.2, 75.5), (y0 + 6, 75.5)]) for y0 in (207, 215, 223, 231)])
+    P.append((gold, GOLD))
+    P.append((cyl((48.2, 238.5, 78.5), 'x', 3.2, 1.4, 18), CHROME))
+    P.append((bev(47.4, 48.4, 198, 226, 33, 50.5, k=0.4), GOLD))
+    P.append((cyl((48.3, 206, 41.5), 'x', 4.8, 0.6, 20), DARK))
+    P.append((cyl((48.45, 206, 41.5), 'x', 3.0, 0.5, 20), GOLD))
+    # robot front: light grey thigh plate with an amber stripe, hip knuckle
+    P.append((bev(8, 43, 199.5, 247.5, 20.5, 26, k=1.6), GREY_L))
+    P.append((bev(23.5, 27.5, 207, 236, 19.6, 20.8, k=0.3), AMBER))
+    P.append((bev(12, 38, 197.2, 200, 32, 60, k=1.2), DARK))
+    return P
+
+def shin_pieces():
+    P = []
+    core = bev(3, 48, 250.6, 343, 24, 90, k=2)
+    core = cut(core, box(2, 49, 322, 344, 82, 91), box(8, 44, 255, 316, 89.2, 91), cyl((23, 276, 90), 'z', 3.2, 10, 18),
+               box(5.5, 44.5, 315, 344, 21, 30.7))
+    P.append((core, BLUE))
+    P += [(r, BLUE) for r in ribs('z', 88.4, 89.5, 8.5, 43.5, 256, 315, n=6, along='v', k=0.3)]
+    P.append((cyl((23, 276, 85.5), 'z', 3.2, 1.2, 18), BLACK))
+    P.append((bev(3, 21, 300, 343, 80, 92, k=1.2), BLUE))                               # hitch spine half
+    P += [(r, BLUE) for r in ribs('z', 81.4, 82.6, 23, 44, 325, 340, n=3, along='v', k=0.3)]
+    # robot front: light grey chevron V, amber diamond, knee pad
+    P.append((pz(19.6, 24.2, [(6, 262), (13, 262), (27.5, 309), (24, 314)]), GREY_L))
+    P.append((pz(19.6, 24.2, [(45, 262), (38, 262), (23.5, 309), (27, 314)]), GREY_L))
+    P.append((pz(19.0, 20.0, [(25.5, 282), (29, 288), (25.5, 294), (22, 288)]), AMBER))
+    P.append((bev(10, 41, 250.6, 264, 18.5, 25, k=1.5), GREY))
+    P += [(bev(x, x + 2, 253, 261, 17.8, 18.8, k=0.3), AMBER) for x in (14, 35)]
+    # outer side: recessed panel and the two wheel-pivot bosses
+    P.append((bev(47.6, 48.6, 268, 296, 34, 80, k=0.4), NAVY))
+    for y in (RW1, RW2):
+        P.append((cyl((48.1, y, WPIV_Z), 'x', 6.5, 0.6, 20), DARK))
+    return P
+
+def rwheel_pieces(y):
+    P = wheel((RX, y, RR), RR, RWID)
+    P.append((bev(49.2, 50.2, y - 9, y + 9, RR - 4, WPIV_Z + 5, k=0.4), DARK))           # pivot arm
+    return P
+
+def foot_pieces():
+    P = []
+    body = cut(bev(3, 62, 343, 362, 22.5, 82, k=2), box(5.5, 44.5, 315, 367, 21, 30.7))
+    P.append((body, BLUE))
+    P.append((bev(58, 71, 343, 360, 38, 88, k=1.5), BLUE))                              # rear corner guard
+    P.append((bev(26, 58, 361, 365.2, 41, 66, k=1.2), GOLD))
+    P += [(r, GOLD) for r in ribs('y', 364.8, 366.0, 27, 57, 42.4, 64.6, n=4, along='v', k=0.5)]
+    P.append((bev(26, 58, 361.5, 364.4, 31, 40, k=0.8), BLACK))
+    for x, c in ((31.5, LAMP_R), (42, RED_D), (52.5, LAMP_R)):
+        P.append((cyl((x, 364.6, 35.5), 'y', 3.3, 1.2, 16), c))
+    P.append((bev(3, 21, 343, 363, 31, 88, k=1.2), BLUE))                               # hitch spine half
+    P.append((box(3, 11, 362.6, 363.6, 50, 62), BLACK))
+    P.append((bev(3, 15, 361, 363.8, 31.5, 41, k=0.6), BLACK))
+    return P
+
+def toe_pieces():
+    """Toe flap authored in robot pose (sticking forward), stored flat under the shin for the truck."""
+    P = []
+    plate = hull([(x, y, z) for x in (6, 44) for y, z in ((358, 22), (366, 22), (366, -27), (361, -27), (358, -21))])
+    P.append((plate, GREY_D))
+    P.append((bev(22, 28, 357.4, 358.4, -15, 12, k=0.3), AMBER))
+    P.append((hull([(x, y, z) for x in (7, 43) for y, z in ((361.2, -27.6), (366, -27.6), (366, -19), (358.8, -19))]), BLUE))
+    T = about((0, SOLE, 22), (1, 0, 0), -90)
+    return [(xform(s, T), c) for s, c in P]
+
+# ================================================================== model
+def build(cavities=True):
+    m = kin.Model('F: reference truck -> Rover Mk II')
+    m.add('torso', None, torso_pieces(), 'torso')
+    m.add('head', 'torso', head_pieces(), 'head')
+    m.add('cab', 'torso', cab_pieces(), 'cab')
+    m.add('strip', 'cab', strip_pieces(), 'hood')
+    m.add('glink', 'torso', glink_pieces(), 'link')
+    m.add('grille', 'glink', grille_pieces(), 'grille')
+    m.side('pod_', 'torso', pod_pieces(), 'pod')
+    m.side('clav_', 'torso', clav_pieces(), 'arm')
+    m.side('uarm_', 'clav_', uarm_pieces(), 'arm')
+    m.side('farm_', 'uarm_', farm_pieces(), 'arm')
+    m.side('stack_', 'farm_', stack_pieces(), 'stack')
+    m.side('thigh_', 'torso', thigh_pieces(), 'leg')
+    m.side('shin_', 'thigh_', shin_pieces(), 'leg')
+    m.side('whl1_', 'shin_', rwheel_pieces(RW1), 'wheel')
+    m.side('whl2_', 'shin_', rwheel_pieces(RW2), 'wheel')
+    m.side('foot_', 'shin_', foot_pieces(), 'leg')
+    m.side('toe_', 'foot_', toe_pieces(), 'leg')
+
+    R, S = kin.rot_move, kin.slide_move
+    X, Z = (1, 0, 0), (0, 0, 1)
+    m.stroke('Fenders', 'front fenders slide out of the nose', S('pod_', (POD_OUT, -POD_FWD, 0)))
+    m.stroke('Fenders', 'fenders flip up 90° into shoulders', R('pod_', POD_PIV, X, 90))
+    m.stroke('Arms', 'arms slide out of the cab sides into the shoulders, shoulders close in', S('clav_', (CLAV_OUT, 0, 0)), S('pod_', (-POD_IN, 0, 0)))
+    m.stroke('Legs', 'tandem wheels pivot 180° to the middle of the legs', R('whl1_', (RX, RW1, WPIV_Z), X, -180), R('whl2_', (RX, RW2, WPIV_Z), X, -180))
+    m.stroke('Arms', 'elbows straighten', R('farm_', ELBOW, X, -90))
+    m.stroke('Arms', 'arms swing out 6°', R('uarm_', SHOULDER, Z, -6))
+    m.stroke('Legs', 'rear chassis splits into two legs', R('thigh_', (25, 190, 45), Z, -6))
+    m.stroke('Arms', 'stacks slide down the gauntlets', S('stack_', (0, 0, -STACK_SLIDE)))
+    m.stroke('Flip', 'turn it over: the underside is the robot front', R('torso', FLIP_PIV, X, 180))
+    m.stroke('Legs', 'feet unfold', R('toe_', (25, SOLE, 22), X, 90))
+    m.stroke('Chest', 'grille swings out and over onto the chest', R('glink', GLINK_P, X, 180), R('grille', GLINK_E, X, -90))
+    m.stroke('Back', 'hood centre panel slides into the cab', S('strip', (0, STRIP_SLIDE, 0)))
+    m.stroke('Head', 'head pops up out of the chest', S('head', (0, -HEAD_UP, 0)))
+    m.stroke('Stand', 'stand up: robot mode', R('torso', STAND_PIV, X, 90))
+    if cavities:
+        carve(m, 'pod_A', ['clav_A', 'uarm_A'])
+        carve(m, 'pod_B', ['clav_B', 'uarm_B'])
+    return m
+
+def carve(m, target, movers, clear=0.8, samples=8):
+    """Hollow `target` wherever the movers pass through it during the strokes: every mover piece's bounding box,
+    grown by `clear`, is swept between samples in the target's own frame (hull of consecutive positions) and the
+    union is subtracted. This is the pocket the shoulder needs inside the fender. Rebuilds the target part."""
+    import manifold3d as m3d
+    poses = kin.run(m)
+    ch = m.children()
+    tb = m.parts[target].solid.bounding_box(); tlo, thi = np.array(tb[:3]) - 2, np.array(tb[3:]) + 2
+    corners = []
+    for n in movers:
+        for s_, _ in m.parts[n].pieces:
+            b = s_.bounding_box(); lo, hi = np.array(b[:3]) - clear, np.array(b[3:]) + clear
+            corners.append((n, np.array([[x, y, z] for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for z in (lo[2], hi[2])])))
+    hulls = []
+    for k, (_, _, mv) in enumerate(m.strokes):
+        prev = None
+        for t in np.linspace(0, 1, samples + 1):
+            P = kin.apply(m, poses[k], mv, t, ch)
+            Ti = np.linalg.inv(P[target])
+            cur = []
+            for n, c in corners:
+                T = Ti @ P[n]; cur.append(c @ T[:3, :3].T + T[:3, 3])
+            if prev is not None:
+                for a, b in zip(prev, cur):
+                    pts = np.vstack([a, b])
+                    if np.all(pts.max(0) > tlo) and np.all(pts.min(0) < thi) and np.ptp(pts - np.vstack([a, a]), axis=0).max() >= 0:
+                        hulls.append(hull(pts))
+            prev = cur
+    if not hulls:
+        return
+    pocket = M.batch_boolean(hulls, m3d.OpType.Add)
+    p = m.parts[target]
+    pieces = [(s_ - pocket, c) for s_, c in p.pieces]
+    pieces = [(s_, c) for s_, c in pieces if s_.volume() > 1e-3]
+    m.parts[target] = kin.Part(target, p.parent, pieces, p.role)
+
+if __name__ == '__main__':
+    import time
+    t0 = time.time(); m = build(); print('built', len(m.parts), 'parts', f'{time.time() - t0:.1f}s')
+    poses = kin.run(m)
+    pairs = kin.rigid_pairs(m, poses)
+    print('truck overlaps', {k: round(v) for k, v in kin.overlaps(m, poses[0], pairs, 2).items()})
+    print('robot overlaps', {k: round(v) for k, v in kin.overlaps(m, poses[-1], pairs, 2).items()})
+    for k, l, w in kin.sweep(m, poses, samples=6, tol=2):
+        print(k + 1, l, {a: round(v) for a, v in w.items()} if w else 'clear')
