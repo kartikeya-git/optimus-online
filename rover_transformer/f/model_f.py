@@ -21,12 +21,13 @@ HOOD_Y0, HOOD_Y1 = 13.0, 104.0          # hood front / windshield base
 FW = (62.5, 73.0, 29.0)                 # front wheel centre (side A)
 FR, FWID = 29.0, 25.0
 # Rover Mk II legs, swapped in exactly (rover_parts.py): kit mm -> truck frame, lying face down in the rear chassis
+POD_PIN = ((70.0, 100.0, 60.0), (2.0, 100.0, 60.0))   # shoulder pin of the nose half (side A): from inside the fender to the chest
 LEG_S = 1.15                            # uniform scale of the kit legs (hip-to-sole 139 -> 160 mm, fits the rear chassis)
 LEG_HIP_Y, LEG_ZC = 208.0, 66.0         # kit hip axle -> truck Y; kit z = 0 plane -> truck Z
 KIT_HIP = 139.0                         # kit hip axle height
 SOLE = LEG_HIP_Y + KIT_HIP * LEG_S      # robot sole plane (truck Y)
 WHEEL_S = 1.22                          # shin wheels scaled up on their own centres (r 19.7 -> 24 mm, front wheels are 29)
-WHEEL_OFF = {'whl1_': (6.0, 6.0), 'whl2_': (6.0, -2.0)}   # kit mm: out along the axle, along the shin (spread so the
+WHEEL_OFF = {'whl1_': (9.0, 6.0), 'whl2_': (9.0, -2.0)}   # kit mm: out along the axle, along the shin (spread so the
                                                           # bigger tyres clear each other and the greave)
 WHEEL_IN = {'whl1_': 4.0, 'whl2_': -0.5}    # truck -> robot: after the flip the wheel slides this far along its axle (tandem lines up in truck mode)
 WHEEL_FLIP = {'whl1_': -180.0, 'whl2_': -180.0}
@@ -40,9 +41,6 @@ def pelvis_warp(v):
     v[:, 1] = 158.7 - (158.7 - v[:, 1]) * PEL_SY
     v[:, 2] = PEL_ZC + (v[:, 2] - PEL_ZC) * PEL_SZ
     return v
-KIT_ANKLE = (45.0, 23.0, 0.0)           # kit ankle axle (motion.py), axis X
-ANKLE_DROP, FOOT_IN, FOOT_FWD = 10.0, 16.0, 28.0   # truck mode: ankle dropped down the shin, boot slid in and forward,
-                                                   # folded 90 deg under the greave (sole 11.6 mm off the ground)
 
 POD_OUT, POD_FWD = 28.0, 6.0           # nose halves slide out of the nose (and 6 forward)
 POD_IN, POD_DROP = 6.0, 37.0            # robot mode: shoulders close in, then drop over the upper arms
@@ -537,18 +535,10 @@ def wheel_moves(key, wn):
     hinge = np.degrees(np.arccos(abs(u[0])))
     v = -d_in * ar
     T = move(v) @ about(q, u, th)
-    return dict(q=q, u=u, th=th, v=v, T=T, Sk=Sk, r=rs, key=key, hinge=hinge, lift=c2[2] - rs)
+    hub = (np.linalg.inv(T) @ TP @ np.r_[c, 1.0])[:3]            # tyre centre in the authored (truck) pose
+    return dict(q=q, u=u, th=th, v=v, T=T, Sk=Sk, r=rs, key=key, hinge=hinge, lift=c2[2] - rs, hub=hub)
 
 WHEELS = {}
-
-def ankle():
-    TP = leg_place(); return TP[:3, :3] @ np.array(KIT_ANKLE) + TP[:3, 3]
-
-def foot_fold():
-    """Robot -> truck for boot A. The boot only leaves its seat straight down the shin, so: the ankle drops down its rail,
-    the boot slides in and forward on an L-track, then folds 90 deg about the kit ankle axle (toes up the shin, sole to
-    the ground), tucked under the greave and clear of the shin wheels."""
-    return move((-FOOT_IN, ANKLE_DROP, -FOOT_FWD)) @ about(tuple(ankle()), (1, 0, 0), -90)
 
 def rover_legs():
     """{name: (parent, RoverPart, role)} for thighs, greaves (shins), boots and the two shin wheels, sides A and B."""
@@ -558,8 +548,7 @@ def rover_legs():
     for sd in 'AB':
         out['thigh_' + sd] = ('torso', RoverPart('07_Thigh_' + sd, TP), 'leg')
         out['shin_' + sd] = ('thigh_' + sd, RoverPart('08_Greave_' + sd, TP), 'leg')
-        G = foot_fold() if sd == 'A' else F @ foot_fold() @ F
-        out['foot_' + sd] = ('shin_' + sd, RoverPart('09_Boot_' + sd, G @ TP), 'leg')
+        out['foot_' + sd] = ('shin_' + sd, RoverPart('09_Boot_' + sd, TP), 'leg')           # rigid on the greave: never detaches
     for wn, key in (('whl1_', '11_UpperWheel'), ('whl2_', '12_LowerWheel')):
         if wn not in WHEELS:
             WHEELS[wn] = wheel_moves(key, wn)
@@ -604,6 +593,96 @@ def calf_armour(fit):
     P.append((bev(24, 51, 326, 331, 95.4, 96.6, k=0.4), GOLD))                          # gold tail strip
     return P
 
+def _ring(c, u, e, w, r, lev, n=24):
+    return [tuple(np.asarray(c) + u * lv + r * (np.cos(t) * e + np.sin(t) * w)) for lv in lev for t in np.linspace(0, 2 * np.pi, n, endpoint=False)]
+
+def _rod(c, u, r, l0, l1, n=24):
+    """Cylinder about the line c + u*l, from level l0 to l1."""
+    return rod(tuple(np.asarray(c) + u * l0), tuple(np.asarray(c) + u * l1), r, n)
+
+def _verts(solid):
+    return solid.to_mesh().vert_properties[:, :3]
+
+PLATE_T, PLATE_GAP, STUD_R, BORE_R = 4.0, 0.4, 3.0, 3.5
+AXLE_R = 2.6
+
+def _first_hit(solid, origin, direction):
+    """Distance along `direction` from `origin` to the first surface of `solid` (None if it misses)."""
+    import trimesh
+    ms = solid.to_mesh(); t = trimesh.Trimesh(ms.vert_properties[:, :3], ms.tri_verts, process=False)
+    loc, _, _ = t.ray.intersects_location([origin], [direction])
+    if not len(loc):
+        return None
+    return float(np.min((loc - origin) @ direction))
+
+def wheel_link(wn, wheel_solid, shin_solid):
+    """Swing arm of one shin wheel (side A, truck pose). The ARM is its own part on the greave: a blue plate between
+    tyre and greave, from the hinge pin to an axle stub that carries the wheel. The wheel (a child of the arm) slides
+    along that stub. The PIN is a stud on the greave with a mushroom head in a counterbore in the plate; the hinge axis is
+    the flip axis, so the plate stays on its stud through the whole flip. Returns the arm, the stud, the bored wheel and
+    the volume the plate sweeps (pocketed out of the greave)."""
+    W = WHEELS[wn]; q, u, h = W['q'], W['u'], W['hub']
+    d_in = WHEEL_IN[wn]
+    f = q + ((h - q) @ u) * u; rho = np.linalg.norm(f - h); e = (f - h) / rho; w = np.cross(u, e)
+    wv = _verts(wheel_solid)
+    s_in = ((wv - h) @ u).min() - max(d_in, 0.0)                          # innermost the wheel face ever gets
+    sb = s_in - PLATE_GAP; sa = sb - PLATE_T
+    hit_out = _first_hit(wheel_solid, h + u * 60.0, -u)                      # hub cap, from outside
+    s_cap = 60.0 - hit_out if hit_out is not None else ((wv - h) @ u).max()
+    plate = hull(_ring(h, u, e, w, 7.0, (sa, sb)) + _ring(f, u, e, w, 5.6, (sa, sb)))
+    plate = cut(plate, _rod(f, u, BORE_R, sa - 1, sb + 1), _rod(f, u, 5.5, sb - 2.2, sb + 1))
+    tip = s_cap - 3.6 - max(d_in, 0.0)                                       # stub tip (truck pose), clear of the cap
+    stub = _rod(h, u, AXLE_R, sb - 1.0, tip - 1.6)
+    head = _rod(h, u, 3.9, tip - 1.6, tip)
+    arm = union([plate, stub, head, _rod(h, u, 7.4, sa, sb)])
+    bore = union([_rod(h, u, AXLE_R + 0.5, sb - 0.5, tip + 0.8 + max(d_in, 0.0) + 0.4),
+                  _rod(h, u, 4.4, tip - 1.6 - 0.6 - min(d_in, 0.0), tip + 0.8 + max(d_in, 0.0) + 0.4)])
+    wheel = cut(wheel_solid, bore)
+    # stud on the greave: shaft from inside the greave out to the counterbore, mushroom head in it
+    pv = _verts(shin_solid)
+    d = pv - f; perp = d - np.outer(d @ u, u); near = np.linalg.norm(perp, axis=1) < 6.0
+    lev0 = ((pv[near] - f) @ u).max() if near.any() else sa - 6.0
+    stud = union([_rod(f, u, STUD_R, min(lev0, sa) - 5.0, sb - 0.2), _rod(f, u, 4.8, sb - 2.0, sb - 0.2)])
+    # volume swept by the plate over the whole flip (hull of consecutive copies), grown for clearance
+    pvv = _verts(plate); poly = []
+    ang = np.linspace(0, W['th'], 19)
+    for a0, a1 in zip(ang[:-1], ang[1:]):
+        T0, T1 = about(tuple(q), tuple(u), a0), about(tuple(q), tuple(u), a1)
+        poly.append(hull(np.vstack([pvv @ T0[:3, :3].T + T0[:3, 3], pvv @ T1[:3, :3].T + T1[:3, 3]])))
+    sweep = grown(union(poly), 0.8)
+    return dict(arm=arm, stud=stud, wheel=wheel, sweep=sweep, f=f, rho=rho, sa=sa, sb=sb, tip=tip, s_cap=s_cap)
+
+def add_pieces(m, name, extra):
+    """Append (solid, colour) pieces to an existing part, keeping the kit's painted surfaces and adding the new ones."""
+    p = m.parts[name]; disp = getattr(p, 'display', None)
+    new = kin.Part(name, p.parent, list(p.pieces) + list(extra), p.role)
+    if disp:
+        disp = list(disp)
+        for sol, col in extra:
+            ms = sol.to_mesh(); disp.append((np.asarray(ms.vert_properties[:, :3], float), np.asarray(ms.tri_verts), col))
+    new.display = disp
+    m.parts[name] = new
+
+def attach_wheels(m):
+    """Swing arms for the four shin wheels: the greave is pocketed where the plate sweeps, then the stud goes on; the arm is
+    a new part between greave and wheel; the wheel gets its axle bore."""
+    for wn in ('whl1_', 'whl2_'):
+        L = wheel_link(wn, m.parts[wn + 'A'].solid, m.parts['shin_A'].solid)
+        an = wn.replace('whl', 'arm')
+        for sd, mir in (('A', lambda x: x), ('B', kin.mx)):
+            sh = m.parts['shin_' + sd]
+            pieces = [(cut(s_, mir(L['sweep'])), c) for s_, c in sh.pieces]
+            new = kin.Part(sh.name, sh.parent, [(s_, c) for s_, c in pieces if s_.volume() > 1e-3], sh.role)
+            new.display = getattr(sh, 'display', None); m.parts['shin_' + sd] = new
+            add_pieces(m, 'shin_' + sd, [(mir(L['stud']), GREY_D)])
+            m.add(an + sd, 'shin_' + sd, [(mir(L['arm']), BLUE)], 'leg')
+            wp = m.parts[wn + sd]
+            nw = kin.Part(wp.name, an + sd, [(mir(L['wheel']), BLUE)], wp.role); nw.display = getattr(wp, 'display', None)
+            m.parts[wn + sd] = nw
+        LINKS[wn] = L
+
+LINKS = {}
+
 # ================================================================== model
 def build(cavities=True):
     m = kin.Model('F: reference truck -> Rover Mk II')
@@ -615,6 +694,9 @@ def build(cavities=True):
     m.add('grille', 'glink', grille_pieces(), 'grille')
     m.side('pod_', 'torso', pod_pieces(), 'pod')
     m.side('wing_', 'pod_', wing_pieces(), 'pod')
+    # shoulder pin: a Ø6.4 rod fixed in each nose half, running inward through a bore in the chest. It keeps the half on the
+    # body through the 28 mm slide and, in robot mode, rides in the vertical slot (cut from its swept path) while the half drops.
+    m.side('pbar_', 'pod_', [(rod(POD_PIN[0], POD_PIN[1], 3.2, 20), GREY_D)], 'pod')
     m.side('clav_', 'torso', clav_pieces(), 'arm')
     m.side('uarm_', 'clav_', uarm_pieces(), 'arm')
     m.side('elb_', 'uarm_', elb_pieces(), 'arm')
@@ -629,6 +711,7 @@ def build(cavities=True):
     m.side('tarm_', 'thigh_', thigh_armour(fit_t), 'leg')
     m.side('carm_', 'shin_', calf_armour(union([m.parts['shin_A'].solid, m.parts['thigh_A'].solid])), 'leg')
 
+    attach_wheels(m)
     R, S = kin.rot_move, kin.slide_move
     X, Z = (1, 0, 0), (0, 0, 1)
     m.stroke('Shoulders', 'nose halves slide out of the nose', S('pod_', (POD_OUT, -POD_FWD, 0)))
@@ -636,17 +719,13 @@ def build(cavities=True):
     m.stroke('Arms', 'upper arms telescope shut (suitcase-handle slider, latches)', S('elb_', (0, -ELB_UP, 0)))
     W1, W2 = WHEELS['whl1_'], WHEELS['whl2_']
     m.stroke('Legs', 'shin wheels flip up on their swing arms: square on the road, leaning 8.5° beside the shins',
-             R('whl1_', W1['q'], W1['u'], W1['th']), R('whl2_', W2['q'], W2['u'], W2['th']))
-    m.stroke('Legs', 'shin wheels slide in along their axles into the wells (latch)', S('whl1_', W1['v']), S('whl2_', W2['v']))
+             R('arm1_', W1['q'], W1['u'], W1['th']), R('arm2_', W2['q'], W2['u'], W2['th']))
+    m.stroke('Legs', 'shin wheels slide in along their arm axles into the wells (latch)',
+             S('whl1_', (-WHEEL_IN['whl1_'], 0, 0)), S('whl2_', (-WHEEL_IN['whl2_'], 0, 0)))
     m.stroke('Arms', 'forearms swing down off the cab corners (elbows straighten)', R('farm_', ELBOW, X, -90))
     m.stroke('Arms', 'stacks telescope shut', S('stk2_', (0, 0, -STACK_DROP)))
     m.stroke('Arms', 'gauntlet front plates slide out 6 mm (detent)', S('fplate_', (0, 6, 0)))
     m.stroke('Flip', 'turn it over: the underside is the robot front', R('torso', FLIP_PIV, X, 180))
-    ak = ankle()
-    m.stroke('Legs', 'feet swing out from under the shins (ankles unfold 90°)', R('foot_', (ak[0] - FOOT_IN, ak[1] + ANKLE_DROP, ak[2] - FOOT_FWD), X, 90))
-    m.stroke('Legs', 'feet slide out on their ankle tracks, in line with the shins', S('foot_', (FOOT_IN, 0, 0)))
-    m.stroke('Legs', 'feet slide back under the ankles', S('foot_', (0, 0, FOOT_FWD)))
-    m.stroke('Legs', 'ankles retract up into the greaves (suitcase-handle slider, latch)', S('foot_', (0, -ANKLE_DROP, 0)))
     m.stroke('Chest', 'grille swings out and over onto the chest', R('glink', GLINK_P, X, 180), R('grille', GLINK_E, X, -90))
     m.stroke('Back', 'hood centre panel slides into the cab', S('strip', (0, STRIP_SLIDE, 0)))
     m.stroke('Head', 'head pops up out of the chest', S('head', (0, -HEAD_UP, 0)))
@@ -656,6 +735,8 @@ def build(cavities=True):
     if cavities:
         for sd in 'AB':
             carve(m, 'pod_' + sd, [n + sd for n in ('clav_', 'uarm_', 'elb_', 'farm_', 'fplate_', 'stack_', 'stk2_')])
+        for tgt in ('torso', 'cab'):
+            carve(m, tgt, ['pbar_A', 'pbar_B'], clear=0.6)
     return m
 
 def carve(m, target, movers, clear=0.8, samples=8):
