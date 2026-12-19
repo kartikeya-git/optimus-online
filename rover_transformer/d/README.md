@@ -31,7 +31,7 @@ mode and slides 90 mm down the back; the stacks stand on the backpack and plug i
 ## Check results (current)
 Robot mode: only the Rover's own contacts (3 and 2 mm3). Truck mode: 4 mm3 (torso/chest). Strokes: head sink
 8 mm3, chest slide 4 mm3, boot turn 7 mm3 per side; everything else clear.
-Truck 294 W x 413 L x 202 H mm (with stacks); robot 268 W x ~100 D x 376 H mm before stacks.
+Truck 294 W x 413 L x 202 H mm (with stacks); robot 269 W x 151 D x 376 H mm (189 D with the backpack, 468 H with the stacks up).
 
 ## Print-in-place joints
 See the table in the viewer and `e_text.py`. They are recipes against your joint sheet, not yet modelled in CAD:
