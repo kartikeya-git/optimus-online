@@ -153,6 +153,29 @@ def cab_pieces():
         P.append((bev(x0, x1, 129.5, 137.5, 69.5, 77.5, k=0.3), RED))
         x0, x1 = sorted((s * 45.9, s * 47.3))
         P.append((bev(x0, x1, 140, 146, 85.5, 87.5, k=0.3), SILVER))                   # handle
+    # windshield frame: centre post, A-pillars and header, standing proud of the glass
+    n = np.array([-22, 9.0]) / np.hypot(22, 9)
+    q0, q1 = np.array([104.2, 89.4]), np.array([112.6, 110.0])
+    def frame_bar(xa, xb, qa, qb, out=1.6):
+        pts = []
+        for q in (qa, qb):
+            for o in (0.0, out):
+                y, z = q + o * n
+                pts += [(xa, y, z), (xb, y, z)]
+        return hull(pts)
+    P.append((frame_bar(-2.8, 2.8, q0, q1), RED))                                      # centre post
+    for s in (1, -1):
+        a, b = sorted((s * 40.2, s * 45.6))
+        P.append((frame_bar(a, b, q0, q1, 1.2), RED))                                  # A-pillars
+    P.append((frame_bar(-45.6, 45.6, q1 - 2.6 * (q1 - q0) / np.linalg.norm(q1 - q0), q1, 1.3), RED))   # header
+    P.append((frame_bar(-45.6, 45.6, q0, q0 + 1.8 * (q1 - q0) / np.linalg.norm(q1 - q0), 1.0), DARK))  # wiper cowl
+    for s in (1, -1):
+        x0, x1 = sorted((s * 46.0, s * 46.5))
+        P.append((box(x0, x1, 110.8, 111.6, 58, 108), DARK))                              # door outline
+        P.append((box(x0, x1, 149.2, 150.0, 58, 108), DARK))
+        P.append((box(x0, x1, 110.8, 150.0, 58, 58.8), DARK))
+        x0, x1 = sorted((s * 45.2, s * 46.6))
+        P.append((bev(x0, x1, 116, 156, 109.6, 110.6, k=0.3), DARK))                      # roof drip rail
     # roof lamp bar with four amber domes, centre housing and the blue beacon
     P.append((bev(-34, 34, 108.5, 118, 114.5, 119.6, k=1.2), RED))
     for x in (-29, -20.5, 20.5, 29):
@@ -287,6 +310,7 @@ def pod_pieces():
         P.append((cyl((81.4, 10, z), 'x', 4.5, 1.6, 24), SILVER))
     P.append((bev(57, 72, 12, 22, 19.5, 26, k=1.0), SILVER))                             # lower step behind the block
     P += [(bev(78.2, 78.9, y, y + 1.8, 64, 70, k=0.3), DARK) for y in (87.5, 91.2, 94.9, 98.6)]   # hood side louvres
+    P.append((hull([(x, y, hood_top(x, y) + dz) for x in (57.4, 58.4) for y in (24, 102) for dz in (-0.6, 0.35)]), DARK))   # hood/fender seam
     P += wheel(FW, FR, FWID)
     return P
 

@@ -74,7 +74,9 @@ In truck mode the robot lies face down: robot up is −Y and robot front is −Z
   - a cab body and roof cap with rounded edges, and leg halves with a rounded outer top edge
 - Sides:
   - a chrome grid box behind the red step
-  - raked door windows with silver badges
+  - raked door windows with silver badges, door outlines and roof drip rails
+  - a windshield frame with a centre post, A-pillars, header and wiper cowl
+  - a panel seam along each hood/fender crease
   - recessed panels and a groove on the deck sides, hood-side louvres
   - a raised centre spine down the deck that hides the seam between the leg halves
 - Stacks and wheels:
