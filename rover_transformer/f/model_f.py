@@ -30,12 +30,13 @@ POD_IN, POD_DROP = 6.0, 37.0            # robot mode: shoulders close in, then d
 CLAV_OUT = 11.0                         # arms slide out of the cab sides
 ELB_UP = 28.0                           # upper arm telescopes shut (suitcase-handle slider)
 ELBOW = (51.0, 178.0, 34.0)             # side A, truck pose (before the telescope closes)
-GLINK_P = (0.0, 91.5, 26.0)             # grille link pivot on the chest
+GLINK_P = (0.0, 87.5, 26.0)             # grille link pivot on the chest (robot grille sits right under the chin)
 GLINK_E = (0.0, 28.0, 26.0)             # link to grille hinge
 STACK_DROP = 35.4                       # upper stack tubes telescope into the lower ones
 STRIP_SLIDE = 45.0
+HIP_OUT = 3.4                           # legs slide apart on the hip rails (suitcase-handle slider, latch)
 WING_X0, WING_X1, WING_Y0 = 38.0, 64.0, 26.0   # raised fender panel on the hood half (side A, pod frame)
-HEAD_UP = 13.0                          # head pops up out of the chest (robot up = -Y in the torso frame)
+HEAD_UP = 6.0                           # head pops up out of the chest (robot up = -Y in the torso frame)
 FLIP_PIV = (0.0, 183.0, 60.0)
 STAND_PIV = (0.0, 32.0, 32.0)
 
@@ -64,14 +65,14 @@ def torso_pieces():
     pelvis = union([bev(-40, 40, 176, 190, 24, 66, k=2.5), bev(-30, 30, 186, 196, 24, 66, k=2.5)])
     core = union([chest, waist, pelvis])
     slots = union([box(14, 40.6, 103.5, 120.5, 27.5, 44.5), box(-40.6, -14, 103.5, 120.5, 27.5, 44.5)])
-    recess = box(-17, 17, 86, 167, 17.5, 31.5)                       # grille links + lugs lie here in robot mode
+    recess = box(-17, 17, GLINK_P[1] - 5.5, 2 * GLINK_P[1] - GLINK_E[1] + 12, 17.5, 31.5)   # grille links + lugs lie here in robot mode
     neck_bore = union([cyl((0, 98.5, 47), 'y', 6.3, 25, 32), cyl((0, 102.5, 47), 'y', 7.8, 17, 32)])
     P.append((cut(chest, slots, recess, neck_bore), RED))                              # red chest round the grille (reference)
     P.append((cut(union([waist, pelvis]), recess), GREY_D))
     # link pivot lugs (P) on the chest top edge
     for x0, x1 in ((3, 7), (12, 16), (-7, -3), (-16, -12)):
-        P.append((bev(x0, x1, 86, 97, 21.5, 30, k=0.8), DARK))
-    P.append((cyl((0, 91.5, 26), 'x', 1.8, 33, 12), SILVER))
+        P.append((bev(x0, x1, GLINK_P[1] - 5.5, 97, 22.3, 30, k=0.8), RED))       # red: reads as chest under the chin
+    P.append((cyl(GLINK_P, 'x', 1.8, 33, 12), SILVER))
     # robot chest: red side panels with amber lamps (truck underside)
     for s in (1, -1):
         P.append((bev(*sorted((s * 32, s * 41.5)), 97, 143, 14, 23, k=1.6), RED))
@@ -96,18 +97,27 @@ def torso_pieces():
         for y0 in (121.4, 125.2, 129.0):                                                    # three black stripes
             xo = 43.6 - (y0 - 118) * 0.5
             P.append((hull([(s * x, y, z) for x in (34.2, xo) for y in (y0, y0 + 2.0) for z in (10.4, 11.4)]), BLACK))
-    # abdomen (robot front of the waist) and crotch
-    for s in (1, -1):
-        P.append((bev(*sorted((s * 13, s * 27)), 170.4, 178, 19.5, 27, k=1.2), GREY))       # grey abdomen (reference)
-        P += [(bev(*sorted((s * 15, s * 25)), y, y + 0.8, 18.9, 19.8, k=0.2), GREY_D) for y in (172.4, 174.4, 176.2)]
-    P.append((bev(-12, 12, 170.4, 178, 21, 27, k=1), GREY_L))
-    P += [(bolt((x, 174.2, 20.6), 'z', 0.9, 0.8), GREY_D) for x in (-7, 7)]
-    belt = cut(bev(-41, 41, 176, 196.4, 16.0, 25, k=2.4), box(-5, 5, 175, 184, 15, 19.6))
-    P.append((belt, BLUE))                                                                # blue hip skirt (video 2)
-    for s in (1, -1):
-        for x0 in (30, 34.5):
-            P.append((bev(*sorted((s * x0, s * (x0 + 2.2))), 178, 194.5, 15.2, 16.4, k=0.3), GOLD))
-        P.append((bev(*sorted((s * 8, s * 10.4)), 185, 195.6, 15.0, 16.2, k=0.3), AMBER))
+    # abdomen (robot front of the waist): grey ribbed plates under the grille, as on the reference
+    for s_ in (1, -1):
+        ab = cut(bev(*sorted((s_ * 12.6, s_ * 28)), 160.5, 182, 19.5, 27, k=1.4),
+                 *[box(*sorted((s_ * 12, s_ * 29)), y, y + 0.9, 19, 20.2) for y in (166.0, 171.0, 176.0)])
+        P.append((ab, GREY))
+        P.append((cyl((s_ * 24.5, 163.4, 19.4), 'z', 1.0, 0.8, 8), GREY_D))
+    sp = cut(bev(-12, 12, 160.5, 182, 20.4, 27, k=1.2), *[box(-13, 13, y, y + 0.9, 20, 21.2) for y in (167.5, 174.5)])
+    P.append((sp, GREY_L))                                                                 # centre spine
+    P += [(bolt((x, 164.0, 20.2), 'z', 0.9, 0.8), GREY_D) for x in (-7, 7)]
+    P.append((bev(-4, 4, 177.6, 181.4, 19.8, 20.6, k=0.3), GREY_D))
+    # blue pelvis band with the raised crotch plate
+    belt = bev(-41, 41, 182, 196.4, 16.0, 25, k=2.4)
+    P.append((belt, BLUE))
+    crotch = hull([(x, y, z) for x, y in ((-13, 182.6), (13, 182.6), (8, 196.8), (-8, 196.8)) for z in (15.6, 16.6)] +
+                  [(x, y, 12.8) for x, y in ((-10, 184.4), (10, 184.4), (6, 195.0), (-6, 195.0))])
+    P.append((cut(crotch, box(-0.4, 0.4, 184, 196, 12, 14), box(-9, 9, 188.6, 189.4, 12, 13.8)), BLUE))
+    P += [(bolt((x, 186.2, 12.6), 'z', 0.8, 0.6), GREY_D) for x in (-6, 6)]
+    for s_ in (1, -1):
+        P.append((bev(*sorted((s_ * 17, s_ * 38.5)), 184.4, 194.6, 15.2, 16.2, k=0.6), NAVY))    # chiselled hip recess
+        P.append((cyl((s_ * 31, 189.5, 15.0), 'z', 3.2, 1.0, 16), SILVER))                       # hip joint caps
+        P.append((cyl((s_ * 31, 189.5, 14.4), 'z', 1.4, 0.6, 8), GREY_D))
     # butt plate: the short deck between the cab and the legs in truck mode
     butt = bev(-42, 42, 159, 192, 66, 90, k=2)
     butt = cut(butt, box(-38, 38, 163, 189, 89.2, 91))
@@ -282,8 +292,8 @@ def glink_pieces():
     P = []
     for s in (1, -1):
         a, b = sorted((s * 7.6, s * 11.4))
-        bar = M.batch_hull([cyl(((a + b) / 2, 28, 26), 'x', 3.0, b - a, 16), cyl(((a + b) / 2, 91.5, 26), 'x', 3.0, b - a, 16)])
-        P.append((cut(bar, cyl((0, 91.5, 26), 'x', 2.1, 40, 12)), GREY))
+        bar = M.batch_hull([cyl(((a + b) / 2, GLINK_E[1], 26), 'x', 3.0, b - a, 16), cyl(((a + b) / 2, GLINK_P[1], 26), 'x', 3.0, b - a, 16)])
+        P.append((cut(bar, cyl(GLINK_P, 'x', 2.1, 40, 12)), RED_D))
     return P
 
 def pod_pieces():
@@ -518,10 +528,21 @@ def thigh_pieces():
     P.append((cyl((48.3, 206, 41.5), 'x', 4.8, 0.6, 20), DARK))
     P.append((cyl((48.45, 206, 41.5), 'x', 3.0, 0.5, 20), GOLD))
     # robot front: light grey thigh plate with an amber stripe, hip knuckle
-    P.append((rprism('y', 199.5, 247.5, [(10, 26.4), (12.5, 21.2), (17, 18.4), (34, 18.4), (38.5, 21.2), (41, 26.4)], 2.6, n=5), GREY))   # grey thigh column (video 2)
-    P.append((rprism('y', 201.5, 211, [(21, 18.6), (22.5, 17.4), (27.5, 17.4), (29, 18.6)], 0.8, n=3), GREY_D))                 # hex plate on the thigh
-    P.append((bev(24.2, 26.2, 214, 243, 17.5, 18.5, k=0.3), AMBER))
-    P.append((bev(10, 41, 238, 249, 17.9, 22, k=1.2), GREY_D))                                                                   # thigh-knee collar
+    # robot front (reference): slim silver thigh between a blue hip-skirt panel and a blue inner strip
+    col = rprism('y', 199.5, 238, [(13, 26.4), (15, 21.4), (18.6, 18.4), (31.4, 18.4), (35, 21.4), (37, 26.4)], 2.2, n=5)
+    col = cut(col, *[box(12, 38, y, y + 0.9, 17, 19.4) for y in (206, 212, 218, 224, 230)])        # chiselled rings
+    P.append((col, SILVER))
+    P.append((rprism('y', 201.5, 204.5, [(19, 18.6), (20.5, 17.6), (29.5, 17.6), (31, 18.6)], 0.6, n=3), GREY_D))
+    P.append((cyl((10.4, 219, 22.0), 'y', 2.2, 30, 16), GREY_D))                              # piston housing
+    P.append((cyl((10.4, 233, 22.0), 'y', 1.3, 8, 12), CHROME))                               # piston rod
+    skirt = [(36.4, 198.2), (48.4, 198.2), (48.4, 236), (44.6, 236), (38.2, 214)]
+    P.append((pz(19.0, 26.0, skirt, k=1.0), BLUE))                                            # hip skirt panel
+    P.append((pz(18.4, 19.4, [(40.6, 202), (42.8, 202), (47.6, 222), (45.4, 222)]), GOLD))   # gold stripe
+    P.append((pz(18.4, 19.4, [(37.4, 200.2), (39.2, 200.2), (39.2, 205.2), (37.4, 205.2)]), GREY_D))
+    P += [(bolt((x, 201.0, 18.6), 'z', 0.8, 0.6), GREY_D) for x in (45.6,)]
+    P.append((bev(4, 11.4, 199.5, 236, 21.0, 26.0, k=1.0), BLUE))                              # inner strip
+    P.append((bev(10, 41, 238, 249, 17.9, 22, k=1.2), GREY_D))                                 # thigh-knee collar
+    P += [(bolt((x, 243.5, 17.6), 'z', 0.9, 0.6), SILVER) for x in (14, 37)]
     P.append((bev(12, 38, 197.2, 200, 32, 60, k=1.2), DARK))
     return P
 
@@ -539,8 +560,10 @@ def shin_pieces():
     P.append((bev(3, 21, 300, 343, 80, 92, k=1.2), BLUE))                               # hitch spine half
     P += [(r, BLUE) for r in ribs('z', 81.4, 82.6, 23, 44, 325, 340, n=3, along='v', k=0.3)]
     # robot front (reference): blue knee armour, silver mesh pad, blue vent block with square holes
-    knee = cut(bev(9, 42, 263.5, 285, 20.6, 24.4, k=1.4), box(12, 39, 271.6, 272.4, 20, 21.2), box(25.1, 25.9, 264, 271.8, 20, 21.2))
-    P.append((knee, BLUE))
+    knee = hull([(x, y, 24.4) for x in (8.6, 42.4) for y in (263.6, 285.5)] +
+                [(x, y, 18.6) for x in (12.5, 38.5) for y in (265.5, 283.5)] + [(x, y, 16.2) for x in (20, 31) for y in (267, 279)])
+    knee = cut(knee, box(8, 43, 273.2, 274.0, 15, 19.4), box(25.1, 25.9, 266, 273.4, 15, 19.4))
+    P.append((knee, BLUE))                                                                # sculpted kneecap
     P += [(bolt((x, 280.5, 20.4), 'z', 0.8, 0.6), GREY_D) for x in (13, 38)]
     P.append((bev(11, 40, 286.5, 307.5, 21.6, 24.4, k=1.0), BLUE))                      # pad frame
     P.append((mesh_z(13, 38, 288, 306, 20.6, 22.0, pitch=1.6), SILVER))                   # chiselled mesh pad
@@ -646,9 +669,10 @@ def build(cavities=True):
     m.stroke('Arms', 'upper arms telescope shut (suitcase-handle slider, latches)', S('elb_', (0, -ELB_UP, 0)))
     m.stroke('Legs', 'tandem wheels pivot 180° to the middle of the legs', R('whl1_', (RX, RW1, WPIV_Z), X, -180), R('whl2_', (RX, RW2, WPIV_Z), X, -180))
     m.stroke('Arms', 'forearms swing down off the cab corners (elbows straighten)', R('farm_', ELBOW, X, -90))
+    m.stroke('Arms', 'stacks telescope shut', S('stk2_', (0, 0, -STACK_DROP)))
+    m.stroke('Legs', 'legs slide apart on the hip rails (suitcase-handle slider, latch)', S('thigh_', (HIP_OUT, 0, 0)))
     m.stroke('Legs', 'rear chassis splits into two legs', R('thigh_', (25, 190, 45), Z, -6))
     m.stroke('Arms', 'gauntlet front plates slide out 6 mm (detent)', S('fplate_', (0, 6, 0)))
-    m.stroke('Arms', 'stacks telescope shut', S('stk2_', (0, 0, -STACK_DROP)))
     m.stroke('Flip', 'turn it over: the underside is the robot front', R('torso', FLIP_PIV, X, 180))
     m.stroke('Legs', 'feet unfold', R('toe_', (25, SOLE, 22), X, 90))
     m.stroke('Chest', 'grille swings out and over onto the chest', R('glink', GLINK_P, X, 180), R('grille', GLINK_E, X, -90))

@@ -2,14 +2,14 @@
 
 Model F starts clean from the toy truck reference sheet. The truck is modelled first, part by part, then transformed the way video 2 does it. After that, a few parts are restyled so the robot reads as Rover Mk II.
 
-Open `Truck_to_Rover.html` in a browser for the interactive viewer. It has a slider over the 16 steps, paint and part-group modes, and tables showing where each part goes.
+Open `Truck_to_Rover.html` in a browser for the interactive viewer. It has a slider over the 17 steps, paint and part-group modes, and tables showing where each part goes.
 
 ## Files
 
 | file | what it is |
 |---|---|
 | `geom.py` | frame, palette and sculpting helpers (prisms, ribs, rods, the detailed wheel) |
-| `model_f.py` | every part in truck pose, the 16 strokes, and the swept-pocket carve for the shoulders |
+| `model_f.py` | every part in truck pose, the 17 strokes, and the swept-pocket carve for the shoulders |
 | `viewer_f.py` | builds `Truck_to_Rover.html` and runs the collision checks |
 | `viewer_f_template.html` | WebGL2 viewer template |
 | `f_text.py` | viewer words: part mapping, Rover touches, joints, notes |
@@ -46,17 +46,27 @@ In truck mode the robot lies face down: robot up is −Y and robot front is −Z
 3. The upper arms (the red steps under the doors) telescope 28 mm shut, like a suitcase handle: two rails on the elbow carriage slide up through the shoulder block and latch.
 4. The rear tandem wheels pivot 180° to the middle of the legs.
 5. The forearms (the blue panels behind the cab, carrying the stacks) swing down 90° off the cab corners.
-6. The rear chassis splits into the legs (6° per hip).
-7. The forearm front plates slide 6 mm out of the gauntlets and lock (suitcase-handle slider).
-8. The stacks telescope: the slim upper tubes slide 35 mm into the thick lower tubes.
-9. Turn the toy over: the underside is the robot front.
-10. The toe flaps unfold from under the shins. The rear gold blocks are the heels.
-11. The grille swings out and over onto the chest on two links (180° and 90°).
-12. The hood centre panel slides 45 mm into the cab.
-13. The head pops 13 mm up out of the chest on a captive neck post.
-14. Stand up. The cab is the backpack.
-15. The shoulders close in 6 mm beside the head.
-16. The shoulders drop 37 mm over the upper arms. The nose halves keep their truck orientation, as on the video 2 toy: bumper and tow hooks on top, wheel on the outer face, hood and its chevrons at the back, the red lower fascia (slots and sockets) at the front.
+6. The stacks telescope: the slim upper tubes slide 35 mm into the thick lower tubes.
+7. The legs slide 3.4 mm apart on the hip rails and latch (suitcase-handle slider), so the robot has a gap between its legs.
+8. The rear chassis splits into the legs (6° per hip).
+9. The forearm front plates slide 6 mm out of the gauntlets and lock (suitcase-handle slider).
+10. Turn the toy over: the underside is the robot front.
+11. The toe flaps unfold from under the shins. The rear gold blocks are the heels.
+12. The grille swings out and over onto the chest on two links (180° and 90°).
+13. The hood centre panel slides 45 mm into the cab.
+14. The head pops 6 mm up out of the chest on a captive neck post.
+15. Stand up. The cab is the backpack.
+16. The shoulders close in 6 mm beside the head.
+17. The shoulders drop 37 mm over the upper arms. The nose halves keep their truck orientation, as on the video 2 toy: bumper and tow hooks on top, wheel on the outer face, hood and its chevrons at the back, the red lower fascia (slots and sockets) at the front.
+
+## Torso and legs (matched to the front reference photos)
+
+- Grille: the link pivot on the chest moved 4 mm, so the robot grille sits 8 mm higher, right under the chin. The head pops up 6 mm (was 13), so it sits lower between the shoulders.
+- Abdomen: grey ribbed plates with a light-grey centre spine show below the grille.
+- Pelvis: a blue band with a raised crotch plate, chiselled hip recesses and silver hip caps. The gold bars are gone.
+- Thighs: a slim silver thigh with chiselled rings and a piston, a blue hip-skirt panel with a gold stripe on the outer side, and a blue inner strip.
+- Legs: they slide apart on hip rails, so there is a gap between them as on the reference.
+- Knees: a sculpted blue kneecap stands proud of each shin.
 
 ## Arms and shoulders (matched to video 2, frames 33–75 s)
 

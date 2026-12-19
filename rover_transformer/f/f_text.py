@@ -13,10 +13,10 @@ WHERE = [
     ['Cab', 'Stays on the torso: the backpack, roof and beacon facing back.'],
     ['Red steps under the doors', 'The upper arms. They slide 11 mm out of the cab sides, then telescope 28 mm shut (suitcase handle) so the elbow sits just under the shoulder; only a short red bicep shows below it.'],
     ['Blue panels behind the cab with the stacks', 'The forearms. They swing down 90° off the cab corners; the upper stack tubes telescope 35 mm into the lower ones, so the stacks run down the outer side of each gauntlet to the fist, on their blue bracket.'],
-    ['Rear deck and chassis', 'The legs: deck = backs of the thighs and calves, underside = the robot front, gold side panels on the thighs. Hips open 6° each.'],
+    ['Rear deck and chassis', 'The legs: deck = backs of the thighs and calves, underside = the robot front, gold side panels on the thighs. Legs slide 3.4 mm apart on hip rails, then the hips open 6° each.'],
     ['Rear tandem wheels', 'Pivot 180° on short arms so they sit mid-depth on the knees and shins.'],
     ['Rear end (gold ribbed blocks, tail lamps)', 'The heels. Toe flaps fold out from under the shins.'],
-    ['Under the hood', 'The head, lying face down. Once the grille is on the chest, it pops 13 mm up out of the chest on a captive neck post so the face clears the grille.'],
+    ['Under the hood', 'The head, lying face down. Once the grille is on the chest, it pops 6 mm up out of the chest on a captive neck post, chin just over the grille top.'],
 ]
 
 ADDED = [
@@ -32,10 +32,10 @@ ADDED = [
 
 JOINTS = [
     ['Prismatic slider (dovetail / T-slot)', 'Shoulder carriages: 28 mm out (and 6 forward) in truck mode, 6 mm back in and 37 mm down in robot mode, on an L-shaped rail with detents at the corners. Arm bars in the chest (11 mm), hood panel into the cab (45 mm). 60° dovetail, 0.3 mm per side, rails printed flat, snap bumps as end stops.'],
-    ['Telescoping lock slider (suitcase handle)', 'Upper arms: two Ø3.6 rails on the elbow carriage slide 28 mm up through bores in the shoulder block (Ø4.2, 0.3 mm gap) and into the hollow shoulder; a flex-finger latch clicks into notches at both ends and holds against 20 N; press it through a 3 mm window to release. Stacks: the upper tubes slide 35 mm into the bored lower tubes (0.3 mm gap) with a detent ring. Forearm plates (6 mm) and the neck use the same latch.'],
+    ['Telescoping lock slider (suitcase handle)', 'Hip rails: the legs slide 3.4 mm apart and latch. Upper arms: two Ø3.6 rails on the elbow carriage slide 28 mm up through bores in the shoulder block (Ø4.2, 0.3 mm gap) and into the hollow shoulder; a flex-finger latch clicks into notches at both ends and holds against 20 N; press it through a 3 mm window to release. Stacks: the upper tubes slide 35 mm into the bored lower tubes (0.3 mm gap) with a detent ring. Forearm plates (6 mm) and the neck use the same latch.'],
     ['Knuckle (clevis + pin)', 'Elbows (90°, clevis ears on the telescoping carriage, knuckle on the forearm), grille links at both ends (180° and 90°), wheel pivot arms (180°), toe flaps (90°), knees and ankles for posing. 0.35 mm radial gap, 0.5 mm end float, 45° chamfered pin ends, printed pin-flat.'],
     ['Universal (cross and bearing)', 'Hips: 6° split plus the walking pitch. Shoulder joint (where the arm bar meets the shoulder block): arm raise and swing for posing. Cross block with two orthogonal pins, 0.35 mm gap, cone-ended pins printed upright.'],
-    ['Captive slider (post in bore)', 'Neck: Ø11 post slides 13 mm up in a Ø12.6 bore; a Ø14 stop collar in a Ø15.6 pocket keeps it captive (0.8 mm gaps). A small rib detent holds it up.'],
+    ['Captive slider (post in bore)', 'Neck: Ø11 post slides 6 mm up in a Ø12.6 bore; a Ø14 stop collar in a Ø15.6 pocket keeps it captive (0.8 mm gaps). A small rib detent holds it up.'],
     ['Rzeppa / CV ball in cage', 'Optional upgrade at the top of the neck post: head turn and nod for posing. Ø14 ball, 3-finger cage, 0.4 mm gap.'],
     ['Pin and axle', 'All six wheels: printed captive axles, 0.35 mm gap, mushroom heads.'],
     ['Not used', 'Tripod, screw and drop-down joints: no stroke needs them.'],
