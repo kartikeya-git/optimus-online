@@ -74,7 +74,8 @@ In truck mode the robot lies face down: robot up is −Y and robot front is −Z
 - Sides:
   - a chrome grid box behind the red step
   - raked door windows with silver badges
-  - recessed panels and a groove on the deck sides
+  - recessed panels and a groove on the deck sides, hood-side louvres
+  - a raised centre spine down the deck that hides the seam between the leg halves
 - Stacks and wheels:
   - stack heat shields with a lattice brace
   - lugged tyre shoulders, rim lips and lug nuts
@@ -98,3 +99,5 @@ Red/blue only.
 - Robot: 245 W × 159 D × 331 H mm.
 
 The joint recipes (dovetail sliders, knuckles, universals, captive neck slider, wheel axles) are listed in the viewer. They are design only: nothing has been printed or tested yet.
+
+The viewer shades chrome and silver as reflective metal, and gives the red, blue and gold paint a glossy clear coat.

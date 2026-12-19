@@ -117,6 +117,16 @@ void main(){
  vec3 base=mode==1?tint:coat.rgb;
  vec3 color=base*light+vec3(.14*shine+.055*rim+.046*f);
  if(mode==0){
+  float mx=max(base.r,max(base.g,base.b)),mn=min(base.r,min(base.g,base.b)),lum=dot(base,vec3(.3,.59,.11));
+  float metal=step(mx-mn,.09)*step(.66,lum);                 /* chrome and silver */
+  float paint=(1.-metal)*step(.22,mx);                        /* red, blue, gold, grey: glossy coat */
+  vec3 env=mix(vec3(.30,.31,.33),vec3(1.,1.,1.02),smoothstep(-.35,.6,n.y));   /* ground to sky reflection */
+  float fres=pow(1.-max(0.,n.z),2.);
+  float spec=pow(max(0.,dot(n,H)),60.),spec2=pow(max(0.,dot(n,normalize(R+vec3(0,0,1)))),40.);
+  color=mix(color,base*.35+env*.62+vec3(.55*spec+.3*spec2),metal*.85);
+  color+=paint*(vec3(.34*spec+.12*spec2)+env*.10*fres);
+ }
+ if(mode==0){
   float hot=step(.91,coat.r)*step(.6,coat.g)*(1.-step(.56,coat.b));
   float eye=step(.85,coat.g)*step(.86,coat.b)*(1.-step(.52,coat.r));
   color+=vec3(.42,.19,.055)*hot+vec3(.25,.46,.53)*eye;

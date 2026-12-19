@@ -126,7 +126,7 @@ def cab_pieces():
     neck_notch = box(-7.5, 7.5, 103, 108, 50, 54)                                    # head neck post travel
     shell = cut(outer, inner, slot, neck_notch, *seams)
     P.append((shell, RED))
-    P.append((bev(-44, 44, 112, 157, 110.4, 116, k=2), RED))                           # roof cap
+    P.append((bev(-44, 44, 112, 157, 110.4, 116, k=3.2), RED))                         # roof cap
     # cab back = robot backpack: rows of raised red panels with recessed detail (truck shows the top two rows)
     cols = ((-44.2, -15.6), (-14.4, 14.4), (15.6, 44.2))
     rows = ((55.5, 71.6), (72.8, 89.2), (90.6, 99.8), (101.0, 110.0))
@@ -283,6 +283,7 @@ def pod_pieces():
         P.append((cyl((77.5, 10, z), 'x', 4.0, 7, 24), CHROME))
         P.append((cyl((81.4, 10, z), 'x', 4.5, 1.6, 24), SILVER))
     P.append((bev(57, 72, 12, 22, 19.5, 26, k=1.0), SILVER))                             # lower step behind the block
+    P += [(bev(78.2, 78.9, y, y + 1.8, 64, 70, k=0.3), DARK) for y in (87.5, 91.2, 94.9, 98.6)]   # hood side louvres
     P += wheel(FW, FR, FWID)
     return P
 
@@ -347,6 +348,8 @@ def thigh_pieces():
     P.append((deck, BLUE))
     P += [(r, BLUE) for r in ribs('z', 88.4, 89.5, 8.5, 43.5, 202, 244, n=5, along='v', k=0.3)]
     P.append((cyl((23, 227, 85.5), 'z', 3.2, 1.2, 18), BLACK))
+    P.append((bev(3, 8.6, 197.6, 249, 89.2, 93.0, k=1.0), BLUE))                         # centre spine half
+    P += [(bev(3.6, 8.0, y, y + 2.4, 92.6, 93.4, k=0.3), GREY_D) for y in (205, 220, 235)]
     P.append((cyl((41, 203, 92.8), 'z', 3.2, 6, 18), BLUE))
     P.append((cyl((41, 203, 96.0), 'z', 4.0, 1.4, 18), BLUE))
     P.append((bev(44, 48, 197.2, 250, 26, 86, k=1.2), BLUE))
@@ -373,6 +376,8 @@ def shin_pieces():
     P.append((core, BLUE))
     P += [(r, BLUE) for r in ribs('z', 88.4, 89.5, 8.5, 43.5, 256, 315, n=6, along='v', k=0.3)]
     P.append((cyl((23, 276, 85.5), 'z', 3.2, 1.2, 18), BLACK))
+    P.append((bev(3, 8.6, 251, 300.5, 89.2, 93.0, k=1.0), BLUE))                         # centre spine half
+    P += [(bev(3.6, 8.0, y, y + 2.4, 92.6, 93.4, k=0.3), GREY_D) for y in (262, 277, 292)]
     P.append((bev(3, 21, 300, 343, 80, 92, k=1.2), BLUE))                               # hitch spine half
     P += [(r, BLUE) for r in ribs('z', 81.4, 82.6, 23, 44, 325, 340, n=3, along='v', k=0.3)]
     # robot front: light grey chevron V, amber diamond, knee pad
