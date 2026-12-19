@@ -15,7 +15,7 @@ Open `Truck_to_Rover.html` in a browser for the interactive viewer. It has a sli
 | `f_text.py` | viewer words: part mapping, Rover touches, joints, notes |
 | `shots.js` | stills from the viewer (Playwright) |
 | `dbg.py` | part boxes and overlap boxes at any step |
-| `renders/` | truck vs reference sheet, robot views vs Rover Mk II, step sequence |
+| `renders/` | truck vs reference sheet, robot vs the front reference photos, robot views vs Rover Mk II, arms vs video 2, step sequence |
 
 To rebuild:
 
@@ -70,7 +70,7 @@ In truck mode the robot lies face down: robot up is −Y and robot front is −Z
 `renders/truck_before_after.jpg` shows each view three ways: the reference photo, before this pass, and after.
 
 - Nose:
-  - round bumper tubes with angular end blocks and sideways tow stubs
+  - round bumper tubes with grooves, angular end blocks and chunky C tow hooks
   - a deep chrome grille frame with two knobs over five rounded bars
   - a push-bar centre with tow hooks
   - fenders with a rounded shoulder (true arc) and chrome headlamp brows
@@ -89,18 +89,18 @@ In truck mode the robot lies face down: robot up is −Y and robot front is −Z
   - recessed panels and a groove on the deck sides, hood-side louvres
   - a raised centre spine down the deck that hides the seam between the leg halves
 - Stacks and wheels:
-  - two-part stacks (thick lower tube, slim upper tube) with heat shields and a chrome clamp, on a blue panel
+  - two-part stacks (thick lower tube, slim upper tube) with chiselled mesh heat shields and a chrome clamp, on a blue panel
   - lugged tyre shoulders, rim lips and lug nuts
 
 ## Rover Mk II touches
 
-- Toes: light-grey stripes either side of the amber bar.
-- Helmet: blue, with tall raked antennae, a silver faceplate, a cyan visor and amber ear lamps.
-- Chest: angular red flank plates around the grille, with a light-grey collar edge, amber strips and vents.
+- Feet: blue, with chiselled grooves, a grey centre plate and bolts (front reference).
+- Helmet: blue, with tall raked antennae, a silver faceplate, yellow eyes, a gold crest stripe and blue ear discs (front reference).
+- Chest: red round the grille; a silver housing with two stacked gold lamps each side and three black stripes below (front reference).
 - Gauntlets: red cuff band with an amber light.
 - Thighs and hips: grey rounded thigh columns, a blue hip skirt with gold stripes, grey knee cylinders.
-- Legs: light-grey thigh plates and chevron-V shin armour with amber stripes.
-- Abdomen: blue and grey plates.
+- Legs: blue knee armour, a chiselled silver mesh pad and a blue vent block with three square holes on each shin (front reference).
+- Abdomen: grey plates with grooves and bolts.
 
 Red/blue only.
 
@@ -109,8 +109,8 @@ Red/blue only.
 - Swept collision check, 8 samples per stroke, 2 mm³ tolerance: clear.
 - Truck mode contacts: none.
 - Robot mode contacts: none.
-- Truck: 365 L × 164 W × 132 H mm (132 mm to the stack tops).
-- Robot: 208 W × 159 D × 335 H mm.
+- Truck: 365 L × 168 W × 132 H mm (132 mm to the stack tops).
+- Robot: 212 W × 159 D × 335 H mm.
 
 The joint recipes (dovetail sliders, suitcase-handle telescopes with latches, knuckles, universals, captive neck slider, wheel axles) are listed in the viewer. They are design only: nothing has been printed or tested yet.
 

@@ -22,11 +22,11 @@ WHERE = [
 ADDED = [
     '<strong>Forearms</strong>: wide blue gauntlets like the toy (video 2): a front plate that slides 6 mm out of a pocket on two printed rails (detent bumps) and carries the light plate with the yellow disc, a grey fist with a through-hole, an outer guard that reaches up past the elbow, and the stacks on a blue bracket down the outer side.',
     '<strong>Thighs and hips</strong>: grey rounded thigh columns with a hex plate, a blue hip skirt with gold stripes, and a grey knee cylinder across each shin, as on the toy.',
-    '<strong>Head</strong>: Rover Mk II helmet (blue, tall raked antennae, silver faceplate, cyan visor, amber ear lamps). Hidden in truck mode.',
-    '<strong>Chest</strong>: angular red flank plates with a light-grey collar edge, amber light strips and vents, sweeping up and out beside the grille as on the Rover. In truck mode they sit under the cab behind the front wheels and pass as the red step under the door. The grille\'s two top knobs are amber.',
+    '<strong>Head</strong>: Rover Mk II helmet (blue, tall raked antennae, silver faceplate, yellow eyes, gold crest stripe, blue ear discs, chin vent), as on the front reference. Hidden in truck mode.',
+    '<strong>Chest</strong>: red chest block round the grille; angular red flank plates carrying a silver lamp housing with two stacked gold lamps and three black stripes, as on the front reference. In truck mode they sit under the cab behind the front wheels and pass as the red step under the door. The grille\'s two top knobs are amber.',
     '<strong>Gauntlets</strong>: red cuff band with an amber light (Rover Mk II).',
-    '<strong>Legs</strong>: light-grey thigh plates and chevron V shin armour with amber stripes on the robot front (the truck underside), grey knee pads.',
-    '<strong>Abdomen and crotch</strong>: blue plates and a light-grey crotch with amber stripes.',
+    '<strong>Legs</strong>: grey thigh columns; blue knee armour, a chiselled silver mesh pad and a blue vent block with three square holes on each shin (the truck underside); blue feet with grooves and bolts.',
+    '<strong>Abdomen and crotch</strong>: grey plates with chiselled grooves and bolts, light-grey crotch.',
     'Truck-visible changes from the reference: none in colour. The stacks are two-part (thick lower tube, slimmer upper tube) so they can telescope, and they stand on a blue bracket and backing panel as in the photos.',
 ]
 
@@ -44,10 +44,10 @@ JOINTS = [
 NOTES = [
     'Truck and transformation follow the reference sheet and video 2. The Rover look is applied to the head and to faces the truck hides (underside, insides of the fenders, gauntlet fronts).',
     'The nose halves are hollow under the hood, as on the toy; the upper arm and its rails telescope up into that space in robot mode. Any clearance cuts are made automatically from the arms\' swept path, so they are exactly as big as the motion needs, and all are hidden in truck mode.',
-    'Truck details matched to the reference photos: round bumper tubes with angular end blocks and sideways tow stubs, a deep chrome grille '
+    'Truck details matched to the reference photos: round bumper tubes with angular end blocks and chunky C tow hooks (the hooks on the shoulder tops in robot mode), a deep chrome grille '
     'frame with two knobs over five bars, faceted fenders, chrome headlamp brows, a silver chevron where the hood meets the grille, finned gold '
     'radiators with tail-lamp bars and a round tow port, a panelled cab back, a chrome grid box behind the step, raked door windows with badges, '
-    'stack heat shields with a chrome clamp, and lugged tyre shoulders.',
+    'chiselled mesh heat shields on the stacks with a chrome clamp, chrome wheel rims and lugged tyre shoulders.',
     'Every joint recipe here is design, not yet printed or tested.',
 ]
 

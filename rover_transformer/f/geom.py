@@ -126,7 +126,7 @@ def disc(c, axis, r, h, n=24):
     return cyl(c, axis, r, h, n)
 
 # ------------------------------------------------------------------ wheels
-def wheel(c, r, w, n_lug=18, hub=SILVER):
+def wheel(c, r, w, n_lug=18, hub=CHROME):
     """Toy truck wheel with its axle along X: chunky tyre with alternating tread blocks, a recessed silver
     rim with eight holes and a raised centre cap. Returns [(solid, colour)]."""
     cx, cy, cz = c

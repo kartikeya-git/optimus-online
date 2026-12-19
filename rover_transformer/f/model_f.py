@@ -47,6 +47,15 @@ def hood_top(x, y):
     else: z = 78.0 - (x - 58) * 5 / 20
     return z + (y - 12) * 7 / 92
 
+def mesh_z(x0, x1, y0, y1, zf, zb, pitch=1.7, depth=0.55, k=0.6):
+    """Plate facing -Z (front face at zf) with a chiselled square mesh: crossing grooves cut into the face."""
+    g = [box(x, x + 0.55, y0 + 1.0, y1 - 1.0, zf - 1, zf + depth) for x in np.arange(x0 + 1.4, x1 - 1.2, pitch)]
+    g += [box(x0 + 1.0, x1 - 1.0, y, y + 0.55, zf - 1, zf + depth) for y in np.arange(y0 + 1.4, y1 - 1.2, pitch)]
+    return cut(bev(x0, x1, y0, y1, zf, zb, k=k), union(g))
+
+def bolt(c, axis, r=0.9, h=0.8):
+    return cyl(c, axis, r, h, 8)
+
 # ================================================================== truck-visible + robot parts
 def torso_pieces():
     P = []
@@ -57,7 +66,8 @@ def torso_pieces():
     slots = union([box(14, 40.6, 103.5, 120.5, 27.5, 44.5), box(-40.6, -14, 103.5, 120.5, 27.5, 44.5)])
     recess = box(-17, 17, 86, 167, 17.5, 31.5)                       # grille links + lugs lie here in robot mode
     neck_bore = union([cyl((0, 98.5, 47), 'y', 6.3, 25, 32), cyl((0, 102.5, 47), 'y', 7.8, 17, 32)])
-    P.append((cut(core, slots, recess, neck_bore), GREY_D))
+    P.append((cut(chest, slots, recess, neck_bore), RED))                              # red chest round the grille (reference)
+    P.append((cut(union([waist, pelvis]), recess), GREY_D))
     # link pivot lugs (P) on the chest top edge
     for x0, x1 in ((3, 7), (12, 16), (-7, -3), (-16, -12)):
         P.append((bev(x0, x1, 86, 97, 21.5, 30, k=0.8), DARK))
@@ -75,14 +85,23 @@ def torso_pieces():
     for s in (1, -1):
         P.append((hull([(s * x, y, z) for x, y in back for z in (15.5, 21.5)] + [(s * x, y, 11.0) for x, y in face]), RED))
         P.append((hull([(s * x, y, z) for x, y in ((31.8, 99.4), (46.2, 94.9), (46.2, 98.6), (31.8, 103.1)) for z in (11.8, 17.5)]), GREY_L))
-        P.append((hull([(s * x, y, z) for x, y in ((35.4, 106.4), (42.6, 103.8), (42.6, 106.4), (35.4, 109.0)) for z in (10.3, 11.3)]), AMBER))
-        for y0 in (113, 118.5, 124):
-            P.append((hull([(s * x, y, z) for x, y in ((36.2, y0 + 1.2), (42.6, y0 - 1.0), (42.6, y0 + 0.6), (36.2, y0 + 2.8)) for z in (10.4, 11.2)]), DARK))
+        # silver lamp housing with two stacked gold lamps beside the grille (robot front reference)
+        hs = cut(bev(*sorted((s * 33.2, s * 44.4)), 101.6, 119.2, 9.2, 12.0, k=1.0),
+                 *[cyl((s * 38.8, y, 9.0), 'z', 3.5, 1.6, 20) for y in (106.0, 114.4)])
+        P.append((hs, SILVER))
+        for y in (106.0, 114.4):
+            P.append((cyl((s * 38.8, y, 9.9), 'z', 3.5, 0.6, 20), GOLD_D))
+            P.append((M.sphere(3.0, 18).scale([1, 1, 0.45]).translate([s * 38.8, y, 9.9]), GOLD))
+        P += [(bolt((s * x, y, 9.0), 'z', 0.6, 0.6), GREY_D) for x in (34.4, 43.2) for y in (102.8, 118.0)]
+        for y0 in (121.4, 125.2, 129.0):                                                    # three black stripes
+            xo = 43.6 - (y0 - 118) * 0.5
+            P.append((hull([(s * x, y, z) for x in (34.2, xo) for y in (y0, y0 + 2.0) for z in (10.4, 11.4)]), BLACK))
     # abdomen (robot front of the waist) and crotch
     for s in (1, -1):
-        P.append((bev(*sorted((s * 13, s * 27)), 170.4, 178, 19.5, 27, k=1.2), BLUE))
-        P.append((bev(*sorted((s * 16, s * 24)), 172.5, 175.5, 18.8, 19.8, k=0.3), AMBER))
-    P.append((bev(-12, 12, 170.4, 178, 21, 27, k=1), GREY))
+        P.append((bev(*sorted((s * 13, s * 27)), 170.4, 178, 19.5, 27, k=1.2), GREY))       # grey abdomen (reference)
+        P += [(bev(*sorted((s * 15, s * 25)), y, y + 0.8, 18.9, 19.8, k=0.2), GREY_D) for y in (172.4, 174.4, 176.2)]
+    P.append((bev(-12, 12, 170.4, 178, 21, 27, k=1), GREY_L))
+    P += [(bolt((x, 174.2, 20.6), 'z', 0.9, 0.8), GREY_D) for x in (-7, 7)]
     belt = cut(bev(-41, 41, 176, 196.4, 16.0, 25, k=2.4), box(-5, 5, 175, 184, 15, 19.6))
     P.append((belt, BLUE))                                                                # blue hip skirt (video 2)
     for s in (1, -1):
@@ -107,19 +126,25 @@ def head_pieces():
     H.append((cyl((0, 1, -5.5), 'z', 5.5, 19, 24), GREY))                              # neck post (pops up HEAD_UP)
     H.append((cyl((0, 1, -14), 'z', 7.0, 2, 24), GREY_D))                              # stop collar, captive in the chest
     face = bev(-9.2, 9.2, -15.5, -6, 2.5, 17.5, k=2)
-    face = cut(face, box(-5.5, 5.5, -16, -15, 6.5, 7.3), box(-5.5, 5.5, -16, -15, 9.3, 10.1), box(-4, 4, -16, -14.5, 12.1, 12.9))
+    face = cut(face, box(-5.5, 5.5, -16, -15, 6.5, 7.3), box(-5.5, 5.5, -16, -15, 9.3, 10.1), box(-4, 4, -16, -14.5, 12.1, 12.9),
+               box(-6.2, 6.2, -16, -14.7, 4.0, 5.4))                                  # chin vent
     H.append((face, SILVER))
-    H.append((bev(-10.4, 10.4, -14.6, -8, 17.4, 21.6, k=0.8), CYAN))                    # visor
+    H.append((bev(-10.4, 10.4, -14.6, -8, 17.4, 21.6, k=0.8), DARK))                    # eye band
+    for sx in (1, -1):                                                                  # yellow eyes (reference)
+        H.append((hull([(sx * 1.6, -15.2, 18.4), (sx * 8.8, -15.2, 18.4), (sx * 9.4, -15.2, 20.9), (sx * 2.4, -15.2, 20.9),
+                        (sx * 1.6, -12, 18.4), (sx * 8.8, -12, 18.4), (sx * 9.4, -12, 20.9), (sx * 2.4, -12, 20.9)]), YELLOW))
     H.append((bev(-11.2, 11.2, -15.2, -8, 21.4, 24.8, k=1.2), BLUE))                    # brow
     H.append((hull([(sx * 2.6, -15.6, 22) for sx in (1, -1)] + [(sx * 2.6, -13, 31.5) for sx in (1, -1)] +
                    [(sx * 2.0, 7, 34.6) for sx in (1, -1)] + [(sx * 2.0, -4, 36.2) for sx in (1, -1)]), BLUE))   # crest
-    H.append((bev(-1.8, 1.8, -16, -14.5, 23.5, 27.5, k=0.4), CYAN))
+    H.append((hull([(sx * 1.1, -16.0, 22.4) for sx in (1, -1)] + [(sx * 1.1, -13.4, 31.8) for sx in (1, -1)] +
+                   [(sx * 1.1, -15.0, 22.4) for sx in (1, -1)] + [(sx * 1.1, -12.4, 31.8) for sx in (1, -1)]), GOLD))   # crest stripe
     for s in (1, -1):
         ant = hull([(s * 13.2, -3, 21), (s * 16.4, -3, 21), (s * 13.2, 5, 21), (s * 16.4, 5, 21),
                     (s * 15.4, 1.5, 46), (s * 16.8, 1.5, 46), (s * 15.4, 5.5, 45), (s * 16.8, 5.5, 45)])
         H.append((ant, BLUE))
         H.append((bev(*sorted((s * 10, s * 15.2)), -13, -3, 3, 15, k=1.2), BLUE))       # cheek guards
-        H.append((cyl((s * 16.0, 2, 12.5), 'x', 4.0, 2.6, 16), AMBER))                  # ear lamps
+        H.append((cyl((s * 16.0, 2, 12.5), 'x', 4.0, 2.6, 16), BLUE))                   # ear discs
+        H.append((cyl((s * 17.1, 2, 12.5), 'x', 2.2, 0.8, 16), SILVER))
     return [(R2T(s, 0, 95, 46), c) for s, c in H]
 
 def cab_pieces():
@@ -316,9 +341,13 @@ def pod_pieces():
     P.append((py(2.5, 18, endp, k=1.8), SILVER))                                         # angular end block
     P.append((py(1.6, 3.0, [(57.5, 25), (68, 23.5), (71.5, 27), (71.5, 37.5), (68, 40.5), (57.5, 40.5)], k=0.5), CHROME))
     P.append((cyl((62.5, 1.9, 32.5), 'y', 1.6, 1.0, 12), DARK))
-    for z in (38.5, 25.0):                                                               # sideways tow stubs
-        P.append((cyl((77.5, 10, z), 'x', 4.0, 7, 24), CHROME))
-        P.append((cyl((81.4, 10, z), 'x', 4.5, 1.6, 24), SILVER))
+    # chunky C tow hook on the bumper end (the hook on the shoulder top in robot mode, as on the reference)
+    P.append((arch('z', 26.0, 37.5, 78.4, 10.0, 2.6, 5.8, deg0=-95, deg1=125, n=12, k=0.8), CHROME))
+    P.append((bev(73.8, 78.8, 12.6, 15.8, 26.0, 37.5, k=0.8), CHROME))                  # hook shank
+    P.append((cyl((79.4, 10.0, 31.75), 'z', 1.2, 11.5, 12), GREY_D))                    # hook pin
+    P += [(bolt((74.6, y, z), 'y', 0.8, 0.8), GREY_D) for y in (2.2,) for z in (27, 38)]
+    # chiselling: bumper tube grooves and end-block bolts
+    P += [(cut(cyl((x, 9.5, 31), 'x', 5.3, 1.0, 24), cyl((x, 9.5, 31), 'x', 4.6, 2, 24)), GREY_D) for x in (35.0, 51.5)]
     P.append((bev(57, 72, 12, 22, 19.5, 26, k=1.0), SILVER))                             # lower step behind the block
     P += [(bev(78.2, 78.9, y, y + 1.8, 64, 70, k=0.3), DARK) for y in (87.5, 91.2, 94.9, 98.6)]   # hood side louvres
     P.append((hull([(x, y, hood_top(x, y) + dz) for x in (57.4, 58.4) for y in (24, 102) for dz in (-0.6, 0.35)]), DARK))   # hood/fender seam
@@ -367,7 +396,7 @@ def uarm_pieces():
     The rails and the elbow carriage slide up through it (suitcase handle)."""
     P = []
     blk = cut(bev(44.5, 57.5, 104, 117, 28.5, 43.5, k=2.0), *[cyl((x, 110, z), 'y', 2.1, 20, 16) for x, z in RAILS])
-    P.append((blk, GREY_D))
+    P.append((blk, BLUE))                                                               # blue behind the cab (truck reference)
     P.append((cut(bev(45.5, 56.5, 103.4, 104.4, 30, 42, k=0.4), *[cyl((x, 104, z), 'y', 2.1, 4, 16) for x, z in RAILS]), GREY))   # bore collar
     P.append((bev(57.6, 59.4, 104, 148, 28.5, 41.5, k=0.6), RED))                        # outer cover / step
     P.append((bev(59.0, 59.4, 128.5, 145, 30.5, 39.5, k=0.3), DARK))                     # step tread
@@ -443,7 +472,10 @@ def stack_pieces():
     for y, ro, ri, top in STK:
         P.append((cut(cyl((X, y, 75), 'z', ro, 42, 24), cyl((X, y, 77), 'z', ri + 0.3, 42, 24)), CLEAR))   # lower tube Z 54..96
         P.append((cut(cyl((X, y, 62), 'z', ro + 0.8, 5, 24), *bores), CLEAR))
-        P.append((cut(cyl((X, y, 84), 'z', ro + 0.5, 18, 24), cyl((X, y, 84), 'z', ri + 0.3, 20, 24)), CLEAR))   # heat-shield sleeve
+        sl = cut(cyl((X, y, 84), 'z', ro + 0.5, 18, 24), cyl((X, y, 84), 'z', ri + 0.3, 20, 24))   # heat-shield sleeve
+        mg = [cut(cyl((X, y, z), 'z', ro + 0.8, 0.5, 24), cyl((X, y, z), 'z', ro + 0.05, 1, 24)) for z in np.arange(76.4, 92.2, 1.6)]
+        mg += [xform(box(X + ro - 0.4, X + ro + 1.2, y - 0.25, y + 0.25, 75.6, 92.4), about((X, y, 0), (0, 0, 1), a)) for a in range(0, 360, 15)]
+        P.append((cut(sl, union(mg)), SILVER))                                                       # chiselled mesh shield
         for z in (72, 95.2):
             P.append((cut(cyl((X, y, z), 'z', ro + 0.6, 2.4, 24), cyl((X, y, z), 'z', ri + 0.3, 3, 24)), CHROME))
         P.append((cut(cyl((X, y, 75.2), 'z', ro + 1.0, 1.6, 24), cyl((X, y, 75.2), 'z', ri + 0.3, 2, 24)), CHROME))
@@ -506,13 +538,19 @@ def shin_pieces():
     P += [(bev(3.6, 8.0, y, y + 2.4, 92.6, 93.4, k=0.3), GREY_D) for y in (262, 277, 292)]
     P.append((bev(3, 21, 300, 343, 80, 92, k=1.2), BLUE))                               # hitch spine half
     P += [(r, BLUE) for r in ribs('z', 81.4, 82.6, 23, 44, 325, 340, n=3, along='v', k=0.3)]
-    # robot front: light grey chevron V, amber diamond, knee pad
-    P.append((pz(19.6, 24.2, [(6, 262), (13, 262), (27.5, 309), (24, 314)]), GREY_L))
-    P.append((pz(19.6, 24.2, [(45, 262), (38, 262), (23.5, 309), (27, 314)]), GREY_L))
-    P.append((pz(19.0, 20.0, [(25.5, 282), (29, 288), (25.5, 294), (22, 288)]), AMBER))
+    # robot front (reference): blue knee armour, silver mesh pad, blue vent block with square holes
+    knee = cut(bev(9, 42, 263.5, 285, 20.6, 24.4, k=1.4), box(12, 39, 271.6, 272.4, 20, 21.2), box(25.1, 25.9, 264, 271.8, 20, 21.2))
+    P.append((knee, BLUE))
+    P += [(bolt((x, 280.5, 20.4), 'z', 0.8, 0.6), GREY_D) for x in (13, 38)]
+    P.append((bev(11, 40, 286.5, 307.5, 21.6, 24.4, k=1.0), BLUE))                      # pad frame
+    P.append((mesh_z(13, 38, 288, 306, 20.6, 22.0, pitch=1.6), SILVER))                   # chiselled mesh pad
+    vb = cut(bev(9, 42, 308.5, 314.6, 21.0, 24.4, k=1.0), *[box(x, x + 5.6, 309.8, 313.4, 20.5, 22.6) for x in (13.5, 22.7, 31.9)])
+    P.append((vb, BLUE))
+    P += [(box(x, x + 5.6, 309.8, 313.4, 22.6, 23.2), BLACK) for x in (13.5, 22.7, 31.9)]
+    P += [(bev(x, x + 0.7, 263, 314, 23.6, 24.4, k=0.1), NAVY) for x in (6.2, 44.2)]   # chiselled shin edges
     P.append((cyl((25.5, 257.5, 22.5), 'x', 5.6, 34, 28), GREY))                         # knee cylinder (video 2)
     P.append((bev(19, 32, 251.6, 263, 16.4, 18.6, k=0.6), GREY_D))
-    P += [(bev(x, x + 2, 253, 261, 17.8, 18.8, k=0.3), AMBER) for x in (14, 35)]
+    P += [(bev(x, x + 2, 253, 261, 17.8, 18.8, k=0.3), NAVY) for x in (14, 35)]
     # outer side: recessed panel and the two wheel-pivot bosses
     P.append((bev(46.2, 47.4, 268, 296, 62, 79, k=0.3), NAVY))                         # recessed panel floors
     P.append((bev(46.2, 47.4, 303, 319, 62, 79, k=0.3), NAVY))
@@ -568,10 +606,10 @@ def toe_pieces():
     """Toe flap authored in robot pose (sticking forward), stored flat under the shin for the truck."""
     P = []
     plate = hull([(x, y, z) for x in (6, 44) for y, z in ((358, 22), (366, 22), (366, -27), (361, -27), (358, -21))])
-    P.append((plate, GREY_D))
-    P.append((bev(22, 28, 357.4, 358.4, -15, 12, k=0.3), AMBER))
-    for x0 in (8, 35):                                                                    # Rover toe stripes
-        P.append((bev(x0, x0 + 7, 357.5, 358.4, -24, 4, k=0.3), GREY_L))
+    plate = cut(plate, *[box(x, x + 0.8, 357, 358.6, -24, 10) for x in (17, 32.2)], box(9, 41, 357, 358.6, -10.4, -9.6))
+    P.append((plate, BLUE))                                                               # blue feet (reference)
+    P.append((bev(20, 30, 357.4, 358.4, -6, 8, k=0.4), GREY))
+    P += [(bolt((x, 357.6, 4), 'y', 0.8, 0.7), GREY_D) for x in (11, 39)]
     P.append((hull([(x, y, z) for x in (7, 43) for y, z in ((361.2, -27.6), (366, -27.6), (366, -19), (358.8, -19))]), BLUE))
     T = about((0, SOLE, 22), (1, 0, 0), -90)
     return [(xform(s, T), c) for s, c in P]
