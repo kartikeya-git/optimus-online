@@ -2,14 +2,14 @@
 
 Model F starts clean from the toy truck reference sheet. The truck is modelled first, part by part, then transformed the way video 2 does it. After that, a few parts are restyled so the robot reads as Rover Mk II.
 
-Open `Truck_to_Rover.html` in a browser for the interactive viewer. It has a slider over the 15 steps, paint and part-group modes, and tables showing where each part goes.
+Open `Truck_to_Rover.html` in a browser for the interactive viewer. It has a slider over the 16 steps, paint and part-group modes, and tables showing where each part goes.
 
 ## Files
 
 | file | what it is |
 |---|---|
 | `geom.py` | frame, palette and sculpting helpers (prisms, ribs, rods, the detailed wheel) |
-| `model_f.py` | every part in truck pose, the 15 strokes, and the swept-pocket carve for the shoulders |
+| `model_f.py` | every part in truck pose, the 16 strokes, and the swept-pocket carve for the shoulders |
 | `viewer_f.py` | builds `Truck_to_Rover.html` and runs the collision checks |
 | `viewer_f_template.html` | WebGL2 viewer template |
 | `f_text.py` | viewer words: part mapping, Rover touches, joints, notes |
@@ -48,14 +48,15 @@ In truck mode the robot lies face down: robot up is −Y and robot front is −Z
 5. The elbows straighten.
 6. The arms swing out 6°.
 7. The rear chassis splits into the legs (6° per hip).
-8. The clear stacks slide 30 mm down the gauntlets.
-9. Turn the toy over: the underside is the robot front.
-10. The toe flaps unfold from under the shins. The rear gold blocks are the heels.
-11. The grille swings out and over onto the chest on two links (180° and 90°).
-12. The hood centre panel slides 45 mm into the cab.
-13. The shoulder wings (red plates lying on the fender tops) flip up 80° into Rover Mk II shoulder wings.
-14. The head pops 13 mm up out of the chest on a captive neck post.
-15. Stand up. The cab is the backpack.
+8. The forearm front plates telescope 9 mm out of the gauntlets and lock (new, suitcase-handle slider).
+9. The clear stacks slide 30 mm down the gauntlets.
+10. Turn the toy over: the underside is the robot front.
+11. The toe flaps unfold from under the shins. The rear gold blocks are the heels.
+12. The grille swings out and over onto the chest on two links (180° and 90°).
+13. The hood centre panel slides 45 mm into the cab.
+14. The shoulder wings (red plates lying on the fender tops) flip up 80° into Rover Mk II shoulder wings.
+15. The head pops 13 mm up out of the chest on a captive neck post.
+16. Stand up. The cab is the backpack.
 
 ## Truck details (matched to the reference photos)
 
@@ -90,7 +91,8 @@ In truck mode the robot lies face down: robot up is −Y and robot front is −Z
 - Toes: light-grey stripes either side of the amber bar.
 - Helmet: blue, with tall raked antennae, a silver faceplate, a cyan visor and amber ear lamps.
 - Chest: angular red flank plates around the grille, with a light-grey collar edge, amber strips and vents.
-- Gauntlets: red cuff and front armour.
+- Gauntlets: big blue forearm blocks with a telescoping red armour plate and yellow disc, as on the toy.
+- Thighs and hips: grey rounded thigh columns, a blue hip skirt with gold stripes, grey knee cylinders.
 - Legs: light-grey thigh plates and chevron-V shin armour with amber stripes.
 - Abdomen: blue and grey plates.
 

@@ -19,6 +19,8 @@ WHERE = [
 ]
 
 ADDED = [
+    '<strong>Forearms</strong>: big blue gauntlet blocks like the toy (video 2) with a telescoping front plate: red armour face, yellow disc, amber light. It slides 9 mm out of a pocket on two printed rails and locks with detent bumps.',
+    '<strong>Thighs and hips</strong>: grey rounded thigh columns with a hex plate, a blue hip skirt with gold stripes, and a grey knee cylinder across each shin, as on the toy.',
     '<strong>Shoulder wings</strong>: hinged red armour plates with silver chevrons. In truck mode they lie on the fender tops as the raised fender panels; in robot mode they flip up 80° into the swept Rover Mk II shoulder wings.',
     '<strong>Head</strong>: Rover Mk II helmet (blue, tall raked antennae, silver faceplate, cyan visor, amber ear lamps). Hidden in truck mode.',
     '<strong>Chest</strong>: angular red flank plates with a light-grey collar edge, amber light strips and vents, sweeping up and out beside the grille as on the Rover. In truck mode they sit under the cab behind the front wheels and pass as the red step under the door. The grille\'s two top knobs are amber.',
@@ -29,9 +31,10 @@ ADDED = [
 ]
 
 JOINTS = [
-    ['Prismatic slider (dovetail / T-slot)', 'Fender carriages (28 mm out, 12 mm back in, detents at both ends), arm carriages in the chest (31 mm), hood panel into the cab (45 mm), stacks on the gauntlets (30 mm). 60° dovetail, 0.3 mm per side, rails printed flat, snap bumps as end stops.'],
+    ['Prismatic slider (dovetail / T-slot)', 'Forearm front plates (9 mm), fender carriages (28 mm out, 12 mm back in, detents at both ends), arm carriages in the chest (31 mm), hood panel into the cab (45 mm), stacks on the gauntlets (30 mm). 60° dovetail, 0.3 mm per side, rails printed flat, snap bumps as end stops.'],
     ['Knuckle (clevis + pin)', 'Fender flip (90°), shoulder wings (80°), elbows (90°, clevis ears on the upper arm), grille links at both ends (180° and 90°), wheel pivot arms (180°), toe flaps (90°), knees and ankles for posing. 0.35 mm radial gap, 0.5 mm end float, 45° chamfered pin ends, printed pin-flat.'],
     ['Universal (cross and bearing)', 'Hips: 6° split plus the walking pitch. Shoulders: the 6° swing-out plus the raise. Cross block with two orthogonal pins, 0.35 mm gap, cone-ended pins printed upright.'],
+    ['Telescoping lock slider (suitcase handle)', 'Forearm plates, stacks, arms, hood panel and neck all use the same rail-and-pocket slider: 2 printed rails, 0.3 mm per side, a flex-finger latch that clicks into 2 detent notches (retracted and extended) and holds against 20 N. To release, press the finger through a 3 mm window in the block.'],
     ['Captive slider (post in bore)', 'Neck: Ø11 post slides 13 mm up in a Ø12.6 bore; a Ø14 stop collar in a Ø15.6 pocket keeps it captive (0.8 mm gaps). A small rib detent holds it up.'],
     ['Rzeppa / CV ball in cage', 'Optional upgrade at the top of the neck post: head turn and nod for posing. Ø14 ball, 3-finger cage, 0.4 mm gap.'],
     ['Pin and axle', 'All six wheels: printed captive axles, 0.35 mm gap, mushroom heads.'],

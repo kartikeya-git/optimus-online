@@ -82,9 +82,12 @@ def torso_pieces():
         P.append((bev(*sorted((s * 13, s * 27)), 170.4, 178, 19.5, 27, k=1.2), BLUE))
         P.append((bev(*sorted((s * 16, s * 24)), 172.5, 175.5, 18.8, 19.8, k=0.3), AMBER))
     P.append((bev(-12, 12, 170.4, 178, 21, 27, k=1), GREY))
-    P.append((bev(-13, 13, 178, 196.2, 18, 25, k=1.6), GREY_L))
-    for x0 in (-7.5, 4.5):
-        P.append((bev(x0, x0 + 3, 184, 196, 17.2, 18.4, k=0.3), AMBER))
+    belt = cut(bev(-41, 41, 176, 196.4, 16.0, 25, k=2.4), box(-5, 5, 175, 184, 15, 19.6))
+    P.append((belt, BLUE))                                                                # blue hip skirt (video 2)
+    for s in (1, -1):
+        for x0 in (30, 34.5):
+            P.append((bev(*sorted((s * x0, s * (x0 + 2.2))), 178, 194.5, 15.2, 16.4, k=0.3), GOLD))
+        P.append((bev(*sorted((s * 8, s * 10.4)), 185, 195.6, 15.0, 16.2, k=0.3), AMBER))
     # butt plate: the short deck between the cab and the legs in truck mode
     butt = bev(-42, 42, 159, 192, 66, 90, k=2)
     butt = cut(butt, box(-38, 38, 163, 189, 89.2, 91))
@@ -369,12 +372,11 @@ def farm_pieces():
     P = []
     neck = cut(bev(47.4, 54.6, 164, 190, 26, 42, k=1.0), cyl(ELBOW, 'x', 2.9, 9, 14))
     P.append((neck, GREY_D))
-    P.append((bev(43, 62.4, 188.2, 224, 17.0, 50.5, k=2.5), BLUE))                         # big blue forearm block (video 2)
+    block = cut(bev(43, 62.4, 188.2, 224, 17.0, 50.5, k=2.5), box(45.2, 60.2, 196.6, 220.8, 16, 29.2))   # pocket for the telescoping plate
+    P.append((block, BLUE))                                                                          # big blue forearm block (video 2)
+    P.append((bev(45.2, 46.0, 196.6, 220.8, 17.0, 26.8, k=0.2), DARK))                                 # slide rails (printed guides)
+    P.append((bev(59.4, 60.2, 196.6, 220.8, 17.0, 26.8, k=0.2), DARK))
     P.append((bev(43.4, 62.6, 189, 196, 16.0, 51.0, k=1.6), RED))                      # red cuff band (Rover gauntlet)
-    P.append((cyl((52.7, 205, 17.0), 'z', 3.4, 1.4, 18), GOLD))                         # the yellow disc on the toy's forearm
-    P.append((bev(45, 61, 209, 221, 17.0, 21.5, k=1.5), RED))                           # front plate
-    P.append((hull([(46, 212, 16.8), (60, 212, 16.8), (46, 220, 16.8), (60, 220, 16.8), (49, 213, 15.4), (57, 213, 15.4),
-                    (49, 219, 15.4), (57, 219, 15.4)]), RED))
     P.append((bev(50, 56, 192, 197, 17.8, 18.8, k=0.3), AMBER))
     P.append((bev(46, 60, 221, 225, 23, 49, k=0.8), DARK))
     fist = cut(bev(46.5, 59.5, 224, 241, 24.5, 47.5, k=2.5), *[box(46, 60, y, y + 0.9, 24, 26.2) for y in (229.5, 233.5, 237.5)])
@@ -384,6 +386,21 @@ def farm_pieces():
     P.append((bev(62, 64.9, 211, 218, 27, 45, k=0.6), SILVER))
     T = about(ELBOW, (1, 0, 0), 90)
     return [(xform(s, T), c) for s, c in P]
+
+def fplate_pieces():
+    """Telescoping forearm front plate (suitcase-handle slider). Retracted it sits in the pocket of the forearm block;
+    in robot mode it slides 9 mm out the robot front, so the gauntlet is deeper and carries the yellow disc."""
+    P = []
+    P.append((bev(46.2, 59.0, 197.0, 220.4, 17.2, 26.6, k=1.0), BLUE))
+    P.append((bev(46.2, 59.0, 197.0, 220.4, 16.0, 19.0, k=1.2), RED))                  # red armour face
+    P.append((cyl((52.6, 208, 15.7), 'z', 3.7, 1.6, 20), GOLD))                         # yellow disc
+    P.append((cyl((52.6, 208, 14.9), 'z', 1.4, 0.8, 12), DARK))                         # screw slot
+    P.append((bev(49.6, 55.6, 213.4, 219, 15.2, 16.2, k=0.3), AMBER))                   # amber light
+    P.append((bev(46.2, 59.0, 197.0, 199.0, 15.4, 16.4, k=0.3), GREY_L))                # lower lip
+    P.append((bev(47.6, 49.2, 200.5, 220.4, 26.6, 28.0, k=0.3), GREY_D))                # detent bumps (printed latch)
+    P.append((bev(55.8, 57.4, 200.5, 220.4, 26.6, 28.0, k=0.3), GREY_D))
+    T = about(ELBOW, (1, 0, 0), 90)
+    return [(xform(s_, T), c) for s_, c in P]
 
 def stack_pieces():
     """Twin clear exhaust stacks on a bracket, in truck pose on the gauntlet's outer face."""
@@ -428,8 +445,10 @@ def thigh_pieces():
     P.append((cyl((48.3, 206, 41.5), 'x', 4.8, 0.6, 20), DARK))
     P.append((cyl((48.45, 206, 41.5), 'x', 3.0, 0.5, 20), GOLD))
     # robot front: light grey thigh plate with an amber stripe, hip knuckle
-    P.append((bev(8, 43, 199.5, 247.5, 20.5, 26, k=1.6), GREY_L))
-    P.append((bev(23.5, 27.5, 207, 236, 19.6, 20.8, k=0.3), AMBER))
+    P.append((rprism('y', 199.5, 247.5, [(10, 26.4), (12.5, 21.2), (17, 18.4), (34, 18.4), (38.5, 21.2), (41, 26.4)], 2.6, n=5), GREY))   # grey thigh column (video 2)
+    P.append((rprism('y', 201.5, 211, [(21, 18.6), (22.5, 17.4), (27.5, 17.4), (29, 18.6)], 0.8, n=3), GREY_D))                 # hex plate on the thigh
+    P.append((bev(24.2, 26.2, 214, 243, 17.5, 18.5, k=0.3), AMBER))
+    P.append((bev(10, 41, 238, 249, 17.9, 22, k=1.2), GREY_D))                                                                   # thigh-knee collar
     P.append((bev(12, 38, 197.2, 200, 32, 60, k=1.2), DARK))
     return P
 
@@ -450,7 +469,8 @@ def shin_pieces():
     P.append((pz(19.6, 24.2, [(6, 262), (13, 262), (27.5, 309), (24, 314)]), GREY_L))
     P.append((pz(19.6, 24.2, [(45, 262), (38, 262), (23.5, 309), (27, 314)]), GREY_L))
     P.append((pz(19.0, 20.0, [(25.5, 282), (29, 288), (25.5, 294), (22, 288)]), AMBER))
-    P.append((bev(10, 41, 250.6, 264, 18.5, 25, k=1.5), GREY))
+    P.append((cyl((25.5, 257.5, 22.5), 'x', 5.6, 34, 28), GREY))                         # knee cylinder (video 2)
+    P.append((bev(19, 32, 251.6, 263, 16.4, 18.6, k=0.6), GREY_D))
     P += [(bev(x, x + 2, 253, 261, 17.8, 18.8, k=0.3), AMBER) for x in (14, 35)]
     # outer side: recessed panel and the two wheel-pivot bosses
     P.append((bev(46.2, 47.4, 268, 296, 62, 79, k=0.3), NAVY))                         # recessed panel floors
@@ -529,6 +549,7 @@ def build(cavities=True):
     m.side('clav_', 'torso', clav_pieces(), 'arm')
     m.side('uarm_', 'clav_', uarm_pieces(), 'arm')
     m.side('farm_', 'uarm_', farm_pieces(), 'arm')
+    m.side('fplate_', 'farm_', fplate_pieces(), 'arm')
     m.side('stack_', 'farm_', stack_pieces(), 'stack')
     m.side('thigh_', 'torso', thigh_pieces(), 'leg')
     m.side('shin_', 'thigh_', shin_pieces(), 'leg')
@@ -546,6 +567,7 @@ def build(cavities=True):
     m.stroke('Arms', 'elbows straighten', R('farm_', ELBOW, X, -90))
     m.stroke('Arms', 'arms swing out 6°', R('uarm_', SHOULDER, Z, -6))
     m.stroke('Legs', 'rear chassis splits into two legs', R('thigh_', (25, 190, 45), Z, -6))
+    m.stroke('Arms', 'forearm plates telescope 9 mm out of the gauntlets (locks with a detent)', S('fplate_', (0, 9, 0)))
     m.stroke('Arms', 'stacks slide down the gauntlets', S('stack_', (0, 0, -STACK_SLIDE)))
     m.stroke('Flip', 'turn it over: the underside is the robot front', R('torso', FLIP_PIV, X, 180))
     m.stroke('Legs', 'feet unfold', R('toe_', (25, SOLE, 22), X, 90))
