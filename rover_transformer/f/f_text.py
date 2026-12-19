@@ -40,6 +40,10 @@ JOINTS = [
 NOTES = [
     'Truck and transformation follow the reference sheet and video 2. The Rover look is applied to the head and to faces the truck hides (underside, insides of the fenders, gauntlet fronts).',
     'The shoulder pockets inside the fenders are cut automatically from the arms\' swept path, so they are exactly as big as the motion needs. In truck mode they are hidden behind the headlamp and bumper faces.',
+    'Truck details matched to the reference photos: round bumper tubes with angular end blocks and sideways tow stubs, a deep chrome grille '
+    'frame with two knobs over five bars, faceted fenders, chrome headlamp brows, a silver chevron where the hood meets the grille, finned gold '
+    'radiators with tail-lamp bars and a round tow port, a panelled cab back, a chrome grid box behind the step, raked door windows with badges, '
+    'stack heat shields with a lattice brace, and lugged tyre shoulders.',
     'Every joint recipe here is design, not yet printed or tested.',
 ]
 

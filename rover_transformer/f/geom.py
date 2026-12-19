@@ -18,6 +18,7 @@ NAVY = (0.07, 0.13, 0.34)
 SILVER = (0.74, 0.76, 0.80)
 CHROME = (0.86, 0.88, 0.92)
 GOLD = (0.83, 0.65, 0.25)
+GOLD_D = (0.55, 0.42, 0.16)
 GREY_L = (0.70, 0.72, 0.72)
 GREY = (0.43, 0.47, 0.49)
 GREY_D = (0.28, 0.30, 0.31)
@@ -125,7 +126,21 @@ def wheel(c, r, w, n_lug=18, hub=SILVER):
     rim = rim - union(holes)
     cap = cyl((cx + (w / 2 - 1.2), cy, cz), 'x', r * 0.25, 2.4, 20) + cyl((cx - (w / 2 - 1.2), cy, cz), 'x', r * 0.25, 2.4, 20)
     nut = cyl((cx + (w / 2 - 0.2), cy, cz), 'x', r * 0.11, 1.0, 6) + cyl((cx - (w / 2 - 0.2), cy, cz), 'x', r * 0.11, 1.0, 6)
-    return [(tyre, TYRE), (rim, hub), (cap, CHROME), (nut, GREY_D)]
+    out = [(tyre, TYRE), (rim, hub), (cap, CHROME), (nut, GREY_D)]
+    # outer face only (the inner face is never seen and sits close to the legs): rim lip, lug nuts, shoulder lugs
+    lip = cyl((cx + w / 2 - 1.5, cy, cz), 'x', r * 0.665, 1.4, 40) - cyl((cx + w / 2 - 1.5, cy, cz), 'x', r * 0.59, 2, 40)
+    out.append((lip, CHROME))
+    nuts = [cyl((cx + w / 2 + 0.1, cy + np.cos(a) * r * 0.175, cz + np.sin(a) * r * 0.175), 'x', r * 0.035, 1.0, 6)
+            for a in np.linspace(0, 2 * np.pi, 7)[:-1]]
+    out.append((union(nuts), GREY_D))
+    notches = []
+    for j in range(n_lug):
+        a = 2 * np.pi * (j + 0.5) / n_lug
+        r0 = r - (7.5 if j % 2 else 5.5)
+        g = bev(w / 2 - 1.3, w / 2 + 1.0, -1.3, 1.3, r0, r + 1, k=0.2)
+        notches.append(xform(g, about((0, 0, 0), (1, 0, 0), np.degrees(a))).translate([cx, cy, cz]))
+    out[0] = (out[0][0] - union(notches), TYRE)          # shoulder lugs cut into the outer sidewall
+    return out
 
 # ------------------------------------------------------------------ frames
 def R2T(solid, ox=0.0, oy=0.0, oz=0.0):

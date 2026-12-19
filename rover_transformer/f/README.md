@@ -56,6 +56,29 @@ In truck mode the robot lies face down: robot up is −Y and robot front is −Z
 13. The head pops 13 mm up out of the chest on a captive neck post.
 14. Stand up. The cab is the backpack.
 
+## Truck details (matched to the reference photos)
+
+`renders/truck_before_after.jpg` shows each view three ways: the reference photo, before this pass, and after.
+
+- Nose:
+  - round bumper tubes with angular end blocks and sideways tow stubs
+  - a deep chrome grille frame with two knobs over five rounded bars
+  - a push-bar centre with tow hooks
+  - faceted fenders and chrome headlamp brows
+  - a silver chevron where the hood meets the grille
+- Rear:
+  - finned gold radiators standing 8 mm proud
+  - tail-lamp bars
+  - a round tow port and tow box between the leg halves
+  - a cab back made of rows of sculpted red panels
+- Sides:
+  - a chrome grid box behind the red step
+  - raked door windows with silver badges
+  - recessed panels and a groove on the deck sides
+- Stacks and wheels:
+  - stack heat shields with a lattice brace
+  - lugged tyre shoulders, rim lips and lug nuts
+
 ## Rover Mk II touches
 
 - Helmet: blue, with tall raked antennae, a silver faceplate, a cyan visor and amber ear lamps.
@@ -71,7 +94,7 @@ Red/blue only.
 - Swept collision check, 8 samples per stroke, 2 mm³ tolerance: clear.
 - Truck mode contacts: none.
 - Robot mode contacts: none.
-- Truck: 368 L × 160 W × 132 H mm (137 mm to the stack tops).
+- Truck: 365 L × 164 W × 132 H mm (137 mm to the stack tops).
 - Robot: 245 W × 159 D × 331 H mm.
 
 The joint recipes (dovetail sliders, knuckles, universals, captive neck slider, wheel axles) are listed in the viewer. They are design only: nothing has been printed or tested yet.
