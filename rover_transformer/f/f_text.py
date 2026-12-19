@@ -16,7 +16,7 @@ WHERE = [
     ['Blue panels behind the cab with the stacks', 'The forearms. They swing down 90° off the cab corners; the upper stack tubes telescope 35 mm into the lower ones, so the stacks run down the outer side of each gauntlet to the fist, on their blue bracket.'],
     ['Rear deck and chassis', 'The legs: Rover Mk II thighs and greaves (exact kit parts) wearing new blue thigh and calf armour. Deck = the armour tops and the Rover pelvis; deck sides = the thigh plates with the gold /// panels. The legs stay straight; no split.'],
     ['Rear tandem wheels', 'The Rover Mk II shin wheels (kit parts, scaled 1.22 to 24 mm radius). They flip up 180° on swing arms (a plate between tyre and greave, pinned by a stud with a mushroom head) whose hinges sit 4.25° off square, so they stand square on the road and lean 8.5° beside the shins, then slide into their wells.'],
-    ['Rear end', 'The Rover Mk II boots (exact kit parts), rigid on the greaves, heels at the back.'],
+    ['Rear end', 'The Rover Mk II boots (exact kit parts), rigid on the greaves, heels at the back with a gold radiator grille and red tail lamps. Between the cab and the wheels a blue hip skirt and a calf cover fill the deck side down to the bumper line, with the wheels in arches.'],
     ['Under the hood', 'The head, lying face down. Once the grille is on the chest, it pops 6 mm up out of the chest on a captive neck post, chin just over the grille top.'],
 ]
 
@@ -29,7 +29,7 @@ ADDED = [
     '<strong>Thigh and calf armour</strong>: new blue plates after the video 2 toy, hugging the kit parts with a 0.5 mm gap: broad outer thigh plates with gold /// panels (the truck deck sides) and calf plates with square pockets (the truck deck).',
     '<strong>Legs and shin wheels</strong>: swapped for the Rover Mk II kit parts exactly (07 Thigh, 08 Greave, 09 Boot, 11 and 12 wheels): the kit\'s own meshes, uniform scale 1.15, kit colours mapped orange to red and green to blue. Robot mode is the kit\'s assembled pose.',
     '<strong>Abdomen and crotch</strong>: grey plates with chiselled grooves and bolts, light-grey crotch.',
-    'Truck-visible changes from the reference: the rear is now the Rover greave ends and boot heels (truck 367 × 177 mm), the rear wheels are the Rover shin wheels (24 mm radius, front 29), and the deck is the Rover pelvis plus the new thigh and calf armour; the gold radiators and tail lamps went with the old legs. The stacks are two-part (thick lower tube, slimmer upper tube) so they can telescope, and they stand on a blue bracket and backing panel as in the photos.',
+    'Truck-visible changes from the reference: the rear is now the Rover greave ends and boot heels (truck 370 × 177 mm), the rear wheels are the Rover shin wheels (24 mm radius, front 29), and the deck is the Rover pelvis plus the new thigh and calf armour; the gold radiators and tail lamps went with the old legs. The stacks are two-part (thick lower tube, slimmer upper tube) so they can telescope, and they stand on a blue bracket and backing panel as in the photos.',
 ]
 
 JOINTS = [

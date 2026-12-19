@@ -593,6 +593,43 @@ def calf_armour(fit):
     P.append((bev(24, 51, 326, 331, 95.4, 96.6, k=0.4), GOLD))                          # gold tail strip
     return P
 
+def hip_skirt(fit):
+    """Blue hip skirt (the video's M skirt, outer wings): truck mode, the deck side under the thigh armour from the stack
+    block back to the first wheel, down to the bumper line; robot mode, a hip guard in front of the upper thigh. Rigid on the
+    torso, cut to hug the pelvis, thigh and greave."""
+    P = []
+    side = px(26, 62, [(189, 12), (189, 47), (247, 47), (247, 28), (240, 17), (202, 10)], k=2.0)
+    side = cut(side, grown(fit))
+    panel = box(61.0, 63, 196, 238, 20, 40)                                              # recessed panel
+    grooves = [box(55, 63, y, y + 0.9, 12, 46) for y in (203, 222, 238)]
+    P.append((cut(side, panel, *grooves), BLUE))
+    for k in range(3):                                                                 # gold ///
+        y = 201 + k * 10
+        P.append((hull([(x, yy, z) for x in (60.6, 61.4) for yy, z in ((y, 22), (y + 4, 22), (y + 11, 38), (y + 7, 38))]), GOLD))
+    P += [(bolt((61.6, y, z), 'x', 0.8, 0.8), GREY_D) for y in (194, 242) for z in (15, 42)]
+    return P
+
+def calf_cover(fit, sweep):
+    """Blue cover over the dark greave outer face above the wheel arms (truck: the deck side over the rear wheels;
+    robot: calf side armour behind the wheel wells). Hugs the greave, clear of the arm sweep."""
+    P = []
+    plate = px(50, 69, [(255, 59), (255, 85), (259, 88.5), (332, 88.5), (336, 85), (336, 59), (332, 56), (259, 56)], k=1.5)
+    plate = cut(plate, grown(fit), sweep)
+    pockets = [box(60, 70, y, y + 14, 66, 80) for y in (264, 284, 304)]
+    P.append((cut(plate, *pockets), BLUE))
+    P += [(bolt((68.6, y, z), 'x', 0.8, 0.8), GREY_D) for y in (259, 332) for z in (62, 84)]
+    return P
+
+def tail_pieces():
+    """Rear of the truck, on the flat boot heel: gold radiator grille and red tail lamps (robot mode: heel plate)."""
+    P = [(box(38, 69, 367.9, 370.4, 54, 90), GOLD_D)]
+    for k in range(6):
+        P.append((box(39, 68, 370.2, 371.0, 56 + k * 5.6, 58.6 + k * 5.6), GOLD))
+    for x in (38, 58):
+        P.append((box(x, x + 11, 367.9, 370.4, 28, 40), RED_D))
+        P.append((box(x + 1.2, x + 9.8, 370.2, 371.0, 29.2, 38.8), RED))
+    return P
+
 def _ring(c, u, e, w, r, lev, n=24):
     return [tuple(np.asarray(c) + u * lv + r * (np.cos(t) * e + np.sin(t) * w)) for lv in lev for t in np.linspace(0, 2 * np.pi, n, endpoint=False)]
 
@@ -711,7 +748,12 @@ def build(cavities=True):
     m.side('tarm_', 'thigh_', thigh_armour(fit_t), 'leg')
     m.side('carm_', 'shin_', calf_armour(union([m.parts['shin_A'].solid, m.parts['thigh_A'].solid])), 'leg')
 
+    m.side('hskirt_', 'torso', hip_skirt(union([m.parts[n].solid for n in ('pelvis', 'thigh_A', 'shin_A', 'tarm_A')])), 'leg')
+    m.side('tail_', 'foot_', tail_pieces(), 'leg')
+
     attach_wheels(m)
+    m.side('ccov_', 'shin_', calf_cover(union([m.parts['shin_A'].solid, m.parts['carm_A'].solid]),
+                                        union([LINKS['whl1_']['sweep'], LINKS['whl2_']['sweep']])), 'leg')
     R, S = kin.rot_move, kin.slide_move
     X, Z = (1, 0, 0), (0, 0, 1)
     m.stroke('Shoulders', 'nose halves slide out of the nose', S('pod_', (POD_OUT, -POD_FWD, 0)))
@@ -735,6 +777,9 @@ def build(cavities=True):
     if cavities:
         for sd in 'AB':
             carve(m, 'pod_' + sd, [n + sd for n in ('clav_', 'uarm_', 'elb_', 'farm_', 'fplate_', 'stack_', 'stk2_')])
+        for sd in 'AB':
+            carve(m, 'hskirt_' + sd, [n + sd for n in ('farm_', 'fplate_', 'arm1_')])
+            carve(m, 'ccov_' + sd, [n + sd for n in ('arm1_', 'arm2_', 'whl1_', 'whl2_')])
         for tgt in ('torso', 'cab'):
             carve(m, tgt, ['pbar_A', 'pbar_B'], clear=0.6)
     return m

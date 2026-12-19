@@ -64,6 +64,13 @@ Steps 4–5 are new with the Rover legs. The boots are rigid on the greaves: the
 
 Every moving part is modelled with the link that holds it, not just a parent in the kinematic tree: wheel swing arms and studs, shoulder pins, grille links, telescope rails, forearm carriages. `attach.py` checks it: at 7 samples through each of the 15 steps, each part must lie within 1.5 mm of some part outside its own subtree (or be held by a child that does). Result: attached throughout. The collision sweep alone cannot catch a floating part, which is why this check exists.
 
+## Side view: no gaps (legs filled like the reference)
+
+Three sculpted parts, all cut to hug the kit meshes and carved from the swept paths of what moves past them:
+- **Hip skirt** (`hskirt_`, on the torso): blue deck side under the thigh armour from the stack block back to the first wheel, down to the bumper line, with a recessed panel and gold ///. Robot mode: a hip guard in front of the upper thigh. Notched where the forearm and swing arm 1 pass.
+- **Calf cover** (`ccov_`, on the greave): covers the dark greave face above the wheel arms. The wheel and arm sweeps are carved out of it, so the wheels sit in arches.
+- **Tail pieces** (`tail_`, on each boot): gold radiator and red tail lamps on the flat boot heel.
+
 ## Waist and legs: Rover Mk II parts, swapped in exactly
 
 - Waist = kit `03_Pelvis`, on the torso at the leg scale, grown into a housing for the hips (the video's M-shaped skirt): the outer wings are 28% wider beyond |x| = 14 kit mm (the centre block stays put so it clears the thighs), 25% deeper front to back, and 12% taller, hung down from its top edge. It replaces the old blue pelvis band, and in truck mode it fills the deck between the cab and the legs. Limits: any taller and the wing tips hit the greave tops; any wider (above 30%) and the truck-mode forearms hit it.
@@ -79,9 +86,9 @@ Every moving part is modelled with the link that holds it, not just a parent in 
   - Calf plate on each greave: calf armour in robot mode, and in truck mode the deck over the calves, with six square pockets, a rib, bolts and a gold tail strip.
 - Removed with the old legs: the hip rails and leg split, the toe flaps and ankle plates, and the truck-rear details that were built on them (gold radiators, tail-lamp bars, tow box, deck centre spine, deck side panels).
 - Still to adjust:
-  - The dark grey outer face of each greave still shows between the deck and the wheels in truck mode. A cover there would block the robot-mode wheel wells.
+  - The dark grey greave face still shows in a thin band (Z 48–56 mm) between the calf cover and the tyres, where the wheel arms sweep.
   - The leg section sits well below the cab roof.
-  - The rear face is the greave ends and boot heels, with no lamps.
+  - The rear face is the boot heels, each with a gold radiator grille and two red tail lamps (in robot mode: a heel plate).
   - The gap between the legs is open from above in truck mode.
 
 ## Torso (matched to the front reference photos)
@@ -136,8 +143,8 @@ Red/blue only.
 - Swept collision check, 8 samples per stroke, 2 mm³ tolerance: clear.
 - Truck mode contacts: none.
 - Robot mode contacts: none.
-- Truck: 367 L × 177 W × 132 H mm (132 mm to the stack tops). The rear is wider than the front because the wheels now sit outside the swing arms.
-- Robot: 212 W × 133 D × 335 H mm.
+- Truck: 370 L × 177 W × 132 H mm (132 mm to the stack tops). The rear is wider than the front because the wheels now sit outside the swing arms.
+- Robot: 212 W × 133 D × 339 H mm.
 
 The joint recipes (dovetail sliders, swing-arm studs and shoulder pins, suitcase-handle telescopes with latches, knuckles, universals, captive neck slider, wheel axles and rails) are listed in the viewer. They are design only: nothing has been printed or tested yet.
 
