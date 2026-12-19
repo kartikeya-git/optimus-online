@@ -352,7 +352,7 @@ def clav_pieces():
 
 def uarm_pieces():
     P = []
-    P.append((cut(bev(44.5, 57.5, 104, 164, 25.5, 44.5, k=2.5), box(46.6, 55.4, 160.6, 165, 20, 50)), GREY))   # clevis slot
+    P.append((cut(bev(44.5, 57.5, 104, 164, 25, 44.5, k=2.5), box(46.6, 55.4, 160.6, 165, 20, 50)), RED))     # thick red upper arm (video 2)
     P.append((bev(44, 58, 104, 117, 24.5, 45.5, k=2.5), GREY_D))
     P.append((bev(57, 59.6, 108, 152, 26, 44, k=1.2), RED))                             # outer plate (the truck's step)
     P.append((bev(55.5, 60.4, 124, 142, 22.5, 30, k=1.0), RED))
@@ -369,11 +369,12 @@ def farm_pieces():
     P = []
     neck = cut(bev(47.4, 54.6, 164, 190, 26, 42, k=1.0), cyl(ELBOW, 'x', 2.9, 9, 14))
     P.append((neck, GREY_D))
-    P.append((bev(44, 62, 188, 222, 21, 51, k=2.5), BLUE))
-    P.append((bev(43.4, 62.6, 189, 201, 18.5, 51, k=2.2), RED))                        # cuff armour (Rover gauntlet)
-    P.append((bev(45, 61, 200, 220, 17.5, 22, k=1.5), RED))                             # front plate
-    P.append((hull([(45.5, 202, 17.4), (60.5, 202, 17.4), (45.5, 218, 17.4), (60.5, 218, 17.4), (49, 205, 15.6), (57, 205, 15.6),
-                    (49, 215, 15.6), (57, 215, 15.6)]), RED))
+    P.append((bev(43, 62.4, 188.2, 224, 17.0, 50.5, k=2.5), BLUE))                         # big blue forearm block (video 2)
+    P.append((bev(43.4, 62.6, 189, 196, 16.0, 51.0, k=1.6), RED))                      # red cuff band (Rover gauntlet)
+    P.append((cyl((52.7, 205, 17.0), 'z', 3.4, 1.4, 18), GOLD))                         # the yellow disc on the toy's forearm
+    P.append((bev(45, 61, 209, 221, 17.0, 21.5, k=1.5), RED))                           # front plate
+    P.append((hull([(46, 212, 16.8), (60, 212, 16.8), (46, 220, 16.8), (60, 220, 16.8), (49, 213, 15.4), (57, 213, 15.4),
+                    (49, 219, 15.4), (57, 219, 15.4)]), RED))
     P.append((bev(50, 56, 192, 197, 17.8, 18.8, k=0.3), AMBER))
     P.append((bev(46, 60, 221, 225, 23, 49, k=0.8), DARK))
     fist = cut(bev(46.5, 59.5, 224, 241, 24.5, 47.5, k=2.5), *[box(46, 60, y, y + 0.9, 24, 26.2) for y in (229.5, 233.5, 237.5)])
@@ -555,8 +556,8 @@ def build(cavities=True):
     m.stroke('Head', 'head pops up out of the chest', S('head', (0, -HEAD_UP, 0)))
     m.stroke('Stand', 'stand up: robot mode', R('torso', STAND_PIV, X, 90))
     if cavities:
-        carve(m, 'pod_A', ['clav_A', 'uarm_A'])
-        carve(m, 'pod_B', ['clav_B', 'uarm_B'])
+        carve(m, 'pod_A', ['clav_A', 'uarm_A', 'farm_A'])
+        carve(m, 'pod_B', ['clav_B', 'uarm_B', 'farm_B'])
     return m
 
 def carve(m, target, movers, clear=0.8, samples=8):
