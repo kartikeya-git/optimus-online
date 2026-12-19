@@ -80,7 +80,7 @@ async function sheet(pg, file, W, H, title, cells, foot) {
       });
       y += h + 10;
     }
-    await sheet(pg, file, 24 * 2 + 3 * cw + 20, y + 40, ['A, A+ and B with the real Rover parts', title], cells,
+    await sheet(pg, file, 24 * 2 + info.length * cw + (info.length - 1) * 10, y + 40, [info.map(c => c.key).join(' vs ') + ' with the real Rover parts', title], cells,
                 ['Rover Mk II meshes at ×1.6 on the M0 block-out. Pieces are squeezed in X and Y to their block-out part where the print is bigger (see the viewer\'s True Rover sizes).']);
   }
 
@@ -94,7 +94,7 @@ async function sheet(pg, file, W, H, title, cells, foot) {
       cells.push({ x: 24 + j * (cwm + 8), y: top + i * (h + 10), w: cwm, h, set: { concept: i, s: Math.round(s), az: f === 1 ? 29 : 58, el: 18, zoom: f === 1 ? 1.25 : 1, mode: MODES.rover, hl: false, forceHL: null },
                    label: `${c.key} · ${Math.round(f * 100)}%`, sub: st + (next ? ' — ' + next : ''), strip: 62 });
     }));
-    await sheet(pg, 'compare_sequence.jpg', 48 + 6 * cwm + 40, top + 3 * (h + 10) + 40, ['The three transformations side by side', 'Each row from robot to truck, at the stroke nearest 0, 20, 40, 60, 80 and 100 % of the way'], cells);
+    await sheet(pg, 'compare_sequence.jpg', 48 + 6 * cwm + 40, top + info.length * (h + 10) + 40, ['The transformations side by side', 'Each row from robot to truck, at the stroke nearest 0, 20, 40, 60, 80 and 100 % of the way'], cells);
   }
 
   // 3. one storyboard per concept: every stroke, with the parts that just moved highlighted
@@ -106,7 +106,7 @@ async function sheet(pg, file, W, H, title, cells, foot) {
     frames.forEach((fr, j) => cells.push({ x: 24 + (j % cols) * (cwS + 8), y: top + Math.floor(j / cols) * (h + 8), w: cwS, h,
       set: { concept: i, s: fr.s, az: fr.s > c.N ? 29 : 58, el: 18, zoom: fr.s > c.N ? 1.25 : 1, mode: MODES.rover, hl: true, forceHL: fr.hlk }, label: fr.label, sub: fr.sub, strip: 52 }));
     const rows = Math.ceil(frames.length / cols);
-    const file = 'storyboard_' + c.key.replace('+', '_plus') + '.jpg';
+    const file = 'storyboard_' + c.key.replace('+', '_plus').replace(/\s+/g, '_') + '.jpg';
     await sheet(pg, file, 48 + cols * cwS + 5 * 8, top + rows * (h + 8) + 40, [c.name + ': every stroke', 'Real Rover parts on the block-out; the parts that moved in each stroke are tinted blue'], cells);
   }
   console.log(errors.length ? errors : 'no page errors');

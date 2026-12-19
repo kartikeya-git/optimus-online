@@ -149,3 +149,19 @@ node capture.js
 | `capture.js` | Still renders from the viewer |
 
 Coordinates are authored in robot mode: X across the body, −Y is the robot's front, Z is up, and the feet are on Z = 0. Each layout's set-down transform `m.S` maps the final pose into truck coordinates, where −Y is forward and the wheels sit on Z = 0.
+
+## Concept C: hybrid of the two reference videos
+
+`concept_c.py`. The robot lies face down in truck mode, head forward:
+
+- backpack = cab;
+- chest = grille, on a rail at the front of the hood;
+- the collar and the torso back plate = the hood;
+- shoulder pads = front fenders, with their own wheels;
+- legs = chassis, with the shin wheels as the tandem.
+
+See `../HYBRID.md` for the plan, the proportions and the to-do list. The viewer and `capture.js` now compare A+ M0 with C:
+
+- `renders/compare_*.jpg`
+- `renders/storyboard_A_plus_M0.jpg`
+- `renders/storyboard_C_hybrid.jpg`

@@ -50,3 +50,29 @@ Key frames: `blockout/renders/video_keyframes.jpg`.
 - **Legs.** They faced up, the knee armour made the deck, and they did not lock together.
 - **Front.** The shoulder pads sat on the ground and buried the front wheels.
 - **Hood and cab.** The hood and cab were extra boxes and panels laid over robot parts instead of the robot's own armour closing up.
+
+## Built: concept C (`blockout/concept_c.py`)
+
+22 strokes, with no collisions in robot mode, truck mode or during any stroke (swept check, 8 samples per stroke). The viewer shows it next to A+ M0.
+
+**Truck proportions, against reference 3**
+
+| | C | Reference 3 |
+|---|---:|---:|
+| Length | 403 mm | |
+| Front axle, from the front | 0.23 L | 0.22 L |
+| Tandem axles | 0.75 L, 0.89 L | 0.73 L, 0.89 L |
+| Hood top | 0.25 L | 0.24 L |
+| Roof | 0.35 L | 0.38 L |
+| Deck | 0.17 L | 0.18 L |
+| Cab width / front width | 0.64 | 0.62 |
+
+**Forearms.** The plan was stack towers behind the cab (video 2). With the robot lying down, the Rover's arm length puts the elbows under the cab, so the forearms became the fuel tanks instead. The stacks still unplug from the backpack and plug in behind the cab.
+
+**Still to do (M1)**
+
+- Fender fronts are narrow upright faces. They need to widen and sweep down into the wheel arch.
+- The Rover shoulder claws flare out beside the fenders. They need a fold-back hinge, as in video 2.
+- In robot mode the backpack cab and the collar make a large red box behind the head. Slim it, or style it as Optimus's cab-roof collar.
+- The shoulder crowns must be printed hollow, because the fender noses telescope out of them.
+- The deck wings show as blue panels on the calf backs in robot mode.
