@@ -446,9 +446,9 @@ def elb_pieces():
     P.append((cyl(ELBOW, 'x', 2.5, 13.4, 14), SILVER))
     return P
 
-def farm_pieces():
+def farm_pieces(fist=True):
     """Forearm authored in robot pose (pointing +Y from the elbow), then folded up 90 deg for the truck.
-    Wide blue gauntlet, grey fist with a through-hole (video 2), red cuff (Rover Mk II)."""
+    Wide blue gauntlet, red cuff (Rover Mk II); fist=False leaves the fist off (the kit fist goes on instead)."""
     P = []
     P.append((cut(bev(47.4, 54.6, 170, 190, 27, 41, k=1.0), cyl(ELBOW, 'x', 2.9, 9, 14)), GREY_D))      # elbow knuckle
     blk = cut(bev(42.6, 66.8, 188, 222, 20, 51, k=2.5), box(46.5, 64.5, 193.6, 218.8, 19, 29.2))       # pocket: sliding plate
@@ -462,13 +462,32 @@ def farm_pieces():
     P.append((bev(42.6, 46.5, 216.5, 217.5, 20.6, 50, k=0.2), DARK))
     P.append((bev(66.8, 67.0, 199, 216, 34, 46, k=0.1), DARK))
     P.append((bev(44.5, 65.5, 221.5, 224, 21, 49, k=0.6), DARK))                          # wrist ring
-    fist = cut(bev(45.5, 65.5, 223, 241.5, 20.5, 47.5, k=3.0), cyl((55.5, 232.5, 34), 'z', 3.8, 30, 20),
-               *[box(45, 66, y, y + 0.9, 20, 22.4) for y in (228.5, 232.5, 236.5)])
-    P.append((fist, GREY))
-    P.append((cyl((55.5, 232.5, 20.3), 'z', 5.0, 0.8, 20) - cyl((55.5, 232.5, 20.3), 'z', 3.8, 2, 20), GREY_D))
-    P.append((bev(43.6, 46.0, 226, 237, 28, 41, k=0.9), GREY))                            # thumb
+    if fist:
+        fist = cut(bev(45.5, 65.5, 223, 241.5, 20.5, 47.5, k=3.0), cyl((55.5, 232.5, 34), 'z', 3.8, 30, 20),
+                   *[box(45, 66, y, y + 0.9, 20, 22.4) for y in (228.5, 232.5, 236.5)])
+        P.append((fist, GREY))
+        P.append((cyl((55.5, 232.5, 20.3), 'z', 5.0, 0.8, 20) - cyl((55.5, 232.5, 20.3), 'z', 3.8, 2, 20), GREY_D))
+        P.append((bev(43.6, 46.0, 226, 237, 28, 41, k=0.9), GREY))                        # thumb
     T = about(ELBOW, (1, 0, 0), 90)
     return [(xform(s_, T), c) for s_, c in P]
+
+FIST_AT = (55.5, 223.0, 34.0)       # our wrist (forearm frame before the fold): fist centre in X and Z, top face in Y
+
+def kit_fists(m):
+    """Swap: the Rover Mk II fists (kit 06_Fist A/B, leg scale, kit colours) on the forearms. Placed in the kit's own
+    robot orientation (the forearm is authored in that frame) with the fist top on our wrist ring, then folded with the
+    forearm. Truck mode: the block at the top of each forearm, beside the stacks, as before."""
+    from rover_parts import RoverPart
+    TP = leg_place(); fold = about(ELBOW, (1, 0, 0), 90)
+    probe = RoverPart('06_Fist_A', TP).solid.bounding_box()
+    c = np.array([(probe[0] + probe[3]) / 2, probe[1], (probe[2] + probe[5]) / 2])
+    sh = np.array(FIST_AT) - c
+    for sd, s in (('A', 1), ('B', -1)):
+        rp = RoverPart('06_Fist_' + sd, fold @ move(tuple(sh * [s, 1, 1])) @ TP)
+        f = m.parts['farm_' + sd]
+        new = kin.Part(f.name, f.parent, [(rp.solid, GREY)], f.role); new.display = rp.display
+        m.parts['farm_' + sd] = new
+        add_pieces(m, 'farm_' + sd, f.pieces)
 
 def fplate_pieces():
     """Sliding front plate (suitcase-handle slider with a detent). Retracted it sits in the gauntlet's pocket; in robot
@@ -754,7 +773,8 @@ def build(cavities=True):
     m.side('clav_', 'torso', clav_pieces(), 'arm')
     m.side('uarm_', 'clav_', uarm_pieces(), 'arm')
     m.side('elb_', 'uarm_', elb_pieces(), 'arm')
-    m.side('farm_', 'elb_', farm_pieces(), 'arm')
+    m.side('farm_', 'elb_', farm_pieces(fist=False), 'arm')
+    kit_fists(m)
     m.side('fplate_', 'farm_', fplate_pieces(), 'arm')
     m.side('stack_', 'farm_', stack_pieces(), 'stack')
     m.side('stk2_', 'stack_', stack_top_pieces(), 'stack')

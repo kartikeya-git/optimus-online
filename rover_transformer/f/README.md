@@ -1,6 +1,6 @@
 # Model F: reference truck → Rover Mk II
 
-Model F starts clean from the toy truck reference sheet. The truck is modelled first, part by part, then transformed the way video 2 does it. After that, the robot's parts are being swapped one by one for the real Rover Mk II kit parts. The waist (pelvis), legs, shin wheels and helmet are done.
+Model F starts clean from the toy truck reference sheet. The truck is modelled first, part by part, then transformed the way video 2 does it. After that, the robot's parts are being swapped one by one for the real Rover Mk II kit parts. The waist (pelvis), legs, shin wheels, helmet and fists are done.
 
 Open `Truck_to_Rover.html` in a browser for the interactive viewer. It has a slider over the 16 steps, paint and part-group modes, and tables showing where each part goes.
 
@@ -81,6 +81,10 @@ Three sculpted parts, all cut to hug the kit meshes and carved from the swept pa
 ## Helmet: Rover Mk II part, swapped in exactly
 
 - Head = kit `02_Helmet` at the leg scale (1.15), kit colours, on our captive neck post and stop collar. Its neck pivot sits where the old sculpted helmet's base was, so it hides in the chest in truck mode and pops up 6 mm in step 13 as before. No collisions, no truck change.
+
+## Fists: Rover Mk II parts, swapped in exactly
+
+- Fists = kit `06_Fist_A/B` at the leg scale, kit colours, on our wrist rings. They are set in the kit's own robot orientation (the forearm is authored in that frame) with the fist top on the wrist, then folded with the forearm. In truck mode they are the knuckle blocks at the top of each forearm beside the stacks, where the old grey fists were.
 
 ## Waist and legs: Rover Mk II parts, swapped in exactly
 

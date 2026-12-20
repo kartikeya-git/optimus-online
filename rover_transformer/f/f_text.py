@@ -5,7 +5,7 @@ BLURB = ('Started clean from the reference truck sheet: the truck is modelled fi
          'on top, wheel on the outer face, hood at the back), the shin wheels lift into their wells, the arms swing down off the cab corners, '
          'the toy is turned over, the grille swings onto the chest, the head pops up, it stands up and the '
          'shoulders drop into place over the arms. The robot parts are now being swapped one by one for the real Rover Mk II '
-         'kit parts: the waist, legs, shin wheels and helmet are done (exact kit meshes, scaled 1.15, orange to red, green to blue), with blue thigh and calf armour added so the truck deck reads solid.')
+         'kit parts: the waist, legs, shin wheels, helmet and fists are done (exact kit meshes, scaled 1.15, orange to red, green to blue), with blue thigh and calf armour added so the truck deck reads solid.')
 
 WHERE = [
     ['Nose halves (hood half, fender, front wheel, headlamp box, bumper half)', 'Slide out 28 mm and forward 6 mm; in robot mode they close in 6 mm and drop 37 mm over the upper arms: the shoulders. They keep their truck orientation, as on the toy: bumper and tow hooks on top, wheel on the outer face, hood and its chevrons at the back, the red lower fascia (slots and sockets) as the shoulder front.'],
@@ -21,7 +21,7 @@ WHERE = [
 ]
 
 ADDED = [
-    '<strong>Forearms</strong>: wide blue gauntlets like the toy (video 2): a front plate that slides 6 mm out of a pocket on two printed rails (detent bumps) and carries the light plate with the yellow disc, a grey fist with a through-hole, an outer guard that reaches up past the elbow, and the stacks on a blue bracket down the outer side.',
+    '<strong>Forearms</strong>: wide blue gauntlets like the toy (video 2): a front plate that slides 6 mm out of a pocket on two printed rails (detent bumps) and carries the light plate with the yellow disc, the Rover Mk II fist (kit 06 Fist, scale 1.15), an outer guard that reaches up past the elbow, and the stacks on a blue bracket down the outer side.',
     '<strong>Head</strong>: the Rover Mk II helmet itself (kit 02 Helmet, scale 1.15, kit colours) on a captive neck post. Hidden in the chest in truck mode; pops up 6 mm.',
     '<strong>Chest</strong>: red chest block round the grille; angular red flank plates carrying a silver lamp housing with two stacked gold lamps and three black stripes, as on the front reference. In truck mode they sit under the cab behind the front wheels and pass as the red step under the door. The grille\'s two top knobs are amber.',
     '<strong>Gauntlets</strong>: red cuff band with an amber light (Rover Mk II).',
