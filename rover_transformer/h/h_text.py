@@ -25,7 +25,7 @@ ADDED = ['<strong>Truck sheet</strong>: orange cab and nose, tall chrome grille 
          'crisp mitred arch flares; glowing white-hot cores in every lit lamp; an orange peak visor with amber markers over the windshield; '
          'a wider black hood band and vent slots on the shoulders; belt trim, kick panels, rain gutters and cab-back panels; thicker ribbed stacks; '
          'a big octagon-framed deck hatch with a grab bar; rear side markers, a louvred vent and a rack rail; chamfered rear blocks and clevis D-ring shackles. '
-         'The front wheels now clear the cab sides.']
+         'Bigger wheels (radius 21 mm) in deeper arches, an orange mudguard tail and a ribbed mud flap behind each front wheel, mud flaps on silver hangers behind the last wheels; every wheel clears its neighbours by at least 0.66 mm.']
 
 JOINTS = [['None yet', 'Step 1 is the truck. Joints are added one at a time in the next steps.']]
 

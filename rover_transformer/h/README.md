@@ -27,19 +27,21 @@ The truck was built in four passes:
    - arch flares are mitred where their facets meet, so the creases are crisp with no knuckles;
    - lit lamps have white-hot cores that glow in the viewer (headlights, fog lamps, roof lamps, rear light bar, tail lamps);
    - more detail: an orange peak visor with amber corner markers over the windshield, a wider black hood band, vent slots on the hood shoulders, belt trim, kick panels and rain gutters on the cab, raised panels on the cab back, thicker ribbed stacks, a big octagon-framed deck hatch with a grab bar, amber side markers, a louvred vent and a rack rail on the rear body, chamfered rear blocks and clevis D-ring shackles;
-   - the front wheels now clear the cab sides (a wheel notch is cut into the cab's lower body); every wheel clears its neighbours by at least 0.46 mm;
+   - bigger wheels (radius 19.5 to 21 mm) in deeper arches, with mudguards and mud flaps (see below);
    - the viewer stores its meshes gzip-compressed (32-bit indices where a part needs them), so the denser model still loads quickly.
 
 **Scale:**
 - The sheet's side view measures to L = 240 mm. At that size the robot comes out about 235 mm tall, like the robot sheet.
 - Truck size: 248 L × 96 W × 88 H mm (246 without the rear shackles), 99 mm to the stack tops.
-- Wheels: radius 19.5 mm, 14 mm wide, all six equal.
+- Wheels: radius 21 mm, 14 mm wide, all six equal; arches radius 23.4 mm.
 - Axles at Y 56 (front), 172 and 215 (rear tandem).
 
 **Wheels and arches:**
 - Off-road tyres like the sheet's close-up: a tall bulged sidewall with a bead ring, and 24 big lug blocks in two staggered rows; each lug runs over the shoulder and down the sidewall, with a sipe cut across it.
 - Rims about half the tyre radius: a bright rolled silver lip, a deep gunmetal dish with ten spokes over a dark well, a stepped silver hub with eight lug nuts and a dark centre cap.
-- Thick faceted arch flares (five straight facets, mitred) over every wheel; the front arches have black liners all round.
+- Thick faceted arch flares (five straight facets, mitred) over every wheel; black liners in every arch, over the full tyre width.
+- Mudguards: behind each front wheel the fender carries on down as an orange mudguard tail hugging the tyre, with a ribbed black rubber mud flap under it; behind the last rear wheels, mud flaps hang on bolted silver hangers.
+- Clearances (print-in-place): every wheel clears its neighbours by at least 0.66 mm; the cab sides, the low side panels, the rear bumper and the rear face are notched round the wheels.
 
 **Front:**
 - Bumper centre: bolted silver posts either side of the grille foot, a black bay with a silver tow frame, a skid plate.

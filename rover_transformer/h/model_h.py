@@ -33,10 +33,10 @@ LAMP_RW = (1.0, 0.45, 0.36)             # the bright core of a red tail lamp
 
 # ------------------------------------------------------------------ key dimensions (from the sheet's side view)
 L = 240.0
-WR, WW = 19.5, 14.0                     # wheel radius, tyre width
+WR, WW = 21.0, 14.0                     # wheel radius, tyre width
 WX = 46.0 - WW / 2                      # wheel centre X (side A): tyre X 32..46
 AXLES = (56.0, 172.0, 215.0)            # front axle, rear tandem
-ARCH_R = 22.0
+ARCH_R = 23.4
 CAB_Y1 = 112.0                          # cab back
 ROOF_Z = 74.5
 RB_Y0, RB_Y1 = 140.0, 234.0             # rear body
@@ -94,6 +94,15 @@ def flare(x0, x1, cy, cz, r0, r1, deg0, deg1, n, rr=0.6, k=0.9):
             seg = seg ^ wedge
         segs.append(seg)
     return union(segs)
+
+def mud_flap(x0, x1, y, z0, z1, t=1.0):
+    """Black rubber mud flap across x0..x1 hanging at y (front face) from z1 down to z0: moulded ribs, a silver clamp
+    strip with bolts along its top."""
+    P = [(rbox(x0, x1, y, y + t, z0, z1, 0.4), BLACK)]
+    P += [(rbox(x - 0.45, x + 0.45, y + t - 0.2, y + t + 0.4, z0 + 1.0, z1 - 2.4, 0.2), GREY_D) for x in np.linspace(x0 + 2.0, x1 - 2.0, 5)]
+    P.append((rbox(x0 + 0.4, x1 - 0.4, y + t - 0.2, y + t + 0.6, z1 - 2.0, z1 - 0.3, 0.3), SILVER))
+    P.append((bolts('y', y + t + 0.6, [(x, z1 - 1.15) for x in np.linspace(x0 + 1.6, x1 - 1.6, 4)], r=0.3, h=0.45), GREY_D))
+    return P
 
 # ================================================================== front: bumper, grille, lamps, hood, fenders
 def bumper_centre():
@@ -285,18 +294,21 @@ def fender():
     P.append((bolts('x', 46.7, [(17.0, 28.4), (22.4, 28.4), (17.0, 38.6), (22.4, 38.6)], r=0.32, h=0.5), GREY_D))
     P.append((rbox(45.9, 46.9, 16.0, 22.6, 41.0, 44.6, 0.35), BLACK))                       # side marker
     P.append((rbox(46.3, 47.1, 16.6, 22.0, 41.6, 44.0, 0.3), AMB))
-    P.append((flare(44.5, 48.2, wy, WR, ARCH_R - 0.4, ARCH_R + 3.4, 6, 174, 5), ORANGE))    # faceted flare
+    P.append((flare(44.5, 48.6, wy, WR, ARCH_R - 0.4, ARCH_R + 3.8, 2, 178, 5), ORANGE))    # faceted flare
     P.append((arch('x', 30.6, 44.5, wy, WR, ARCH_R - 1.2, ARCH_R + 0.05, deg0=-26, deg1=206, n=48, k=0.3), BLACK))   # liner
     plate = rnd(px(46.0, 47.3, [(80.2, 11.0), (80.2, 38.6), (88.6, 38.6), (88.6, 11.0)], k=0.5), 0.5)
     P.append((cut(plate, rbox(46.5, 48.5, 83.4, 86.0, 13.0, 35.6, 0.5)), ORANGE))             # rear plate
     P.append((box(46.4, 46.7, 83.4, 86.0, 13.0, 35.6), BLACK))                               # rear vent
+    guard = rnd(px(34.6, 46.4, [(76.0, 6.4), (80.6, 6.4), (80.6, 32.0), (76.0, 32.0)], k=0.6), 0.6)
+    P.append((guard - cyl((40.0, wy, WR), 'x', WR + 1.3, 20.0, 128), ORANGE))                   # mudguard tail hugging the tyre
+    P += mud_flap(35.0, 46.0, 78.0, 2.4, 7.6)                                                  # mud flap under it
     P += [(rbox(46.5, 47.3, 83.5, 85.9, z, z + 0.6, 0.15), GREY_D) for z in np.arange(14.0, 35.0, 2.2)]
     P.append((bolts('x', 47.3, [(81.4, 12.4), (87.4, 12.4), (81.4, 37.2), (87.4, 37.2)], r=0.38, h=0.55), GREY_D))
     P.append((bolts('x', 46.5, [(27.5, 36.0), (27.5, 30.0), (27.5, 12.0), (76.0, 43.6)]), GREY_D))
     return P
 
 def front_wheel():
-    return rover_wheel((WX, AXLES[0], WR))
+    return rover_wheel((WX, AXLES[0], WR), r=WR, w=WW)
 
 # ================================================================== cab (windshield, roof, doors, mirrors)
 WS0, WS1 = (55.0, 59.8), (71.0, ROOF_Z)            # windshield base / top (Y, Z)
@@ -509,20 +521,20 @@ def thigh_panel():
                                                                      (119.0, 12.0), (112.0, 11.5))], 0.9), SILVER))
     P.append((rhull([(x, y, z) for x in (43.6, 44.6) for y, z in ((110.0, 20.0), (110.0, 30.0), (114.6, 30.6), (117.8, 30.6),
                                                                      (117.8, 20.0))], 0.3), GREY_L))   # raised face on the block
-    pan = grooves(rbox(30.0, 44.0, 119.4, 151.0, 11.0, 31.0, 1.0), [slot((44.0, 119.6, 15.4), (44.0, 150.8, 15.4), XA, 0.45, 0.5),
+    pan = grooves(rbox(30.0, 44.0, 119.4, 148.6, 11.0, 31.0, 1.0), [slot((44.0, 119.6, 15.4), (44.0, 148.4, 15.4), XA, 0.45, 0.5),
                                                                     slot((44.0, 140.0, 15.4), (44.0, 140.0, 30.8), XA, 0.45, 0.5)])
     P.append((pan, GREEN))
     for y in (126.0, 131.5):                                                                  # yellow //
         P.append((rhull([(x, yy, z) for x in (43.7, 44.5) for yy, z in ((y, 16.4), (y + 3.0, 16.4), (y + 8.0, 29.6), (y + 5.0, 29.6))], 0.25), YEL))
-    P.append((rbox(43.6, 44.4, 119.8, 150.4, 31.0, 32.0, 0.3), GREY_L))
-    P.append((bolts('x', 44.0, [(121.2, 29.2), (149.2, 29.2), (121.2, 13.2), (149.2, 13.2), (142.0, 29.2)], r=0.4, h=0.6), GREY_D))
+    P.append((rbox(43.6, 44.4, 119.8, 148.0, 31.0, 32.0, 0.3), GREY_L))
+    P.append((bolts('x', 44.0, [(121.2, 29.2), (146.8, 29.2), (121.2, 13.2), (146.8, 13.2), (142.0, 29.2)], r=0.4, h=0.6), GREY_D))
     P.append((rbox(30.0, 34.0, 119.4, 141.0, 31.0, 40.0, 0.7), DARK))                        # up to the stack boxes
     tank = [(0.0, -9.6), (3.2, -9.6), (3.9, -9.0), (4.0, -8.0), (4.0, 8.0), (3.9, 9.0), (3.2, 9.6), (0.0, 9.6)]
     P.append((revolve_x(tank, (0, 0, 0), 40).rotate([0, 0, 90]).translate([37.2, 129.8, 36.4]), GREY))   # air tank
     P += [(cyl((37.2, y, 36.4), 'y', 4.25, 1.1, 40), GREY_D) for y in (123.6, 136.0)]      # straps
     P += [(rbox(36.4, 38.0, y - 0.5, y + 0.5, 31.8, 33.4, 0.2), GREY_D) for y in (123.6, 136.0)]
     P.append((cyl((37.2, 119.6, 36.4), 'y', 1.0, 1.2, 16), SILVER))                          # end valve
-    P.append((rbox(0.3, 30.0, CAB_Y1 + 0.5, 151.0, 11.0, 14.0, 0.7), GREY_D))                # under the chassis
+    P.append((rbox(0.3, 30.0, CAB_Y1 + 0.5, 149.0, 11.0, 14.0, 0.7), GREY_D))                # under the chassis
     return P
 
 # ================================================================== rear body (legs), rear wheels, tail (feet)
@@ -543,7 +555,7 @@ def rear_body():
     P.append((grooves(body, seams), GREEN))
     P.append((rbox(0.3, 30.0, RB_Y0 + 1.0, RB_Y1, 14.0, 36.2, 1.0), DARK))                   # lower frame inside the wheels
     for wy in AXLES[1:]:
-        P.append((arch('x', 31.0, 46.0, wy, WR, ARCH_R - 1.2, ARCH_R + 0.05, deg0=0, deg1=180, n=24, k=0.3), BLACK))
+        P.append((arch('x', 31.0, 47.4, wy, WR, ARCH_R - 1.2, ARCH_R + 0.05, deg0=24, deg1=156, n=32, k=0.3), BLACK))
         P.append((flare(45.5, 48.2, wy, WR, ARCH_R - 0.4, ARCH_R + 2.6, 8, 172, 5), GREEN_D))
     # layered side armour: plates on the upright band (each with an inset panel), plates on the upper slope
     P.append((rnd(px(46.0, 47.2, [(146.5, 39.5), (152.0, 39.5), (158.5, 45.0), (158.5, 51.2), (146.5, 51.2)], k=0.5), 0.45), GREEN))
@@ -564,7 +576,7 @@ def rear_body():
     P += [(rbox(47.3, 48.0, 149.2, 155.6, z, z + 0.6, 0.15), GREY_D) for z in (47.3, 48.6)]
     P.append((rnd(px(45.8, 47.4, [(185.0, 45.2), (201.0, 45.2), (197.4, 38.6), (189.6, 38.6)], k=0.4), 0.4), BLACK))   # bracket between the wheels
     P.append((rnd(px(47.2, 47.9, [(190.4, 44.4), (196.6, 44.4), (195.4, 40.4), (191.6, 40.4)], k=0.2), 0.2), GREY_D))
-    P.append((rhull([(x, y, z) for x in (40.0, 46.2) for y, z in ((141.0, 37.0), (150.8, 37.0), (150.8, 33.2), (144.0, 32.8))], 0.6), GREEN))   # lower front plate
+    P.append((rhull([(x, y, z) for x in (40.0, 46.2) for y, z in ((141.0, 37.0), (149.0, 37.0), (149.0, 33.2), (144.0, 32.8))], 0.6), GREEN))   # lower front plate
     P.append((rhull([(x, y, z) for x in (47.5, 48.1) for y, z in ((176.0, 46.4), (186.0, 46.4), (186.0, 49.4), (176.0, 51.0))], 0.2), YEL))   # yellow Z stripe
     P.append((rhull([(x, y, z) for x in (47.5, 48.1) for y, z in ((161.0, 49.4), (176.0, 49.4), (176.0, 51.0), (161.0, 51.0))], 0.2), YEL))
     P.append((bolts('x', 47.2, [(148.0, 41.5), (148.0, 50.0), (157.0, 50.0), (162.0, 47.0), (190.0, 50.0), (190.0, 47.0),
@@ -589,7 +601,7 @@ def rear_body():
     return P
 
 def rear_wheel(k):
-    return rover_wheel((WX, AXLES[k], WR))
+    return rover_wheel((WX, AXLES[k], WR), r=WR, w=WW)
 
 def tail():
     """Side A half of the rear face: green panel; black centre recess with the three-bar yellow light and a vent above
@@ -623,7 +635,10 @@ def tail():
                        [(x * 0.9 + 3.0, y1 + 3.0, (z - 32.0) * 0.6 + 32.0) for x, z in lamp]), 0.3), LAMP_R))
     P.append((rbox(25.0, 36.6, y1 + 2.8, y1 + 3.3, 31.4, 32.6, 0.25), LAMP_RW))
     P.append((rbox(0.3, 19.6, y1 - 0.5, y1 + 0.8, 24.0, 34.6, 0.4), BLACK))                  # lower frame
-    P.append((rbox(0.3, 38.0, y0 + 1.0, y1 + 3.0, 12.0, 24.0, 1.3), BLACK))                  # bumper
+    P.append((cut(rbox(0.3, 38.0, y0 + 1.0, y1 + 3.0, 12.0, 24.0, 1.3), cyl((WX, AXLES[2], WR), 'x', WR + 1.0, 20.0, 96)), BLACK))   # bumper
+    P += mud_flap(32.6, 46.2, y0 + 3.2, 3.0, 12.6)                                              # mud flap behind the last wheel
+    P.append((rnd(px(38.6, 45.6, [(y0 + 3.0, 12.0), (y0 + 3.0, 24.6), (y0 + 4.6, 24.6), (y0 + 4.6, 12.0)], k=0.4), 0.4), SILVER))   # flap hanger
+    P.append((bolts('y', y0 + 4.6, [(40.2, 22.6), (44.0, 22.6), (40.2, 14.6), (44.0, 14.6)], r=0.35, h=0.5), GREY_D))
     P += [(rbox(x0, x0 + 8.0, y1 + 2.6, y1 + 3.5, 12.8, 15.4, 0.3), DARK) for x0 in (2.0, 22.0)]   # step plates
     P.append((bolts('y', y1 + 3.0, [(9.0, 22.4), (24.0, 22.4), (34.0, 22.4), (34.0, 14.0)], r=0.42, h=0.6), GREY_D))
     P.append((rbox(0.3, 6.5, y1 + 2.8, y1 + 3.8, 16.0, 21.0, 0.4), SILVER))                 # hitch plate
@@ -668,7 +683,8 @@ def build():
     m.side('rbody_', 'chassis', soft(rear_body()), 'rear')
     m.side('rwh1_', 'rbody_', rear_wheel(1), 'wheel')
     m.side('rwh2_', 'rbody_', rear_wheel(2), 'wheel')
-    m.side('tail_', 'rbody_', soft(tail()), 'rear')
+    clear = cyl((WX, AXLES[2], WR), 'x', WR + 1.0, 20.0, 128)                                   # the last wheel's clearance
+    m.side('tail_', 'rbody_', [(s - clear, c) for s, c in soft(tail())], 'rear')
     # step 1 is the truck alone: one placeholder step so the viewer has something to show (nothing moves yet)
     m.stroke('Truck', 'step 1: the truck, built from the Rover Mk II truck sheet (no joints yet)', kin.slide_move('chassis', (0, 0, 0.001)))
     return m
