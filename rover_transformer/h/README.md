@@ -39,8 +39,8 @@ The truck was built in four passes:
 **Wheels and arches:**
 - Off-road tyres like the sheet's close-up: a tall bulged sidewall with a bead ring, and 24 big lug blocks in two staggered rows; each lug runs over the shoulder and down the sidewall, with a sipe cut across it.
 - Rims about half the tyre radius: a bright rolled silver lip, a deep gunmetal dish with ten spokes over a dark well, a stepped silver hub with eight lug nuts and a dark centre cap.
-- Thick faceted arch flares (five straight facets, mitred) over every wheel; black liners in every arch, over the full tyre width.
-- Mudguards: behind each front wheel the fender carries on down as an orange mudguard tail hugging the tyre, with a ribbed black rubber mud flap under it; behind the last rear wheels, mud flaps hang on bolted silver hangers.
+- Arch bands like the sheet (`model_h.band`): thick angular strips, mitred where their straight runs meet, bolted, standing out from the body. In front, an orange band rises from the bumper over the wheel and drops straight down behind it to a rubber foot, as the mudguard; at the rear, a green band over each tandem wheel. Black liners in every arch, over the full tyre width.
+- Mudguards: behind each front wheel an orange mudguard fills the band's rear leg; behind the last rear wheels, ribbed mud flaps hang on bolted silver hangers.
 - Clearances (print-in-place): every wheel clears its neighbours by at least 0.66 mm; the cab sides, the low side panels, the rear bumper and the rear face are notched round the wheels.
 
 **Front:**

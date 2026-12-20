@@ -95,6 +95,42 @@ def flare(x0, x1, cy, cz, r0, r1, deg0, deg1, n, rr=0.6, k=0.9):
         segs.append(seg)
     return union(segs)
 
+def band(x0, x1, path, w, c, k=0.9, rr=0.7):
+    """Thick angular wheel-arch band (truck sheet): a strip w wide following the polyline path [(y, z)] on its outer
+    edge, standing from x0 out to x1 (outer face chamfered by k), the inner edge offset towards the axle c = (y, z).
+    Straight runs meet in mitred joints: each run is filleted long, then clipped on the joint line, so the creases
+    stay crisp."""
+    P = [np.asarray(p, float) for p in path]
+    c = np.asarray(c, float)
+    nrm = []
+    for a, b in zip(P[:-1], P[1:]):
+        d = (b - a) / np.linalg.norm(b - a); n = np.array([-d[1], d[0]])
+        if np.dot(c - (a + b) / 2, n) < 0: n = -n
+        nrm.append(n)
+    Q = []                                                                                   # inner edge, mitred
+    for i, p in enumerate(P):
+        if i == 0: Q.append(p + nrm[0] * w); continue
+        if i == len(P) - 1: Q.append(p + nrm[-1] * w); continue
+        n0, n1 = nrm[i - 1], nrm[i]
+        m = (n0 + n1) / np.linalg.norm(n0 + n1)
+        Q.append(p + m * w / max(0.35, np.dot(m, n0)))
+    segs = []
+    for i in range(len(P) - 1):
+        a, b, qa, qb = P[i], P[i + 1], Q[i], Q[i + 1]
+        d = (b - a) / np.linalg.norm(b - a); e = 2.5
+        ea = -d * e if i > 0 else 0 * d; eb = d * e if i < len(P) - 2 else 0 * d
+        n = nrm[i]
+        pts = []
+        for x, inset in ((x0, 0.0), (x1 - k, 0.0), (x1, k)):
+            for o, q, ex in ((a, qa, ea), (b, qb, eb)):
+                pts += [(x, *(o + ex + n * inset)), (x, *(q + ex - n * inset))]
+        seg = rnd(hull(pts), rr)
+        A0, B0 = (a - (qa - a) * 1.5, qa + (qa - a) * 1.5) if i > 0 else (a - d * 3 - n * w, qa - d * 3 + n * w)
+        A1, B1 = (b - (qb - b) * 1.5, qb + (qb - b) * 1.5) if i < len(P) - 2 else (b + d * 3 - n * w, qb + d * 3 + n * w)
+        clip = hull([(x, *q) for x in (x0 - 1, x1 + 1) for q in (A0, A1, B1, B0)])
+        segs.append(seg ^ clip)
+    return union(segs)
+
 def mud_flap(x0, x1, y, z0, z1, t=1.0):
     """Black rubber mud flap across x0..x1 hanging at y (front face) from z1 down to z0: moulded ribs, a silver clamp
     strip with bolts along its top."""
@@ -294,14 +330,18 @@ def fender():
     P.append((bolts('x', 46.7, [(17.0, 28.4), (22.4, 28.4), (17.0, 38.6), (22.4, 38.6)], r=0.32, h=0.5), GREY_D))
     P.append((rbox(45.9, 46.9, 16.0, 22.6, 41.0, 44.6, 0.35), BLACK))                       # side marker
     P.append((rbox(46.3, 47.1, 16.6, 22.0, 41.6, 44.0, 0.3), AMB))
-    P.append((flare(44.5, 48.6, wy, WR, ARCH_R - 0.4, ARCH_R + 3.8, 2, 178, 5), ORANGE))    # faceted flare
+    FB = [(27.6, 21.0), (33.2, 41.8), (43.6, 49.0), (68.4, 49.0), (78.6, 41.8), (82.8, 30.0), (82.8, 6.0)]
+    clear = cyl((40.0, wy, WR), 'x', WR + 1.2, 30.0, 128)
+    P.append((band(43.8, 48.8, FB, 5.6, (wy, WR)) - clear, ORANGE))                          # thick angular arch band (sheet)
+    P.append((bolts('x', 48.8, [(31.8, 27.0), (36.4, 41.8), (48.0, 46.6), (64.0, 46.6), (76.0, 41.6), (80.5, 30.0), (80.5, 12.0)],
+                    r=0.42, h=0.6), GREY_D))
+    P.append((rbox(46.8, 47.6, 79.2, 82.0, 6.4, 9.0, 0.3), BLACK))                           # rubber foot of the guard
     P.append((arch('x', 30.6, 44.5, wy, WR, ARCH_R - 1.2, ARCH_R + 0.05, deg0=-26, deg1=206, n=48, k=0.3), BLACK))   # liner
     plate = rnd(px(46.0, 47.3, [(80.2, 11.0), (80.2, 38.6), (88.6, 38.6), (88.6, 11.0)], k=0.5), 0.5)
     P.append((cut(plate, rbox(46.5, 48.5, 83.4, 86.0, 13.0, 35.6, 0.5)), ORANGE))             # rear plate
     P.append((box(46.4, 46.7, 83.4, 86.0, 13.0, 35.6), BLACK))                               # rear vent
-    guard = rnd(px(34.6, 46.4, [(76.0, 6.4), (80.6, 6.4), (80.6, 32.0), (76.0, 32.0)], k=0.6), 0.6)
-    P.append((guard - cyl((40.0, wy, WR), 'x', WR + 1.3, 20.0, 128), ORANGE))                   # mudguard tail hugging the tyre
-    P += mud_flap(35.0, 46.0, 78.0, 2.4, 7.6)                                                  # mud flap under it
+    guard = rnd(px(34.6, 44.4, [(76.0, 6.0), (82.8, 6.0), (82.8, 32.0), (76.0, 32.0)], k=0.6), 0.6)
+    P.append((guard - clear, ORANGE))                                                          # mudguard behind the wheel, inside the band
     P += [(rbox(46.5, 47.3, 83.5, 85.9, z, z + 0.6, 0.15), GREY_D) for z in np.arange(14.0, 35.0, 2.2)]
     P.append((bolts('x', 47.3, [(81.4, 12.4), (87.4, 12.4), (81.4, 37.2), (87.4, 37.2)], r=0.38, h=0.55), GREY_D))
     P.append((bolts('x', 46.5, [(27.5, 36.0), (27.5, 30.0), (27.5, 12.0), (76.0, 43.6)]), GREY_D))
@@ -556,7 +596,9 @@ def rear_body():
     P.append((rbox(0.3, 30.0, RB_Y0 + 1.0, RB_Y1, 14.0, 36.2, 1.0), DARK))                   # lower frame inside the wheels
     for wy in AXLES[1:]:
         P.append((arch('x', 31.0, 47.4, wy, WR, ARCH_R - 1.2, ARCH_R + 0.05, deg0=24, deg1=156, n=32, k=0.3), BLACK))
-        P.append((flare(45.5, 48.2, wy, WR, ARCH_R - 0.4, ARCH_R + 2.6, 8, 172, 5), GREEN_D))
+        RB = [(wy - 26.0, 36.2), (wy - 19.0, 47.0), (wy + 19.0, 47.0), (wy + 26.0, 36.2)]
+        P.append((band(45.4, 48.4, RB, 3.6, (wy, WR)) - cyl((40.0, wy, WR), 'x', WR + 1.2, 30.0, 128), GREEN_D))
+        P.append((bolts('x', 48.4, [(wy - 21.2, 40.4), (wy - 8.0, 45.2), (wy + 8.0, 45.2), (wy + 21.2, 40.4)], r=0.38, h=0.55), GREY_D))
     # layered side armour: plates on the upright band (each with an inset panel), plates on the upper slope
     P.append((rnd(px(46.0, 47.2, [(146.5, 39.5), (152.0, 39.5), (158.5, 45.0), (158.5, 51.2), (146.5, 51.2)], k=0.5), 0.45), GREEN))
     for y0, y1 in ((160.0, 191.5), (194.5, 231.0)):
