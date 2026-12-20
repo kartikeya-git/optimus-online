@@ -1,6 +1,6 @@
 # Model F: reference truck → Rover Mk II
 
-Model F starts clean from the toy truck reference sheet. The truck is modelled first, part by part, then transformed the way video 2 does it. After that, the robot's parts are being swapped one by one for the real Rover Mk II kit parts. The waist (pelvis), legs, shin wheels, helmet and fists are done.
+Model F starts clean from the toy truck reference sheet. The truck is modelled first, part by part, then transformed the way video 2 does it. After that, the robot's parts are being swapped one by one for the real Rover Mk II kit parts. The waist (pelvis), legs, shin wheels, helmet, fists and shoulder (front) wheels are done. Still to swap: upper arms, gauntlets and the cab (chest).
 
 Open `Truck_to_Rover.html` in a browser for the interactive viewer. It has a slider over the 16 steps, paint and part-group modes, and tables showing where each part goes.
 
@@ -86,6 +86,11 @@ Three sculpted parts, all cut to hug the kit meshes and carved from the swept pa
 
 - Fists = kit `06_Fist_A/B` at the leg scale, kit colours, on our wrist rings. They are set in the kit's own robot orientation (the forearm is authored in that frame) with the fist top on the wrist, then folded with the forearm. In truck mode they are the knuckle blocks at the top of each forearm beside the stacks, where the old grey fists were.
 
+## Shoulder wheels: Rover Mk II parts, swapped in exactly
+
+- Front wheels = kit `10_ShoulderWheel_A/B`, kit colours, scaled uniformly to the truck's front-wheel radius (29 mm; ×1.75) and set on our axle, outer face out. The truck keeps its size and now has matching kit wheels front and rear; in robot mode they are the Rover's shoulder wheels on the outer face of each shoulder.
+- Cuts made by the arm sweep through the nose halves now also show on the kit surfaces (`patch_display`).
+
 ## Waist and legs: Rover Mk II parts, swapped in exactly
 
 - Waist = kit `03_Pelvis`, on the torso at the leg scale, grown into a housing for the hips (the video's M-shaped skirt): the outer wings are 28% wider beyond |x| = 14 kit mm (the centre block stays put so it clears the thighs), 25% deeper front to back, and 12% taller, hung down from its top edge. It replaces the old blue pelvis band, and in truck mode it fills the deck between the cab and the legs. Limits: any taller and the wing tips hit the greave tops; any wider (above 30%) and the truck-mode forearms hit it.
@@ -158,7 +163,7 @@ Red/blue only.
 - Swept collision check, 8 samples per stroke, 2 mm³ tolerance: clear.
 - Truck mode contacts: none.
 - Robot mode contacts: none.
-- Truck: 370 L × 168 W × 132 H mm (132 mm to the stack tops). The rear wheels still sit outside the swing arms, so the rear is a little wider than the cab.
+- Truck: 370 L × 168 W × 131 H mm (131 mm to the stack tops). The rear wheels still sit outside the swing arms, so the rear is a little wider than the cab.
 - Robot: 212 W × 133 D × 339 H mm.
 
 The joint recipes (dovetail sliders, swing-arm studs and shoulder pins, suitcase-handle telescopes with latches, knuckles, universals, captive neck slider, wheel axles and rails) are listed in the viewer. They are design only: nothing has been printed or tested yet.

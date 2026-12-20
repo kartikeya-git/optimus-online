@@ -178,6 +178,27 @@ def kit_helmet(m):
     m.parts['head'].display = rp.display
     add_pieces(m, 'head', post)
 
+def kit_shoulder_wheels(m):
+    """Swap: the Rover Mk II shoulder wheels (kit 10_ShoulderWheel A/B, kit colours) as the truck's front wheels, scaled
+    uniformly to our front-wheel radius (FR) and set on our axle (FW, along X, outer face out). Robot mode: on the outer
+    face of each shoulder, as on the Rover."""
+    from rover_parts import RoverPart, tyre_axis
+    for sd, s in (('A', 1), ('B', -1)):
+        key = '10_ShoulderWheel_' + sd
+        c, a, r = tyre_axis(key)
+        k = FR / r
+        tgt = np.array([s, 0.0, 0.0])
+        a = a * np.sign(a[0]) * s                                        # outer face direction of this side's wheel
+        v = np.cross(a, tgt); cth = float(a @ tgt)
+        V = np.array([[0, -v[2], v[1]], [v[2], 0, -v[0]], [-v[1], v[0], 0]])
+        Rm = np.eye(3) + V + V @ V / (1 + cth)                            # rotation taking the kit axle onto X
+        T = np.eye(4); T[:3, :3] = k * Rm; T[:3, 3] = np.array(FW) * [s, 1, 1] - k * Rm @ c
+        rp = RoverPart(key, T, tyre=True)
+        p = m.parts['pod_' + sd]
+        new = kin.Part(p.name, p.parent, [(rp.solid, DARK)], p.role); new.display = rp.display
+        m.parts['pod_' + sd] = new
+        add_pieces(m, 'pod_' + sd, p.pieces)
+
 def cab_pieces():
     P = []
     outer = rprism('x', -46, 46, [(104, 52), (157, 52), (157, 111), (113, 111), (104, 89)], 5.5, n=7)   # rounded cab body
@@ -317,7 +338,7 @@ def glink_pieces():
         P.append((cut(bar, cyl(GLINK_P, 'x', 2.1, 40, 12)), RED_D))
     return P
 
-def pod_pieces():
+def pod_pieces(wheel_on=True):
     """Side A nose half: hood half, fender with its wheel, headlamp box and bumper half. The shoulder in robot mode."""
     P = []
     def top_pts(x, ys, drop=0.0):
@@ -382,7 +403,8 @@ def pod_pieces():
     P.append((bev(57, 72, 12, 22, 19.5, 26, k=1.0), SILVER))                             # lower step behind the block
     P += [(bev(78.2, 78.9, y, y + 1.8, 64, 70, k=0.3), DARK) for y in (87.5, 91.2, 94.9, 98.6)]   # hood side louvres
     P.append((hull([(x, y, hood_top(x, y) + dz) for x in (57.4, 58.4) for y in (24, 102) for dz in (-0.6, 0.35)]), DARK))   # hood/fender seam
-    P += wheel(FW, FR, FWID)
+    if wheel_on:
+        P += wheel(FW, FR, FWID)
     return P
 
 def wing_plane(x, y, lift=1.0):
@@ -765,7 +787,8 @@ def build(cavities=True):
     m.add('strip', 'cab', strip_pieces(), 'hood')
     m.add('glink', 'torso', glink_pieces(), 'link')
     m.add('grille', 'glink', grille_pieces(), 'grille')
-    m.side('pod_', 'torso', pod_pieces(), 'pod')
+    m.side('pod_', 'torso', pod_pieces(wheel_on=False), 'pod')
+    kit_shoulder_wheels(m)
     m.side('wing_', 'pod_', wing_pieces(), 'pod')
     # shoulder pin: a Ø6.4 rod fixed in each nose half, running inward through a bore in the chest. It keeps the half on the
     # body through the 28 mm slide and, in robot mode, rides in the vertical slot (cut from its swept path) while the half drops.
@@ -859,6 +882,19 @@ def inside(solid, pts, e=0.02):
     hv = hit.to_mesh().vert_properties[:, :3]
     return cKDTree(hv).query(pts)[0] < e
 
+def patch_display(old_solid, new_part, disp, pocket):
+    """Kit display surfaces after a cut: drop the triangles inside the pocket and add the new walls (faces of the cut
+    solid that lie on the pocket boundary), so the viewer shows the cut."""
+    out = []
+    for vv, ff, col in disp:
+        vv = np.asarray(vv, float); ff = np.asarray(ff)
+        out.append((vv, ff[~inside(pocket, vv[ff].mean(1))], col))
+    nm = new_part.solid.to_mesh(); nv, nf = nm.vert_properties[:, :3], nm.tri_verts
+    wall = inside(grown(pocket, 0.05), nv[nf].mean(1))
+    if wall.any():
+        out.append((nv, nf[wall], GREY_D))
+    new_part.display = out
+
 def carve_exact(m, target, movers, clear=0.4, step=1.0, mirror=False):
     """Like carve(), but with the movers' real shapes: each mover solid, clipped to the region where it can meet the
     target and grown by `clear`, is placed in the target's frame at samples no more than `step` mm apart through every
@@ -909,17 +945,7 @@ def carve_exact(m, target, movers, clear=0.4, step=1.0, mirror=False):
     new = kin.Part(target, p.parent, pieces, p.role)
     disp = getattr(p, 'display', None)
     if disp:
-        out = []
-        for vv, ff, col in disp:
-            vv = np.asarray(vv, float); ff = np.asarray(ff)
-            keep = ~inside(pocket, vv[ff].mean(1))
-            out.append((vv, ff[keep], col))
-        om = old.to_mesh(); ot = trimesh.Trimesh(om.vert_properties[:, :3], om.tri_verts, process=False)
-        samp, _ = trimesh.sample.sample_surface(ot, 200000, seed=2)
-        nm = new.solid.to_mesh(); nv, nf = nm.vert_properties[:, :3], nm.tri_verts
-        wall = cKDTree(samp).query(nv[nf].mean(1))[0] > 0.35
-        out.append((nv, nf[wall], GREY_D))
-        new.display = out
+        patch_display(old, new, disp, pocket)
     m.parts[target] = new
 
 def carve(m, target, movers, clear=0.8, samples=8):
@@ -956,7 +982,10 @@ def carve(m, target, movers, clear=0.8, samples=8):
     p = m.parts[target]
     pieces = [(s_ - pocket, c) for s_, c in p.pieces]
     pieces = [(s_, c) for s_, c in pieces if s_.volume() > 1e-3]
-    m.parts[target] = kin.Part(target, p.parent, pieces, p.role)
+    new = kin.Part(target, p.parent, pieces, p.role)
+    if getattr(p, 'display', None):
+        patch_display(p.solid, new, p.display, pocket)
+    m.parts[target] = new
 
 if __name__ == '__main__':
     import time

@@ -5,7 +5,7 @@ BLURB = ('Started clean from the reference truck sheet: the truck is modelled fi
          'on top, wheel on the outer face, hood at the back), the shin wheels lift into their wells, the arms swing down off the cab corners, '
          'the toy is turned over, the grille swings onto the chest, the head pops up, it stands up and the '
          'shoulders drop into place over the arms. The robot parts are now being swapped one by one for the real Rover Mk II '
-         'kit parts: the waist, legs, shin wheels, helmet and fists are done (exact kit meshes, scaled 1.15, orange to red, green to blue), with blue thigh and calf armour added so the truck deck reads solid.')
+         'kit parts: the waist, legs, shin wheels, helmet, fists and shoulder wheels are done (exact kit meshes, scaled 1.15, orange to red, green to blue), with blue thigh and calf armour added so the truck deck reads solid.')
 
 WHERE = [
     ['Nose halves (hood half, fender, front wheel, headlamp box, bumper half)', 'Slide out 28 mm and forward 6 mm; in robot mode they close in 6 mm and drop 37 mm over the upper arms: the shoulders. They keep their truck orientation, as on the toy: bumper and tow hooks on top, wheel on the outer face, hood and its chevrons at the back, the red lower fascia (slots and sockets) as the shoulder front.'],
