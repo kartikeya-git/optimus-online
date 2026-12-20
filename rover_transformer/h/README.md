@@ -94,22 +94,31 @@ Every part was rigid in step 1.
 
 ## Step 2: the legs (done)
 
-The green rear body splits down the middle into two legs. `renders/legs_steps.jpg` shows the three strokes and close-ups of the hip, thigh and feet.
+The green rear body splits down the middle into two legs. Each leg then opens up into thigh, knee, shin, ankle, foot and toe, using only pieces the truck already has: the extra joints come from subdividing existing parts, not from new panels. `renders/legs_steps.jpg` shows the six strokes and close-ups.
 
 | stroke | joint | travel | print-in-place detail |
 |---|---|---|---|
-| hips | pin along X at the chassis's rear-bottom edge (y 141, z 14) | 90° down | silver pin r 2.0 through grey chassis lugs and the thigh knuckle r 4.5; 0.4 mm clearance |
-| thighs | grey thigh beam in a sleeve in the shin frame | 22 mm | 0.3 mm clearance; detent bump and dimple at both ends |
-| stance | thigh knuckle slides along the hip pin | 6 mm outwards | knuckle is 12 mm long between lugs 18.8 mm apart |
+| 1 hips | pin along X at the chassis's rear-bottom edge (y 141, z 14) | 90° down | silver pin r 2.0 through grey chassis lugs and the thigh knuckle r 4.5; 0.4 mm clearance |
+| 2 thighs | grey thigh beam in a sleeve in the shin frame | 22 mm | 0.3 mm clearance; detent bump and dimple at both ends |
+| 3 stance | thigh knuckle slides along the hip pin | 6 mm outwards | knuckle is 12 mm long between lugs 18.8 mm apart |
+| 4 ankles | grey tongue on the foot, in a pocket in the shin frame | 8 mm down | 0.3 mm clearance, 26 mm tongue (14 mm still engaged at full travel); detents at both ends |
+| 5 toes | the rear bumper half (toe lights, shackle, mud flap) on a tongue in the foot's rear panel | 8 mm forward | 0.3 mm clearance; detents on the tongue's side face |
+| 6 knees | knee cap (the grey pad at the shin front's top edge) on a pin along X | 180° up | silver pin r 1.0 fused to two grey lugs; knuckle bore 0.35 mm clearance; knuckle channel in the shin frame |
 
-- When a leg swings down, the truck underside becomes the shin front. It carries the shin armour: grey knee pad, green shin plate, grey centre strip and four yellow chevrons, out of sight in truck mode.
-- The rear tandem wheels stay on the outside of each shin, two per leg, like the robot sheet.
-- The rear face is the foot. The bumper back face is the flat sole; the D-ring shackles moved under the bumper (they sit at the toes in robot mode) and amber toe lights sit on the bumper underside.
-- All six wheels now turn on captive axles: silver axle r 2.0 with a retaining collar, 0.4 mm bore clearance. The front axles hang from dark hangers inside the fenders.
+How the leg is divided:
+- **Thigh**: the grey beam, out 22 mm. The knee cap flips up to cover the knee line; its hidden inner face carries two amber knee lights, which face forward in robot mode.
+- **Shin**: the green rear-body half, with the shin armour on what was the truck underside (green shin plate, grey centre strip, four yellow chevrons) and the two rear wheels on its outer side, like the robot sheet.
+- **Foot**: the bottom 12 mm of the shin's inner block, between the wheels (below y 222), is split off and rides down with the rear face. That makes the foot a block instead of a 5 mm plate. The cut leaves a panel line in truck mode.
+- **Toe**: the bumper half slides forward so the toe sticks out past the shin, with the amber toe lights on its front and the D-ring shackle under it.
+- All six wheels turn on captive axles: silver axle r 2.0 with a retaining collar, 0.4 mm bore clearance. The front axles hang from dark hangers inside the fenders.
 
-Checks (all poses, 12 samples per stroke, 0.3 mm tolerance): no clashes in any leg stroke; hip gap 0.4 mm, thigh gap 0.3 mm and axle gap 0.4 mm in every pose; closest wheel gaps 1.1 mm (last wheel to the foot) and 1.3 mm (front wheel to the cab).
+Checks (every pose, 12 samples per stroke, 0.3 mm tolerance):
+- no clashes in any of the six strokes;
+- joint gaps in every pose: hip 0.4 mm, thigh 0.3, ankle 0.3, toe 0.3, knee pin 0.35, axles 0.4;
+- each moving leg part is one connected solid (no loose bits). Two tie-down loops that floated above the rear deck were lowered onto it;
+- closest wheel gaps: 1.1 mm (last wheel to the foot) and 1.3 mm (front wheel to the cab).
 
-Still to do on the legs: the legs end behind the waist (the cab still sticks out forward), so they move under it when the torso is reworked; a knee and ankle may be added if the robot sheet's pose needs them.
+Still to do on the legs: they hang behind the waist (the cab still sticks out forward), so they move under it when the torso is reworked.
 
 ## Planned breakdown
 
