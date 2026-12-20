@@ -31,6 +31,11 @@ WHEEL_OFF = {'whl1_': (9.0, 6.0), 'whl2_': (9.0, -2.0)}   # kit mm: out along th
                                                           # bigger tyres clear each other and the greave)
 WHEEL_IN = {'whl1_': 4.0, 'whl2_': -0.5}    # truck -> robot: after the flip the wheel slides this far along its axle (tandem lines up in truck mode)
 WHEEL_FLIP = {'whl1_': -180.0, 'whl2_': -180.0}
+# hip slide: each leg rides on its hip axle (kit hip axis, truck Y 208 Z 66, along X). Truck mode: legs slid LEG_JOIN
+# inward into the pelvis (the M-skirt housing) so the two legs meet; robot mode: the kit pose.
+LEG_JOIN = 7.0
+HIP_Y, HIP_Z = 208.0, 66.0
+HIP_AXLE_R, HIP_BORE_R, HIP_HEAD_R = 2.2, 2.8, 3.6
 PEL_XA, PEL_SX, PEL_SY, PEL_SZ, PEL_ZC = 14.0, 1.28, 1.12, 1.25, 4.0   # pelvis (M skirt) growth, kit mm: wings widen beyond |x|=14
                                                                       # (centre block stays clear of the thighs), taller down
                                                                       # from the top edge, deeper about z=4
@@ -568,7 +573,7 @@ def thigh_armour(fit):
     `fit` = kit solids it must hug (cut with a 0.5 mm gap)."""
     P = []
     side = px(36, 54, [(198, 50), (198, 86), (204, 92.5), (246, 92.5), (250, 88.5), (250, 50), (246, 46), (202, 46)], k=1.6)
-    top = px(20, 38, [(229, 82.6), (229, 89), (232.5, 92.5), (246, 92.5), (250, 88.5), (250, 82.6)], k=1.0)
+    top = px(LEG_JOIN + 0.5, 38, [(229, 82.6), (229, 89), (232.5, 92.5), (246, 92.5), (250, 88.5), (250, 82.6)], k=1.0)   # meets the other leg's in truck mode
     shell = cut(union([side, top]), grown(fit))
     panel = box(53.2, 55, 206, 242, 55, 84)                                            # recessed gold-stripe panel
     pockets = [box(40, 51, y, y + 12, 91.4, 94) for y in (208, 226)]                   # square deck pockets (video)
@@ -584,9 +589,9 @@ def thigh_armour(fit):
 def calf_armour(fit):
     """Blue calf plate (video 2 toy deck), rigid on the Rover greave: truck deck over the calf, robot calf armour."""
     P = []
-    plate = px(18, 57, [(252, 84), (252, 92.5), (255.5, 96), (333, 96), (337, 92.5), (337, 84)], k=1.4)
+    plate = px(LEG_JOIN + 0.5, 57, [(252, 84), (252, 92.5), (255.5, 96), (333, 96), (337, 92.5), (337, 84)], k=1.4)   # meets the other leg's in truck mode
     plate = cut(plate, grown(fit))
-    pockets = [box(x - 7, x + 7, y, y + 13, 94.6, 97) for x in (28, 47) for y in (262, 282, 302)]
+    pockets = [box(x - 7, x + 7, y, y + 13, 94.6, 97) for x in (17, 32, 47) for y in (262, 282, 302)]
     rib = [box(18, 57, 322.5, 323.4, 95, 97)]
     P.append((cut(plate, *pockets, *rib), BLUE))
     P += [(bolt((x, y, 95.6), 'z', 0.9, 0.8), GREY_D) for x in (22, 53) for y in (258, 328)]
@@ -748,14 +753,16 @@ def build(cavities=True):
     m.side('tarm_', 'thigh_', thigh_armour(fit_t), 'leg')
     m.side('carm_', 'shin_', calf_armour(union([m.parts['shin_A'].solid, m.parts['thigh_A'].solid])), 'leg')
 
-    m.side('hskirt_', 'torso', hip_skirt(union([m.parts[n].solid for n in ('pelvis', 'thigh_A', 'shin_A', 'tarm_A')])), 'leg')
+    m.side('hskirt_', 'thigh_', hip_skirt(union([m.parts[n].solid for n in ('pelvis', 'thigh_A', 'shin_A', 'tarm_A')])), 'leg')
     m.side('tail_', 'foot_', tail_pieces(), 'leg')
 
     attach_wheels(m)
     m.side('ccov_', 'shin_', calf_cover(union([m.parts['shin_A'].solid, m.parts['carm_A'].solid]),
                                         union([LINKS['whl1_']['sweep'], LINKS['whl2_']['sweep']])), 'leg')
+    hip_axles(m)
     R, S = kin.rot_move, kin.slide_move
     X, Z = (1, 0, 0), (0, 0, 1)
+    m.initial = [S('thigh_', (-LEG_JOIN, 0, 0))]            # truck mode: the legs are slid together
     m.stroke('Shoulders', 'nose halves slide out of the nose', S('pod_', (POD_OUT, -POD_FWD, 0)))
     m.stroke('Arms', 'arms slide out of the cab sides', S('clav_', (CLAV_OUT, 0, 0)))
     m.stroke('Arms', 'upper arms telescope shut (suitcase-handle slider, latches)', S('elb_', (0, -ELB_UP, 0)))
@@ -768,6 +775,7 @@ def build(cavities=True):
     m.stroke('Arms', 'stacks telescope shut', S('stk2_', (0, 0, -STACK_DROP)))
     m.stroke('Arms', 'gauntlet front plates slide out 6 mm (detent)', S('fplate_', (0, 6, 0)))
     m.stroke('Flip', 'turn it over: the underside is the robot front', R('torso', FLIP_PIV, X, 180))
+    m.stroke('Legs', 'legs slide apart on their hip axles, out of the skirt housing (detent)', S('thigh_', (LEG_JOIN, 0, 0)))
     m.stroke('Chest', 'grille swings out and over onto the chest', R('glink', GLINK_P, X, 180), R('grille', GLINK_E, X, -90))
     m.stroke('Back', 'hood centre panel slides into the cab', S('strip', (0, STRIP_SLIDE, 0)))
     m.stroke('Head', 'head pops up out of the chest', S('head', (0, -HEAD_UP, 0)))
@@ -782,7 +790,105 @@ def build(cavities=True):
             carve(m, 'ccov_' + sd, [n + sd for n in ('arm1_', 'arm2_', 'whl1_', 'whl2_')])
         for tgt in ('torso', 'cab'):
             carve(m, tgt, ['pbar_A', 'pbar_B'], clear=0.6)
+        for sd in 'AB':
+            carve(m, 'tarm_' + sd, ['hax_' + sd], clear=0.6)
+        carve_exact(m, 'pelvis', m.subtree('thigh_A'), clear=0.4, mirror=True)
     return m
+
+def hip_axles(m):
+    """Hip axle per side: fixed in the pelvis centre block, through the thigh's hip bore (opened to HIP_BORE_R), with a
+    mushroom head outboard of the thigh tongue. The thigh slides LEG_JOIN inward along it (truck mode, legs joined, the
+    tongue inside the pelvis pocket) and rotates on it (robot-mode hip). The head is the outward stop at the kit pose."""
+    import trimesh
+    th = m.parts['thigh_A']
+    v = _verts(th.solid); d = np.hypot(v[:, 1] - HIP_Y, v[:, 2] - HIP_Z)
+    x_out = v[d < HIP_HEAD_R + 0.8, 0].max()                    # outer face of the tongue round the axle
+    h0, h1 = x_out + 0.6, x_out + 2.4
+    for sd, mir in (('A', lambda x: x), ('B', kin.mx)):
+        t_ = m.parts['thigh_' + sd]
+        bore = mir(rod((0.0, HIP_Y, HIP_Z), (60.0, HIP_Y, HIP_Z), HIP_BORE_R, 24))
+        new = kin.Part(t_.name, t_.parent, [(cut(s_, bore), c) for s_, c in t_.pieces], t_.role)
+        new.display = getattr(t_, 'display', None); m.parts['thigh_' + sd] = new
+    m.side('hax_', 'pelvis', [(rod((0.6, HIP_Y, HIP_Z), (h0 + 0.2, HIP_Y, HIP_Z), HIP_AXLE_R, 24), GREY_D),
+                              (rod((h0, HIP_Y, HIP_Z), (h1, HIP_Y, HIP_Z), HIP_HEAD_R, 24), GREY_D)], 'leg')
+
+def inside(solid, pts, e=0.02):
+    """Which points lie inside a manifold solid: tiny cubes at the points are intersected with it and the survivors found
+    (cheap and memory-light, unlike ray tests on a big mesh)."""
+    import manifold3d as m3d
+    from scipy.spatial import cKDTree
+    pts = np.asarray(pts, float)
+    if not len(pts):
+        return np.zeros(0, bool)
+    cube = M.cube([e, e, e], True)
+    hit = M.batch_boolean([cube.translate(list(p)) for p in pts], m3d.OpType.Add) ^ solid
+    if hit.volume() <= 0:
+        return np.zeros(len(pts), bool)
+    hv = hit.to_mesh().vert_properties[:, :3]
+    return cKDTree(hv).query(pts)[0] < e
+
+def carve_exact(m, target, movers, clear=0.4, step=1.0, mirror=False):
+    """Like carve(), but with the movers' real shapes: each mover solid, clipped to the region where it can meet the
+    target and grown by `clear`, is placed in the target's frame at samples no more than `step` mm apart through every
+    stroke in which it moves relative to the target, and the union is cut out (mirror=True: movers are side A only and
+    the pocket is mirrored for side B). Kit display surfaces are patched too: triangles inside the pocket are dropped and
+    the pocket walls are added, so the viewer shows the cut."""
+    import manifold3d as m3d, trimesh
+    from scipy.spatial import cKDTree
+    poses = kin.run(m); ch = m.children()
+    tb = m.parts[target].solid.bounding_box(); tlo, thi = np.array(tb[:3]) - 1, np.array(tb[3:]) + 1
+    tc = np.array([[x, y, z] for x in (tlo[0], thi[0]) for y in (tlo[1], thi[1]) for z in (tlo[2], thi[2])])
+    pockets = []
+    for n in movers:
+        sv = _verts(m.parts[n].solid)
+        for k, (_, _, mv) in enumerate(m.strokes):
+            rel = lambda P: np.linalg.inv(P[target]) @ P[n]
+            r0, r1 = rel(poses[k]), rel(poses[k + 1])
+            if np.allclose(r0, r1, atol=1e-6):
+                continue
+            a_ = sv @ r0[:3, :3].T + r0[:3, 3]; b_ = sv @ r1[:3, :3].T + r1[:3, 3]
+            N = max(2, int(np.ceil(np.abs(b_ - a_).max() / step)))
+            Ts = [np.linalg.inv(P[target]) @ P[n] for P in (kin.apply(m, poses[k], mv, t, ch) for t in np.linspace(0, 1, N + 1))]
+            W = np.vstack([sv @ T[:3, :3].T + T[:3, 3] for T in Ts])          # swept box over every sample
+            if np.any(W.min(0) > thi) or np.any(W.max(0) < tlo):
+                continue
+            # target box in the mover's frame over the stroke -> clip the mover to it before growing
+            q = np.vstack([tc @ np.linalg.inv(T)[:3, :3].T + np.linalg.inv(T)[:3, 3] for T in Ts])
+            lo, hi = q.min(0) - 2, q.max(0) + 2
+            clip = m.parts[n].solid ^ box(lo[0], hi[0], lo[1], hi[1], lo[2], hi[2])
+            if clip.volume() < 1e-3:
+                continue
+            g = grown(clip, clear); tgt = m.parts[target].solid
+            hits = []
+            for T in Ts:                                           # keep only the samples that really cut the target
+                c = g.transform(T[:3, :].tolist())
+                if (c ^ tgt).volume() > 1e-3:
+                    hits.append(c)
+            if hits:
+                pockets.append(M.batch_boolean(hits, m3d.OpType.Add))
+    if not pockets:
+        return
+    pocket = M.batch_boolean(pockets, m3d.OpType.Add)
+    if mirror:
+        pocket = pocket + kin.mx(pocket)
+    p = m.parts[target]; old = p.solid
+    pieces = [(s_ - pocket, c) for s_, c in p.pieces]
+    pieces = [(s_, c) for s_, c in pieces if s_.volume() > 1e-3]
+    new = kin.Part(target, p.parent, pieces, p.role)
+    disp = getattr(p, 'display', None)
+    if disp:
+        out = []
+        for vv, ff, col in disp:
+            vv = np.asarray(vv, float); ff = np.asarray(ff)
+            keep = ~inside(pocket, vv[ff].mean(1))
+            out.append((vv, ff[keep], col))
+        om = old.to_mesh(); ot = trimesh.Trimesh(om.vert_properties[:, :3], om.tri_verts, process=False)
+        samp, _ = trimesh.sample.sample_surface(ot, 200000, seed=2)
+        nm = new.solid.to_mesh(); nv, nf = nm.vert_properties[:, :3], nm.tri_verts
+        wall = cKDTree(samp).query(nv[nf].mean(1))[0] > 0.35
+        out.append((nv, nf[wall], GREY_D))
+        new.display = out
+    m.parts[target] = new
 
 def carve(m, target, movers, clear=0.8, samples=8):
     """Hollow `target` wherever the movers pass through it during the strokes: every mover piece's bounding box,

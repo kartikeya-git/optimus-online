@@ -2,14 +2,14 @@
 
 Model F starts clean from the toy truck reference sheet. The truck is modelled first, part by part, then transformed the way video 2 does it. After that, the robot's parts are being swapped one by one for the real Rover Mk II kit parts. The waist (pelvis), legs and shin wheels are done.
 
-Open `Truck_to_Rover.html` in a browser for the interactive viewer. It has a slider over the 15 steps, paint and part-group modes, and tables showing where each part goes.
+Open `Truck_to_Rover.html` in a browser for the interactive viewer. It has a slider over the 16 steps, paint and part-group modes, and tables showing where each part goes.
 
 ## Files
 
 | file | what it is |
 |---|---|
 | `geom.py` | frame, palette and sculpting helpers (prisms, ribs, rods, the detailed wheel) |
-| `model_f.py` | every part in truck pose, the 15 strokes, and the swept-pocket carve for the shoulders |
+| `model_f.py` | every part in truck pose, the 16 strokes, and the swept-pocket carve for the shoulders |
 | `rover_parts.py` | loads Rover Mk II kit parts exactly (print STL as the solid, painted GLB surfaces for display) and maps the kit colours to red/blue |
 | `viewer_f.py` | builds `Truck_to_Rover.html` and runs the collision checks |
 | `viewer_f_template.html` | WebGL2 viewer template |
@@ -51,18 +51,25 @@ In truck mode the robot lies face down: robot up is −Y and robot front is −Z
 7. The stacks telescope: the slim upper tubes slide 35 mm into the thick lower tubes.
 8. The forearm front plates slide 6 mm out of the gauntlets and lock (suitcase-handle slider).
 9. Turn the toy over: the underside is the robot front.
-10. The grille swings out and over onto the chest on two links (180° and 90°).
-11. The hood centre panel slides 45 mm into the cab.
-12. The head pops 6 mm up out of the chest on a captive neck post.
-13. Stand up. The cab is the backpack.
-14. The shoulders close in 6 mm beside the head.
-15. The shoulders drop 37 mm over the upper arms, the pins sliding down their slots. The nose halves keep their truck orientation, as on the video 2 toy: bumper and tow hooks on top, wheel on the outer face, hood and its chevrons at the back, the red lower fascia (slots and sockets) at the front.
+10. The legs slide 7 mm apart on their hip axles, out of the skirt housing, and click into a detent. In truck mode they sit pushed together inside the pelvis (the M skirt) so the two legs meet and the deck is closed down the middle.
+11. The grille swings out and over onto the chest on two links (180° and 90°).
+12. The hood centre panel slides 45 mm into the cab.
+13. The head pops 6 mm up out of the chest on a captive neck post.
+14. Stand up. The cab is the backpack.
+15. The shoulders close in 6 mm beside the head.
+16. The shoulders drop 37 mm over the upper arms, the pins sliding down their slots. The nose halves keep their truck orientation, as on the video 2 toy: bumper and tow hooks on top, wheel on the outer face, hood and its chevrons at the back, the red lower fascia (slots and sockets) at the front.
 
-Steps 4–5 are new with the Rover legs. The boots are rigid on the greaves: the old four-step foot fold is gone (once the wheels sit 3.5 mm further out, the boots clear everything in truck mode), as are the rear tandem pivot, hip-rail slide, leg split, toe flaps and ankle plates.
+Steps 4–5 and 10 are new with the Rover legs. The boots are rigid on the greaves: the old four-step foot fold is gone (once the wheels sit 3.5 mm further out, the boots clear everything in truck mode), as are the rear tandem pivot, toe flaps and ankle plates.
+
+## Legs join on the waist
+
+- Each leg rides on its **hip axle**, on the kit's own hip axis (truck Y 208, Z 66, along X). The axle (Ø4.4, grey) is fixed in the pelvis centre block and runs through the thigh's hip bore (opened to Ø5.6) to a mushroom head outboard of the thigh. The thigh slides 7 mm inward on it in truck mode and rotates on it as the robot's hip. The head is the outward stop at the kit pose.
+- The pelvis is the **housing**: a pocket is cut in it from the exact swept shape of the thigh, its armour and the hip skirt over that 7 mm slide (`carve_exact`). The kit's painted surface is patched to show the pocket.
+- In truck mode the shins meet with a 0.6 mm gap, the thigh-top and calf decks meet on the centreline with a 1 mm gap, and the hip skirt rides with the leg. The truck is 168 mm wide (was 177).
 
 ## Nothing floats
 
-Every moving part is modelled with the link that holds it, not just a parent in the kinematic tree: wheel swing arms and studs, shoulder pins, grille links, telescope rails, forearm carriages. `attach.py` checks it: at 7 samples through each of the 15 steps, each part must lie within 1.5 mm of some part outside its own subtree (or be held by a child that does). Result: attached throughout. The collision sweep alone cannot catch a floating part, which is why this check exists.
+Every moving part is modelled with the link that holds it, not just a parent in the kinematic tree: wheel swing arms and studs, shoulder pins, grille links, telescope rails, forearm carriages. `attach.py` checks it: at 7 samples through each of the 16 steps, each part must lie within 1.5 mm of some part outside its own subtree (or be held by a child that does). Result: attached throughout. The collision sweep alone cannot catch a floating part, which is why this check exists.
 
 ## Side view: no gaps (legs filled like the reference)
 
@@ -143,7 +150,7 @@ Red/blue only.
 - Swept collision check, 8 samples per stroke, 2 mm³ tolerance: clear.
 - Truck mode contacts: none.
 - Robot mode contacts: none.
-- Truck: 370 L × 177 W × 132 H mm (132 mm to the stack tops). The rear is wider than the front because the wheels now sit outside the swing arms.
+- Truck: 370 L × 168 W × 132 H mm (132 mm to the stack tops). The rear wheels still sit outside the swing arms, so the rear is a little wider than the cab.
 - Robot: 212 W × 133 D × 339 H mm.
 
 The joint recipes (dovetail sliders, swing-arm studs and shoulder pins, suitcase-handle telescopes with latches, knuckles, universals, captive neck slider, wheel axles and rails) are listed in the viewer. They are design only: nothing has been printed or tested yet.
