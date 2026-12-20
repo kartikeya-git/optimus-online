@@ -14,10 +14,10 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / 'f'), str(HERE.parent / 'd')]
 import numpy as np
-from geom import (M, box, cyl, rod, hull, bev, arch, px, py, pz, union, cut, offset_in,
+from geom import (M, box, hull, bev, arch, px, py, pz, union, cut, offset_in,
                   CHROME, SILVER, GREY_L, GREY, GREY_D, DARK, BLACK, LAMP_R)
 from sculpt import loft
-from shape_h import rnd, rbox, rhull, soft, slot, grooves, revolve_x, rounded_poly_x, rover_wheel
+from shape_h import rnd, rbox, rhull, soft, slot, grooves, revolve_x, rounded_poly_x, rover_wheel, cyl, rod
 import kin
 
 # ------------------------------------------------------------------ Rover Mk II paint (truck sheet)
@@ -28,6 +28,8 @@ GREEN_D = (0.07, 0.17, 0.14)
 YEL = (0.98, 0.76, 0.14)
 AMB = (1.0, 0.70, 0.26)
 GLASS_K = (0.05, 0.06, 0.075)
+LAMP_W = (1.0, 0.93, 0.52)              # the white-hot core of a lit lamp (the shader makes it glow)
+LAMP_RW = (1.0, 0.45, 0.36)             # the bright core of a red tail lamp
 
 # ------------------------------------------------------------------ key dimensions (from the sheet's side view)
 L = 240.0
@@ -71,18 +73,26 @@ def slope_plate(y0, y1, lo, hi, t=0.7, c=0.6, k=0.6):
     return py(y0, y1, [tuple(p) for p in poly], k=k)
 
 def flare(x0, x1, cy, cz, r0, r1, deg0, deg1, n, rr=0.6, k=0.9):
-    """Faceted wheel-arch flare round the axle (axis X): n straight filleted facets from deg0 to deg1 (0 = forward,
-    -Y... measured from +Y towards +Z), outer face at x1 chamfered by k. Facets overlap so the joints are crisp creases."""
+    """Faceted wheel-arch flare round the axle (axis X): n straight filleted facets from deg0 to deg1 (measured from +Y
+    towards +Z), outer face at x1 chamfered by k. Each facet is filleted long, then mitred on the radial plane it shares
+    with its neighbour, so the facets meet in crisp creases with no knuckles."""
     segs = []
     ts = np.radians(np.linspace(deg0, deg1, n + 1))
-    ov = np.radians(2.5)
-    for t0, t1 in zip(ts[:-1], ts[1:]):
-        t0, t1 = t0 - (ov if t0 > ts[0] else 0), t1 + (ov if t1 < ts[-1] else 0)
+    ov = np.radians(4.0)
+    for i, (t0, t1) in enumerate(zip(ts[:-1], ts[1:])):
+        e0, e1 = t0 - (ov if i > 0 else 0), t1 + (ov if i < n - 1 else 0)
         pts = []
         for x, ro, ri in ((x0, r1, r0), (x1 - k, r1, r0), (x1, r1 - k, r0 + k)):
-            for t in (t0, t1):
+            for t in (e0, e1):
                 pts += [(x, cy + ro * np.cos(t), cz + ro * np.sin(t)), (x, cy + ri * np.cos(t), cz + ri * np.sin(t))]
-        segs.append(rnd(hull(pts), rr))
+        seg = rnd(hull(pts), rr)
+        if n > 1:
+            a0, a1 = (t0 if i > 0 else e0 - 0.3), (t1 if i < n - 1 else e1 + 0.3)
+            R = r1 * 3
+            wedge = hull([(x, cy + rad * np.cos(t), cz + rad * np.sin(t)) for x in (x0 - 1, x1 + 1)
+                          for t in (a0, a1) for rad in (0.0, R)])
+            seg = seg ^ wedge
+        segs.append(seg)
     return union(segs)
 
 # ================================================================== front: bumper, grille, lamps, hood, fenders
@@ -121,6 +131,7 @@ def bumper_end():
     P.append((box(23.5, 37.0, 2.6, 3.2, 12.4, 21.6), BLACK))
     P.append((rhull([(x, y, z) for x in (25.0, 35.5) for y in (1.2, 2.8) for z in (17.4, 20.4)] +
                     [(x, 0.9, z) for x in (25.8, 34.7) for z in (18.0, 19.8)], 0.5), AMB))     # fog lamp, domed lens
+    P.append((rbox(26.8, 33.7, 0.45, 1.2, 18.35, 19.45, 0.25), LAMP_W))
     P += [(rbox(25.0, 35.5, 1.9, 2.8, z, z + 0.9, 0.2), GREY_D) for z in (13.4, 14.9)]
     P.append((box(42.9, 43.4, 11.0, 19.5, 13.0, 22.0), BLACK))
     P += [(rbox(42.6, 43.6, 12.0, 18.5, z, z + 0.8, 0.2), GREY_D) for z in (15.0, 17.2, 19.4)]
@@ -167,6 +178,12 @@ def lamp_housing():
     P.append((strip_on(b, c1, 36.2, 37.2, 6.4, 5.8, proud=0.9, depth=0.5), ORANGE))
     P.append((strip_on(a1 + (b - a1) * 0.06, b, 33.2, 34.8, 2.8, 2.8, proud=1.4, depth=0.3), AMB))
     P.append((strip_on(b, c1 - (c1 - b) * 0.08, 34.8, 35.8, 2.8, 2.6, proud=1.4, depth=0.3), AMB))
+    for (p0, p1, z0, z1, t0, t1, pr) in ((a1 + (b - a1) * 0.05, b, 42.8, 45.6, 2.8, 3.4, 1.2), (b, c1 - (c1 - b) * 0.06, 45.6, 46.0, 3.4, 2.8, 1.2),
+                                         (a1 + (b - a1) * 0.06, b, 33.2, 34.8, 2.8, 2.8, 1.4), (b, c1 - (c1 - b) * 0.08, 34.8, 35.8, 2.8, 2.6, 1.4)):
+        f0, f1 = (0.10, 0.02) if p1 is b else (0.02, 0.10)                                   # white-hot core in each lamp strip
+        q0, q1 = p0 + (p1 - p0) * f0, p1 - (p1 - p0) * f1
+        zq0, zq1 = z0 + (z1 - z0) * f0, z1 - (z1 - z0) * f1
+        P.append((strip_on(q0, q1, zq0 - 0.8, zq1 - 0.8, t0 - 1.7, t1 - 1.7, proud=pr + 0.2, depth=0.2), LAMP_W))
     return P
 
 # ------------------------------------------------------------------ the hood surface
@@ -221,8 +238,8 @@ def hood():
             P.append((hull([(s * x, y, hood_z(x, y) - 0.95) for x in (26.4, 30.6) for y in (y0 + 0.2, y0 + 2.2)] +
                            [(s * x, y, hood_z(x, y) - 1.4) for x in (26.4, 30.6) for y in (y0 + 0.2, y0 + 2.2)]), BLACK))
     bl = []                                                                                  # black power bulge
-    for y, w, dz in ((10.0, 8.6, 1.2), (16.0, 9.6, 1.7), (30.0, 10.5, 1.9), (44.0, 11.0, 1.4), (54.5, 11.5, 0.7)):
-        for xs in (0.0, 0.45, 0.8, 1.0):
+    for y, w, dz in ((9.0, 11.4, 1.2), (12.0, 12.8, 1.5), (16.0, 13.4, 1.7), (30.0, 13.8, 1.9), (44.0, 14.0, 1.4), (54.5, 14.2, 0.7)):
+        for xs in (0.0, 0.3, 0.55, 0.8, 0.92, 1.0):
             x = xs * w
             for s in (1, -1):
                 bl += [(s * x, y, hood_crest(y) + dz - 0.9 * xs ** 2), (s * x, y, hood_crest(y) - 1.0)]
@@ -236,11 +253,16 @@ def hood():
     P += [(rbox(-4.6, 4.6, 12.0, 15.0, z, z + 0.35, 0.1), GREY) for z in (hood_crest(10) + 1.75, hood_crest(10) + 2.3)]
     for s in (1, -1):
         sh = []                                                                              # raised curved shoulder
-        for y, dz in ((4.6, 2.2), (7.0, 2.3), (14.0, 1.9), (30.0, 1.3), (52.0, 0.5)):
-            for xs, dd in ((12.8, -0.9), (13.8, -0.2), (15.0, 0.0), (19.0, 0.15), (21.6, 0.0), (22.8, -0.3), (23.6, -0.9)):
+        for y, dz in ((4.6, 2.2), (5.6, 2.3), (7.0, 2.3), (10.0, 2.15), (14.0, 1.9), (22.0, 1.6), (30.0, 1.3), (41.0, 0.9), (52.0, 0.5)):
+            for xs, dd in ((14.6, -0.9), (15.3, -0.35), (16.2, -0.05), (17.4, 0.05), (19.6, 0.15), (21.6, 0.05), (22.8, -0.3), (23.6, -0.9)):
                 zt = (54.8 if y < 5 else hood_z(xs, y) + dz) + dd
                 sh += [(s * xs, y, zt), (s * xs, y, hood_z(xs, max(y, 5.0)) - 1.2)]
-        P.append((rhull(sh, 0.8), ORANGE))
+        shp = rhull(sh, 0.8)
+        cuts = [slot((s * 19.6, y0, hood_z(19.6, y0) + d0), (s * 19.6, y1, hood_z(19.6, y1) + d1), (0, 0, 1), 0.4, 0.45)
+                for y0, y1, d0, d1 in ((15.0, 26.0, 1.82, 1.52), (28.0, 50.0, 1.42, 0.72))]
+        cuts += [slot((s * 16.6, y, hood_z(16.6, y) + 2.35), (s * 22.4, y, hood_z(22.4, y) + 2.35), (0, -0.25, 1), 0.45, 0.5)
+                 for y in (7.6, 9.4, 11.2)]                                                 # three short vent slots on the nose
+        P.append((grooves(shp, cuts), ORANGE))
     return P
 
 def fender():
@@ -258,11 +280,13 @@ def fender():
     P.append((body, ORANGE))
     brow = px(34.0, 46.5, [(3.0, 47.0), (3.0, 48.6), (5.0, 49.9), (24.5, 51.0), (24.5, 47.0)], k=0.8) ^ py(0.0, 30.0, roll)
     P.append((rnd(brow, 0.9), ORANGE))                                                       # brow over the lamps
-    P.append((rbox(44.0, 46.5, 14.0, 24.5, 26.0, 47.0, 0.7), ORANGE))                       # corner face
+    P.append((rnd(pz(26.0, 47.0, [(44.0, 14.0), (45.4, 14.6), (46.5, 16.4), (46.5, 24.5), (44.0, 24.5)], k=0.9), 0.7), ORANGE))   # corner face
+    P.append((rbox(46.0, 46.8, 15.8, 23.4, 27.4, 39.6, 0.3), ORANGE_D))                      # inset under the marker
+    P.append((bolts('x', 46.7, [(17.0, 28.4), (22.4, 28.4), (17.0, 38.6), (22.4, 38.6)], r=0.32, h=0.5), GREY_D))
     P.append((rbox(45.9, 46.9, 16.0, 22.6, 41.0, 44.6, 0.35), BLACK))                       # side marker
     P.append((rbox(46.3, 47.1, 16.6, 22.0, 41.6, 44.0, 0.3), AMB))
     P.append((flare(44.5, 48.2, wy, WR, ARCH_R - 0.4, ARCH_R + 3.4, 6, 174, 5), ORANGE))    # faceted flare
-    P.append((arch('x', 34.5, 44.5, wy, WR, ARCH_R - 1.2, ARCH_R + 0.05, deg0=0, deg1=180, n=24, k=0.3), BLACK))   # liner
+    P.append((arch('x', 30.6, 44.5, wy, WR, ARCH_R - 1.2, ARCH_R + 0.05, deg0=-26, deg1=206, n=48, k=0.3), BLACK))   # liner
     plate = rnd(px(46.0, 47.3, [(80.2, 11.0), (80.2, 38.6), (88.6, 38.6), (88.6, 11.0)], k=0.5), 0.5)
     P.append((cut(plate, rbox(46.5, 48.5, 83.4, 86.0, 13.0, 35.6, 0.5)), ORANGE))             # rear plate
     P.append((box(46.4, 46.7, 83.4, 86.0, 13.0, 35.6), BLACK))                               # rear vent
@@ -302,7 +326,7 @@ def cab():
             up += [(x, 55.0 - bow(x), 50.0), (x, 55.0 - bow(x), 59.8), (x, 71.0 - bow(x), ROOF_Z), (x, CAB_Y1, ROOF_Z), (x, CAB_Y1, 50.0)]
     upper = rnd(hull(up), 1.0)
     body = union([lower, upper])
-    cuts = []
+    cuts = [cyl((s * 33.0, AXLES[0], WR), 'x', ARCH_R, 6.0, 96) for s in (1, -1)]           # wheel clearance under the cab sides
     for s in (1, -1):
         X0, X1 = s * 34.0, s * 30.0
         for y in (74.5, 106.2):                                                              # door outline grooves
@@ -356,12 +380,28 @@ def cab():
         P.append((rbox(*sx(33.3, 33.9), 87.0, 104.0, 37.4, 39.2, 0.2), BLACK))
         P.append((bolts('x', s * 33.6, [(86.6, 40.0), (104.4, 40.0), (86.6, 36.6), (104.4, 36.6)], s=s, r=0.4, h=0.6), GREY_D))
     P.append((rbox(-29.0, 29.0, CAB_Y1 - 2.0, CAB_Y1 + 0.6, 51.0, ROOF_Z - 1.0, 0.8), BLACK))   # cab back
+    for x0, x1 in ((-26.0, -9.0), (9.0, 26.0)):                                                  # raised panels on the cab back
+        pan = rbox(x0, x1, CAB_Y1, CAB_Y1 + 1.5, 61.0, 71.5, 0.6)
+        P.append((grooves(pan, [slot((x0, CAB_Y1 + 1.5, 66.2), (x1, CAB_Y1 + 1.5, 66.2), (0, 1, 0), 0.35, 0.35)]), GREY_D))
+    P += [(rbox(-7.0, 7.0, CAB_Y1, CAB_Y1 + 1.0, z, z + 1.0, 0.3), GREY_D) for z in (62.0, 64.5, 67.0, 69.5)]
+    for s in (1, -1):
+        sx = lambda a, b: sorted((s * a, s * b))
+        P.append((rbox(*sx(33.7, 34.6), 56.4, 107.4, 49.4, 50.3, 0.3), BLACK))                    # belt trim along the door shoulder
+        P.append((rbox(*sx(33.6, 34.5), 75.6, 105.2, 33.6, 35.4, 0.35), BLACK))                   # kick panel
+        P += [(rbox(*sx(34.2, 34.8), y, y + 3.0, 34.0, 35.0, 0.2), GREY_D) for y in (79.0, 88.0, 97.0)]
+        P.append((rbox(*sx(29.7, 30.5), 72.0, 107.0, 73.3, 74.0, 0.25), BLACK))                    # rain gutter under the roof edge
+    vis = [(s * x, y, z) for s in (1, -1) for x, y, z in ((27.4, 61.6, 75.6), (27.8, 62.4, 74.3), (30.2, 72.0, 74.3), (30.2, 72.0, 77.2),
+                                                          (27.6, 61.6, 76.9))] + [(0.0, 61.4, 77.4), (0.0, 72.0, 77.6)]
+    P.append((rhull(vis, 0.6), ORANGE))                                                     # orange peak visor over the windshield
+    for s in (1, -1):
+        P.append((rbox(*sorted((s * 25.4, s * 27.2)), 61.4, 62.3, 74.9, 76.3, 0.25), AMB))      # amber corner markers on the visor
     # roof: light bar of four big lamps in their own housings (and small end markers), black fairing, orange top panel
     P.append((rbox(-24.0, 24.0, 64.5, 72.0, 77.0, 81.6, 1.2), BLACK))
     for x in (-18.6, -6.2, 6.2, 18.6):
         P.append((rbox(x - 5.5, x + 5.5, 62.6, 70.0, 76.6, 82.6, 1.0), BLACK))
         P.append((rhull([(xx, y, z) for xx in (x - 4.3, x + 4.3) for y in (62.6, 63.6) for z in (77.6, 81.6)] +
                         [(xx, 62.0, z) for xx in (x - 3.4, x + 3.4) for z in (78.3, 80.9)], 0.5), AMB))
+        P.append((rbox(x - 2.7, x + 2.7, 61.6, 62.4, 78.9, 80.3, 0.3), LAMP_W))
     for s in (1, -1):
         P.append((rbox(*sorted((s * 24.0, s * 25.6)), 64.8, 68.4, 77.6, 80.4, 0.4), AMB))
         P.append((rbox(*sorted((s * 20.0, s * 23.0)), 70.0, 74.0, 76.0, 79.0, 0.5), GREY_D))  # bar brackets
@@ -390,15 +430,22 @@ def step_box():
 
 # ================================================================== behind the cab: chassis, stack boxes, stacks
 def chassis():
+    """Frame and deck behind the cab: ribbed deck, a black octagonal frame holding the big round service hatch (truck
+    sheet top view), bolted, with grab bars."""
     P = [(rbox(-30.0, 30.0, CAB_Y1, RB_Y0 + 1.0, 14.0, 60.0, 1.6), DARK)]
-    P += [(rbox(-24.0, 24.0, y, y + 2.0, 58.0, 61.2, 0.5), GREY_D) for y in (116.0, 124.0, 132.0)]   # deck ribs
-    P.append((rbox(-12.0, 12.0, 114.0, 125.0, 59.0, 62.0, 0.9), GREY))                        # centre box
-    P += [(rbox(x - 1.0, x + 1.0, 115.5, 123.5, 61.6, 62.6, 0.3), GREY_D) for x in (-7.0, -3.5, 0.0, 3.5, 7.0)]
-    c = (0.0, 132.5)
-    hatch = [(0.0, 59.6), (7.8, 59.6), (7.8, 61.6), (7.2, 62.3), (5.8, 62.4), (5.6, 62.0), (0.0, 62.0)]
-    P.append((revolve_x([(r, z - 61.0) for r, z in hatch], (0, 0, 0), 48).rotate([0, -90, 0]).translate([c[0], c[1], 61.0]), GREY))
-    P.append((bolts('z', 62.2, [(c[0] + 6.6 * np.cos(t), c[1] + 6.6 * np.sin(t)) for t in np.linspace(0, 2 * np.pi, 9)[:-1]], r=0.35, h=0.5), GREY_D))
-    P += [(rbox(-1.2, 1.2, c[1] + dy - 0.6, c[1] + dy + 0.6, 61.8, 62.9, 0.25), GREY_L) for dy in (-3.0, 0.0, 3.0)]
+    P += [(rbox(-24.0, 24.0, y, y + 2.0, 58.0, 61.2, 0.5), GREY_D) for y in (115.0, 123.0, 131.0)]   # deck ribs
+    c = (0.0, 128.4)
+    octa = [(c[0] + 11.6 * np.cos(t), c[1] + 11.6 * np.sin(t)) for t in np.radians(np.arange(22.5, 360, 45))]
+    P.append((rnd(pz(59.0, 62.4, octa, k=0.8), 0.6), BLACK))                                  # octagonal frame
+    hatch = [(0.0, 61.8), (9.4, 61.8), (9.4, 62.9), (8.9, 63.5), (7.6, 63.6), (7.3, 63.2), (3.6, 63.2), (3.3, 63.7), (0.0, 63.8)]
+    P.append((revolve_x([(r, z - 61.0) for r, z in hatch], (0, 0, 0), 96).rotate([0, -90, 0]).translate([c[0], c[1], 61.0]), GREY))
+    P.append((revolve_x([(0.0, 2.75), (3.0, 2.75), (2.6, 3.1), (0.0, 3.15)], (0, 0, 0), 48).rotate([0, -90, 0]).translate([c[0], c[1], 61.0]), GREY_D))
+    P.append((bolts('z', 63.5, [(c[0] + 8.2 * np.cos(t), c[1] + 8.2 * np.sin(t)) for t in np.linspace(0, 2 * np.pi, 13)[:-1]], r=0.36, h=0.5), GREY_D))
+    for dx in (-4.6, 4.6):                                                                     # grab bar across the hatch
+        P.append((rod((dx, c[1] - 2.4, 63.6), (dx, c[1] - 2.4, 65.0), 0.4, 20), SILVER))
+    P.append((rod((-4.6, c[1] - 2.4, 65.0), (4.6, c[1] - 2.4, 65.0), 0.4, 20), SILVER))
+    P += [(M.sphere(0.4, 16).translate([dx, c[1] - 2.4, 65.0]), SILVER) for dx in (-4.6, 4.6)]
+    P += [(rbox(x - 2.2, x + 2.2, y - 2.2, y + 2.2, 61.8, 62.8, 0.4), GREY_D) for x in (-20.0, 20.0) for y in (118.0, 136.0)]   # tie-down pads
     return P
 
 STK = (118.5, 131.5)
@@ -416,33 +463,43 @@ def stack_boxes():
         P.append((bolts('x', 41.0, [(y0 + 1.0, 55.0), (y1 - 1.0, 55.0), (y0 + 1.0, 42.0), (y1 - 1.0, 42.0)], r=0.35, h=0.6), GREY_D))
     return P
 
+def _zrev(profile, c, n=64):
+    """Solid of revolution about a vertical axis through c: profile = [(radius, z offset)]."""
+    return revolve_x(profile, (0, 0, 0), n).rotate([0, -90, 0]).translate(list(c))
+
 def stacks():
-    """Side A: chrome stacks: base sleeve and clamp, perforated heat shield on the outer side with straps, wide collar at
-    roof height, smooth bend over to the rear, open tip."""
+    """Side A: thick chrome stacks: ribbed base sleeve and clamp, perforated heat shield on the outer side with straps,
+    a two-tier collar at roof height, a smooth bend over to the rear and an open tip with a dark bore."""
     P = []
-    X = 35.6
+    X, R = 35.6, 3.0
     for y in STK:
-        P.append((cyl((X, y, 73.75), 'z', 2.6, 35.5, 40), CHROME))
-        P.append((revolve_x([(0, -3.5), (3.4, -3.5), (3.4, 3.1), (3.1, 3.5), (0, 3.5)], (0, 0, 0), 40).rotate([0, -90, 0]).translate([X, y, 60.0]), SILVER))
-        P.append((cyl((X, y, 64.0), 'z', 3.6, 1.2, 40), CHROME))                              # clamp ring
-        shield = (cyl((X, y, 70.2), 'z', 3.55, 9.6, 40) - cyl((X, y, 70.2), 'z', 2.95, 12.0, 40)) ^ box(X - 0.6, X + 5.0, y - 5.0, y + 5.0, 60.0, 80.0)
-        holes = [cyl((X + 3.3, y + dy, z), 'x', 0.42, 2.0, 10) for dy in (-1.8, 0.0, 1.8) for z in (67.4, 69.2, 71.0, 72.8)]
+        P.append((cyl((X, y, 73.75), 'z', R, 35.5, 64), CHROME))
+        rib = [(0, -3.6), (3.9, -3.6), (4.1, -3.3)]                                              # ribbed base sleeve
+        for k in range(5):
+            z = -2.6 + k * 1.3
+            rib += [(4.1, z - 0.35), (3.75, z - 0.15), (3.75, z + 0.15), (4.1, z + 0.35)]
+        rib += [(4.1, 3.3), (3.9, 3.6), (0, 3.6)]
+        P.append((_zrev(rib, (X, y, 60.0)), SILVER))
+        P.append((_zrev([(0, -0.7), (4.3, -0.7), (4.45, -0.4), (4.45, 0.4), (4.3, 0.7), (0, 0.7)], (X, y, 64.3)), CHROME))   # clamp ring
+        P.append((cyl((X + 4.2, y, 64.3), 'x', 0.55, 1.4, 6), GREY_D))                         # clamp bolt
+        shield = (cyl((X, y, 70.4), 'z', 3.95, 9.6, 64) - cyl((X, y, 70.4), 'z', 3.35, 12.0, 64)) ^ box(X - 0.6, X + 5.0, y - 5.0, y + 5.0, 60.0, 80.0)
+        holes = [cyl((X + 3.6, y + dy, z), 'x', 0.42, 2.0, 12) for dy in (-2.0, 0.0, 2.0) for z in (67.6, 69.4, 71.2, 73.0)]
         P.append((shield - union(holes), SILVER))
-        P += [(cyl((X, y, z), 'z', 3.75, 0.8, 40), GREY_D) for z in (65.6, 74.8)]           # straps
-        P.append((revolve_x([(0, -2.4), (3.6, -2.4), (3.8, -1.8), (3.8, 1.8), (3.6, 2.4), (0, 2.4)], (0, 0, 0), 40).rotate([0, -90, 0]).translate([X, y, 78.5]), SILVER))   # collar
-        P.append((cyl((X, y, 78.5), 'z', 3.9, 0.7, 40), GREY_D))
-        P.append((cyl((X, y, 83.5), 'z', 3.0, 0.8, 40), GREY_L))
-        rb = 4.2; zc = 91.5
-        pts = [(X, y + rb - rb * np.cos(t), zc + rb * np.sin(t)) for t in np.radians(np.linspace(0, 70, 8))]
+        P += [(cyl((X, y, z), 'z', 4.15, 0.8, 64), GREY_D) for z in (65.8, 75.0)]              # straps
+        P += [(cyl((X + 4.1, y + dy, z), 'x', 0.32, 0.6, 6), GREY_D) for z in (65.8, 75.0) for dy in (-1.2, 1.2)]
+        P.append((_zrev([(0, -2.6), (4.0, -2.6), (4.25, -2.2), (4.25, 0.0), (3.7, 0.3), (3.7, 2.0), (3.5, 2.3), (0, 2.3)], (X, y, 78.6)), SILVER))   # two-tier collar
+        P.append((cyl((X, y, 78.75), 'z', 4.3, 0.5, 64), GREY_D))
+        P.append((cyl((X, y, 84.0), 'z', 3.35, 0.9, 64), GREY_L))
+        rb = 4.8; zc = 91.5
+        pts = [(X, y + rb - rb * np.cos(t), zc + rb * np.sin(t)) for t in np.radians(np.linspace(0, 70, 12))]
         d = np.array([0.0, np.sin(np.radians(70)), np.cos(np.radians(70))])
         pts.append(tuple(np.array(pts[-1]) + d * 2.4))
-        bend = [rod(a, b, 2.6, 32) for a, b in zip(pts[:-1], pts[1:])] + [M.sphere(2.6, 32).translate(p) for p in pts[1:-1]]
-        tip = M.cylinder(3.0, 2.0, 2.0, 24).translate([0, 0, -1.5])
+        bend = [rod(a, b, R, 64) for a, b in zip(pts[:-1], pts[1:])] + [M.sphere(R, 64).translate(p) for p in pts[1:-1]]
+        tip = M.cylinder(3.0, R - 0.45, R - 0.45, 48).translate([0, 0, -1.5])
         T = np.eye(4); zax = d; xax = np.array([1.0, 0, 0]); yax = np.cross(zax, xax)
         T[:3, 0], T[:3, 1], T[:3, 2], T[:3, 3] = xax, yax, zax, pts[-1]
-        tipc = tip.transform(T[:3, :4].tolist())
-        P.append((union(bend) - tipc, CHROME))
-        P.append((M.cylinder(0.4, 2.05, 2.05, 24).translate([0, 0, -1.6]).transform(T[:3, :4].tolist()), BLACK))
+        P.append((union(bend) - tip.transform(T[:3, :4].tolist()), CHROME))
+        P.append((M.cylinder(0.4, R - 0.4, R - 0.4, 48).translate([0, 0, -1.7]).transform(T[:3, :4].tolist()), BLACK))
     return P
 
 def thigh_panel():
@@ -499,6 +556,11 @@ def rear_body():
     for y0, y1 in ((150.0, 160.0), (182.0, 196.0)):                                          # inset panels on the slope
         P.append((rnd(slope_plate(y0, y1, mid - e * 2.2 + nn * 0.5, mid + e * 2.2 + nn * 0.5, t=0.5, c=0.3, k=0.3), 0.25), GREEN))
     P.append((rbox(47.0, 47.7, 148.4, 156.4, 46.6, 49.8, 0.3), BLACK))                       # vent on the front plate
+    P.append((rbox(46.9, 47.8, 220.4, 226.6, 46.8, 50.0, 0.35), BLACK))                      # amber side marker in a bezel
+    P.append((rbox(47.4, 48.2, 221.0, 226.0, 47.3, 49.5, 0.3), AMB))
+    P.append((rbox(47.0, 47.6, 209.0, 217.0, 46.6, 50.2, 0.3), BLACK))                       # louvred vent on the rear plate
+    P += [(rhull([(x, y, z) for x in (47.1, 47.9) for y in (209.6, 216.4) for z in (zz, zz + 0.55)] +
+                 [(47.1, y, zz + 1.0) for y in (209.6, 216.4)], 0.15), GREY_D) for zz in (46.9, 48.0, 49.1)]
     P += [(rbox(47.3, 48.0, 149.2, 155.6, z, z + 0.6, 0.15), GREY_D) for z in (47.3, 48.6)]
     P.append((rnd(px(45.8, 47.4, [(185.0, 45.2), (201.0, 45.2), (197.4, 38.6), (189.6, 38.6)], k=0.4), 0.4), BLACK))   # bracket between the wheels
     P.append((rnd(px(47.2, 47.9, [(190.4, 44.4), (196.6, 44.4), (195.4, 40.4), (191.6, 40.4)], k=0.2), 0.2), GREY_D))
@@ -510,6 +572,9 @@ def rear_body():
     P.append((rhull([(x, y, z) for x in (3.0, 36.0) for y, z in ((147.0, 60.5), (152.0, 67.0), (217.0, 67.0), (221.0, 60.5))], 1.2), BLACK))   # raised top rack
     P += [(rbox(5.0, 34.0, y, y + 1.6, 66.6, 68.2, 0.4), GREY_D) for y in (158.0, 172.0, 186.0, 200.0)]
     P.append((rbox(8.0, 30.0, 162.0, 210.0, 66.8, 67.6, 0.3), DARK))
+    P.append((rod((34.6, 154.0, 69.2), (34.6, 214.0, 69.2), 0.55, 24), SILVER))                # rack rail on posts
+    P += [(rod((34.6, y, 66.4), (34.6, y, 69.2), 0.45, 24), SILVER) for y in (156.0, 176.0, 196.0, 212.0)]
+    P += [(M.sphere(0.6, 20).translate([34.6, y, 69.2]), SILVER) for y in (154.0, 214.0)]
     P.append((rbox(3.0, 20.0, 206.0, 218.0, 66.0, 70.6, 0.8), BLACK))                        # rack box at the rear
     P.append((rbox(4.6, 18.4, 217.4, 218.6, 67.2, 69.6, 0.3), GREY_D))
     P.append((rbox(22.0, 34.0, 150.0, 158.0, 66.0, 69.4, 0.7), DARK))                        # rack box at the front
@@ -538,11 +603,13 @@ def tail():
     for z in (38.4, 42.8, 47.2):                                                              # light bar
         P.append((rhull([(x, y, zz) for x in (0.3, 12.4) for y in (y1, y1 + 0.9) for zz in (z, z + 2.6)] +
                         [(x, y1 + 1.3, zz) for x in (0.3, 11.8) for zz in (z + 0.5, z + 2.1)], 0.3), YEL))
+        P.append((rbox(0.3, 10.6, y1 + 1.0, y1 + 1.6, z + 0.85, z + 1.75, 0.25), LAMP_W))
     P.append((rbox(0.3, 13.0, y1 - 0.4, y1 + 0.6, 53.6, 60.0, 0.4), BLACK))                  # upper vent
     P += [(rbox(0.3, 12.0, y1 + 0.2, y1 + 0.9, z, z + 0.8, 0.2), GREY_D) for z in (54.6, 56.3, 58.0)]
-    P.append((rbox(15.0, 24.0, y1 - 0.5, y1 + 1.8, 34.5, 60.0, 0.9), GREEN))                 # green block
-    P.append((bolts('y', y1 + 1.8, [(17.0, 36.6), (22.0, 36.6), (17.0, 58.0), (22.0, 58.0)], r=0.4, h=0.6), GREY_D))
-    P.append((rbox(24.0, 37.0, y1 - 0.5, y1 + 1.2, 37.0, 55.5, 0.8), GREEN))                 # lamp block
+    P.append((rnd(py(y1 - 0.5, y1 + 3.0, [(15.0, 34.5), (24.0, 34.5), (24.0, 60.0), (15.0, 60.0)], k=1.3), 0.8), GREEN))   # chamfered green block
+    P.append((grooves(rbox(16.6, 22.4, y1 + 2.6, y1 + 3.5, 39.0, 55.6, 0.4), [slot((16.6, y1 + 3.5, 47.3), (22.4, y1 + 3.5, 47.3), (0, 1, 0), 0.35, 0.35)]), GREEN))
+    P.append((bolts('y', y1 + 3.0, [(17.0, 36.8), (22.0, 36.8), (17.0, 57.8), (22.0, 57.8)], r=0.4, h=0.6), GREY_D))
+    P.append((rnd(py(y1 - 0.5, y1 + 1.6, [(24.0, 37.0), (37.0, 37.0), (37.0, 55.5), (24.0, 55.5)], k=0.9), 0.6), GREEN))   # lamp block
     P.append((rbox(27.0, 34.0, y1 + 0.9, y1 + 1.6, 43.0, 53.6, 0.4), BLACK))
     P.append((rhull([(x, y, z) for x in (28.0, 33.0) for y in (y1 + 1.3, y1 + 1.8) for z in (49.2, 52.6)] +
                     [(x, y1 + 2.2, z) for x in (28.8, 32.2) for z in (49.8, 52.0)], 0.3), AMB))
@@ -554,15 +621,21 @@ def tail():
     P.append((rnd(py(y1 - 0.5, y1 + 2.4, bezel, k=0.6), 0.5), BLACK))                       # tail lamp bezel
     P.append((rnd(hull([(x, y, z) for x, z in lamp for y in (y1 + 2.0, y1 + 2.6)] +
                        [(x * 0.9 + 3.0, y1 + 3.0, (z - 32.0) * 0.6 + 32.0) for x, z in lamp]), 0.3), LAMP_R))
+    P.append((rbox(25.0, 36.6, y1 + 2.8, y1 + 3.3, 31.4, 32.6, 0.25), LAMP_RW))
     P.append((rbox(0.3, 19.6, y1 - 0.5, y1 + 0.8, 24.0, 34.6, 0.4), BLACK))                  # lower frame
     P.append((rbox(0.3, 38.0, y0 + 1.0, y1 + 3.0, 12.0, 24.0, 1.3), BLACK))                  # bumper
     P += [(rbox(x0, x0 + 8.0, y1 + 2.6, y1 + 3.5, 12.8, 15.4, 0.3), DARK) for x0 in (2.0, 22.0)]   # step plates
     P.append((bolts('y', y1 + 3.0, [(9.0, 22.4), (24.0, 22.4), (34.0, 22.4), (34.0, 14.0)], r=0.42, h=0.6), GREY_D))
     P.append((rbox(0.3, 6.5, y1 + 2.8, y1 + 3.8, 16.0, 21.0, 0.4), SILVER))                 # hitch plate
     P.append((rbox(0.3, 4.0, y1 + 3.6, y1 + 4.1, 17.4, 19.4, 0.2), BLACK))
-    P.append((rbox(13.4, 19.6, y1 + 2.6, y1 + 4.6, 17.0, 21.6, 0.5), SILVER))                # shackle bracket
-    P.append((arch('y', y1 + 3.0, y1 + 4.4, 16.5, 17.6, 1.6, 3.0, deg0=180, deg1=360, n=12, k=0.3), SILVER))   # D-ring
-    P.append((cyl((16.5, y1 + 3.7, 20.0), 'x', 0.8, 7.4, 12), GREY_D))                       # pin
+    P.append((rnd(py(y1 + 2.4, y1 + 4.8, [(13.2, 17.0), (19.8, 17.0), (19.8, 22.0), (13.2, 22.0)], k=0.6), 0.5), SILVER))   # shackle bracket
+    P += [(rbox(x - 0.9, x + 0.9, y1 + 4.4, y1 + 6.6, 16.0, 21.0, 0.45), SILVER) for x in (13.9, 19.1)]   # clevis ears
+    ring = [(16.5 + 3.6 * np.cos(t), 15.6 + 3.6 * np.sin(t)) for t in np.radians(np.linspace(200, 340, 9))]
+    ring = [(13.9, 19.6)] + ring + [(19.1, 19.6)]
+    P.append((union([rod((a[0], y1 + 5.5, a[1]), (b[0], y1 + 5.5, b[1]), 0.75, 24) for a, b in zip(ring[:-1], ring[1:])] +
+                     [M.sphere(0.75, 24).translate([q[0], y1 + 5.5, q[1]]) for q in ring[1:-1]]), SILVER))   # one smooth D-ring
+    P.append((cyl((16.5, y1 + 5.5, 19.6), 'x', 0.75, 7.6, 24), GREY_L))                       # pin
+    P += [(cyl((16.5 + s * 3.95, y1 + 5.5, 19.6), 'x', 1.0, 0.6, 6), GREY_D) for s in (1, -1)]
     P.append((rbox(34.0, 44.0, y0, y1 + 0.4, 57.0, 61.0, 0.7), YEL))                         # yellow top corner
     P.append((rbox(37.0, 41.0, y1 + 0.2, y1 + 0.9, 58.0, 60.2, 0.3), AMB))
     return P

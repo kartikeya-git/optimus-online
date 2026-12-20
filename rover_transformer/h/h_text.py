@@ -19,7 +19,13 @@ ADDED = ['<strong>Truck sheet</strong>: orange cab and nose, tall chrome grille 
          '<strong>Surfacing pass</strong>: every block has real filleted edges instead of flat chamfers; the hood is a crowned surface that rolls down to the grille, '
          'the fenders have a rolled top edge, the roof cap is crowned and the windshield wraps round; panel lines are grooves cut into the panels and recesses are real pockets; '
          'revolved tyres with separate rounded tread blocks; door inset panels, hinges, grab handles, rubber window surrounds, fairing louvres, perforated heat shields, air tanks. '
-         'The viewer shades smoothly (hard edges stay crisp) and has ambient occlusion baked in, so crevices and grooves read dark.']
+         'The viewer shades smoothly (hard edges stay crisp) and has ambient occlusion baked in, so crevices and grooves read dark.',
+         '<strong>Refinement pass</strong>: denser tessellation everywhere (finer fillets and round parts); new wheels from the sheet\'s close-up '
+         '(tall bulged sidewalls, 24 big lugs running down the sidewalls, ten-spoke deep-dish rims with a bright lip and an eight-nut hub); '
+         'crisp mitred arch flares; glowing white-hot cores in every lit lamp; an orange peak visor with amber markers over the windshield; '
+         'a wider black hood band and vent slots on the shoulders; belt trim, kick panels, rain gutters and cab-back panels; thicker ribbed stacks; '
+         'a big octagon-framed deck hatch with a grab bar; rear side markers, a louvred vent and a rack rail; chamfered rear blocks and clevis D-ring shackles. '
+         'The front wheels now clear the cab sides.']
 
 JOINTS = [['None yet', 'Step 1 is the truck. Joints are added one at a time in the next steps.']]
 

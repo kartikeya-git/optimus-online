@@ -88,7 +88,7 @@ body.bare main{display:block!important;height:100dvh!important}body.bare #stage{
 <section><b>Notes</b><ul id="notes"></ul></section>
 </aside></main>
 <script id="data" type="application/json">__DATA__</script>
-<script>
+<script type="module">
 'use strict';
 const $=s=>document.getElementById(s), canvas=$('model');
 const gl=canvas.getContext('webgl2',{antialias:true,alpha:true,preserveDrawingBuffer:true});
@@ -144,6 +144,7 @@ gl.useProgram(program);gl.enable(gl.DEPTH_TEST);gl.enable(gl.SCISSOR_TEST);
 const U={};for(const k of ['model','camera','center','scale','pan','mode','tint','glow','alpha'])U[k]=gl.getUniformLocation(program,k);
 for(const k of [0,1,2])gl.enableVertexAttribArray(k);
 function arr(s,T=Uint8Array){const b=Uint8Array.from(atob(s),x=>x.charCodeAt(0));return new T(b.buffer)}
+async function unz(s,T=Uint8Array){const b=Uint8Array.from(atob(s),x=>x.charCodeAt(0));const buf=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();return new T(buf)}
 function upload(v,f,ao,ci,cols,nr){
  const g=new Float32Array(f.length*10);let k=0;
  for(let j=0;j<f.length;j++){const i=f[j],c=cols[ci[(j/3)|0]];
@@ -168,7 +169,7 @@ const c=D,n=c.nparts,N=c.strokes.length,END=c.tips.length?N+1:N,base=arr(c.base,
 for(let k=0;k<=N;k++){const P=[];for(let i=0;i<n;i++)P.push(Float64Array.from(base.subarray((k*n+i)*16,(k*n+i+1)*16)));poses.push(P)}
 const kids=c.parts.map(()=>[]);c.parts.forEach((p,i)=>{if(p.parent>=0)kids[p.parent].push(i)});
 const sub=c.parts.map((p,i)=>{const out=[],todo=[i];while(todo.length){const x=todo.pop();out.push(x);todo.push(...kids[x])}return out});
-const meshes=c.parts.map(p=>upload(arr(p.v,Int16Array),arr(p.f,Uint16Array),arr(p.ao),arr(p.i),p.c,arr(p.n,Int8Array)));
+const meshes=await Promise.all(c.parts.map(async p=>upload(await unz(p.v,Int16Array),await unz(p.f,p.f32?Uint32Array:Uint16Array),await unz(p.ao),await unz(p.i),p.c,await unz(p.n,Int8Array))));
 c.strokes.forEach(s=>s.moves.forEach(m=>{if(m.T)m.T=Float64Array.from(m.T)}));
 const S=Float64Array.from(c.S);
 const ease=t=>t*t*(3-2*t);

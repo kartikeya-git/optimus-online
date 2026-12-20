@@ -1,6 +1,6 @@
 """Build Truck_to_Rover.html for model H:  python viewer_h.py [out.html]
 Truck first: stroke 0 is the reference truck, the last stroke ends standing in robot mode."""
-import sys, json, base64
+import sys, json, base64, gzip
 from pathlib import Path
 import numpy as np
 HERE = Path(__file__).resolve().parent
@@ -9,6 +9,7 @@ import kin
 Q = 64.0
 
 def b64(a): return base64.b64encode(np.ascontiguousarray(a).tobytes()).decode()
+def z64(a): return base64.b64encode(gzip.compress(np.ascontiguousarray(a).tobytes(), 9, mtime=0)).decode()
 def colmajor(T): return [round(float(x), 5) for x in np.asarray(T, float).T.reshape(-1)]
 
 CREASE = 33.0                                               # faces meeting at more than this stay a hard edge
@@ -59,7 +60,6 @@ def part_mesh(m, n):
         if key not in pal: pal.append(key)
         V.append(v); F.append(f + off); N.append(nr); AO.append(np.full(len(v), 255, np.uint8)); C.append(np.full(len(f), pal.index(key), np.uint8)); off += len(v)
     v = np.vstack(V); f = np.vstack(F)
-    assert len(v) < 65535, (n, len(v))
     return dict(v=v, f=f, n=np.vstack(N), ao=np.concatenate(AO), ci=np.concatenate(C), c=pal)
 
 def bake_ao(meshes, poses0, names, rays=24, reach=7.0, floor=0.42):
@@ -73,6 +73,7 @@ def bake_ao(meshes, poses0, names, rays=24, reach=7.0, floor=0.42):
         return
     W, Fs, off = [], [], 0
     for n, mm in zip(names, meshes):
+        big = len(mm['v']) >= 65535
         T = np.asarray(poses0[n]); v = mm['v'] @ T[:3, :3].T + T[:3, 3]
         W.append(v); Fs.append(mm['f'] + off); off += len(v)
     scene = trimesh.Trimesh(np.vstack(W), np.vstack(Fs), process=False)
@@ -114,10 +115,11 @@ def build(out='Truck_to_Rover.html'):
     meshes = [part_mesh(m, n) for n in names]
     bake_ao(meshes, poses[0], names)
     for n, mm in zip(names, meshes):
+        big = len(mm['v']) >= 65535
         lo, hi = mm['v'].min(0), mm['v'].max(0)
         parts.append(dict(name=n, parent=idx[m.parts[n].parent] if m.parts[n].parent else -1, role=m.parts[n].role, rover=False,
-                          v=b64(np.round(mm['v'] * Q).astype(np.int16)), f=b64(mm['f'].astype(np.uint16)), n=b64(np.round(mm['n'] * 127).astype(np.int8)), ao=b64(mm['ao']),
-                          i=b64(mm['ci']), c=mm['c'], bb=[*np.round(lo, 1).tolist(), *np.round(hi, 1).tolist()]))
+                          v=z64(np.round(mm['v'] * Q).astype(np.int16)), f=z64(mm['f'].astype(np.uint32 if big else np.uint16)), f32=int(big),
+                          n=z64(np.round(mm['n'] * 127).astype(np.int8)), ao=z64(mm['ao']), i=z64(mm['ci']), c=mm['c'], bb=[*np.round(lo, 1).tolist(), *np.round(hi, 1).tolist()]))
     base = np.array([[colmajor(P[n]) for n in names] for P in poses], np.float32)
     pairs = kin.rigid_pairs(m, poses)
     sweep = kin.sweep(m, poses, samples=8, tol=2)

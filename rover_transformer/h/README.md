@@ -7,11 +7,11 @@ Model H starts again from nothing.
 
 Every joint gets its modelled link, collision check and attachment check when it is added.
 
-`Truck_to_Rover.html` is the interactive viewer. `renders/truck_vs_sheet.jpg` shows the truck sheet above model H in the same views; `renders/truck_details.jpg` shows close-ups of the detail pass.
+`Truck_to_Rover.html` is the interactive viewer. `renders/truck_vs_sheet.jpg` shows the truck sheet above model H in the same views; `renders/truck_details.jpg` shows close-ups of the latest pass.
 
 ## Step 1: the truck (done)
 
-The truck was built in three passes:
+The truck was built in four passes:
 1. the main shapes;
 2. a detail pass from the sheet's close-ups (front grille and lights, headlight, roof light bar, exhaust stacks, rear lights and bumper, wheel and fender, side panels);
 3. a surfacing pass, so nothing reads as a flat panel:
@@ -21,17 +21,25 @@ The truck was built in three passes:
    - the tyres are revolved carcasses wrapped in separate rounded tread blocks; the rims, hubs, stack sleeves and hatch are revolved profiles;
    - finer detail: door hinges, grab handles, rubber window surrounds, fairing louvres, perforated heat shields, an air tank, more bolts;
    - the viewer shades smoothly with hard edges kept crisp, and bakes ambient occlusion per vertex (needs `embreex`; without it the model is just unshaded by AO).
+4. a refinement pass:
+   - denser tessellation everywhere: fillets use 12 to 28 sphere segments by radius, and every cylinder, rod and revolved part gets enough segments for edges of about 0.45 mm (`shape_h.segs`);
+   - new wheels to the sheet's close-up (see below);
+   - arch flares are mitred where their facets meet, so the creases are crisp with no knuckles;
+   - lit lamps have white-hot cores that glow in the viewer (headlights, fog lamps, roof lamps, rear light bar, tail lamps);
+   - more detail: an orange peak visor with amber corner markers over the windshield, a wider black hood band, vent slots on the hood shoulders, belt trim, kick panels and rain gutters on the cab, raised panels on the cab back, thicker ribbed stacks, a big octagon-framed deck hatch with a grab bar, amber side markers, a louvred vent and a rack rail on the rear body, chamfered rear blocks and clevis D-ring shackles;
+   - the front wheels now clear the cab sides (a wheel notch is cut into the cab's lower body); every wheel clears its neighbours by at least 0.46 mm;
+   - the viewer stores its meshes gzip-compressed (32-bit indices where a part needs them), so the denser model still loads quickly.
 
 **Scale:**
 - The sheet's side view measures to L = 240 mm. At that size the robot comes out about 235 mm tall, like the robot sheet.
-- Truck size: 246 L × 96 W × 88 H mm, 99 mm to the stack tops.
+- Truck size: 248 L × 96 W × 88 H mm (246 without the rear shackles), 99 mm to the stack tops.
 - Wheels: radius 19.5 mm, 14 mm wide, all six equal.
 - Axles at Y 56 (front), 172 and 215 (rear tandem).
 
 **Wheels and arches:**
-- Off-road tyres with big staggered tread blocks that run down onto both shoulders, and a centre groove.
-- Gunmetal dished rims with eight spoke windows, a pale lip, a silver hub with a dark cap and six lug nuts.
-- Thick faceted arch flares (five straight facets) over every wheel.
+- Off-road tyres like the sheet's close-up: a tall bulged sidewall with a bead ring, and 24 big lug blocks in two staggered rows; each lug runs over the shoulder and down the sidewall, with a sipe cut across it.
+- Rims about half the tyre radius: a bright rolled silver lip, a deep gunmetal dish with ten spokes over a dark well, a stepped silver hub with eight lug nuts and a dark centre cap.
+- Thick faceted arch flares (five straight facets, mitred) over every wheel; the front arches have black liners all round.
 
 **Front:**
 - Bumper centre: bolted silver posts either side of the grille foot, a black bay with a silver tow frame, a skid plate.
@@ -40,12 +48,15 @@ The truck was built in three passes:
 - Black headlight housings:
   - upper lamp: a wedge strip rising outwards in a dark bezel, with a pale running lamp under it;
   - lower lamp in an orange fascia;
-  - both wrap round the corner.
-- Hood: a black power bulge with a scoop between raised orange shoulders over the headlights; creases and side vents.
-- Orange front fenders with a chamfered top edge, a brow over the lamps, a black liner, a rear vent and bolts.
+  - both wrap round the corner, and both have glowing white-hot cores.
+- Hood: a wide black power band with a scoop between raised orange shoulders over the headlights; grooves along the shoulders, three vent slots on each shoulder's nose, creases and side vents.
+- Orange front fenders with a rolled top edge, a brow over the lamps, a chamfered corner face with a bolted inset under the amber marker, a black liner, a rear vent and bolts.
 
 **Cab:**
 - Orange body with a raked black windshield: black A-pillars, centre post, cowl strip and wipers.
+- An orange peak visor over the windshield, carrying the light bar, with amber corner markers.
+- Black belt trim along the door shoulders, black kick panels with grey ribs, rain gutters under the roof edge.
+- Raised grooved panels and slats on the cab back.
 - Black side windows with sills; door lines, a door handle and a vertical door vent.
 - Orange B-pillar trims at the cab back.
 - Mirrors; silver side trim plates with bolts.
@@ -53,11 +64,11 @@ The truck was built in three passes:
 - Black roof fairing with an orange top panel and two dark roof pods.
 
 **Behind the cab:**
-- Twin chrome stacks each side: base sleeve and clamp, ringed heat shield, a wide collar at roof height, bent tops.
+- Twin thick chrome stacks each side: ribbed base sleeve, clamp ring with a bolt, perforated heat shield with bolted straps, a two-tier collar at roof height, smooth bent tops with dark bores.
 - Silver stack boxes, each with a recessed panel holding a raised L bracket, bolted.
 - Orange step boxes with black recesses and bolts.
 - Low side panels: an angled silver block with a raised face, then a dark-green panel with a lower step, yellow slashes and bolts.
-- Dark deck with ribs, a slatted centre box and a round hatch.
+- Dark deck with ribs and tie-down pads, and a big round service hatch in a black octagonal frame (sheet top view), bolted, with a grab bar.
 
 **Rear:**
 - Green armoured rear body in two halves, each with:
@@ -66,14 +77,16 @@ The truck was built in three passes:
   - a dark bracket between the tandem wheels;
   - a yellow Z stripe and a yellow front tab;
   - light grey plates;
-  - a raised black top rack with ribs and rack boxes;
+  - an amber side marker in a bezel and a louvred vent on the rear plate;
+  - a raised black top rack with ribs, rack boxes and a silver rail on posts;
   - yellow corner caps with a small amber lamp.
 - Rear face:
   - black centre recess with a three-bar yellow light and a slatted vent above it;
-  - green blocks either side;
+  - chamfered green blocks either side, standing proud, with a grooved inset;
   - upper lamp blocks (amber lamp over a second lens) in yellow C-brackets;
-  - red tail lamps standing out in black bezels;
-  - black bumper with two D-ring shackles and a centre hitch plate.
+  - red tail lamps with bright cores, standing out in black bezels;
+  - glowing cores in the three yellow bars;
+  - black bumper with two D-ring shackles (clevis ears, a pin and a smooth D-ring) and a centre hitch plate.
 
 Every part is rigid in step 1. The viewer has a placeholder step.
 
