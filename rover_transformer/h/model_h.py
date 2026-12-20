@@ -44,7 +44,9 @@ HIP = (141.0, 14.0)                     # hip pin axis (Y, Z), along X, at the w
 HIP_R, PIN_R, PIN_C = 4.5, 2.0, 0.4    # hip knuckle radius, pin radius, print-in-place clearance
 THIGH_SLIDE, SPREAD = 22.0, 6.0         # how far each shin slides down its thigh, how far each leg spreads
 ANKLE_SLIDE, TOE_SLIDE = 8.0, 8.0       # how far each foot slides out of its shin, how far each toe slides forward
-KNEE_PIN = (150.0, 12.3)                # knee cap hinge (Y, Z), along X, on the shin front's top edge
+TS_Y1 = 164.0                           # the front of the rear body (y < TS_Y1) is the thigh shell, fixed to the hip
+CORE = (1.9, 28.1, 147.4, TS_Y1 + 1.0, 17.0, 36.0)   # the shin's core: sits in the thigh shell's hollow bottom in truck mode
+KNEE_PIN = (168.0, 12.3)                # knee cap hinge (Y, Z), along X, on the shin front's (new) top edge
 FOOT_CUT = 222.0                        # the shin's inner block below this (between the wheels) rides down with the foot
 FOOT_Y0 = RB_Y1 - 0.2                   # the rear face starts here (on the foot block; the shin's outer edge is clipped clear)
 ANKLE_TONGUE = (6.0, 24.0, 196.0, FOOT_CUT + 0.5, 18.0, 32.0)   # the foot's tongue in the shin frame (box)
@@ -595,13 +597,13 @@ def thigh_panel():
                                                                      (119.0, 12.0), (112.0, 11.5))], 0.9), SILVER))
     P.append((rhull([(x, y, z) for x in (43.6, 44.6) for y, z in ((110.0, 20.0), (110.0, 30.0), (114.6, 30.6), (117.8, 30.6),
                                                                      (117.8, 20.0))], 0.3), GREY_L))   # raised face on the block
-    pan = grooves(rbox(30.0, 44.0, 119.4, 148.6, 11.0, 31.0, 1.0), [slot((44.0, 119.6, 15.4), (44.0, 148.4, 15.4), XA, 0.45, 0.5),
-                                                                    slot((44.0, 140.0, 15.4), (44.0, 140.0, 30.8), XA, 0.45, 0.5)])
+    pan = grooves(rbox(30.0, 44.0, 119.4, 141.0, 11.0, 31.0, 1.0), [slot((44.0, 119.6, 15.4), (44.0, 140.8, 15.4), XA, 0.45, 0.5),
+                                                                    slot((44.0, 137.0, 15.4), (44.0, 137.0, 30.8), XA, 0.45, 0.5)])
     P.append((pan, GREEN))
     for y in (126.0, 131.5):                                                                  # yellow //
         P.append((rhull([(x, yy, z) for x in (43.7, 44.5) for yy, z in ((y, 16.4), (y + 3.0, 16.4), (y + 8.0, 29.6), (y + 5.0, 29.6))], 0.25), YEL))
-    P.append((rbox(43.6, 44.4, 119.8, 148.0, 31.0, 32.0, 0.3), GREY_L))
-    P.append((bolts('x', 44.0, [(121.2, 29.2), (146.8, 29.2), (121.2, 13.2), (146.8, 13.2), (142.0, 29.2)], r=0.4, h=0.6), GREY_D))
+    P.append((rbox(43.6, 44.4, 119.8, 140.6, 31.0, 32.0, 0.3), GREY_L))
+    P.append((bolts('x', 44.0, [(121.2, 29.2), (139.2, 29.2), (121.2, 13.2), (139.2, 13.2), (134.6, 29.2)], r=0.4, h=0.6), GREY_D))
     P.append((rbox(30.0, 34.0, 119.4, 141.0, 31.0, 40.0, 0.7), DARK))                        # up to the stack boxes
     tank = [(0.0, -9.6), (3.2, -9.6), (3.9, -9.0), (4.0, -8.0), (4.0, 8.0), (3.9, 9.0), (3.2, 9.6), (0.0, 9.6)]
     P.append((revolve_x(tank, (0, 0, 0), 40).rotate([0, 0, 90]).translate([37.2, 129.8, 36.4]), GREY))   # air tank
@@ -629,28 +631,29 @@ def rear_body():
     P.append((grooves(body, seams), GREEN))
     frame = rbox(0.3, 30.0, RB_Y0, RB_Y1, 14.0, 36.2, 1.0)
     frame = frame - cyl((15.0, HIP[0], HIP[1]), 'x', HIP_R + PIN_C, 32.0, 96)                  # clear of the hip lugs and knuckle
-    frame = frame - box(5.6, 18.4, RB_Y0 - 1.0, 147.4, 13.0, 20.4)                             # slot for the thigh's neck
+    shell_frame = frame                                                                         # the thigh shell's share (solid: same part as the beam)
     frame = frame - box(*THIGH_SLEEVE)                                                          # sleeve the thigh slides in
-    frame = frame - union([M.sphere(0.8, 16).translate([15.0, y, THIGH_SLEEVE[5]]) for y in (150.0, 172.0)])   # detent dimples
+    frame = frame - union([M.sphere(0.95, 20).translate([15.0, y, THIGH_SLEEVE[5]]) for y in (150.0, 172.0)])   # detent dimples
     x0, x1, y0, y1, z0, z1 = ANKLE_TONGUE
     frame = frame - box(x0 - SC, x1 + SC, y0 - SC, FOOT_CUT, z0 - SC, z1 + SC)               # ankle pocket the foot's tongue slides in
     frame = frame - union([M.sphere(0.95, 20).translate([15.0, y, z1 + SC]) for y in (y0 + 4.0, y0 + 4.0 + ANKLE_SLIDE)])   # its detents
     ky, kz = KNEE_PIN
     frame = frame - cyl((15.0, ky, kz), 'x', 2.2 + 0.4, 24.4, 64)                               # channel for the knee cap's knuckle
     P.append((frame, DARK))                                                                     # lower frame inside the wheels
+    i_frame = len(P) - 1
     P += [(rbox(xa, xb, ky - 2.2, ky + 2.2, kz - 2.3, 14.6, 0.5), GREY_D)
           for xa, xb in ((0.6, 2.8), (27.2, 29.6))]                                               # knee hinge lugs
     P.append((cyl((15.1, ky, kz), 'x', 1.0, 28.6, 32), SILVER))                                  # knee pin
     for wy in AXLES[1:]:
         P += axle(wy)
     # shin front (robot mode): the truck's underside of the lower frame, hidden in truck mode
-    P.append((rhull([(x, y, z) for x in (2.0, 28.0) for y, z in ((166.0, 14.2), (167.4, 12.0), (228.6, 12.0), (230.0, 14.2))], 0.6), GREEN))   # shin plate
-    P.append((rhull([(x, y, z) for x in (10.0, 20.0) for y, z in ((170.0, 12.2), (171.0, 11.4), (223.0, 11.4), (224.0, 12.2))], 0.3), GREY_L))
+    P.append((rhull([(x, y, z) for x in (2.0, 28.0) for y, z in ((184.0, 14.2), (185.4, 12.0), (228.6, 12.0), (230.0, 14.2))], 0.6), GREEN))   # shin plate
+    P.append((rhull([(x, y, z) for x in (10.0, 20.0) for y, z in ((188.0, 12.2), (189.0, 11.4), (223.0, 11.4), (224.0, 12.2))], 0.3), GREY_L))
     for x0, x1 in ((3.4, 8.8), (21.2, 26.6)):                                                  # yellow chevrons
-        for y in (180.0, 188.0):
+        for y in (194.0, 202.0):
             P.append((rhull([(x, yy, z) for z in (11.4, 12.2) for x, yy in ((x0, y), (x1, y), (x1, y + 3.0), (x0, y + 3.0))] +
                             [((x0 + x1) / 2, y + 5.0, z) for z in (11.4, 12.2)], 0.2), YEL))
-    P.append((bolts('z', 12.0, [(4.0, 170.0), (26.0, 170.0), (4.0, 226.0), (26.0, 226.0)], s=-1, r=0.4, h=0.6), GREY_D))
+    P.append((bolts('z', 12.0, [(4.0, 188.0), (26.0, 188.0), (4.0, 226.0), (26.0, 226.0)], s=-1, r=0.4, h=0.6), GREY_D))
     for wy in AXLES[1:]:
         P.append((arch('x', 31.0, 47.4, wy, WR, ARCH_R - 1.2, ARCH_R + 0.05, deg0=24, deg1=156, n=32, k=0.3) - box(30.0, 48.0, RB_Y1, 260.0, 0.0, 70.0), BLACK))
         RB = [(wy - 26.0, 36.2), (wy - 19.0, 47.0), (wy + 19.0, 47.0), (wy + 26.0, 36.2)]
@@ -697,17 +700,28 @@ def rear_body():
                                                                      (231.0, 52.0))] + [(46.5, 222.0, 52.0)], 0.8), YEL))   # yellow corner cap
     P.append((rbox(36.0, 41.0, 223.0, 228.0, 64.0, 65.0, 0.3), AMB))                         # small lamp on the cap
     P.append((rhull([(x, y, z) for x in (40.0, 46.6) for y, z in ((RB_Y0 + 5.0, 59.0), (RB_Y0 + 14.0, 61.4), (RB_Y0 + 14.0, 63.0), (RB_Y0 + 6.0, 61.4))], 0.4), YEL))
-    # subdivide: the inner block below FOOT_CUT (between the wheels) becomes the top of the foot
+    # subdivide 1: the front (y < TS_Y1) becomes the thigh shell, hollow at the bottom where the shin's core sits
+    front_ = box(-1.0, 60.0, RB_Y0 - 5.0, TS_Y1, -5.0, 80.0)
+    cavity = box(CORE[0] - SC, CORE[1] + SC, CORE[2] - SC, CORE[3] + 1.0, CORE[4] - SC, CORE[5] + SC)
+    rest_ = box(-1.0, 60.0, RB_Y0 - 5.0, TS_Y1 + SC, -5.0, 80.0)
+    core = box(*CORE)
+    # subdivide 2: the inner block below FOOT_CUT (between the wheels) becomes the top of the foot
     inner = box(-1.0, 31.0, FOOT_CUT, 260.0, -5.0, 80.0)
     keep = union([box(-1.0, 31.0 + SC, FOOT_CUT - SC, 260.0, -5.0, 80.0), box(-1.0, 60.0, RB_Y1 - 0.5, 260.0, -5.0, 80.0)])
-    shin, foot = [], []
-    for q, c in P:
+    shin, foot, shell = [], [], []
+    for i, (q, c) in enumerate(P):
+        if i == i_frame:
+            t, c_t = (shell_frame ^ front_) - cavity, GREY                                      # the shell's front face (robot) is grey
+        else:
+            t, c_t = (q ^ front_) - cavity, c
+        q = union([q - rest_, q ^ core])
         a, b = q - keep, q ^ inner
+        if t.volume() > 1e-3: shell.append((t, c_t))
         if a.volume() > 1e-3: shin.append((a, c))
         if b.volume() > 1e-3: foot.append((b, c))
-    return shin, foot
+    return shin, foot, shell
 
-THIGH_SLEEVE = (3.7, 26.3, RB_Y0 - 1.0, 186.3, 15.7, 32.3)       # the shin's sleeve for the thigh (box), 0.3 mm clearance
+THIGH_SLEEVE = (3.7, 26.3, RB_Y0 - 1.0, 186.3, 19.1, 34.3)       # the shin's sleeve for the thigh (box), 0.3 mm clearance
 
 def thigh():
     """Side A grey thigh: the hip knuckle on the waist's pin, a neck, and a boxed beam that hides in the shin's sleeve in
@@ -716,30 +730,27 @@ def thigh():
     kn = cyl((12.0, HIP[0], HIP[1]), 'x', HIP_R, 12.0, 96) - cyl((12.0, HIP[0], HIP[1]), 'x', PIN_R + PIN_C, 14.0, 64)
     P.append((kn, GREY))
     P.append((rbox(6.6, 17.4, HIP[0] + 2.9, 147.0, 14.6, 20.0, 0.5), GREY))                     # neck, clear of the pin
-    beam = rbox(4.0, 26.0, 146.6, 186.0, 16.0, 32.0, 0.9)
-    beam = grooves(beam, [slot((4.0, 147.0, 24.0), (4.0, 185.6, 24.0), (-1, 0, 0), 0.4, 0.4),
-                          slot((26.0, 147.0, 24.0), (26.0, 185.6, 24.0), (1, 0, 0), 0.4, 0.4),
-                          slot((4.0, 152.0, 16.0), (26.0, 152.0, 16.0), (0, 0, -1), 0.4, 0.4)])
-    beam = beam - rbox(8.0, 22.0, 147.6, 161.0, 15.0, 16.8, 0.3)                                # recess on the thigh front (robot)
-    P.append((beam, GREY_L))                                                                     # thigh beam
-    P.append((rbox(8.6, 21.4, 148.2, 160.4, 16.6, 17.0, 0.2), DARK))                             # dark floor of the recess
-    P += [(rbox(9.6, 20.4, y, y + 0.8, 16.4, 16.9, 0.2), GREY_D) for y in (150.0, 153.0, 156.0)]   # ribs in it
-    P += [(M.sphere(0.55, 16).translate([15.0, y, 31.85]), GREY_D) for y in (150.0, 172.0)]      # detent bumps
+    beam = rbox(4.0, 26.0, 146.6, 186.0, 19.4, 34.0, 0.9)
+    beam = grooves(beam, [slot((4.0, 165.0, 26.7), (4.0, 185.6, 26.7), (-1, 0, 0), 0.4, 0.4),
+                          slot((26.0, 165.0, 26.7), (26.0, 185.6, 26.7), (1, 0, 0), 0.4, 0.4),
+                          slot((4.0, 168.0, 19.4), (26.0, 168.0, 19.4), (0, 0, -1), 0.4, 0.4)])
+    P.append((beam, GREY_L))                                                                     # thigh beam (its top is buried in the thigh shell)
+    P += [(M.sphere(0.55, 16).translate([15.0, y, 33.85]), GREY_D) for y in (150.0, 172.0)]      # detent bumps
     return P
 
 def knee_cap():
     """Side A knee cap: the grey pad on the shin front's top edge (truck underside), on a pin along X. In robot mode it
     flips 180 degrees up over the knee, so its hidden inner face with the two amber knee lights faces forward."""
     ky, kz = KNEE_PIN
-    pad = rhull([(x, y, z) for x in (3.2, 26.8) for y, z in ((ky, 13.6), (ky + 1.2, 11.0), (162.8, 11.0), (164.4, 13.6))], 0.5)
+    pad = rhull([(x, y, z) for x in (3.2, 26.8) for y, z in ((ky, 13.6), (ky + 1.2, 11.0), (ky + 12.8, 11.0), (ky + 14.4, 13.6))], 0.5)
     pad = union([pad, cyl((15.0, ky, kz), 'x', 2.2, 23.6, 64)]) - cyl((15.0, ky, kz), 'x', 1.0 + 0.35, 26.0, 32)
-    pad = grooves(pad, [slot((3.2, 157.0, 11.0), (26.8, 157.0, 11.0), (0, 0, -1), 0.4, 0.4)])
+    pad = grooves(pad, [slot((3.2, ky + 7.0, 11.0), (26.8, ky + 7.0, 11.0), (0, 0, -1), 0.4, 0.4)])
     lights = [(5.0, 12.0), (18.0, 25.0)]
-    pad = pad - union([rbox(a, b, 155.4, 161.6, 13.0, 14.0, 0.3) for a, b in lights])           # light pockets in the inner face
+    pad = pad - union([rbox(a, b, ky + 5.4, ky + 11.6, 13.0, 14.0, 0.3) for a, b in lights])           # light pockets in the inner face
     P = [(pad, GREY_L)]
     for a, b in lights:
-        P.append((rbox(a + 0.25, b - 0.25, 155.65, 161.35, 13.05, 13.45, 0.2), AMB))
-        P.append((rbox(a + 1.2, b - 1.2, 157.4, 159.6, 12.9, 13.5, 0.15), LAMP_W))
+        P.append((rbox(a + 0.25, b - 0.25, ky + 5.65, ky + 11.35, 13.05, 13.45, 0.2), AMB))
+        P.append((rbox(a + 1.2, b - 1.2, ky + 7.4, ky + 9.6, 12.9, 13.5, 0.15), LAMP_W))
     return P
 
 def rear_wheel(k):
@@ -824,7 +835,7 @@ GROUPS = dict(          # truck part -> what it is on the sheet (the robot part 
     bend_='silver bumper end with the fog lamp', lamp_='black headlight housing: wedge upper lamp, lower lamp in an orange fascia',
     fender_='orange front fender with the faceted arch flare', fwh_='front wheel', step_='orange step box under the door',
     sbox_='silver stack boxes', stack_='chrome stacks with bent tops', tpan_='low side panel behind the step (silver block, green panel, yellow slashes)',
-    thigh_='grey thigh on its hip pin (hidden in the shin in truck mode)', rbody_='green armoured rear body half = shin (knee and shin armour on its underside)', rwh1_='first rear wheel', rwh2_='second rear wheel', tail_='rear face half with the lamps = foot (slides out of the shin on its ankle tongue)',
+    thigh_='thigh: grey beam on its hip pin, and the front of the rear body as a thick thigh shell with a hollow bottom', rbody_='green armoured rear body half = shin (knee and shin armour on its underside)', rwh1_='first rear wheel', rwh2_='second rear wheel', tail_='rear face half with the lamps = foot (slides out of the shin on its ankle tongue)',
     toe_='rear bumper half with the shackle and toe lights = toe (slides forward)', knee_='grey knee cap on its pin (shin front, truck underside)')
 
 def build():
@@ -842,8 +853,8 @@ def build():
     m.side('sbox_', 'chassis', soft(stack_boxes()), 'stack')
     m.side('stack_', 'sbox_', stacks(), 'stack')
     m.side('tpan_', 'chassis', soft(thigh_panel()), 'side')
-    m.side('thigh_', 'chassis', soft(thigh()), 'leg')
-    shin, fblock = rear_body()
+    shin, fblock, tshell = rear_body()
+    m.side('thigh_', 'chassis', soft(thigh()) + soft(tshell), 'leg')
     m.side('rbody_', 'thigh_', soft(shin), 'rear')
     m.side('rwh1_', 'rbody_', rear_wheel(1), 'wheel')
     m.side('rwh2_', 'rbody_', rear_wheel(2), 'wheel')
@@ -855,7 +866,7 @@ def build():
     # step 2: the legs (robot sheet): hips, thighs, stance
     m.stroke('Legs', 'hips: each leg (the green rear-body half with its two wheels and the rear face) swings down 90 degrees on its hip pin',
              kin.rot_move('thigh_', (12.0, HIP[0], HIP[1]), (1, 0, 0), -90.0))
-    m.stroke('Legs', f'thighs: each shin slides {THIGH_SLIDE:.0f} mm down its grey thigh (detents at both ends)',
+    m.stroke('Legs', f'thighs: each shin slides {THIGH_SLIDE:.0f} mm down its grey thigh beam, out of the thick thigh shell (detents at both ends)',
              kin.slide_move('rbody_', (0, THIGH_SLIDE, 0)))
     m.stroke('Legs', f'stance: each leg slides {SPREAD:.0f} mm outwards along its hip pin', kin.slide_move('thigh_', (SPREAD, 0, 0)))
     m.stroke('Legs', f'ankles: each foot slides {ANKLE_SLIDE:.0f} mm out of its shin on a grey tongue (detents at both ends)',

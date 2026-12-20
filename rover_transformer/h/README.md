@@ -99,14 +99,17 @@ The green rear body splits down the middle into two legs. Each leg then opens up
 | stroke | joint | travel | print-in-place detail |
 |---|---|---|---|
 | 1 hips | pin along X at the chassis's rear-bottom edge (y 141, z 14) | 90° down | silver pin r 2.0 through grey chassis lugs and the thigh knuckle r 4.5; 0.4 mm clearance |
-| 2 thighs | grey thigh beam in a sleeve in the shin frame | 22 mm | 0.3 mm clearance; detent bump and dimple at both ends |
+| 2 thighs | grey thigh beam in a sleeve in the shin's core; the shin's core slides out of the thick thigh shell | 22 mm | 0.3 mm clearance on the beam and round the core; detent bump and dimple at both ends |
 | 3 stance | thigh knuckle slides along the hip pin | 6 mm outwards | knuckle is 12 mm long between lugs 18.8 mm apart |
 | 4 ankles | grey tongue on the foot, in a pocket in the shin frame | 8 mm down | 0.3 mm clearance, 26 mm tongue (14 mm still engaged at full travel); detents at both ends |
 | 5 toes | the rear bumper half (toe lights, shackle, mud flap) on a tongue in the foot's rear panel | 8 mm forward | 0.3 mm clearance; detents on the tongue's side face |
-| 6 knees | knee cap (the grey pad at the shin front's top edge) on a pin along X | 180° up | silver pin r 1.0 fused to two grey lugs; knuckle bore 0.35 mm clearance; knuckle channel in the shin frame |
+| 6 knees | knee cap (the grey pad at the shin's new top edge) on a pin along X | 180° up | silver pin r 1.0 fused to two grey lugs; knuckle bore 0.35 mm clearance; knuckle channel in the shin frame |
 
 How the leg is divided:
-- **Thigh**: the grey beam, out 22 mm. The knee cap flips up to cover the knee line; its hidden inner face carries two amber knee lights, which face forward in robot mode.
+- **Thigh**: two parts, fixed together on the hip knuckle.
+  - The **thigh shell** is the front 23 mm of the rear body (y 141.4–164): green body, the front armour plate with its vent, the front of the rack, the slope plates and the arch top over the first wheel. It is hollow at the bottom. In truck mode the shin's core (a 26 × 19 mm block of the shin frame) sits in that hollow with 0.3 mm clearance all round. In robot mode the shell stays up at the hip as a thick thigh, and the core slides out of it with the shin. Its frame share is grey, so the thigh's front (the truck underside) is grey like the robot sheet.
+  - The **grey thigh beam** runs from the hip knuckle through the shell's top wall into a sleeve in the core. The shin slides 22 mm down it; the beam's last few mm show at the knee.
+- **Knee**: the shin's dark core between the thigh shell and the shin, with the knee cap flipped up over it. The knee cap's hidden inner face carries two amber knee lights, which face forward in robot mode. The shin armour (green plate, grey strip, chevrons) moved 18 mm down to make room for the knee cap's new hinge.
 - **Shin**: the green rear-body half, with the shin armour on what was the truck underside (green shin plate, grey centre strip, four yellow chevrons) and the two rear wheels on its outer side, like the robot sheet.
 - **Foot**: the bottom 12 mm of the shin's inner block, between the wheels (below y 222), is split off and rides down with the rear face. That makes the foot a block instead of a 5 mm plate. The cut leaves a panel line in truck mode.
 - **Toe**: the bumper half slides forward so the toe sticks out past the shin, with the amber toe lights on its front and the D-ring shackle under it.
@@ -116,6 +119,7 @@ Checks (every pose, 12 samples per stroke, 0.3 mm tolerance):
 - no clashes in any of the six strokes;
 - joint gaps in every pose: hip 0.4 mm, thigh 0.3, ankle 0.3, toe 0.3, knee pin 0.35, axles 0.4;
 - each moving leg part is one connected solid (no loose bits). Two tie-down loops that floated above the rear deck were lowered onto it;
+- the low side panel behind the step box now ends at the hip line (y 141), where the rear body starts, so the thick thigh clears it when the legs spread;
 - closest wheel gaps: 1.1 mm (last wheel to the foot) and 1.3 mm (front wheel to the cab).
 
 Still to do on the legs: they hang behind the waist (the cab still sticks out forward), so they move under it when the torso is reworked.

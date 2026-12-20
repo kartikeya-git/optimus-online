@@ -4,7 +4,7 @@ import model_h
 BLURB = ('Model H: Rover Mk II rebuilt from scratch. Step 1 is the truck alone, modelled from the Rover Mk II truck sheet '
          '(240 mm long, so the robot comes out about 235 mm tall like the robot sheet). Next, pieces are broken off it one '
          'joint at a time until it is the robot. Step 2 is the legs: the green rear body splits into two legs that swing down on hip pins, '
-         'extend on grey thighs and spread apart, then open up: the feet slide out of the shins, the toes slide forward and the knee caps flip up. '
+         'slide out of thick thigh shells on grey thigh beams and spread apart, then open up: the feet slide out of the shins, the toes slide forward and the knee caps flip up. '
          'The rest of the truck is still rigid.')
 
 WHERE = [[k.replace('_', ' (each side)'), v] for k, v in model_h.GROUPS.items()]
@@ -30,7 +30,7 @@ ADDED = ['<strong>Truck sheet</strong>: orange cab and nose, tall chrome grille 
          'Bigger wheels (radius 21 mm) in deeper arches with thick angular arch bands like the sheet: the orange front band drops straight down behind the wheel as its mudguard, green bands over the rear wheels; mud flaps on silver hangers behind the last wheels; every wheel clears its neighbours by at least 0.66 mm.']
 
 JOINTS = [['Hip hinge (each leg)', 'A silver pin (r 2.0) through grey lugs on the chassis and the thigh knuckle (r 4.5), 0.4 mm clearance all round. The leg swings 90° down, so the truck underside becomes the shin front.'],
-          ['Thigh slider (each leg)', 'The grey thigh beam slides 22 mm out of a sleeve in the shin frame, 0.3 mm clearance, with a detent bump and dimple at each end of travel.'],
+          ['Thigh slider (each leg)', 'The front of the rear body is a thick thigh shell fixed to the hip, hollow at the bottom. The shin slides 22 mm down the grey thigh beam and its core slides out of the shell, 0.3 mm clearance, detents at each end of travel.'],
           ['Stance slide (each leg)', 'The thigh knuckle slides 6 mm outwards along its hip pin, between the chassis lugs, so the legs stand apart.'],
           ['Ankle slider (each leg)', 'The foot (rear face plus the bottom of the shin between the wheels) slides 8 mm down on a grey tongue in a pocket in the shin frame, 0.3 mm clearance, detents at both ends.'],
           ['Toe slider (each foot)', 'The rear bumper half with the toe lights and shackle slides 8 mm forward on a tongue in the foot panel, 0.3 mm clearance, detents.'],
