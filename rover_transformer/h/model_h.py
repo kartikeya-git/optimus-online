@@ -714,7 +714,7 @@ def rear_body():
             t, c_t = (shell_frame ^ front_) - cavity, GREY                                      # the shell's front face (robot) is grey
         else:
             t, c_t = (q ^ front_) - cavity, c
-        q = q - box(*THIGH_SLEEVE) - union([M.sphere(0.95, 20).translate([14.0, y, THIGH_SLEEVE[5]]) for y in (150.0, 180.0)])
+        q = q - box(*THIGH_SLEEVE) - union([M.sphere(0.95, 20).translate([26.5, y, THIGH_SLEEVE[5]]) for y in (150.0, 180.0)])
         t = M()
         a, b = q - keep, q ^ inner
         if t.volume() > 1e-3: shell.append((t, c_t))
@@ -722,11 +722,11 @@ def rear_body():
         if b.volume() > 1e-3: foot.append((b, c))
     return shin, foot, shell
 
-THIGH_BLOCK = (1.9, 28.0, 146.6, 192.0, 17.0, 36.0)            # the thigh (box) that slides out of the hollow shin
-THIGH_SLEEVE = (1.6, 28.3, RB_Y0 - 1.0, 192.3, 16.7, 36.3)
-FLAP_SLIDE = 10.0
+THIGH_BLOCK = (1.9, 28.0, 146.6, 192.0, 17.0, 54.0)            # the thigh (box) that slides out of the hollow shin
+THIGH_SLEEVE = (1.6, 28.3, RB_Y0 - 1.0, 192.3, 16.7, 54.3)
+FLAP_SLIDE = 5.0
 FRONT_SLIDE = 5.0                       # the thigh's front plate pops forward this far
-FLAP_TONGUE = (10.0, 26.5, 157.0, 166.0, 23.0, 30.0)          # the thigh armour's tongue (box), housed in the thigh      # the hollow in the shin (0.3 mm clearance)
+FLAP_TONGUE = (12.0, 24.0, 157.0, 166.0, 31.0, 38.0)          # the thigh armour's tongue (box), housed in the thigh      # the hollow in the shin (0.3 mm clearance)
 
 def thigh():
     """Side A grey thigh: the hip knuckle on the waist's pin, a neck, and a boxed beam that hides in the shin's sleeve in
@@ -737,43 +737,54 @@ def thigh():
     P.append((rbox(6.6, 17.4, HIP[0] + 2.9, 147.0, 14.6, 20.0, 0.5), GREY))                     # neck, clear of the pin
     x0, x1, y0, y1, z0, z1 = THIGH_BLOCK
     blk = rbox(x0, x1, y0, y1, z0, z1, 1.0)
-    blk = grooves(blk, [slot((x0, y0 + 1, 26.5), (x0, y1 - 1, 26.5), (-1, 0, 0), 0.45, 0.45),
-                        slot((x1, y0 + 1, 26.5), (x1, y1 - 1, 26.5), (1, 0, 0), 0.45, 0.45),
-                        slot((x0, 168.0, z0), (x1, 168.0, z0), (0, 0, -1), 0.45, 0.45)])
-    blk = blk - box(4.7, 25.3, 147.7, 164.3, z0 - 1.0, z0 + 2.3)                                 # recess for the front plate
-    blk = blk - box(10.7, 19.3, 148.7, 155.3, z0, z0 + 9.3)                                      # its tongue pocket
-    blk = blk - union([M.sphere(0.95, 20).translate([19.3, 152.0, z]) for z in (z0 + 6.0, z0 + 6.0 - FRONT_SLIDE)])
+    zm = (z0 + z1) / 2
+    blk = grooves(blk, [slot((x0, y0 + 1, zm), (x0, y1 - 1, zm), (-1, 0, 0), 0.45, 0.45),
+                        slot((x1, 171.0, zm), (x1, y1 - 1, zm), (1, 0, 0), 0.45, 0.45),
+                        slot((x0, 168.0, z0), (x1, 168.0, z0), (0, 0, -1), 0.45, 0.45),
+                        slot((x0, 168.0, z1), (x1, 168.0, z1), (0, 0, 1), 0.45, 0.45),
+                        slot((x0, 168.0, z0), (x0, 168.0, z1), (-1, 0, 0), 0.45, 0.45)])
+    blk = blk - box(4.7, 22.5, 147.7, 164.3, z0 - 1.0, z0 + 5.0)                                 # recess for the front block
+    blk = blk - box(9.7, 18.3, 148.7, 155.3, z0, z0 + 13.3)                                      # its tongue pocket
+    blk = blk - union([M.sphere(0.95, 20).translate([18.3, 152.0, z]) for z in (z0 + 10.0, z0 + 10.0 - FRONT_SLIDE)])
     tx0, tx1, ty0, ty1, tz0, tz1 = FLAP_TONGUE
-    blk = blk - box(tx0 - SC, x1 + 1.0, ty0 - SC, ty1 + SC, tz0 - SC, tz1 + SC)                   # tongue pocket
-    blk = blk - box(x1 - 2.0, x1 + 1.0, 147.7, 170.3, 17.7, 35.3)                                # recess for the armour plate
-    blk = blk - union([M.sphere(0.95, 20).translate([x, (ty0 + ty1) / 2, tz1 + SC]) for x in (14.0, 14.0 + FLAP_SLIDE)])
+    blk = blk - box(tx0 - SC, x1 + 1.0, ty0 - SC, ty1 + SC, tz0 - SC, tz1 + SC)                   # side armour's tongue pocket
+    blk = blk - box(x1 - 5.0, x1 + 1.0, 147.7, 170.3, 20.3, 51.3)                                # recess for the side armour block
+    blk = blk - union([M.sphere(0.95, 20).translate([x, (ty0 + ty1) / 2, tz1 + SC]) for x in (15.0, 15.0 + FLAP_SLIDE)])
+    blk = blk - rbox(6.0, 24.0, 149.0, 167.0, z1 - 1.2, z1 + 1.0, 0.4)                           # vent recess in the back (robot)
     P.append((blk, GREY_L))                                                                      # thigh
-    P += [(rbox(6.0, 24.0, y, y + 0.9, z0 + 1.7, z0 + 2.4, 0.2), GREY_D) for y in (156.4, 162.6)]   # ribs behind the front plate
-    P.append((rbox(7.0, 21.0, 170.0, 190.0, z0 - 0.0, z0 + 0.6, 0.3) ^ box(0, 30, 0, 300, z0 + 0.01, 40), GREY))
-    P += [(M.sphere(0.55, 16).translate([14.0, y, z1 - 0.15]), GREY_D) for y in (150.0, 180.0)]   # detent bumps
+    P.append((rbox(6.4, 23.6, 149.4, 166.6, z1 - 1.3, z1 - 0.9, 0.2), DARK))                     # vent floor and slats
+    P += [(rbox(7.2, 22.8, y, y + 1.3, z1 - 1.1, z1 - 0.35, 0.25), GREY_D) for y in (151.0, 155.0, 159.0, 163.0)]
+    P += [(M.sphere(0.55, 16).translate([26.5, y, z1 - 0.15]), GREY_D) for y in (150.0, 180.0)]   # detent bumps
     return P
 
 def thigh_armour():
     """Side A thigh armour: a grey plate in a recess in the thigh's outer face, on a tongue housed in the thigh. In robot
-    mode it slides FLAP_SLIDE mm outwards, so the thigh reads wider, like the robot sheet's."""
+    mode it slides FLAP_SLIDE mm outwards and sits flush on the thigh's outer face, so the thigh reads wider."""
     tx0, tx1, ty0, ty1, tz0, tz1 = FLAP_TONGUE
     x1 = THIGH_BLOCK[1]
-    plate = rhull([(x, y, z) for x in (x1 - 1.7, x1 - 0.35) for y, z in ((148.0, 20.0), (150.0, 18.0), (170.0, 18.0), (170.0, 35.0), (150.0, 35.0), (148.0, 33.0))], 0.4)
-    plate = grooves(plate, [slot((x1 - 0.35, 159.0, 18.0), (x1 - 0.35, 159.0, 35.0), XA, 0.35, 0.35)])
+    outline = [(148.0, 23.4), (151.0, 20.6), (170.0, 20.6), (170.0, 51.0), (151.0, 51.0), (148.0, 48.2)]
+    plate = rhull([(x, y, z) for x in (x1 - 4.7, x1 - 1.0) for y, z in outline] +
+                  [(x1 - 0.3, y, z) for y, z in [(149.4, 24.0), (151.6, 21.8), (168.8, 21.8), (168.8, 49.8), (151.6, 49.8), (149.4, 47.6)]], 0.5)
+    plate = grooves(plate, [slot((x1 - 0.3, 159.5, 20.6), (x1 - 0.3, 159.5, 51.0), XA, 0.4, 0.4),
+                            slot((x1 - 0.3, 148.0, 36.0), (x1 - 0.3, 170.0, 36.0), XA, 0.4, 0.4)])
+    plate = plate - rbox(x1 - 1.2, x1 + 1.0, 162.0, 167.0, 43.0, 48.0, 0.3)                      # lamp pocket
     P = [(plate, GREY), (rbox(tx0, tx1, ty0, ty1, tz0, tz1, 0.5), GREY_D),
-         (M.sphere(0.55, 16).translate([14.0, (ty0 + ty1) / 2, tz1 - 0.15]), GREY_D)]
+         (M.sphere(0.55, 16).translate([15.0, (ty0 + ty1) / 2, tz1 - 0.15]), GREY_D),
+         (rbox(x1 - 1.4, x1 - 0.5, 162.3, 166.7, 43.3, 47.7, 0.2), AMB)]
     return P
 
 def thigh_front():
     """Side A thigh front plate: sits in a recess in the thigh's front (truck underside) on a tongue; in robot mode it
-    slides FRONT_SLIDE mm forward."""
+    slides FRONT_SLIDE mm forward and lands flush on the thigh's front."""
     z0 = THIGH_BLOCK[4]
-    plate = rhull([(x, y, z) for x in (5.0, 25.0) for y, z in ((148.0, z0 + 1.0), (149.0, z0 + 0.3), (163.0, z0 + 0.3), (164.0, z0 + 1.0))] +
-                  [(x, y, z0 + 1.4) for x in (5.0, 25.0) for y in (148.0, 164.0)], 0.4)
-    plate = grooves(plate, [slot((15.0, 148.0, z0 + 0.3), (15.0, 164.0, z0 + 0.3), (0, 0, -1), 0.35, 0.35),
-                            slot((5.0, 156.0, z0 + 0.3), (25.0, 156.0, z0 + 0.3), (0, 0, -1), 0.35, 0.35)])
-    return [(plate, GREY), (rbox(11.0, 19.0, 149.0, 155.0, z0 + 1.2, z0 + 9.0, 0.4), GREY_D),
-            (M.sphere(0.55, 16).translate([18.85, 152.0, z0 + 6.0]), GREY_D)]
+    plate = rhull([(x, y, z) for x in (5.0, 22.2) for y, z in ((148.0, z0 + 1.0), (149.0, z0 + 0.3), (163.0, z0 + 0.3), (164.0, z0 + 1.0))] +
+                  [(x, y, z0 + 4.7) for x in (5.0, 22.2) for y in (148.0, 164.0)], 0.5)
+    plate = grooves(plate, [slot((13.6, 148.0, z0 + 0.3), (13.6, 164.0, z0 + 0.3), (0, 0, -1), 0.4, 0.4),
+                            slot((5.0, 156.0, z0 + 0.3), (22.2, 156.0, z0 + 0.3), (0, 0, -1), 0.4, 0.4),
+                            slot((5.0, 156.0, z0 + 0.3), (5.0, 156.0, z0 + 4.7), (-1, 0, 0), 0.4, 0.4),
+                            slot((22.2, 156.0, z0 + 0.3), (22.2, 156.0, z0 + 4.7), (1, 0, 0), 0.4, 0.4)])
+    return [(plate, GREY), (rbox(10.0, 18.0, 149.0, 155.0, z0 + 4.0, z0 + 13.0, 0.4), GREY_D),
+            (M.sphere(0.55, 16).translate([17.85, 152.0, z0 + 10.0]), GREY_D)]
 
 def knee_cap():
     """Side A knee cap: the grey pad on the shin front's top edge (truck underside), on a pin along X. In robot mode it

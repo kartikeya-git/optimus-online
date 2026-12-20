@@ -99,16 +99,16 @@ The green rear body splits down the middle into two legs. Each leg then opens up
 | stroke | joint | travel | print-in-place detail |
 |---|---|---|---|
 | 1 hips | pin along X at the chassis's rear-bottom edge (y 141, z 14) | 90° down | silver pin r 2.0 through grey chassis lugs and the thigh knuckle r 4.5; 0.4 mm clearance |
-| 2 thighs | a solid grey thigh (26 × 19 × 45 mm) in a hollow in the shin | 30 mm | 0.3 mm clearance all round; detents at both ends |
-| 2a thigh armour | grey side plate on a tongue housed inside the thigh | 10 mm outwards | 0.3 mm clearance; detents |
-| 2b thigh front | grey front plate on a tongue in a recess in the thigh front | 5 mm forward | 0.3 mm clearance; detents; ribbed dark floor shows behind it |
+| 2 thighs | a solid grey thigh (26 × 37 × 45 mm) in a hollow in the shin's frame and green body | 30 mm | 0.3 mm clearance all round; detents at both ends |
+| 2a thigh armour | a 4.4 mm grey side block in a recess in the thigh's outer face, on a tongue inside the thigh | 5 mm outwards, lands flush | 0.3 mm clearance; detents; amber lamp |
+| 2b thigh front | a 4.4 mm grey front block in a recess in the thigh front, on a tongue | 5 mm forward, lands flush | 0.3 mm clearance; detents |
 | 3 stance | thigh knuckle slides along the hip pin | 6 mm outwards | knuckle is 12 mm long between lugs 18.8 mm apart |
 | 4 ankles | grey tongue on the foot, in a pocket in the shin frame | 8 mm down | 0.3 mm clearance, 26 mm tongue (14 mm still engaged at full travel); detents at both ends |
 | 5 toes | the rear bumper half (toe lights, shackle, mud flap) on a tongue in the foot's rear panel | 8 mm forward | 0.3 mm clearance; detents on the tongue's side face |
 | 6 knees | knee cap (the grey pad at the shin's new top edge) on a pin along X | 180° up | silver pin r 1.0 fused to two grey lugs; knuckle bore 0.35 mm clearance; knuckle channel in the shin frame |
 
 How the leg is divided:
-- **Thigh**: a solid grey thigh hangs from the hip knuckle and hides in a hollow inside the shin in truck mode; the shin slides 30 mm down it. The thigh houses two more sliders: a side armour plate that slides 10 mm outwards (widening the thigh to about 36 mm) and a front plate that pops 5 mm forward. To widen the thigh, the first rear axle's inner stub was shortened by 1.6 mm (it now starts at x 28.6 in the shin's outer wall).
+- **Thigh**: a solid grey thigh hangs from the hip knuckle. In truck mode it hides in a hollow inside the shin: the hollow runs up through the frame into the green body (37 mm deep, leaving a 1.7 mm skin under the body's front edge and the rack on top), so the thigh is nearly as deep as the shin. The shin slides 30 mm down it. The thigh houses two blocks that slide out and land flush (0.3 mm off its faces) so they read as bolted-on armour, not fins: a side block (5 mm outwards, with an amber lamp) and a front block (5 mm forward). Its back carries a vent recess with four slats; grooves ring it at the knee line. To widen it, the first rear axle's inner stub was shortened by 1.6 mm (it now starts at x 28.6 in the shin's outer wall).
 - **Knee**: the shin's dark core between the thigh shell and the shin, with the knee cap flipped up over it. The knee cap's hidden inner face carries two amber knee lights, which face forward in robot mode. 
 - **Shin**: the green rear-body half, with the shin armour on what was the truck underside (green shin plate, grey centre strip, four yellow chevrons) and the two rear wheels on its outer side, like the robot sheet.
 - **Foot**: the bottom 12 mm of the shin's inner block, between the wheels (below y 222), is split off and rides down with the rear face. That makes the foot a block instead of a 5 mm plate. The cut leaves a panel line in truck mode.

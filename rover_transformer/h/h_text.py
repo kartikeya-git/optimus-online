@@ -30,9 +30,9 @@ ADDED = ['<strong>Truck sheet</strong>: orange cab and nose, tall chrome grille 
          'Bigger wheels (radius 21 mm) in deeper arches with thick angular arch bands like the sheet: the orange front band drops straight down behind the wheel as its mudguard, green bands over the rear wheels; mud flaps on silver hangers behind the last wheels; every wheel clears its neighbours by at least 0.66 mm.']
 
 JOINTS = [['Hip hinge (each leg)', 'A silver pin (r 2.0) through grey lugs on the chassis and the thigh knuckle (r 4.5), 0.4 mm clearance all round. The leg swings 90° down, so the truck underside becomes the shin front.'],
-          ['Thigh slider (each leg)', 'A solid grey thigh hides in a hollow inside the shin; the shin slides 30 mm down it, 0.3 mm clearance, detents at both ends.'],
-          ['Thigh armour slider (each leg)', 'A grey side plate on a tongue inside the thigh slides 10 mm outwards, 0.3 mm clearance, detents.'],
-          ['Thigh front slider (each leg)', 'The grey thigh front plate pops 5 mm forward on a tongue, 0.3 mm clearance, detents.'],
+          ['Thigh slider (each leg)', 'A solid grey thigh (26 × 37 mm) hides in a hollow inside the shin; the shin slides 30 mm down it, 0.3 mm clearance, detents at both ends.'],
+          ['Thigh armour slider (each leg)', 'A 4.4 mm grey side block slides 5 mm out of a recess in the thigh on a tongue and lands flush, 0.3 mm clearance, detents.'],
+          ['Thigh front slider (each leg)', 'A 4.4 mm grey front block slides 5 mm forward on a tongue and lands flush, 0.3 mm clearance, detents.'],
           ['Stance slide (each leg)', 'The thigh knuckle slides 6 mm outwards along its hip pin, between the chassis lugs, so the legs stand apart.'],
           ['Ankle slider (each leg)', 'The foot (rear face plus the bottom of the shin between the wheels) slides 8 mm down on a grey tongue in a pocket in the shin frame, 0.3 mm clearance, detents at both ends.'],
           ['Toe slider (each foot)', 'The rear bumper half with the toe lights and shackle slides 8 mm forward on a tongue in the foot panel, 0.3 mm clearance, detents.'],
