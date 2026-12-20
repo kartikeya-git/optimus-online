@@ -7,7 +7,7 @@ Model H starts again from nothing.
 
 Every joint gets its modelled link, collision check and attachment check when it is added.
 
-`Truck_to_Rover.html` is the interactive viewer. `renders/truck_vs_sheet.jpg` shows the truck sheet above model H in the same views; `renders/truck_details.jpg` shows close-ups of the truck's latest pass. `renders/legs_steps.jpg` shows the legs step.
+`Truck_to_Rover.html` is the interactive viewer. `renders/truck_vs_sheet.jpg` shows the truck sheet above model H in the same views; `renders/truck_details.jpg` shows close-ups of the truck's latest pass. `renders/legs_steps.jpg` shows the legs step, `renders/legs_joints.jpg` and `renders/legs_poses.jpg` the posable joints. **`GUIDE.md` is the full build, transformation, joint and posing guide (kept up to date).**
 
 ## Step 1: the truck (done)
 
@@ -32,7 +32,7 @@ The truck was built in four passes:
 
 **Scale:**
 - The sheet's side view measures to L = 240 mm. At that size the robot comes out about 235 mm tall, like the robot sheet.
-- Truck size: 248 L × 96 W × 88 H mm (246 without the rear shackles), 99 mm to the stack tops.
+- Truck size: 244 L × 99 W × 88 H mm, 99 mm to the stack tops.
 - Wheels: radius 21 mm, 14 mm wide, all six equal; arches radius 23.4 mm.
 - Axles at Y 56 (front), 172 and 215 (rear tandem).
 
@@ -98,18 +98,31 @@ The green rear body splits down the middle into two legs. Each leg then opens up
 
 | stroke | joint | travel | print-in-place detail |
 |---|---|---|---|
-| 1 hips | pin along X at the chassis's rear-bottom edge (y 141, z 14) | 90° down | silver pin r 2.0 through grey chassis lugs and the thigh knuckle r 4.5; 0.4 mm clearance; clicks at both ends (detent) |
-| 2 thighs | a solid grey thigh (26 × 37 × 45 mm) in a hollow in the shin's frame and green body | 30 mm | 0.3 mm clearance all round; detents at both ends |
-| 2a thigh armour | a 4.4 mm grey side block in a recess in the thigh's outer face, on a tongue inside the thigh | 5 mm outwards, lands flush | 0.3 mm clearance; detents; amber lamp |
-| 2b thigh front | a 4.4 mm grey front block in a recess in the thigh front, on a tongue | 5 mm forward, lands flush | 0.3 mm clearance; detents |
-| 3 stance | thigh knuckle slides along the hip pin | 6 mm outwards | knuckle is 12 mm long between lugs 18.8 mm apart; clicks into the outer lug at the end |
-| 4 ankles | grey tongue on the foot, in a pocket in the shin frame | 8 mm down | 0.3 mm clearance, 26 mm tongue (14 mm still engaged at full travel); detents at both ends |
-| 5 toes | the rear bumper half (toe lights, shackle, mud flap) on a tongue in the foot's rear panel | 8 mm forward | 0.3 mm clearance; detents on the tongue's side face |
-| 5a heels | the top of the foot's rear face (yellow corner, upper vent) on a green tongue in the panel below it | 6 mm back | 0.3 mm clearance; detents at both ends |
-| 6 knees | knee cap (the grey pad at the shin's new top edge) on a pin along X | 180° up | silver pin r 1.0 fused to two grey lugs; knuckle bore 0.35 mm clearance; knuckle channel in the shin frame; clicks down and up |
+| 1 hips | toothed hip knuckle on a pin along X (y 141, z 14) | 90° down | silver pin r 2.0, 0.4 mm clearance; spring pawl clicks every 15° |
+| 2 thighs | the shin slides down the thigh and knee block | 38 mm | 0.3 mm sleeve; detents at both ends |
+| 3 thigh armour | grey side plate on a tongue | 5 mm out, lands flush | 0.3 mm; detents; amber lamp |
+| 4 thigh front | grey front plate on a tongue | 5 mm forward, lands flush | 0.3 mm; detents |
+| 5 stance | hip knuckle slides along the hip pin | 6 mm out | clicks into an arc groove in the outer lug |
+| 6 ankles | ankle tongue slides out of the shin, taking the foot | 10 mm | 0.3 mm; detents |
+| 7 toes | bumper half on a tongue in the foot | 8 mm forward | 0.3 mm; detents |
+| 8 heels | top of the rear face on a tongue | 6 mm back | 0.3 mm; detents |
+| 9 knees | knee cap on a pin along X | 180° up | pin r 1.0, 0.35 mm; clicks down and up |
+
+**Posable joints (robot mode), all print-in-place, no balls:**
+
+| joint | range | click |
+|---|---|---|
+| hip (forward/back) | ±45° | pawl ratchet, 15° |
+| thigh twist | ±30° | face detents, 15°, stop peg |
+| leg out | 0 to 30° | face detents, 15° |
+| knee | 0 to 90° | pawl ratchet, 15° |
+| ankle tilt | ±15° | face detents, 15° |
+| ankle roll | ±15° | face detents, 15° |
+
+Limits: spread the legs before twisting them; with the toe down keep the roll at 0. The viewer's **Pose the robot** panel has sliders on the clicks and presets (wide stance, walk, kneel, deep crouch, kick). `pose_check_h.py` checks every stroke, every joint over its range, the joints with their neighbours at their ends and the presets; see GUIDE.md section 10.
 
 How the leg is divided:
-- **Thigh**: a solid grey thigh hangs from the hip knuckle. In truck mode it hides in a hollow inside the shin: the hollow runs up through the frame into the green body (37 mm deep, leaving a 1.7 mm skin under the body's front edge and the rack on top), so the thigh is nearly as deep as the shin. The shin slides 30 mm down it. The thigh houses two blocks that slide out and land flush (0.3 mm off its faces) so they read as bolted-on armour, not fins: a side block (5 mm outwards, with an amber lamp) and a front block (5 mm forward). Its back carries a vent recess with four slats; grooves ring it at the knee line. To widen it, the first rear axle's inner stub was shortened by 1.6 mm (it now starts at x 28.6 in the shin's outer wall).
+- **Thigh**: a solid grey thigh hangs from the hip knuckle. In truck mode it hides in a hollow inside the shin: the hollow runs up through the frame into the green body (37 mm deep, leaving a 1.7 mm skin under the body's front edge and the rack on top), so the thigh is nearly as deep as the shin. The shin slides 38 mm down it on a knee block that hangs from the thigh's knee knuckle. The thigh houses two blocks that slide out and land flush (0.3 mm off its faces) so they read as bolted-on armour, not fins: a side block (5 mm outwards, with an amber lamp) and a front block (5 mm forward). Its back carries a vent recess with four slats; grooves ring it at the knee line. To widen it, the first rear axle's inner stub was shortened by 1.6 mm (it now starts at x 28.6 in the shin's outer wall).
 - **Knee**: the shin's dark core between the thigh shell and the shin, with the knee cap flipped up over it. The knee cap's hidden inner face carries two amber knee lights, which face forward in robot mode. 
 - **Shin**: the green rear-body half, with the shin armour on what was the truck underside: a faceted green plate (the outer thirds slope back 2.2 mm to a flat centre, with a groove across each facet), a raised grey centre strip with two amber shin lights under the knee, and four yellow chevrons on the facets and the two rear wheels on its outer side, like the robot sheet.
 - **Foot**: the bottom 12 mm of the shin's inner block, between the wheels (below y 222), is split off and rides down with the rear face. That makes the foot a block instead of a 5 mm plate. The cut leaves a panel line in truck mode.
@@ -120,8 +133,8 @@ How the leg is divided:
 ### Snaps and magnets
 
 Every stroke now ends in a click, so the pose holds without friction tuning:
-- **Slides** (thigh, thigh armour, thigh front, ankle, toe, heel): a 0.55 mm bump on each tongue drops into 0.95 mm dimples at both ends of its travel.
-- **Hip**: a 0.55 mm bump on the inner end of the thigh knuckle, 3.4 mm from the pin, drops into a dimple in the chassis lug in truck mode and another a quarter turn away in robot mode.
+- **Slides** (thigh 38 mm, thigh armour, thigh front, ankle 10 mm, toe, heel): a 0.55 mm bump on each tongue drops into 0.95 mm dimples at both ends of its travel.
+- **Hip**: a spring pawl finger in the chassis clicks into the toothed hip knuckle every 15° (truck at 0°, robot at 90°, then ±45° for posing).
 - **Stance**: the same kind of bump on the knuckle's outer end clicks into a dimple in the outer lug once the leg has slid out.
 - **Knee cap**: a 0.4 mm bump on the end of its knuckle clicks into dimples in the outer knee lug, cap down (truck) and cap up (robot).
 - **Magnets** hold the two leg halves together in truck mode, so the rear body doesn't gap along its centre line: four pockets per leg on the inner face (6.2 mm across, 2.2 mm deep, for 6 × 2 mm disc magnets pressed in after printing), two on the shin and two on the foot. Fit them with opposite poles facing out on the two legs (north out on side A, south out on side B), so each pair attracts.

@@ -136,10 +136,17 @@ def build(out='Truck_to_Rover.html'):
         moving = [idx[n] for n in names if not np.allclose(P0[n], P1[n], atol=1e-6)]
         if len(moving) == len(names): moving = []           # whole-toy turns: no highlight
         strokes.append(dict(phase=phase, label=label, moves=moves, moving=moving, clear=not sweep[k][2]))
+    jp = []                                                 # posable joints (robot mode): unit moves per side, scaled by the slider
+    for key, lab, part, pnt, ax, sg, lo, hi, clk in getattr(m, 'poses', []):
+        side = {}
+        for k_, val in (('A', (1.0, 0.0)), ('B', (0.0, 1.0))):
+            side[k_] = [dict(k=0, p=idx[pt_], r=idx[ref if ref is not None else m.parts[pt_].parent], a=np.round(a_, 4).tolist(), b=np.round(b_, 6).tolist(), c=float(c_))
+                        for kind, pt_, a_, b_, c_, ref in kin.expand(m, model_f.pose_moves({key: val}))]
+        jp.append(dict(key=key, label=lab, lo=lo, hi=hi, step=clk, A=side['A'], B=side['B']))
     F = facts(m, poses, sweep, pairs)
     data = dict(q=Q, parts=parts, base=b64(base), nparts=len(names), strokes=strokes, S=colmajor(np.eye(4)), tips=[],
                 blurb=f_text.BLURB, where=f_text.WHERE, added=f_text.ADDED, joints=f_text.JOINTS, notes=f_text.NOTES,
-                checks=f_text.checks(F))
+                checks=f_text.checks(F), poses=jp, presets=getattr(model_f, 'PRESETS', {}))
     html = (HERE / 'viewer_h_template.html').read_text().replace('__DATA__', json.dumps(data, separators=(',', ':')))
     p = HERE / out; p.write_text(html)
     return p, F

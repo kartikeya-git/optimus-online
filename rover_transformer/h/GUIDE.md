@@ -1,0 +1,294 @@
+# Model H build and transformation guide
+
+This is the living reference for model H, the print-in-place Rover Mk II truck that transforms into the robot. Update it every time a joint, part or step changes; section 11 is the change log.
+
+**Contents**
+1. Overview and status
+2. What you need (parts list)
+3. Printing
+4. After printing: freeing the joints, fitting the magnets
+5. Transformation: truck → robot
+6. Transformation: robot → truck
+7. Joint catalogue (type, clearance, click, strength, range)
+8. Posing: ranges, presets, limits
+9. Moving parts (hierarchy)
+10. Checks: how and what was verified
+11. Change log and tracking
+
+Files: `model_h.py` (geometry and joints), `pose_check_h.py` (all checks, writes `renders/pose_report.txt`), `viewer_h.py` (builds `Truck_to_Rover.html`), `shots_h.js` (still renders), `README.md` (design notes).
+
+---
+
+## 1. Overview and status
+
+The toy prints as **one closed truck** (244 × 99 × 88 mm, 99 mm to the stack tops). Every joint is printed in place: no assembly, no screws, no balls. The **only** extra parts are 8 disc magnets that hold the two leg halves together in truck mode.
+
+| Area | Status | Notes |
+|---|---|---|
+| Truck (step 1) | done | Matches the Rover Mk II truck sheet; truck exterior unchanged by the leg work (`renders/truck_seams.jpg`) |
+| Legs (step 2) | done | 9 transformation strokes, then 6 posable click joints per leg (`renders/legs_steps.jpg`, `legs_joints.jpg`, `legs_poses.jpg`) |
+| Waist | to do | The legs currently hang behind the cab; they move under the torso when it is reworked |
+| Torso / chest | to do | Cab front becomes the chest |
+| Arms | to do | Step boxes and side panels become arms; fenders become pauldrons |
+| Head | to do | Inside the cab, under the roof light bar |
+| Backpack | to do | Roof, fairing and stacks |
+
+Robot so far: 110 mm wide, 235 mm from the soles to the stack tops.
+
+---
+
+## 2. What you need (parts list)
+
+| Item | Qty | Spec | Where |
+|---|---|---|---|
+| Filament | about 400 to 500 g (solid volume 875 cm³) | PLA or PLA+ (PETG works with clearance tuning, see 3) | the whole truck in one print |
+| Disc magnets | **8** | 6 mm Ø × 2 mm, neodymium N35 or stronger | 4 per leg, inner faces of the rear body (2 shin, 2 foot) |
+| Glue (optional) | a drop each | thin CA, only if a magnet is loose in its pocket | magnet pockets |
+
+Magnet pockets (side A; side B is the mirror), in truck coordinates (Y back from the front bumper, Z up), on the leg's inner face at x = 0.3:
+
+| Pocket | Y, Z (mm) | Part |
+|---|---|---|
+| shin upper | 205, 45 | rear body (shin) |
+| shin lower | 205, 24 | rear body (shin) |
+| foot upper | 228, 54 | foot |
+| foot lower | 228, 45 | foot |
+
+Pockets are 6.2 mm Ø, 2.2 mm deep: the magnet sits 0.2 mm below the face.
+
+**Polarity matters:** on side A (the robot's left leg) fit every magnet **north out**; on side B (the robot's right) fit every magnet **south out**. Each facing pair then attracts. Test with a loose magnet before pressing them in.
+
+Nothing else is needed: no pins, springs, screws or ball joints.
+
+---
+
+## 3. Printing
+
+The model was checked in software only; no physical test print yet. Treat the settings below as the starting point and record your results in section 11.
+
+| Setting | Value | Why |
+|---|---|---|
+| Nozzle | 0.4 mm | the clearances are sized for 0.4 |
+| Layer height | 0.12 to 0.16 mm | the pawl teeth (0.3 mm), detent bumps (0.4 mm proud) and 0.3 mm gaps need fine layers |
+| Walls | 3 (1.2 mm) | the pawl fingers are 1.4 mm thick and must be solid |
+| Infill | 20 to 25 % gyroid | stiff enough; keeps the legs light for the hip clicks |
+| Seam | rear / hidden | |
+| First layer | calibrated, no elephant foot (enable compensation) | elephant foot fuses the bottom joints |
+| Supports | tree supports, **blocked inside every joint gap** | supports in a 0.3 mm gap fuse the joint |
+| Orientation | upright on its wheels | the hip, knee and axle pins all lie horizontally (along X); the ankle Z pin is vertical |
+
+**Clearances used (design):**
+
+| Gap | Value | Joints |
+|---|---|---|
+| Pin in bore | 0.35 to 0.4 mm radial | hip pin 0.4, knee pin 0.35, twist post 0.35, abduction pin 0.35, ankle pins 0.35, knee cap 0.35, axles 0.4 |
+| Sliding faces | 0.3 mm | thigh, armour, front plate, ankle, toe, heel, all hinge faces |
+| Ratchet knuckle to its housing | 0.4 mm | hip knuckle in the chassis |
+
+If your printer fuses 0.3 mm gaps, the scale-up fix is not to enlarge the whole model: increase the gap constants in `model_h.py` (`PIN_C`, the `+ 0.3` grows in the slide cutters) and rebuild.
+
+---
+
+## 4. After printing
+
+1. **Remove supports** outside the joints. Check that no support is inside a gap.
+2. **Free each joint in order, from the body outwards:**
+   1. wheels: spin each one;
+   2. hips: rock gently a few degrees each way until the pawl clicks freely;
+   3. twist, abduction, knee, ankle tilt and roll: work each a few clicks;
+   4. slides: thigh, armour, front plate, ankle, toe and heel, a little at a time.
+3. If a joint is stiff, **work it back and forth**; don't force it to the end in one go. A slide that is fused can be freed with a thin blade along the seam (0.3 mm).
+4. **Fit the magnets** (see 2 for polarity): press each into its pocket flush or slightly below; add a drop of CA only if it is loose.
+5. Close the truck and check the two leg halves pull together along the centre line.
+
+---
+
+## 5. Transformation: truck → robot
+
+Start in truck mode on a table. Do both legs (A and B) at each step. Each stroke ends in a click or detent.
+
+| # | Stroke | What moves | How | Ends with |
+|---|---|---|---|---|
+| 1 | Hips | each green rear-body half (shin, both wheels, rear face) | pull the two halves apart (magnets release), swing each down 90° on its hip | the hip pawl clicks every 15°; stop at the 90° click |
+| 2 | Thighs | shin slides down the thigh and knee block | pull the shin 38 mm down | detent at the end |
+| 3 | Thigh armour | grey side plate | slide 5 mm outwards | lands flush, detent |
+| 4 | Thigh front | grey front plate | slide 5 mm forward | lands flush, detent |
+| 5 | Stance | whole leg | slide 6 mm outwards along the hip pin | the knuckle's bump clicks into the outer lug's arc groove |
+| 6 | Ankles | foot on its tongue | pull the foot 10 mm out of the shin | detent at the end |
+| 7 | Toes | bumper half (toe lights, shackle) | slide 8 mm forward | detent |
+| 8 | Heels | top of the rear face | slide 6 mm back | detent |
+| 9 | Knees | knee cap | flip 180° up over the knee | clicks up, amber knee lights face forward |
+
+Robot mode. All joints are at zero; now pose (section 8).
+
+## 6. Transformation: robot → truck
+
+1. **Reset all poses to zero first:**
+   - hip at the 90° click;
+   - twist, abduction, knee, ankle tilt and ankle roll at 0.
+
+   The truck only closes from zero; a leg that is twisted or bent will hit the chassis.
+2. Then reverse the strokes:
+   1. knee caps down (180°, click);
+   2. heels forward 6 mm;
+   3. toes back 8 mm;
+   4. ankles in 10 mm;
+   5. stance in 6 mm;
+   6. thigh front back 5 mm;
+   7. thigh armour in 5 mm;
+   8. shins up 38 mm;
+   9. hips up 90° until the two halves meet and the magnets pull them together.
+
+---
+
+## 7. Joint catalogue
+
+Strength figures are estimates for PLA (E ≈ 3.5 GPa) from the modelled sizes; confirm with a test print.
+
+### 7.1 Click mechanisms used
+
+| Mechanism | Geometry | Feel / strength (estimate) | Used on |
+|---|---|---|---|
+| **Pawl ratchet** | knuckle r 6 with 24 axial grooves (r 0.65, 15° apart); a cantilever spring finger 5.2 × 1.4 mm, about 11 to 12 mm long, with a 0.3 mm tooth; 0.3 mm seated clearance, 0.2 mm ride-over | finger force about 1.6 N at 0.2 mm (strain 0.3 %, well under PLA's limit); holding torque about 0.01 N·m. A firm, audible click | hip, knee |
+| **Face detent** | 0.55 mm-radius bump standing 0.4 mm proud of one face, 0.95 mm-radius dimples in the other; 0.3 mm gap, so 0.1 mm interference | light click; holds a position against light knocks, not against load | twist, abduction, ankle tilt and roll, every slide, hip (truck lock), stance |
+| **Arc groove** | a bump on the knuckle end runs in a groove cut in the outer lug | positive stop at the end of the stance slide | stance |
+| **Hard stops** | stop peg in an arc groove; fan slot ends | define the range so a joint cannot be over-driven | twist (±30), abduction (−3..33 slot) |
+| **Magnets** | 6 × 2 mm discs, 4 pairs | hold the leg halves together in truck mode only | rear body centre line |
+
+### 7.2 Joint by joint (per leg)
+
+| Joint | Part (parent) | Type | Axis / travel | Pin and clearance | Click | Range | Truck-mode lock |
+|---|---|---|---|---|---|---|---|
+| Hip | `hipj_` (chassis) | revolute ratchet | X through (y 141, z 14) | silver pin r 2.0 in the knuckle bore, 0.4; knuckle r 6 in a 6.4 housing | pawl `hpawl_` every 15° | 0 (truck) to 90 (robot), then ±45 posing | 0° click, plus the magnets |
+| Thigh twist | `tcap_` (hip yoke) | revolute, captive post | Y (robot vertical) through (x 15, z 35.5) | post r 3.0 in a 3.35 bore; head r 5.5 in a 5.9 cavity (captive) | face detent at r 10, every 15° | ±30, hard stop peg | 0° detent; the thigh is inside the shin |
+| Leg out (abduction) | `thigh_` (carrier) | revolute hinge | Z (robot front-back) through (y 165.3, z 35.5) | pin r 2.0 on the thigh in the carrier tongue bore r 2.35 | face detent at r 9: 0, 15, 30 | 0 to 30, fan slot stops | 0° detent |
+| Thigh slide | `rbody_` on the thigh / knee block | prismatic | 38.2 mm | 0.3 sleeve | detents at both ends | two positions | in |
+| Thigh armour | `tarm_` (thigh) | prismatic | 5 mm out | 0.3 | detents | two positions | in |
+| Thigh front | `tfront_` (thigh) | prismatic | 5 mm forward | 0.3 | detents | two positions | in |
+| Stance | hip knuckle along the hip pin | prismatic on the pin | 6 mm | 0.4 | arc groove | two positions | in |
+| Knee | `kneeb_` (thigh) | revolute ratchet | X through (y 172, z 48) | pin r 2.0 (25.6 long) in the thigh knuckle bore r 2.35 | pawl `kpawl_` every 15° | 0 to 90 | 0° click |
+| Knee cap | `knee_` (shin) | revolute flip | X | pin r 1.0, 0.35 | bump r 0.4 | 0 / 180 | down |
+| Ankle slide | `ankle_` (shin) | prismatic | 10 mm | 0.3 | detents | two positions | in |
+| Ankle tilt | `anklb_` (ankle tongue) | revolute | X through (y 223.8, z 28) | pin r 1.5 on the tongue prongs in a 1.85 bore | face detents at r 8.5: −15, 0, 15 | ±15 | 0° |
+| Ankle roll | `tail_` foot (ankle block) | revolute | Z through (x 15, y 229.2) | pin r 1.5 fused to the foot in the block hub bore r 1.85 | face detents at r 10.5: −15, 0, 15 | ±15 | 0° |
+| Toe | `toe_` (foot) | prismatic | 8 mm | 0.3 | detents | two positions | in |
+| Heel | `heel_` (foot) | prismatic | 6 mm | 0.3 | detents | two positions | in |
+| Wheels (6) | `rwh1_`, `rwh2_`, front wheels | revolute, free | X | axle r 2.0 with retaining collar, 0.4 | none | free | free |
+
+**What the clicks can hold (honest limits):**
+- **Standing poses:** the weight runs down the leg, so the hip and knee pawls hold easily: wide stance, walk, crouch and kneel.
+- **Lifted legs** (a high kick) put roughly 0.05 N·m on the hip (a leg is about 210 cm³, about 100 g printed, centre of mass about 70 mm below the hip), more than the pawl's roughly 0.01 N·m. A raised leg will step down a click unless it is supported. To stiffen it, thicken the pawl fingers (1.4 → 1.8 mm roughly doubles the force) or lengthen the tooth. Re-check the strain after either change.
+
+---
+
+## 8. Posing
+
+Values are in degrees, per leg. In the viewer, open robot mode and use **Pose the robot**: the sliders snap to the clicks; choose Both / Left (A) / Right (B) and the presets.
+
+| Joint | Positive direction | Range | Clicks |
+|---|---|---|---|
+| hip | leg forward | −45 .. +45 | every 15 |
+| twist | toe out | −30 .. +30 | every 15 |
+| abd | leg out to the side | 0 .. 30 | every 15 |
+| knee | shin back (bend) | 0 .. 90 | every 15 |
+| ank_x | toe up | −15 .. +15 | every 15 |
+| ank_z | roll (+ keeps the sole flat with the leg out) | −15 .. +15 | every 15 |
+
+**Presets** (all checked clear):
+
+| Preset | Values (A / B) |
+|---|---|
+| Wide stance | abd 30/30, twist 15/15, ank_z 15/15 |
+| Walk | hip 30/−15, knee 15/30, ank_x −15/15 |
+| Kneel | hip 45/0, knee 90/0, ank_x 15/0 |
+| Deep crouch | hip 45/45, knee 90/90, ank_x 15/15 |
+| Kick | hip 45/−30, knee 0/45, ank_x −15/0 |
+
+**Posing limits (measured):**
+1. **Twist needs the legs apart:**
+   - legs straight down: one leg twists −25..+25; both together only −10..+10 (the feet and shins meet);
+   - legs out 15° or more: the full ±30, one or both legs.
+
+   So spread the legs first, then twist.
+2. **Toe-down and roll don't combine:** at toe-down −15 keep the roll at 0, or the top of the foot hits the shin's outer wall. Toe level or up combines with any roll.
+
+   | Tilt \ roll | −15 | 0 | +15 |
+   |---|---|---|---|
+   | **−15 (toe down)** | ✗ | ✓ | ✗ |
+   | **0** | ✓ | ✓ | ✓ |
+   | **+15 (toe up)** | ✓ | ✓ | ✓ |
+
+3. **Hip with twist:** the hip swings its full ±45 with twist 0 or with the legs out; with twist ±30 and the legs together, the feet clash (same cause as limit 1).
+4. **Everything at its extreme at once** clashes:
+   - "all max" crosses the legs through each other;
+   - "all min" drives the feet into the shins.
+
+   These combinations are not reachable on a real toy without forcing it.
+5. **Return to zero before folding back to truck** (section 6).
+
+---
+
+## 9. Moving parts (per leg, side A; side B mirrors)
+
+```
+chassis
+├── hpawl_   hip pawl (spring finger)
+└── hipj_    hip yoke: toothed knuckle, plate, twist post
+    └── tcap_    twist carrier (turns under the plate)
+        └── thigh_   thigh on its dome (leg-out hinge), knee knuckle
+            ├── tarm_    thigh armour plate (slide)
+            ├── tfront_  thigh front plate (slide)
+            └── kneeb_   knee block (knee hinge)
+                ├── kpawl_   knee pawl
+                └── rbody_   shin: green rear-body half (thigh slide)
+                    ├── rwh1_, rwh2_  rear wheels
+                    ├── knee_    knee cap (flip)
+                    └── ankle_   ankle tongue (slide)
+                        └── anklb_   ankle block (tilt)
+                            └── tail_   foot (roll)
+                                ├── toe_   toe (slide)
+                                └── heel_  heel (slide)
+```
+
+Each part is one connected solid (checked).
+
+---
+
+## 10. Checks
+
+Run `python pose_check_h.py` (the full run takes about 15 min; `--quick` is about 3 min). It writes `renders/pose_report.txt`. Results for the current version:
+
+| Check | Result |
+|---|---|
+| Transformation sweep (9 strokes, 12 samples each, 0.3 mm³ tolerance) | all clear; hip pawl ride-over 0.33 mm³ (expected) |
+| Static overlaps in every stroke pose | none |
+| Joint gaps, truck / robot | hip 0.40/0.39; pawls 0.30; carrier 0.30; thigh dome 0.25; knee block 0.30; shin 0.30; armour and front 0.30; knee cap 0.35; ankle 0.30; ankle block 0.30; foot 0.30; toe, heel 0.30; wheels 0.40 |
+| Connectivity | all 15 moving leg parts are single solids |
+| Each joint swept over its range (one leg) | hip, abd, knee, ankle tilt and roll clear; twist: see limit 1 |
+| Gap to the parent at every click | 0.25 to 0.39 mm |
+| Each joint swept with its neighbours at their ends | clear, except the limits listed in section 8 |
+| Presets | all five clear |
+| Truck exterior | unchanged; seams closed (`renders/truck_seams.jpg`) |
+
+Renders:
+- `renders/legs_steps.jpg`: the strokes;
+- `renders/legs_joints.jpg`: joint close-ups;
+- `renders/legs_poses.jpg`: the presets;
+- `renders/truck_seams.jpg`: truck mode.
+
+---
+
+## 11. Change log and tracking
+
+| Date | Change | Checked |
+|---|---|---|
+| 2026-12-20 | Posable legs:<br>• hip ratchet with pawl (replaces the plain detent hip);<br>• thigh twist carrier on a captive post;<br>• leg-out hinge on a thigh dome;<br>• knee hinge with pawl in a new knee block (the shin slides on it, 38 mm);<br>• ankle gimbal (tilt + roll) on a 10 mm ankle slide;<br>• pose presets and sliders in the viewer;<br>• roll-clearance chamfer on the foot;<br>• inner-corner chamfer on the thigh front plate. | full `pose_check_h.py` run, renders |
+| 2026-12-20 | Snaps: detents on the hips, stance and knee caps; 8 leg magnets; faceted shins with lights; heel slider | stroke sweep, gaps |
+| earlier | Legs step: hips, thighs, thigh armour and front, stance, ankles, toes, knee caps | stroke sweep |
+| earlier | Truck from scratch (step 1) | renders vs sheet |
+
+**Open items**
+- [ ] Physical test print of one leg (hip to foot) to confirm the clearances and click feel; record the results here.
+- [ ] If kicks should hold unsupported: stronger hip pawl (see 7.2).
+- [ ] Waist / torso rework, so the legs sit under the robot.
+- [ ] Arms, head, backpack (steps 3 onwards). Each joint added gets a row in sections 5, 7 and 9, and a check in section 10.

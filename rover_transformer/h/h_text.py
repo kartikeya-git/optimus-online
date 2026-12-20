@@ -3,9 +3,10 @@ import model_h
 
 BLURB = ('Model H: Rover Mk II rebuilt from scratch. Step 1 is the truck alone, modelled from the Rover Mk II truck sheet '
          '(240 mm long, so the robot comes out about 235 mm tall like the robot sheet). Next, pieces are broken off it one '
-         'joint at a time until it is the robot. Step 2 is the legs: the green rear body splits into two legs that swing down on hip pins, '
-         'slide 30 mm down grey thighs hidden inside them and spread apart, then open up: the feet slide out of the shins, the toes slide forward and the knee caps flip up. '
-         'The rest of the truck is still rigid.')
+         'joint at a time until it is the robot. Step 2 is the legs: the green rear body splits into two legs that swing down on ratchet hips, '
+         'slide 38 mm down grey thighs hidden inside them and spread apart, then open up: the feet slide out of the shins, the toes slide forward and the knee caps flip up. '
+         'In robot mode each leg poses on six clicking print-in-place joints (hip, thigh twist, leg out, knee, ankle tilt and roll): use Pose the robot. '
+         'The rest of the truck is still rigid. GUIDE.md has the full build, transformation and joint guide.')
 
 WHERE = [[k.replace('_', ' (each side)'), v] for k, v in model_h.GROUPS.items()]
 
@@ -29,20 +30,22 @@ ADDED = ['<strong>Truck sheet</strong>: orange cab and nose, tall chrome grille 
          'a big octagon-framed deck hatch with a grab bar; rear side markers, a louvred vent and a rack rail; chamfered rear blocks and clevis D-ring shackles. '
          'Bigger wheels (radius 21 mm) in deeper arches with thick angular arch bands like the sheet: the orange front band drops straight down behind the wheel as its mudguard, green bands over the rear wheels; mud flaps on silver hangers behind the last wheels; every wheel clears its neighbours by at least 0.66 mm.']
 
-JOINTS = [['Hip hinge (each leg)', 'A silver pin (r 2.0) through grey lugs on the chassis and the thigh knuckle (r 4.5), 0.4 mm clearance all round. The leg swings 90° down, so the truck underside becomes the shin front. A bump on the knuckle clicks into dimples in the lug in both truck and robot mode.'],
-          ['Thigh slider (each leg)', 'A solid grey thigh (26 × 37 mm) hides in a hollow inside the shin; the shin slides 30 mm down it, 0.3 mm clearance, detents at both ends.'],
-          ['Thigh armour slider (each leg)', 'A 4.4 mm grey side block slides 5 mm out of a recess in the thigh on a tongue and lands flush, 0.3 mm clearance, detents.'],
-          ['Thigh front slider (each leg)', 'A 4.4 mm grey front block slides 5 mm forward on a tongue and lands flush, 0.3 mm clearance, detents.'],
-          ['Stance slide (each leg)', 'The thigh knuckle slides 6 mm outwards along its hip pin, between the chassis lugs, so the legs stand apart, and clicks into the outer lug.'],
-          ['Ankle slider (each leg)', 'The foot (rear face plus the bottom of the shin between the wheels) slides 8 mm down on a grey tongue in a pocket in the shin frame, 0.3 mm clearance, detents at both ends.'],
-          ['Toe slider (each foot)', 'The rear bumper half with the toe lights and shackle slides 8 mm forward on a tongue in the foot panel, 0.3 mm clearance, detents.'],
-          ['Knee cap hinge (each leg)', 'The grey pad on the shin front flips 180° up over the knee on a silver pin (r 1.0, 0.35 mm clearance), showing two amber knee lights; it clicks down and up.'],
-          ['Heel slider (each foot)', 'The top of the rear face slides 6 mm back on a green tongue in the panel below it, 0.3 mm clearance, detents at both ends.'],
-          ['Leg magnets (truck)', 'Four 6 × 2 mm disc magnets per leg, pressed into pockets on the inner faces, hold the two leg halves together in truck mode (opposite poles out on the two legs).'],
+JOINTS = [['Hip ratchet (each leg)', 'Toothed knuckle (r 6, grooves every 15°) on a silver pin (r 2.0, 0.4 mm clearance) in the chassis; a spring pawl finger (5.2 × 1.4 mm) clicks into it. Swings 90° down to robot mode, then ±45° for posing.'],
+          ['Thigh twist (each leg)', 'Carrier under the hip plate turns on a captive post (r 3, head r 5.5, 0.35 to 0.4 mm clearance); face detents every 15°, stop peg at ±30°.'],
+          ['Leg out (each leg)', 'The thigh rocks sideways on a dome under the carrier, on a pin (r 2.0, 0.35 mm); detents at 0, 15 and 30°, fan slot stops.'],
+          ['Thigh slider (each leg)', 'The shin slides 38 mm down the thigh and knee block, 0.3 mm clearance, detents at both ends.'],
+          ['Thigh armour and front plates', 'Grey side and front plates slide 5 mm out on tongues and land flush, 0.3 mm clearance, detents.'],
+          ['Stance slide (each leg)', 'The hip knuckle slides 6 mm out along its pin and clicks into an arc groove in the outer lug.'],
+          ['Knee ratchet (each leg)', 'Knee block hangs on a pin (r 2.0, 0.35 mm) through a toothed knuckle on the thigh; a pawl in the block clicks every 15°, 0 to 90°.'],
+          ['Knee cap hinge (each leg)', 'The grey pad flips 180° up on a pin (r 1.0, 0.35 mm), showing two amber knee lights; clicks down and up.'],
+          ['Ankle gimbal (each foot)', 'The foot slides 10 mm out on a tongue, then tilts on an X pin (r 1.5) in an ankle block and rolls on a Z pin (r 1.5), 0.35 mm clearance, detents at −15, 0 and +15° on both.'],
+          ['Toe and heel sliders', 'The toe slides 8 mm forward and the heel 6 mm back on tongues, 0.3 mm clearance, detents.'],
+          ['Leg magnets (truck)', 'Eight 6 × 2 mm disc magnets, four per leg on the inner faces, hold the legs together in truck mode (north out on the left leg, south out on the right).'],
           ['Wheel axles (all six)', 'Each wheel turns on a silver axle (r 2.0) with an outer retaining collar, printed in place with 0.4 mm clearance.']]
 
 NOTES = ['Only the legs move in step 2; the cab, chassis, fenders and stacks are still one rigid truck front.',
          'The legs hang behind the waist for now; they move under it when the torso is reworked with the arms.',
+         'Posing limits: spread the legs before twisting them (legs together: ±10° both, ±25° one); with the toe down, keep the ankle roll at 0. Return every joint to 0 before folding back to the truck.',
          'Shin armour (knee pad, green shin plate, yellow chevrons) sits on the truck underside, out of sight until the legs swing down.',
          'The D-ring shackles moved under the rear bumper, so the foot sole (the bumper back face) is flat; the toe lights are on the bumper underside.']
 
