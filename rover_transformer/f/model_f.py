@@ -9,6 +9,7 @@ as on the video 2 toy: bumper hooks up, wheel outboard, hood at the back).
 
     python model_f.py        prints the collision report
 """
+import os
 import numpy as np
 from geom import (M, box, cyl, rod, rprism, about, xform, hull, bev, arch, px, py, pz, union, cut, ribs, wheel, R2T,
                   RED, RED_D, BLUE, NAVY, SILVER, CHROME, GOLD, GREY_L, GREY, GREY_D, DARK, BLACK, GLASS,
@@ -85,10 +86,9 @@ def torso_pieces():
     chest = bev(-40, 40, 95, 150, 22, 70, k=3)
     waist = bev(-28, 28, 148, 178, 26, 64, k=2)
     waist = union([waist, bev(-24, 24, 176, 187, 30, 62, k=2)])          # down to the Rover pelvis (rover_parts, 03_Pelvis)
-    slots = union([box(14, 40.6, 103.5, 120.5, 27.5, 44.5), box(-40.6, -14, 103.5, 120.5, 27.5, 44.5)])
     recess = box(-17, 17, GLINK_P[1] - 5.5, 2 * GLINK_P[1] - GLINK_E[1] + 12, 17.5, 31.5)   # grille links + lugs lie here in robot mode
     neck_bore = union([cyl((0, 98.5, 47), 'y', 6.3, 25, 32), cyl((0, 102.5, 47), 'y', 7.8, 17, 32)])
-    P.append((cut(chest, slots, recess, neck_bore), RED))                              # red chest round the grille (reference)
+    P.append((cut(chest, recess, neck_bore), RED))                              # red chest round the grille (reference)
     P.append((cut(waist, recess), GREY_D))
     # link pivot lugs (P) on the chest top edge
     for x0, x1 in ((3, 7), (12, 16), (-7, -3), (-16, -12)):
@@ -198,6 +198,178 @@ def kit_shoulder_wheels(m):
         new = kin.Part(p.name, p.parent, [(rp.solid, DARK)], p.role); new.display = rp.display
         m.parts['pod_' + sd] = new
         add_pieces(m, 'pod_' + sd, p.pieces)
+
+SHO_K = 1.15                                   # kit 04_UpperArm (pauldron + upper arm), leg/helmet/fist scale
+SHO_O = (31.0 - 33.0 * SHO_K, 35.6, 4.0)       # truck: inner face on the grille side, wings forward, crown at hood height
+FWR = 19.2                                     # kit shoulder wheel at kit scale: only that fits its seat
+FWL_SLIDE = 5.5                                # truck: the wheel arm sits slid out on its pin by this much (clears the fork)
+FWH = (82.8967, 43.6532, 19.2)                 # truck front wheel: on the road right under its seat on the pauldron
+                                               # (seat = flip of this point about the arm pin once slid back FWL_SLIDE)
+HP_Y0, HP_Y1, HP_T = 63.9, 102.0, 3.2          # hood plate behind the pauldron: Y span, thickness
+SP_X0, SP_X1 = 83.0, 86.4                      # fender door and arch skirt (side band of the nose)
+SP_DROP = 10.4                                 # fender top edge below the hood line at its outer edge
+SP_AX = (83.0, 64.6)                           # fender door hinge (X, Y), vertical, at the back corner of the pauldron
+SP_ZB = 12.0                                   # fender door bottom (truck step line)
+SK_Y0, SK_Y1, SK_ZT = 24.0, 64.2, 64.5         # arch skirt over the front wheel: Y span, top
+SK_AX = (87.6, 64.4)                           # skirt hinge (X, Y), vertical, on the door's front edge, outboard
+FWL_OUT = 10.0                                 # wheel arm slides a further 10 mm out to flip clear of the pauldron
+
+def sho_T(sd='A'):
+    """Kit 04_UpperArm placement in truck mode: kit front -> truck front, kit up -> truck up (the robot's arm raised
+    straight forward on the shoulder joint, since the robot lies face down in truck mode)."""
+    k = SHO_K; ox, oy, oz = SHO_O
+    T = np.array([[k, 0, 0, ox], [0, 0, -k, oy], [0, k, 0, oz - 155 * k], [0, 0, 0, 1.0]])
+    if sd == 'B':
+        F = np.diag([-1.0, 1, 1, 1]); T = F @ T @ F
+    return T
+
+def hood_plate_pieces():
+    """Rear half of the nose half's hood (truck): a crowned 3.2 mm plate with the rounded fender shoulder, chrome trim
+    and the hood/fender seam. Folds down flat onto the back of the pauldron in robot mode."""
+    P = []
+    xs = [31.6, 45.0, 58.0, 70.0, 78.0, 82.0, 84.8, 86.4]
+    drop = {82.0: 0.9, 84.8: 3.2, 86.4: 7.6}
+    pts = []
+    for y in (HP_Y0, HP_Y1):
+        for x in xs:
+            zt = hood_top(min(x, 78.0), y) - drop.get(x, 0.0) - (78.0 - 73.0) / 20 * max(0, min(x, 82) - 78)
+            dz = HP_T if x < 84 else 2.4
+            pts += [(x, y, zt), (x - (1.2 if x > 84 else 0), y, zt - dz)]
+    P.append((hull(pts), RED))
+    tp = []
+    for x, y in ((47.0, 66), (51.0, 66), (54.5, 99), (60.5, 99)):
+        tp += [(x, y, hood_top(x, y) + 1.2), (x, y, hood_top(x, y) - 1.5)]
+    P.append((hull(tp), CHROME))
+    P.append((hull([(x, y, hood_top(x, y) + dz) for x in (57.4, 58.4) for y in (HP_Y0 + 1, HP_Y1 - 1) for dz in (-0.6, 0.35)]), DARK))
+    hy, hz = HP_HINGE
+    arm = hull([(x, y, z) for x in (34.0, 40.4) for y, z in ((hy - 1.6, hz - 1.6), (hy + 1.6, hz - 1.6), (hy + 3.5, hz + 2.0),
+                                                              (hy, hood_top(34, hy) - HP_T + 0.5), (hy + 6.0, hood_top(34, hy + 6) - HP_T + 0.5))])
+    P.append((cut(arm, cyl((37.2, hy, hz), 'x', 1.4, 9, 16)), GREY_D))                        # hinge arm (knuckle)
+    P.append((cyl((37.0, hy, hz), 'x', 1.1, 10.4, 14), SILVER))                               # hinge pin through the cheeks
+    return P
+
+def _fender_top(y):
+    return hood_top(78.0, y) - 1.25 - SP_DROP - 0.4
+
+def side_plate_pieces():
+    """Fender door (truck): the nose side from the back of the pauldron to the cab, down to the step line, with the
+    hood-side louvres. Hinged on a vertical pin at the pauldron's back corner: in robot mode it swings 90 deg in, flat
+    across the back of the pauldron (the arch skirt folded on its outside), under the hood plate."""
+    P = []
+    y0, y1 = SP_AX[1], HP_Y1
+    band = px(SP_X0, SP_X1, [(y0, SP_ZB), (y0, _fender_top(y0)), (y1, _fender_top(y1)), (y1, SP_ZB)], k=0.6)
+    P.append((band, RED))
+    zt1 = _fender_top(y1)
+    P += [(bev(SP_X1 - 0.3, SP_X1 + 0.4, y, y + 1.8, zt1 - 9.5, zt1 - 3.5, k=0.3), DARK) for y in (84.0, 88.0, 92.0, 96.0)]
+    P.append((bev(SP_X1 - 0.3, SP_X1 + 0.3, y0 + 1.5, y1 - 1.5, 29.6, 30.4, k=0.1), DARK))      # panel line (skirt bottom)
+    P.append((bev(SP_X1 - 0.4, SP_X1 + 0.9, y0 + 1.0, y1 - 1.0, SP_ZB + 1.2, SP_ZB + 4.2, k=0.5), RED))   # rocker bead
+    hx, hy = SP_AX                                                                                 # door hinge barrel
+    P.append((cut(union([cyl((hx, hy, 53.5), 'z', 2.0, 4.6, 20), bev(hx, hx + 2.4, hy, hy + 3.0, 53.5, 58.1, k=0.3)]),
+                  cyl((hx, hy, 53.0), 'z', 1.35, 6, 16)), GREY_D))
+    sx, sy = SK_AX                                                                                 # skirt hinge: barrel + pin
+    P.append((union([cyl((sx, sy, 38.4), 'z', 1.8, 5.6, 20), bev(SP_X1 - 0.8, sx, sy + 0.2, sy + 2.8, 38.4, 44.0, k=0.3)]), GREY_D))
+    P.append((cyl((sx, sy, 32.2), 'z', 0.9, 11.8, 14), SILVER))
+    clr = cyl((sx, sy, 31.9), 'z', 2.25, 6.5, 20)                                                  # skirt barrel swings here
+    return [(s_ if c == SILVER else cut(s_, clr), c) for s_, c in P]
+
+def skirt_pieces():
+    """Arch skirt (truck): the fender over the front wheel, beside the pauldron, with a flared arch. Hinged on the
+    door's front edge; folds 180 deg back onto the door's outer face before the wheel flips up."""
+    P = []
+    W = np.array(FWH); r0 = FWR + 1.6
+    sk = px(SP_X0, SP_X1, [(SK_Y0, 30.0), (SK_Y0, SK_ZT), (SK_Y1, SK_ZT), (SK_Y1, 30.0)], k=0.6)
+    P.append((cut(sk, cyl((80.0, W[1], W[2]), 'x', r0, 20, 64)), RED))
+    fl = arch('x', SP_X1 - 1.0, SP_X1 + 2.0, W[1], W[2], r0, r0 + 3.0, deg0=20, deg1=160, n=18, k=0.8)
+    P.append((fl ^ box(70, 95, SK_Y0, SK_Y1, 0, 90), RED))
+    P.append((bev(SP_X1 - 0.3, SP_X1 + 0.3, SK_Y0 + 1.5, SK_Y1 - 1.0, SK_ZT - 4.4, SK_ZT - 3.6, k=0.1), DARK))   # seam
+    sx, sy = SK_AX
+    P.append((cut(union([cyl((sx, sy, 32.4), 'z', 1.8, 5.6, 20), bev(SP_X1 - 0.8, sx, sy - 2.8, sy - 0.2, 32.4, 38.0, k=0.3)]),
+                  cyl((sx, sy, 32.0), 'z', 1.25, 7, 16)), GREY_D))
+    clr = [cyl((SP_AX[0], SP_AX[1], 52.6), 'z', 2.45, 14, 20), box(80.0, 85.4, 61.4, 70.0, 58.0, 70.0),  # door hinge
+           cyl((sx, sy, 37.95), 'z', 2.25, 6.6, 20), cyl((sx, sy, 26.0), 'z', 1.3, 20, 14)]       # door's skirt barrel, pin
+    return [(cut(s_, *clr), c) for s_, c in P]
+
+def kit_front_wheels(m, parent):
+    """Kit 10_ShoulderWheel A/B at r 24 (the rear-wheel size) on the truck front axle FWH, axle along X, outer face out."""
+    from rover_parts import RoverPart, tyre_axis
+    for sd, s in (('A', 1), ('B', -1)):
+        key = '10_ShoulderWheel_' + sd
+        c, a, r = tyre_axis(key)
+        k = FWR / r
+        tgt = np.array([s, 0.0, 0.0])
+        a = a * np.sign(a[0]) * s
+        v = np.cross(a, tgt); cth = float(a @ tgt)
+        V = np.array([[0, -v[2], v[1]], [v[2], 0, -v[0]], [-v[1], v[0], 0]])
+        Rm = np.eye(3) + V + V @ V / (1 + cth)
+        T = np.eye(4); T[:3, :3] = k * Rm; T[:3, 3] = np.array(FWH) * [s, 1, 1] - k * Rm @ c
+        rp = RoverPart(key, T, tyre=True)
+        m.add('fwh_' + sd, parent + sd, [(rp.solid, DARK)], 'pod'); m.parts['fwh_' + sd].display = rp.display
+
+PIV_T = (31.0, 35.6, 4.0 + 39.0 * 1.15)        # kit shoulder axle (33, 194, 0) in truck mode, side A
+SHO_OUT = 17.2                                  # shoulders slide out along their axles, clear of the grille
+SHO_DROP, ST1 = 62.4, 37.0                      # robot: shoulders drop down the chest sides (two-stage slider)
+HP_HINGE = (75.2, 65.0)                         # hood plate hinge (Y, Z) along X, on the cheeks behind the pauldron
+
+def stage_pieces():
+    """Stage 1 of the shoulder slider: a tube riding in a channel in the chest."""
+    return [(bev(16.4, 25.4, 72.0, 110.0, 55.0, 67.7, k=1.2), GREY)]
+
+def stage2_pieces():
+    """Stage 2: the bar in the stage-1 tube, with the shoulder axle across its front end (the pauldron slides out
+    along the axle and turns on it) and a stop head inside the pauldron."""
+    py_, pz_ = PIV_T[1], PIV_T[2]
+    return [(bev(17.9, 23.9, py_ - 4.0, 82.6, 56.5, 66.2, k=1.0), GREY_D),
+            (bev(17.9, 23.9, py_ - 4.0, py_ + 4.0, 44.6, 58.0, k=1.0), GREY_D),          # lug down to the axle
+            (rod((17.9, py_, pz_), (60.0, py_, pz_), 3.0, 24), SILVER),
+            (rod((60.0, py_, pz_), (62.4, py_, pz_), 4.2, 24), GREY_D)]
+
+def fwl_axis():
+    """Front wheel flip: 180 deg about the bisector of the kit axle (tilted 14 deg) and X, through the midpoint of the
+    kit wheel seat and the truck axle, so the wheel lands square on the road and back on its kit seat."""
+    from rover_parts import tyre_axis
+    c, a, r = tyre_axis('10_ShoulderWheel_A')
+    T = sho_T('A')
+    ck = T[:3, :3] @ c + T[:3, 3]
+    ak = T[:3, :3] @ a; ak = ak / np.linalg.norm(ak); ak = ak * np.sign(ak[0])
+    n = ak + np.array([1.0, 0, 0]); n = n / np.linalg.norm(n)
+    return (ck + np.array(FWH)) / 2, n, ck
+
+def fwl_pieces():
+    """Swing arm of the front wheel (truck pose, slid out FWL_SLIDE on its pin): a link plate between the wheel and the
+    elbow fork, from the hub boss on the wheel axle up to the pin, which runs along the flip axis into the kit bicep."""
+    mid, n, ck = fwl_axis()
+    W = np.array(FWH); x0, x1 = W[0] - 11.9, W[0] - 8.4                 # plate between the fork (X 70.6) and the tyre
+    t = (x0 + x1) / 2 - mid[0]; pv = mid + n * (t / n[0])               # pin axis where it crosses the plate
+    plate = hull([(x, W[1] + 4.6 * np.cos(a), z + 4.6 * np.sin(a)) for x in (x0, x1)
+                  for z in (W[2], pv[2]) for a in np.linspace(0, 2 * np.pi, 16, endpoint=False)])
+    return [(plate, GREY_D),
+            (rod((x1 - 0.5, W[1], W[2]), (W[0] - 5.0, W[1], W[2]), 3.6, 20), GREY_D),          # hub boss into the wheel
+            (rod(tuple(pv + n * 1.0), tuple(pv - n * 26.0), 1.75, 20), SILVER)]              # pin, in a bore along the bicep
+
+def kit_shoulders(m):
+    """Swap: the Rover Mk II shoulders (kit 04_UpperArm A/B: winged pauldron + upper arm, one part, kit colours) as the
+    nose halves: in truck mode the pauldron wings stand beside the grille, the hood and fender plates fold out behind."""
+    from rover_parts import RoverPart
+    for sd in 'AB':
+        rp = RoverPart('04_UpperArm_' + sd, sho_T(sd))
+        m.add('sho_' + sd, 'torso', [(rp.solid, RED)], 'pod'); m.parts['sho_' + sd].display = rp.display
+    for sd in 'AB':
+        m.parts['sho_' + sd].parent = 'sst2_' + sd
+    mid, n, ck = fwl_axis()
+    hy, hz = HP_HINGE
+    ax, ay = SP_AX
+    brk = [(bev(31.6, 84.0, 62.0, 64.0, 58.5, 65.6, k=0.6), GREY_D),                              # hood-plate hinge block
+           (bev(31.6, 33.6, 63.0, hy + 3.0, hz - 3.4, hz + 3.0, k=0.6), GREY_D),                  # hinge cheeks
+           (bev(40.8, 42.0, 63.0, hy + 3.0, hz - 3.4, hz + 3.0, k=0.3), GREY_D),
+           (union([cyl((ax, ay, 58.5), 'z', 2.0, 7.1, 20), bev(78.0, ax, 61.0, ay + 0.6, 58.5, 65.6, k=0.4)]), GREY_D),  # door hinge
+           (cyl((ax, ay, 53.0), 'z', 1.0, 12.6, 14), SILVER)]                                       # door pin
+    add_pieces(m, 'sho_A', brk)
+    add_pieces(m, 'sho_B', [(kin.mx(s_), c) for s_, c in brk])
+    m.side('hpl_', 'sho_', hood_plate_pieces(), 'pod')
+    m.side('spl_', 'sho_', side_plate_pieces(), 'pod')
+    m.side('skt_', 'spl_', skirt_pieces(), 'pod')
+    m.side('fwl_', 'sho_', fwl_pieces(), 'pod')
+    kit_front_wheels(m, 'fwl_')
 
 def cab_pieces():
     P = []
@@ -438,34 +610,36 @@ def wing_pieces():
     P.append((slab([(58.5, 33), (62, 33), (62, 50), (58.5, 48)], 3.4, 4.1), DARK))                  # vent slot
     return P
 
+CLAV_MOVE = (22.5, 0.0, 14.85)          # arms slide out (and up) of the cab sides: robot elbow on the kit elbow
+ELB_MOVE = (0.0, -44.35, 0.0)           # upper-arm telescope (suitcase handle): up the kit bicep axis into the bicep
+RAILS = ((42.5, 34.0), (47.5, 34.0))     # telescope rails (X, Z), truck: inside the bicep's section in robot mode
+
 def clav_pieces():
-    """Shoulder bar: slides 11 mm out of the torso slot; in robot mode it is the joint between chest and shoulder."""
-    return [(bev(14, 44.4, 104.5, 119.5, 28, 44, k=1.5), GREY_D)]
-
-RAILS = ((48.5, 37.0), (53.5, 37.0))     # upper-arm telescope rails (X, Z)
-
-def uarm_pieces():
-    """Upper arm, fixed half: shoulder block with the two rail bores and the red outer cover (the truck's step).
-    The rails and the elbow carriage slide up through it (suitcase handle)."""
+    """Shoulder slider: a bar riding in a diagonal slot in the chest, with the rail block on its outer end (under the
+    cab door in truck mode). Slides CLAV_MOVE out; in robot mode the block sits inside the top of the kit bicep and the
+    bar is the short grey joint between chest and arm under the pauldron."""
     P = []
-    blk = cut(bev(44.5, 57.5, 104, 117, 28.5, 43.5, k=2.0), *[cyl((x, 110, z), 'y', 2.1, 20, 16) for x, z in RAILS])
-    P.append((blk, BLUE))                                                               # blue behind the cab (truck reference)
-    P.append((cut(bev(45.5, 56.5, 103.4, 104.4, 30, 42, k=0.4), *[cyl((x, 104, z), 'y', 2.1, 4, 16) for x, z in RAILS]), GREY))   # bore collar
-    P.append((bev(57.6, 59.4, 104, 148, 28.5, 41.5, k=0.6), RED))                        # outer cover / step
-    P.append((bev(59.0, 59.4, 128.5, 145, 30.5, 39.5, k=0.3), DARK))                     # step tread
-    P += [(bev(59.2, 59.6, y, y + 1.4, 31, 39, k=0.2), CHROME) for y in (129.5, 133.5, 137.5, 141.5)]
+    z0, z1 = 28.45, 39.55
+    P.append((bev(13.5, 39.0, 106, 117.5, z0, z1, k=1.2), GREY_D))      # front face 2 mm back: the hood plate folds past it
+    blk = cut(bev(38.5, 56.0, 104, 117.5, z0, z1, k=1.6), *[cyl((x, 111, z), 'y', 2.1, 20, 16) for x, z in RAILS])
+    P.append((blk, BLUE))
+    P.append((bev(55.8, 57.0, 104.4, 117.1, z0 + 0.6, z1 - 0.6, k=0.5), RED))               # step cover
+    P += [(bev(56.8, 57.2, y, y + 1.2, z0 + 2.0, z1 - 2.0, k=0.2), CHROME) for y in (106.5, 110.0, 113.5)]
     return P
 
+def uarm_pieces():
+    return []
+
 def elb_pieces():
-    """Upper arm, sliding half: two rails, the red sleeve and the elbow clevis. Slides 30 mm up the block in robot
-    mode (flex-finger latch at both ends), so the elbow sits just under the shoulder like the toy's."""
+    """Upper arm, sliding half: two rails through the shoulder block and the red elbow clevis with its pin. All of it
+    fits the kit bicep's bottom section, so in robot mode it telescopes up into the bicep (latch at both ends)."""
     P = []
-    P += [(cyl((x, 127, z), 'y', 1.8, 46, 16), SILVER) for x, z in RAILS]                 # rails Y 104..150
-    P.append((bev(44.6, 57.3, 148.4, 166, 28.5, 43.5, k=2.2), RED))                      # red sleeve (bicep)
-    P.append((bev(46, 56, 147.2, 148.6, 30, 42, k=0.4), GREY_D))                         # latch collar
-    P.append((bev(44.2, 47, 158, 184.5, 27.5, 40.5, k=1.0), GREY_D))                     # elbow clevis ears
-    P.append((bev(55, 57.2, 158, 184.5, 27.5, 40.5, k=1.0), GREY_D))
-    P.append((cyl(ELBOW, 'x', 2.5, 13.4, 14), SILVER))
+    P += [(cyl((x, 136.5, z), 'y', 1.8, 57, 16), SILVER) for x, z in RAILS]                # rails Y 108..165
+    P.append((bev(40.7, 57.5, 162, 167, 28.6, 39.4, k=1.2), RED))                          # clevis bridge
+    P.append((bev(54.7, 57.5, 166.6, 184.5, 28.6, 39.4, k=1.0), RED))                      # clevis ears
+    P.append((bev(44.5, 47.3, 166.6, 184.5, 28.6, 39.4, k=1.0), RED))
+    P += [(bev(57.3, 57.7, y, y + 1.0, 30.5, 37.5, k=0.2), DARK) for y in (172.0, 175.0)]
+    P.append((cyl(ELBOW, 'x', 2.5, 13.0, 14), SILVER))
     return P
 
 def farm_pieces(fist=True):
@@ -787,15 +961,11 @@ def build(cavities=True):
     m.add('strip', 'cab', strip_pieces(), 'hood')
     m.add('glink', 'torso', glink_pieces(), 'link')
     m.add('grille', 'glink', grille_pieces(), 'grille')
-    m.side('pod_', 'torso', pod_pieces(wheel_on=False), 'pod')
-    kit_shoulder_wheels(m)
-    m.side('wing_', 'pod_', wing_pieces(), 'pod')
-    # shoulder pin: a Ø6.4 rod fixed in each nose half, running inward through a bore in the chest. It keeps the half on the
-    # body through the 28 mm slide and, in robot mode, rides in the vertical slot (cut from its swept path) while the half drops.
-    m.side('pbar_', 'pod_', [(rod(POD_PIN[0], POD_PIN[1], 3.2, 20), GREY_D)], 'pod')
+    m.side('sst1_', 'torso', stage_pieces(), 'pod')
+    m.side('sst2_', 'sst1_', stage2_pieces(), 'pod')
+    kit_shoulders(m)
     m.side('clav_', 'torso', clav_pieces(), 'arm')
-    m.side('uarm_', 'clav_', uarm_pieces(), 'arm')
-    m.side('elb_', 'uarm_', elb_pieces(), 'arm')
+    m.side('elb_', 'clav_', elb_pieces(), 'arm')
     m.side('farm_', 'elb_', farm_pieces(fist=False), 'arm')
     kit_fists(m)
     m.side('fplate_', 'farm_', fplate_pieces(), 'arm')
@@ -818,9 +988,15 @@ def build(cavities=True):
     R, S = kin.rot_move, kin.slide_move
     X, Z = (1, 0, 0), (0, 0, 1)
     m.initial = [S('thigh_', (-LEG_JOIN, 0, 0))]            # truck mode: the legs are slid together
-    m.stroke('Shoulders', 'nose halves slide out of the nose', S('pod_', (POD_OUT, -POD_FWD, 0)))
-    m.stroke('Arms', 'arms slide out of the cab sides', S('clav_', (CLAV_OUT, 0, 0)))
-    m.stroke('Arms', 'upper arms telescope shut (suitcase-handle slider, latches)', S('elb_', (0, -ELB_UP, 0)))
+    m.stroke('Shoulders', 'shoulders slide out along their axles, clear of the grille', S('sho_', (SHO_OUT, 0, 0)))
+    m.stroke('Shoulders', 'arch skirts fold back onto the fender doors', R('skt_', (SK_AX[0], SK_AX[1], 0), Z, 180))
+    FM, FN, _ = fwl_axis()
+    m.stroke('Shoulders', 'fender doors swing in behind the pauldrons; front-wheel arms slide out on their pins',
+             R('spl_', (SP_AX[0], SP_AX[1], 0), Z, 90), S('fwl_', tuple(FN * FWL_OUT)))
+    m.stroke('Shoulders', 'front wheels flip up beside the pauldrons (swing arms)', R('fwl_', tuple(FM), tuple(FN), -180))
+    m.stroke('Shoulders', 'hood plates fold down onto the backs of the pauldrons; wheels slide in onto their seats (latch)',
+             R('hpl_', (0, HP_HINGE[0], HP_HINGE[1]), X, -90), S('fwl_', tuple(-FN * (FWL_SLIDE + FWL_OUT))))
+    m.stroke('Arms', 'arms slide out (and up) of the cab sides', S('clav_', CLAV_MOVE))
     W1, W2 = WHEELS['whl1_'], WHEELS['whl2_']
     m.stroke('Legs', 'shin wheels flip up on their swing arms: square on the road, leaning 8.5° beside the shins',
              R('arm1_', W1['q'], W1['u'], W1['th']), R('arm2_', W2['q'], W2['u'], W2['th']))
@@ -835,19 +1011,24 @@ def build(cavities=True):
     m.stroke('Back', 'hood centre panel slides into the cab', S('strip', (0, STRIP_SLIDE, 0)))
     m.stroke('Head', 'head pops up out of the chest', S('head', (0, -HEAD_UP, 0)))
     m.stroke('Stand', 'stand up', R('torso', STAND_PIV, X, 90))
-    m.stroke('Shoulders', 'shoulders close in beside the head', S('pod_', (-POD_IN, 0, 0)))
-    m.stroke('Shoulders', 'shoulders drop over the upper arms: robot mode', S('pod_', (0, POD_DROP, 0)))
+    m.stroke('Shoulders', 'arms swing down on the shoulder axles', R('sho_', PIV_T, X, 90))
+    m.stroke('Shoulders', 'shoulders drop down the chest sides (two-stage slider, latches)',
+             S('sst1_', (0, ST1, 0)), S('sst2_', (0, SHO_DROP - ST1, 0)))
+    m.stroke('Arms', 'upper arms telescope up into the biceps (suitcase-handle slider, latches)', S('elb_', ELB_MOVE))
     if cavities:
-        for sd in 'AB':
-            carve(m, 'pod_' + sd, [n + sd for n in ('clav_', 'uarm_', 'elb_', 'farm_', 'fplate_', 'stack_', 'stk2_')])
         for sd in 'AB':
             carve(m, 'hskirt_' + sd, [n + sd for n in ('farm_', 'fplate_', 'arm1_')])
             carve(m, 'ccov_' + sd, [n + sd for n in ('arm1_', 'arm2_', 'whl1_', 'whl2_')])
-        for tgt in ('torso', 'cab'):
-            carve(m, tgt, ['pbar_A', 'pbar_B'], clear=0.6)
         for sd in 'AB':
             carve(m, 'tarm_' + sd, ['hax_' + sd], clear=0.6)
         carve_exact(m, 'pelvis', m.subtree('thigh_A'), clear=0.4, mirror=True)
+        for tgt in ('torso', 'cab'):                                   # shoulder slider channels, arm slider slots
+            carve(m, tgt, [n + sd for n in ('sst1_', 'sst2_', 'clav_') for sd in 'AB'], clear=0.4)
+        for sd in 'AB':
+            carve(m, 'sst1_' + sd, ['sst2_' + sd], clear=0.4)
+            carve(m, 'clav_' + sd, ['fwl_' + sd], clear=0.4)
+        carve_exact(m, 'sho_A', ['sst2_A', 'clav_A', 'elb_A', 'fwl_A', 'hpl_A', 'spl_A', 'skt_A'], clear=0.4, twin='sho_B')
+        fit_forearms(m)
     return m
 
 def hip_axles(m):
@@ -895,7 +1076,33 @@ def patch_display(old_solid, new_part, disp, pocket):
         out.append((nv, nf[wall], GREY_D))
     new_part.display = out
 
-def carve_exact(m, target, movers, clear=0.4, step=1.0, mirror=False):
+def fit_forearms(m):
+    """Robot mode: the forearm's elbow end sits in the kit bicep (the knuckle in the fork gap, round the pin). Every
+    other forearm piece is trimmed by the bicep (convex hull of the kit arm below the pauldron, grown 0.4) at its final
+    pose and all the way along the telescope (the forearm rises straight up the bicep axis, so the sweep of a convex
+    body is the hull of its two ends), so the bicep's flared elbow end slides down past the forearm's outer guard."""
+    poses = kin.run(m); P0, P1 = poses[-2], poses[-1]
+    v = _verts(m.parts['sho_A'].solid)
+    prox = hull([tuple(p) for p in v[v[:, 2] < 4.0 + 1.15 * 32.0]])
+    for sd, mir in (('A', lambda s_: s_), ('B', kin.mx)):
+        f = m.parts['farm_' + sd]
+        ends = [mir(prox).transform((np.linalg.inv(P['farm_' + sd]) @ P['sho_' + sd])[:3, :].tolist()) for P in (P0, P1)]
+        cutter = grown(hull([tuple(p) for e in ends for p in _verts(e)]), 0.4)
+        e = np.array(ELBOW) * [1 if sd == 'A' else -1, 1, 1]
+        pieces = []
+        for s_, c in f.pieces:
+            b = np.array(s_.bounding_box()).reshape(2, 3)
+            knuckle = np.all(b[0] < e) and np.all(b[1] > e) and np.ptp(b, axis=0).max() < 25
+            if os.environ.get('FIT_DEBUG'):
+                print('farm', sd, b.round(1).tolist(), 'knuckle' if knuckle else '', round((s_ ^ cutter).volume(), 1))
+            pieces.append((s_ if knuckle else s_ - cutter, c))
+        pieces = [(s_, c) for s_, c in pieces if s_.volume() > 1e-3]
+        new = kin.Part(f.name, f.parent, pieces, f.role)
+        if getattr(f, 'display', None):
+            patch_display(f.solid, new, f.display, cutter)
+        m.parts['farm_' + sd] = new
+
+def carve_exact(m, target, movers, clear=0.4, step=1.0, mirror=False, twin=None):
     """Like carve(), but with the movers' real shapes: each mover solid, clipped to the region where it can meet the
     target and grown by `clear`, is placed in the target's frame at samples no more than `step` mm apart through every
     stroke in which it moves relative to the target, and the union is cut out (mirror=True: movers are side A only and
@@ -939,6 +1146,12 @@ def carve_exact(m, target, movers, clear=0.4, step=1.0, mirror=False):
     pocket = M.batch_boolean(pockets, m3d.OpType.Add)
     if mirror:
         pocket = pocket + kin.mx(pocket)
+    if twin:
+        q = m.parts[twin]; tw = kin.mx(pocket)
+        new = kin.Part(twin, q.parent, [(s_ - tw, c) for s_, c in q.pieces if (s_ - tw).volume() > 1e-3], q.role)
+        if getattr(q, 'display', None):
+            patch_display(q.solid, new, q.display, tw)
+        m.parts[twin] = new
     p = m.parts[target]; old = p.solid
     pieces = [(s_ - pocket, c) for s_, c in p.pieces]
     pieces = [(s_, c) for s_, c in pieces if s_.volume() > 1e-3]
