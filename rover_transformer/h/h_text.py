@@ -1,0 +1,18 @@
+"""Words for model H's Truck_to_Rover.html (kept apart from the geometry)."""
+import model_h
+
+BLURB = ('Model H: Rover Mk II rebuilt from scratch. Step 1 is the truck alone, modelled from the Rover Mk II truck sheet '
+         '(240 mm long, so the robot comes out about 235 mm tall like the robot sheet). Next, pieces are broken off it one '
+         'joint at a time until it is the robot.')
+
+WHERE = [[k.replace('_', ' (each side)'), v] for k, v in model_h.GROUPS.items()]
+
+ADDED = ['<strong>Truck sheet</strong>: orange cab and nose, tall chrome grille between black headlight housings with two slanted amber strips each, silver bumper with fog lamps and shackles, black windshield, roof light bar and black fairing, mirrors, twin chrome stacks with bent tops on silver boxes behind the cab, orange step boxes, green armoured rear body with yellow chevrons and corner caps, six equal wheels, rear face with a yellow light bar, red tail lamps and a black bumper.']
+
+JOINTS = [['None yet', 'Step 1 is the truck. Joints are added one at a time in the next steps.']]
+
+NOTES = ['Every part is rigid in step 1.']
+
+def checks(f):
+    t, tb = f['truck'], f['truck_body']
+    return [f'Truck L × W × H: {t[1]:.0f} × {t[0]:.0f} × {tb[2]:.0f} mm ({t[2]:.0f} to the stack tops).']
