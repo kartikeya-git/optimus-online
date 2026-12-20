@@ -15,7 +15,11 @@ ADDED = ['<strong>Truck sheet</strong>: orange cab and nose, tall chrome grille 
          'four-lamp light bar in separate housings with end markers; roof pods; door vents and B-pillar trims; ringed stacks with collars; '
          'L brackets on the stack boxes; layered rear armour plates with bolts, a vent and a bracket between the wheels; rack boxes; '
          'rear face with a three-bar light, upper vent, lamp blocks in yellow C-brackets, red tail lamps standing out in black bezels, '
-         'D-ring shackles and a hitch plate.']
+         'D-ring shackles and a hitch plate.',
+         '<strong>Surfacing pass</strong>: every block has real filleted edges instead of flat chamfers; the hood is a crowned surface that rolls down to the grille, '
+         'the fenders have a rolled top edge, the roof cap is crowned and the windshield wraps round; panel lines are grooves cut into the panels and recesses are real pockets; '
+         'revolved tyres with separate rounded tread blocks; door inset panels, hinges, grab handles, rubber window surrounds, fairing louvres, perforated heat shields, air tanks. '
+         'The viewer shades smoothly (hard edges stay crisp) and has ambient occlusion baked in, so crevices and grooves read dark.']
 
 JOINTS = [['None yet', 'Step 1 is the truck. Joints are added one at a time in the next steps.']]
 

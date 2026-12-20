@@ -11,8 +11,39 @@ Q = 64.0
 def b64(a): return base64.b64encode(np.ascontiguousarray(a).tobytes()).decode()
 def colmajor(T): return [round(float(x), 5) for x in np.asarray(T, float).T.reshape(-1)]
 
+CREASE = 33.0                                               # faces meeting at more than this stay a hard edge
+
+def smooth_normals(v, f, crease=CREASE):
+    """Smooth shading: per-vertex normals (corner-angle weighted), with vertices split wherever faces meet at more than
+    `crease` degrees so hard edges stay crisp. Returns (v, f, normals) re-indexed."""
+    F = len(f)
+    p = v[f]
+    fn = np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0])
+    fn = fn / np.maximum(np.linalg.norm(fn, axis=1, keepdims=True), 1e-12)
+    def ang(a, b, c):
+        u, w = b - a, c - a
+        cs = (u * w).sum(1) / np.maximum(np.linalg.norm(u, axis=1) * np.linalg.norm(w, axis=1), 1e-12)
+        return np.arccos(np.clip(cs, -1, 1))
+    wa = np.stack([ang(p[:, 0], p[:, 1], p[:, 2]), ang(p[:, 1], p[:, 2], p[:, 0]), ang(p[:, 2], p[:, 0], p[:, 1])], 1).reshape(-1)
+    vid = f.reshape(-1); fid = np.repeat(np.arange(F), 3)
+    order = np.argsort(vid, kind='stable'); sv = vid[order]
+    starts = np.r_[0, np.flatnonzero(np.diff(sv)) + 1]; counts = np.diff(np.r_[starts, len(sv)])
+    grp = np.repeat(np.arange(len(starts)), counts); d = counts[grp]
+    a_idx = np.repeat(np.arange(len(sv)), d)
+    b_idx = starts[grp[a_idx]] + (np.arange(len(a_idx)) - np.repeat(np.cumsum(d) - d, d))
+    ca, cb = order[a_idx], order[b_idx]
+    ok = (fn[fid[ca]] * fn[fid[cb]]).sum(1) > np.cos(np.radians(crease))
+    acc = np.zeros((3 * F, 3)); np.add.at(acc, ca[ok], fn[fid[cb[ok]]] * wa[cb[ok]][:, None])
+    ln = np.linalg.norm(acc, axis=1, keepdims=True)
+    n = np.where(ln > 1e-9, acc / np.maximum(ln, 1e-12), fn[fid])
+    key = np.c_[vid, np.round(n * 40).astype(np.int64)]
+    uk, inv = np.unique(key, axis=0, return_inverse=True); inv = inv.reshape(-1)
+    n2 = np.zeros((len(uk), 3)); np.add.at(n2, inv, n)
+    n2 /= np.maximum(np.linalg.norm(n2, axis=1, keepdims=True), 1e-12)
+    return v[uk[:, 0]], inv.reshape(F, 3), n2
+
 def part_mesh(m, n):
-    V, F, AO, C, pal = [], [], [], [], []
+    V, F, AO, C, N, pal = [], [], [], [], [], []
     off = 0
     part = m.parts[n]
     if getattr(part, 'display', None):                      # kit parts: painted surfaces (collision uses part.solid)
@@ -23,12 +54,47 @@ def part_mesh(m, n):
             mm = solid.to_mesh(); src.append((np.asarray(mm.vert_properties)[:, :3], np.asarray(mm.tri_verts), rgb))
     for v, f, rgb in src:
         if not len(f): continue
+        v, f, nr = smooth_normals(v, f)
         key = tuple(int(round(x * 255)) for x in rgb)
         if key not in pal: pal.append(key)
-        V.append(v); F.append(f + off); AO.append(np.full(len(v), 255, np.uint8)); C.append(np.full(len(f), pal.index(key), np.uint8)); off += len(v)
+        V.append(v); F.append(f + off); N.append(nr); AO.append(np.full(len(v), 255, np.uint8)); C.append(np.full(len(f), pal.index(key), np.uint8)); off += len(v)
     v = np.vstack(V); f = np.vstack(F)
     assert len(v) < 65535, (n, len(v))
-    return dict(v=v, f=f, ao=np.concatenate(AO), ci=np.concatenate(C), c=pal)
+    return dict(v=v, f=f, n=np.vstack(N), ao=np.concatenate(AO), ci=np.concatenate(C), c=pal)
+
+def bake_ao(meshes, poses0, names, rays=24, reach=7.0, floor=0.42):
+    """Ambient occlusion baked per vertex in the truck pose: rays over each vertex's hemisphere, hits within `reach`
+    mm darken it (nearer hits darken more). Crevices, grooves and the undersides of lips go dark, open faces stay lit.
+    Needs embreex (fast ray casting); without it every vertex stays fully lit."""
+    try:
+        import trimesh
+        from trimesh.ray.ray_pyembree import RayMeshIntersector
+    except Exception:
+        return
+    W, Fs, off = [], [], 0
+    for n, mm in zip(names, meshes):
+        T = np.asarray(poses0[n]); v = mm['v'] @ T[:3, :3].T + T[:3, 3]
+        W.append(v); Fs.append(mm['f'] + off); off += len(v)
+    scene = trimesh.Trimesh(np.vstack(W), np.vstack(Fs), process=False)
+    hit = RayMeshIntersector(scene)
+    rng = np.random.default_rng(7)
+    u = rng.random((rays, 2)); r = np.sqrt(u[:, 0]); ph = 2 * np.pi * u[:, 1]
+    local = np.c_[r * np.cos(ph), r * np.sin(ph), np.sqrt(1 - u[:, 0])]           # cosine-weighted hemisphere
+    for n, mm, v in zip(names, meshes, W):
+        T = np.asarray(poses0[n]); nr = mm['n'] @ T[:3, :3].T
+        a = np.where(np.abs(nr[:, 0:1]) < 0.9, np.array([[1.0, 0, 0]]), np.array([[0, 1.0, 0]]))
+        t1 = np.cross(nr, a); t1 /= np.linalg.norm(t1, axis=1, keepdims=True); t2 = np.cross(nr, t1)
+        occ = np.zeros(len(v))
+        for k in range(0, len(v), 40000):
+            sl = slice(k, k + 40000)
+            d = (local[None, :, 0:1] * t1[sl, None] + local[None, :, 1:2] * t2[sl, None] + local[None, :, 2:3] * nr[sl, None]).reshape(-1, 3)
+            o = np.repeat(v[sl] + nr[sl] * 0.06, rays, axis=0)
+            loc, ir, _ = hit.intersects_location(o, d, multiple_hits=False)
+            dist = np.full(len(o), np.inf); dist[ir] = np.linalg.norm(loc - o[ir], axis=1)
+            w = np.clip(1 - dist / reach, 0, 1)
+            occ[sl] = w.reshape(-1, rays).mean(1)
+        ao = np.clip(1 - 1.25 * occ, 0, 1)
+        mm['ao'] = np.round(255 * (floor + (1 - floor) * ao)).astype(np.uint8)
 
 def facts(m, poses, sweep, pairs):
     def bbox(P):
@@ -45,11 +111,12 @@ def build(out='Truck_to_Rover.html'):
     m = model_f.build(); poses = kin.run(m)
     names = list(m.parts); idx = {n: i for i, n in enumerate(names)}
     parts = []
-    for n in names:
-        mm = part_mesh(m, n)
+    meshes = [part_mesh(m, n) for n in names]
+    bake_ao(meshes, poses[0], names)
+    for n, mm in zip(names, meshes):
         lo, hi = mm['v'].min(0), mm['v'].max(0)
         parts.append(dict(name=n, parent=idx[m.parts[n].parent] if m.parts[n].parent else -1, role=m.parts[n].role, rover=False,
-                          v=b64(np.round(mm['v'] * Q).astype(np.int16)), f=b64(mm['f'].astype(np.uint16)), ao=b64(mm['ao']),
+                          v=b64(np.round(mm['v'] * Q).astype(np.int16)), f=b64(mm['f'].astype(np.uint16)), n=b64(np.round(mm['n'] * 127).astype(np.int8)), ao=b64(mm['ao']),
                           i=b64(mm['ci']), c=mm['c'], bb=[*np.round(lo, 1).tolist(), *np.round(hi, 1).tolist()]))
     base = np.array([[colmajor(P[n]) for n in names] for P in poses], np.float32)
     pairs = kin.rigid_pairs(m, poses)
@@ -71,7 +138,7 @@ def build(out='Truck_to_Rover.html'):
     data = dict(q=Q, parts=parts, base=b64(base), nparts=len(names), strokes=strokes, S=colmajor(np.eye(4)), tips=[],
                 blurb=f_text.BLURB, where=f_text.WHERE, added=f_text.ADDED, joints=f_text.JOINTS, notes=f_text.NOTES,
                 checks=f_text.checks(F))
-    html = (HERE / '../f/viewer_f_template.html').read_text().replace('__DATA__', json.dumps(data, separators=(',', ':')))
+    html = (HERE / 'viewer_h_template.html').read_text().replace('__DATA__', json.dumps(data, separators=(',', ':')))
     p = HERE / out; p.write_text(html)
     return p, F
 

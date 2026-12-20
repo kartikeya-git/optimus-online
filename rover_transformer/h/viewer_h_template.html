@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reference truck → Rover Mk II robot</title>
+<style>
+:root{--green:#105843;--ink:#18302e;--muted:#526965;--trim:#d8e2df;--accent:#e77635;--hl:#14b3e6}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#f5f8f7}
+main{height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) 410px}
+header{position:absolute;left:24px;top:22px;border-left:5px solid var(--accent);padding:0 13px;pointer-events:none}
+h1{font-weight:750;font-size:24px;letter-spacing:-1px;line-height:1.08;margin:0 0 4px}
+b{font-size:10px;letter-spacing:1.4px;color:var(--green);text-transform:uppercase}
+#stage{position:relative;min-height:0;background:radial-gradient(ellipse at 55% 38%,#fcfdfc 0%,#e2eae8 100%);overflow:hidden}
+canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+aside{padding:20px 20px 30px;overflow-y:auto;background:#fff;border-left:1px solid var(--trim)}
+nav,.row{display:flex;gap:4px}
+button{font:inherit;font-size:12.5px;font-weight:600;border:1px solid #cad7d5;border-radius:6px;padding:8px 10px;cursor:pointer;color:var(--ink);background:#fff;white-space:nowrap;flex-grow:1}
+button:hover{background:#e9f3f0}button.active,button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
+section{border-top:1px solid var(--trim);margin-top:15px;padding-top:12px}
+small,p{display:block;color:var(--muted);font-size:12px;line-height:1.45}p{margin:7px 0}
+#blurb{color:var(--ink);font-size:12.8px}
+#transport{margin:10px 0 6px}#transport button{font-size:15px;padding:5px 4px}
+#scrub{width:100%;accent-color:var(--green);margin:6px 0 2px;cursor:pointer}
+#stepinfo{font-size:12px;color:var(--muted);display:flex;justify-content:space-between}
+#strokes{list-style:none;margin:8px 0 0;padding:0;max-height:300px;overflow-y:auto;border:1px solid var(--trim);border-radius:8px}
+#strokes li{display:grid;grid-template-columns:22px 58px 1fr 14px;gap:6px;align-items:baseline;padding:5px 8px;font-size:12px;cursor:pointer;border-bottom:1px solid #edf2f1}
+#strokes li:last-child{border-bottom:0}#strokes li:hover{background:#f1f7f5}#strokes li.done{color:var(--muted)}#strokes li.now{background:#e2f5fb;color:var(--ink)}
+#strokes li .n{font-variant-numeric:tabular-nums;color:var(--muted);text-align:right}
+#strokes li .ph{font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--green)}
+#strokes li .ok{color:#2b9a6a;font-size:11px}
+#mode button{padding:6px 4px;font-size:12px}
+.check{display:flex;gap:8px;align-items:center;font-size:12.6px;margin:9px 0 0;cursor:pointer}
+.check input{accent-color:var(--green);width:15px;height:15px;margin:0}
+#legend{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:10px;font-size:11.5px;color:var(--muted)}
+#legend span{display:flex;align-items:center;gap:5px}#legend i{display:inline-block;width:10px;height:10px;border-radius:3px;flex:none}
+table{border-collapse:collapse;width:100%;font-size:11.5px;margin-top:8px;table-layout:fixed}
+th,td{text-align:left;vertical-align:top;padding:4px 4px;border-bottom:1px solid #edf2f1;overflow-wrap:anywhere}
+th{font-weight:650;color:var(--muted);font-size:11px}.w1 td:first-child{width:34%}.w2 td:first-child{width:27%}
+ul{margin:8px 0 0;padding-left:17px;font-size:12px;color:var(--ink)}li{margin:3px 0}
+#views{position:absolute;bottom:19px;left:50%;transform:translateX(-50%);background:#ffffffdd;border:1px solid var(--trim);padding:4px;border-radius:10px;box-shadow:0 4px 12px #133c3420}
+#views button{border:0;background-color:transparent;padding:8px 12px}#views button:hover{background:#e7eeec}#views button.active{background:var(--green)}
+#zoom{position:absolute;top:18px;right:16px;display:flex;flex-direction:column;gap:4px}#zoom button{font-size:18px;min-width:36px;padding:3px}
+#caption{position:absolute;left:24px;top:86px;max-width:min(520px,60%);background:#ffffffd9;border:1px solid var(--trim);border-radius:9px;padding:8px 12px;font-size:13px;pointer-events:none;box-shadow:0 3px 10px #133c3412}
+#caption .k{font-size:10px;font-weight:700;letter-spacing:1px;color:var(--green);text-transform:uppercase;display:block}
+#hint{position:absolute;left:24px;bottom:25px;font-size:12px;color:var(--muted);pointer-events:none}
+#err{position:absolute;top:46%;left:10%;width:80%;text-align:center}
+@media(max-width:1100px){#hint{display:none}}
+body.bare aside,body.bare header,body.bare #caption,body.bare #zoom,body.bare #views,body.bare #hint{display:none!important}
+body.bare main{display:block!important;height:100dvh!important}body.bare #stage{height:100dvh!important;position:relative!important;background:#eef3f2}
+@media(max-width:820px){main{display:block;height:auto}#stage{height:62dvh;position:sticky;top:0;z-index:3}aside{border-top:1px solid var(--trim);padding:15px 18px 28px}header{top:12px;left:14px}h1{font-size:18px}#caption{top:60px;left:14px;font-size:12px;max-width:80%}#views{bottom:8px}#views button{padding:7px}#zoom{top:10px;right:9px}}
+</style></head>
+<body>
+<main>
+<div id="stage">
+<canvas id="model" aria-label="Three-dimensional view of the reference truck transforming into the Rover Mk II styled robot. Drag to orbit and scroll to zoom."></canvas>
+<header><h1>Truck → Rover Mk II</h1><b>the reference truck, transformed like video 2</b></header>
+<div id="caption"></div>
+<nav id="zoom"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="fit" aria-label="Fit view" title="Fit to window">⤢</button></nav>
+<div id="hint">Drag to orbit · Scroll to zoom<br>Shift-drag to pan · Space plays · ← → step</div>
+<nav id="views" aria-label="Viewing angle"></nav>
+<div id="err">Loading…</div>
+</div>
+<aside>
+<p id="blurb"></p>
+<section><b>Transformation</b>
+<nav id="transport" aria-label="Transformation controls">
+<button id="first" title="Truck mode" aria-label="Truck mode">⏮</button>
+<button id="prev" title="Previous stroke (←)" aria-label="Previous stroke">◀</button>
+<button id="play" title="Play (space)" aria-label="Play">▶ Play</button>
+<button id="next" title="Next stroke (→)" aria-label="Next stroke">▶|</button>
+<button id="last" title="Robot mode" aria-label="Robot mode">⏭</button>
+</nav>
+<input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Transformation progress">
+<div id="stepinfo"><span id="where_now"></span><label style="cursor:pointer"><input id="slow" type="checkbox" style="accent-color:var(--green)"> slow</label></div>
+<ol id="strokes"></ol>
+</section>
+<section><b>Display</b>
+<nav id="mode" aria-label="Display mode" style="margin-top:8px"></nav>
+<label class="check"><input id="hl" type="checkbox" checked> Highlight parts while they move</label>
+<div id="legend"></div>
+</section>
+<section><b>Where each truck part goes</b><table id="where" class="w1"></table></section>
+<section><b>Rover Mk II touches</b><ul id="added"></ul></section>
+<section><b>Print-in-place joints</b>
+<p>Matched against the joint sheet you sent. Clearances are for a 0.4 mm nozzle at 0.2 mm layers; adjust to your printer.</p>
+<table id="joints" class="w2"></table></section>
+<section><b>Checks</b><ul id="checks"></ul></section>
+<section><b>Notes</b><ul id="notes"></ul></section>
+</aside></main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+'use strict';
+const $=s=>document.getElementById(s), canvas=$('model');
+const gl=canvas.getContext('webgl2',{antialias:true,alpha:true,preserveDrawingBuffer:true});
+window.onerror=(m)=>{$('err').hidden=false;$('err').textContent=gl?'Could not load the model ('+m+'). Reopen the file in a current browser.':'Enable WebGL 2 in your browser to see the model.';};
+if(!gl)throw Error('WebGL 2 required');
+const D=JSON.parse($('data').textContent), Q=D.q;
+// ------------------------------------------------------------------ GL
+const program=gl.createProgram();
+function shader(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));gl.attachShader(program,s)}
+shader(gl.VERTEX_SHADER,`#version 300 es
+layout(location=0) in vec3 xyz;
+layout(location=1) in vec4 paint;
+layout(location=2) in vec3 nrm;
+out vec3 viewP;out vec4 coat;out vec3 viewN;
+uniform mat4 model;uniform mat3 camera;uniform vec3 center;uniform vec2 scale;uniform vec2 pan;
+void main(){vec3 p=(model*vec4(xyz,1.)).xyz;viewP=camera*(p-center);gl_Position=vec4(viewP.xy*scale+pan,-viewP.z/1500.,1.);coat=paint;viewN=camera*(mat3(model)*nrm);}`);
+shader(gl.FRAGMENT_SHADER,`#version 300 es
+precision highp float;
+in vec3 viewP;in vec4 coat;in vec3 viewN;
+uniform int mode;uniform vec3 tint;uniform float glow;uniform float alpha;
+out vec4 pixel;
+void main(){
+ vec3 fn=normalize(cross(dFdx(viewP),dFdy(viewP)));
+ vec3 n=length(viewN)>.01?normalize(viewN):fn;
+ if(dot(n,fn)<0.)n=fn;                                    /* smooth shading, flat where the normal disagrees */
+ vec3 L=normalize(vec3(-.65,.9,.82)),R=normalize(vec3(.72,.32,-.42)),H=normalize(L+vec3(0,0,1));
+ float k=max(0.,dot(n,L)),f=max(0.,dot(n,R)),rim=pow(1.-abs(n.z),3.),shine=pow(max(0.,dot(n,H)),28.);
+ vec3 light=vec3(.39,.44,.50)+vec3(.73,.69,.64)*k+.28*f+.055*n.y;
+ vec3 base=mode==1?tint:coat.rgb;
+ vec3 color=base*light+vec3(.14*shine+.055*rim+.046*f);
+ if(mode==0){
+  float mx=max(base.r,max(base.g,base.b)),mn=min(base.r,min(base.g,base.b)),lum=dot(base,vec3(.3,.59,.11));
+  float metal=step(mx-mn,.09)*step(.66,lum);                 /* chrome and silver */
+  float paint=(1.-metal)*step(.22,mx);                        /* red, blue, gold, grey: glossy coat */
+  vec3 env=mix(vec3(.30,.31,.33),vec3(1.,1.,1.02),smoothstep(-.35,.6,n.y));   /* ground to sky reflection */
+  float fres=pow(1.-max(0.,n.z),2.);
+  float spec=pow(max(0.,dot(n,H)),60.),spec2=pow(max(0.,dot(n,normalize(R+vec3(0,0,1)))),40.);
+  color=mix(color,base*.35+env*.62+vec3(.55*spec+.3*spec2),metal*.85);
+  color+=paint*(vec3(.34*spec+.12*spec2)+env*.10*fres);
+ }
+ if(mode==0){
+  float hot=step(.91,coat.r)*step(.6,coat.g)*(1.-step(.56,coat.b));
+  float eye=step(.85,coat.g)*step(.86,coat.b)*(1.-step(.52,coat.r));
+  color+=vec3(.42,.19,.055)*hot+vec3(.25,.46,.53)*eye;
+ }
+ color*=.17+.83*coat.a;
+ if(glow>0.)color=mix(color,vec3(.55,.9,1.),.22*glow)+vec3(.05,.42,.62)*(.25+rim)*glow;
+ pixel=vec4(color,alpha);
+}`);
+gl.linkProgram(program);
+if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+gl.useProgram(program);gl.enable(gl.DEPTH_TEST);gl.enable(gl.SCISSOR_TEST);
+const U={};for(const k of ['model','camera','center','scale','pan','mode','tint','glow','alpha'])U[k]=gl.getUniformLocation(program,k);
+for(const k of [0,1,2])gl.enableVertexAttribArray(k);
+function arr(s,T=Uint8Array){const b=Uint8Array.from(atob(s),x=>x.charCodeAt(0));return new T(b.buffer)}
+function upload(v,f,ao,ci,cols,nr){
+ const g=new Float32Array(f.length*10);let k=0;
+ for(let j=0;j<f.length;j++){const i=f[j],c=cols[ci[(j/3)|0]];
+  g[k++]=v[3*i]/Q;g[k++]=v[3*i+1]/Q;g[k++]=v[3*i+2]/Q;g[k++]=c[0]/255;g[k++]=c[1]/255;g[k++]=c[2]/255;g[k++]=ao?ao[i]/255:1;g[k++]=nr[3*i]/127;g[k++]=nr[3*i+1]/127;g[k++]=nr[3*i+2]/127}
+ const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,g,gl.STATIC_DRAW);
+ return {buf,count:f.length};
+}
+// ------------------------------------------------------------------ math (column-major 4x4)
+const I=new Float64Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]);
+function mul(a,b){const m=new Float64Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+r]*b[c*4+k];m[c*4+r]=s}return m}
+function trans(v){const m=Float64Array.from(I);m[12]=v[0];m[13]=v[1];m[14]=v[2];return m}
+function about(p,d,deg){
+ const n=Math.hypot(d[0],d[1],d[2]),x=d[0]/n,y=d[1]/n,z=d[2]/n,t=deg*Math.PI/180,c=Math.cos(t),s=Math.sin(t),C=1-c;
+ const m=new Float64Array([c+x*x*C,y*x*C+z*s,z*x*C-y*s,0, x*y*C-z*s,c+y*y*C,z*y*C+x*s,0, x*z*C+y*s,y*z*C-x*s,c+z*z*C,0, 0,0,0,1]);
+ m[12]=p[0]-(m[0]*p[0]+m[4]*p[1]+m[8]*p[2]);m[13]=p[1]-(m[1]*p[0]+m[5]*p[1]+m[9]*p[2]);m[14]=p[2]-(m[2]*p[0]+m[6]*p[1]+m[10]*p[2]);
+ return m;
+}
+const pt=(T,a)=>[T[0]*a[0]+T[4]*a[1]+T[8]*a[2]+T[12],T[1]*a[0]+T[5]*a[1]+T[9]*a[2]+T[13],T[2]*a[0]+T[6]*a[1]+T[10]*a[2]+T[14]];
+const dir=(T,a)=>[T[0]*a[0]+T[4]*a[1]+T[8]*a[2],T[1]*a[0]+T[5]*a[1]+T[9]*a[2],T[2]*a[0]+T[6]*a[1]+T[10]*a[2]];
+// ------------------------------------------------------------------ data
+const c=D,n=c.nparts,N=c.strokes.length,END=c.tips.length?N+1:N,base=arr(c.base,Float32Array),poses=[];
+for(let k=0;k<=N;k++){const P=[];for(let i=0;i<n;i++)P.push(Float64Array.from(base.subarray((k*n+i)*16,(k*n+i+1)*16)));poses.push(P)}
+const kids=c.parts.map(()=>[]);c.parts.forEach((p,i)=>{if(p.parent>=0)kids[p.parent].push(i)});
+const sub=c.parts.map((p,i)=>{const out=[],todo=[i];while(todo.length){const x=todo.pop();out.push(x);todo.push(...kids[x])}return out});
+const meshes=c.parts.map(p=>upload(arr(p.v,Int16Array),arr(p.f,Uint16Array),arr(p.ao),arr(p.i),p.c,arr(p.n,Int8Array)));
+c.strokes.forEach(s=>s.moves.forEach(m=>{if(m.T)m.T=Float64Array.from(m.T)}));
+const S=Float64Array.from(c.S);
+const ease=t=>t*t*(3-2*t);
+function applyStroke(P,moves,t){
+ for(const m of moves){
+  const Tr=m.r>=0?P[m.r]:I;
+  if(m.k===2){if(t>=.5)P[m.p]=mul(Tr,m.T);continue}
+  const G=m.k===0?about(pt(Tr,m.a),dir(Tr,m.b),m.c*t):trans(dir(Tr,m.a).map(x=>x*t));
+  for(const i of sub[m.p])P[i]=mul(G,P[i]);
+ }
+ return P;
+}
+function setdown(t){
+ let W=I;const nn=c.tips.length;
+ c.tips.forEach((tp,i)=>{const u=Math.max(0,Math.min(1,t*nn-i));if(u>0)W=mul(about([0,0,0],tp.slice(0,3),tp[3]*ease(u)),W)});
+ return mul(trans([S[12]*t,S[13]*t,S[14]*t]),W);
+}
+function poseAt(s){
+ s=Math.max(0,Math.min(END,s));
+ const k=Math.min(Math.floor(s+1e-9),END),t=s-k;
+ if(k>=N)return {P:poses[N],W:k>N?S:setdown(ease(t)),k,t};
+ let P=poses[k];if(t>1e-9)P=applyStroke(P.slice(),c.strokes[k].moves,ease(t));
+ return {P,W:I,k,t};
+}
+// ------------------------------------------------------------------ state
+const MODES=['Paint','Part groups'];const GROUP={torso:[.62,.64,.66],head:[.25,.55,.95],cab:[.95,.35,.3],hood:[.98,.6,.2],link:[.5,.5,.5],grille:[.85,.85,.3],pod:[.9,.2,.55],arm:[.95,.6,.15],stack:[.6,.9,.95],leg:[.2,.45,.9],wheel:[.15,.15,.15]};
+let mode=0,showHL=true,s=0,az=29,el=14,zoom=1,dx=0,dy=0,request=0,anim=null,forceHL=null;
+function drawMesh(m,M,o){
+ gl.uniformMatrix4fv(U.model,false,Float32Array.from(M));
+ gl.uniform1i(U.mode,o.tint?1:0);gl.uniform3fv(U.tint,o.tint||[1,1,1]);gl.uniform1f(U.glow,o.glow?1:0);gl.uniform1f(U.alpha,o.alpha||1);
+ gl.bindBuffer(gl.ARRAY_BUFFER,m.buf);
+ gl.vertexAttribPointer(0,3,gl.FLOAT,false,40,0);gl.vertexAttribPointer(1,4,gl.FLOAT,false,40,12);gl.vertexAttribPointer(2,3,gl.FLOAT,false,40,28);
+ gl.drawArrays(gl.TRIANGLES,0,m.count);
+}
+function sceneBox(world){
+ const lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];
+ c.parts.forEach((p,i)=>{const b=p.bb;for(let j=0;j<8;j++){const q=pt(world[i],[b[j&1?3:0],b[j&2?4:1],b[j&4?5:2]]);for(let a=0;a<3;a++){lo[a]=Math.min(lo[a],q[a]);hi[a]=Math.max(hi[a],q[a])}}});
+ return [lo,hi];
+}
+function camera(){const D2=Math.PI/180,a=az*D2,b=el*D2,cc=Math.cos(a),s_=Math.sin(a),Cc=Math.cos(b),Sn=Math.sin(b);return [cc,-s_*Sn,s_*Cc,s_,cc*Sn,-cc*Cc,0,Cc,Sn]}
+function drawScene(sv,w,h){
+ const {P,W,k,t}=poseAt(sv),world=P.map(M=>mul(W,M));
+ const [lo,hi]=sceneBox(world),ctr=[(lo[0]+hi[0])/2,(lo[1]+hi[1])/2,(lo[2]+hi[2])/2];
+ gl.uniformMatrix3fv(U.camera,false,camera());gl.uniform3fv(U.center,ctr);
+ const bare=document.body.classList.contains('bare'),f=zoom*2*Math.min((h-(bare?16:150))/440,(w-(bare?8:24))/440);
+ gl.uniform2f(U.scale,f/w,f/h);gl.uniform2f(U.pan,2*dx/w,2*(dy-(bare?0:10))/h);
+ const hk=forceHL!==null?forceHL:(t>1e-6?k:-1),hl=new Set(showHL&&hk>=0&&hk<N?c.strokes[hk].moving:[]);
+ c.parts.forEach((pp,i)=>drawMesh(meshes[i],world[i],{tint:mode===1?(GROUP[pp.role]||[.7,.7,.7]):null,glow:hl.has(i)}));
+ return {k,t};
+}
+function label(sv){
+ if(sv<=1e-9)return ['Truck mode','First: '+c.strokes[0].phase+' — '+c.strokes[0].label];
+ if(sv>=END-1e-9)return ['Robot mode','All '+N+' strokes done'];
+ const k=Math.floor(sv+1e-9),at=Math.abs(sv-Math.round(sv))<1e-6;
+ if(at&&k>=1){const nx=k<N?c.strokes[k].phase+' — '+c.strokes[k].label:'done';
+  return ['After stroke '+k+' of '+N,'Done: '+c.strokes[k-1].label+'<br>Next: '+nx]}
+ if(k>=N)return ['Set down','Lay it down on its wheels: truck mode'];
+ return ['Stroke '+(k+1)+' of '+N+' · '+c.strokes[k].phase,c.strokes[k].label];
+}
+function repaint(){if(!request)request=requestAnimationFrame(draw)}
+function draw(){
+ request=0;
+ const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(window.devicePixelRatio||1,2);
+ if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)}
+ gl.viewport(0,0,canvas.width,canvas.height);gl.scissor(0,0,canvas.width,canvas.height);
+ gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ drawScene(s,w,h);
+ const L=label(s);$('caption').innerHTML='<span class="k">'+L[0]+'</span>'+L[1];
+ syncUI();
+}
+// ------------------------------------------------------------------ UI
+function buttons(id,items,fn){const el_=$(id);el_.innerHTML='';items.forEach((k,i)=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>fn(i,k);el_.appendChild(b)})}
+function pick(id,i){[...$(id).children].forEach((b,j)=>{b.classList.toggle('active',j===i);b.setAttribute('aria-pressed',String(j===i))})}
+buttons('mode',MODES,i=>{mode=i;legend();repaint()});
+const views={'3D':[29,14],'Rear ¾':[205,20],Front:[0,0],Side:[90,0],Back:[180,0],Top:[0,90]};
+buttons('views',Object.keys(views),(i,k)=>{[az,el]=views[k];pick('views',i);fit()});
+$('blurb').textContent=c.blurb;
+function strokeList(){
+ const ol=$('strokes');ol.innerHTML='';
+ (c.tips.length?[...c.strokes,{phase:'Set down',label:'lay it down',clear:true}]:c.strokes).forEach((st,k)=>{
+  const li=document.createElement('li');
+  li.innerHTML='<span class="n">'+(k+1)+'</span><span class="ph">'+st.phase+'</span><span>'+st.label+'</span><span class="ok" title="'+(st.clear?'Swept collision check clear':'Swept check found contact')+'">'+(st.clear?'✓':'!')+'</span>';
+  li.onclick=()=>{stop();s=k;go(k+1)};ol.appendChild(li);
+ });
+}
+function syncUI(){
+ $('scrub').value=Math.round(s/END*1000);
+ const k=Math.floor(s+1e-9),at=Math.abs(s-Math.round(s))<1e-6;
+ $('where_now').textContent=s<=1e-9?'Truck mode':s>=END-1e-9?'Robot mode':at?'After stroke '+k+' of '+N:k>=N?'Setting down':'Stroke '+(k+1)+' of '+N;
+ [...$('strokes').children].forEach((li,j)=>{li.classList.toggle('done',j<k||(j===k&&s-k>.999));li.classList.toggle('now',j===k&&s<END-1e-9)});
+ const now=$('strokes').children[Math.min(k,N-1)];
+ if(now&&anim&&now.offsetTop!==undefined){const ol=$('strokes');if(now.offsetTop<ol.scrollTop||now.offsetTop>ol.scrollTop+ol.clientHeight-30)ol.scrollTop=now.offsetTop-60}
+ pick('mode',mode);$('play').textContent=anim&&anim.play?'❚❚ Pause':'▶ Play';
+}
+function legend(){
+ const L=$('legend');L.innerHTML='';
+ const add=(rgb,t)=>{const s_=document.createElement('span');s_.innerHTML='<i style="background:rgb('+rgb.join(',')+')"></i>'+t;L.appendChild(s_)};
+ if(mode===1){const nm={torso:'Torso',head:'Head',cab:'Cab / backpack',hood:'Hood panel',grille:'Grille / chest',pod:'Fenders / shoulders',arm:'Arms',stack:'Stacks',leg:'Legs',wheel:'Rear wheels'};for(const k in nm)add(GROUP[k].map(x=>Math.round(x*255)),nm[k])}
+ else L.innerHTML='<small>Red and blue Optimus paint with silver, gold and amber trim, as on the reference truck and the Rover.</small>';
+ if(showHL){const s_=document.createElement('span');s_.innerHTML='<i style="background:var(--hl)"></i>Moving now';L.appendChild(s_)}
+}
+function tables(){
+ $('where').innerHTML=c.where.map(([a,b])=>'<tr><td><strong>'+a+'</strong></td><td>'+b+'</td></tr>').join('');
+ $('added').innerHTML=c.added.map(t=>'<li>'+t+'</li>').join('');
+ $('joints').innerHTML='<tr><th>Joint (your sheet)</th><th>Used for · print-in-place recipe</th></tr>'+c.joints.map(([a,b])=>'<tr><td><strong>'+a+'</strong></td><td>'+b+'</td></tr>').join('');
+ $('checks').innerHTML=c.checks.map(t=>'<li>'+t+'</li>').join('');
+ $('notes').innerHTML=c.notes.map(t=>'<li>'+t+'</li>').join('');
+}
+// ------------------------------------------------------------------ transport
+function stop(){anim=null}
+let last=0;
+function go(target,play=false){anim={target,play};last=performance.now();requestAnimationFrame(tick)}
+function tick(now){
+ if(!anim)return;
+ const dt=Math.min(.05,(now-last)/1000);last=now;
+ const speed=$('slow').checked?.45:1.1;
+ const dirn=Math.sign(anim.target-s);s+=dirn*dt*speed;
+ if((dirn>0&&s>=anim.target)||(dirn<0&&s<=anim.target)||dirn===0){s=anim.target;anim=null}
+ draw();if(anim)requestAnimationFrame(tick);
+}
+$('play').onclick=()=>{if(anim&&anim.play){stop();syncUI();return}if(s>=END-1e-9)s=0;go(END,true)};
+$('first').onclick=()=>{stop();s=0;repaint()};
+$('last').onclick=()=>{stop();s=END;repaint()};
+$('next').onclick=()=>{stop();go(Math.min(END,Math.floor(s+1e-6)+1))};
+$('prev').onclick=()=>{stop();const k=Math.floor(s-1e-6);s=Math.max(0,Math.abs(s-Math.round(s))<1e-6?Math.round(s)-1:k);repaint()};
+$('scrub').oninput=e=>{stop();s=e.target.value/1000*END;repaint()};
+$('hl').onchange=e=>{showHL=e.target.checked;legend();repaint()};
+document.addEventListener('keydown',e=>{
+ if(e.target.tagName==='INPUT'&&e.target.type==='range')return;
+ if(e.key===' '){e.preventDefault();$('play').onclick()}
+ else if(e.key==='ArrowRight'){e.preventDefault();$('next').onclick()}
+ else if(e.key==='ArrowLeft'){e.preventDefault();$('prev').onclick()}
+});
+// ------------------------------------------------------------------ camera controls
+function fit(){zoom=1;dx=0;dy=0;repaint()}
+function magnify(k){zoom=Math.max(.4,Math.min(9,zoom*k));repaint()}
+$('plus').onclick=()=>magnify(1.22);$('minus').onclick=()=>magnify(1/1.22);$('fit').onclick=fit;
+canvas.onwheel=e=>{e.preventDefault();magnify(Math.exp(-.0018*e.deltaY))};
+canvas.ondblclick=fit;
+const cursors=new Map();
+canvas.onpointerdown=e=>{cursors.set(e.pointerId,[e.clientX,e.clientY]);canvas.setPointerCapture(e.pointerId)};
+canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>cursors.delete(e.pointerId);
+canvas.onpointermove=e=>{
+ if(!cursors.has(e.pointerId))return;
+ const [x,y]=cursors.get(e.pointerId),mx=e.clientX-x,my=e.clientY-y;
+ if(cursors.size===2){const [p_,q]=Array.from(cursors.entries()).find(([i])=>i!==e.pointerId)[1];
+  magnify(Math.hypot(e.clientX-p_,e.clientY-q)/Math.max(1,Math.hypot(x-p_,y-q)));dx+=mx*.5;dy-=my*.5}
+ else if(e.shiftKey||e.buttons===4||e.buttons===2){dx+=mx;dy-=my}
+ else{az-=mx*.5;el=Math.max(-90,Math.min(90,el+my*.36));pick('views',-1)}
+ cursors.set(e.pointerId,[e.clientX,e.clientY]);repaint();
+};
+canvas.oncontextmenu=e=>e.preventDefault();
+// scripted control (used to make the still renders)
+window.viewer={set(o){
+ for(const k of ['s','az','el','zoom','dx','dy','mode'])if(k in o)({s:()=>s=o.s,az:()=>az=o.az,el:()=>el=o.el,zoom:()=>zoom=o.zoom,dx:()=>dx=o.dx,dy:()=>dy=o.dy,mode:()=>mode=o.mode})[k]();
+ if('hl' in o){showHL=o.hl;$('hl').checked=o.hl}
+ if('forceHL' in o)forceHL=o.forceHL;
+ if('bare' in o)document.body.classList.toggle('bare',o.bare);
+ stop();legend();draw();return {N};
+},info(){return {N,END,strokes:c.strokes.map(x=>x.phase+': '+x.label)}}};
+$('err').hidden=true;
+strokeList();tables();legend();pick('views',0);
+new ResizeObserver(repaint).observe($('stage'));
+repaint();
+</script>
+</body></html>

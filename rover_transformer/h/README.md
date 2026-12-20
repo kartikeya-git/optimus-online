@@ -11,12 +11,20 @@ Every joint gets its modelled link, collision check and attachment check when it
 
 ## Step 1: the truck (done)
 
-The truck was built in two passes: the main shapes first, then a detail pass from the sheet's close-ups
-(front grille and lights, headlight, roof light bar, exhaust stacks, rear lights and bumper, wheel and fender, side panels).
+The truck was built in three passes:
+1. the main shapes;
+2. a detail pass from the sheet's close-ups (front grille and lights, headlight, roof light bar, exhaust stacks, rear lights and bumper, wheel and fender, side panels);
+3. a surfacing pass, so nothing reads as a flat panel:
+   - every convex block has real filleted edges (`shape_h.rnd`: eroded through its own face planes, then spheres hulled on the corners, so its size is kept);
+   - curved surfaces: the hood is a crowned surface that rolls down to the grille, the fenders have a rolled top edge, the roof cap is crowned and the windshield wraps round;
+   - panel lines are grooves cut into the panels (`shape_h.slot`) and vents, handles and door insets are real pockets;
+   - the tyres are revolved carcasses wrapped in separate rounded tread blocks; the rims, hubs, stack sleeves and hatch are revolved profiles;
+   - finer detail: door hinges, grab handles, rubber window surrounds, fairing louvres, perforated heat shields, an air tank, more bolts;
+   - the viewer shades smoothly with hard edges kept crisp, and bakes ambient occlusion per vertex (needs `embreex`; without it the model is just unshaded by AO).
 
 **Scale:**
 - The sheet's side view measures to L = 240 mm. At that size the robot comes out about 235 mm tall, like the robot sheet.
-- Truck size: 245 L × 96 W × 89 H mm, 99 mm to the stack tops.
+- Truck size: 246 L × 96 W × 88 H mm, 99 mm to the stack tops.
 - Wheels: radius 19.5 mm, 14 mm wide, all six equal.
 - Axles at Y 56 (front), 172 and 215 (rear tandem).
 
@@ -90,8 +98,10 @@ These parts are already separate. Which truck part becomes which robot part, fol
 | file | what it is |
 |---|---|
 | `model_h.py` | the truck parts (truck frame: X lateral, +X = side A; Y = 0 at the bumper, +Y rearward; Z up from the road) and, step by step, the joints |
-| `viewer_h.py` | builds `Truck_to_Rover.html` (uses `../f/viewer_f_template.html`) |
+| `viewer_h.py` | builds `Truck_to_Rover.html` from `viewer_h_template.html`: smooth normals and baked ambient occlusion |
 | `h_text.py` | viewer words |
+| `shape_h.py` | sculpting tools: fillets, grooves, revolved parts, the off-road wheel |
+| `viewer_h_template.html` | model H's viewer page: smooth shading with crease-split normals, baked ambient occlusion |
 
 Model H shares these files with the earlier models:
 - `geom.py` (shapes and the wheel) and `shots.js` (stills) in `../f`;

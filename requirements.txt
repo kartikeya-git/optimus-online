@@ -16,6 +16,7 @@ trimesh                # mesh checks, STEP/STL -> GLB conversion
 opencv-python-headless # reference-image scaling, outline extraction, overlays (no GUI libs)
 Pillow
 matplotlib             # quick orthographic checks while modelling
+embreex                # fast ray casting for trimesh: bakes ambient occlusion into the model H viewer (skipped if missing)
 
 # --- OPTIONAL: not installed by default. Uncomment to use. ---
 # bpy==5.3.1           # Blender as a Python module (Cycles CPU renders). ~430 MB, Python 3.13 only.
