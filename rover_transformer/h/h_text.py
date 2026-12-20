@@ -29,14 +29,16 @@ ADDED = ['<strong>Truck sheet</strong>: orange cab and nose, tall chrome grille 
          'a big octagon-framed deck hatch with a grab bar; rear side markers, a louvred vent and a rack rail; chamfered rear blocks and clevis D-ring shackles. '
          'Bigger wheels (radius 21 mm) in deeper arches with thick angular arch bands like the sheet: the orange front band drops straight down behind the wheel as its mudguard, green bands over the rear wheels; mud flaps on silver hangers behind the last wheels; every wheel clears its neighbours by at least 0.66 mm.']
 
-JOINTS = [['Hip hinge (each leg)', 'A silver pin (r 2.0) through grey lugs on the chassis and the thigh knuckle (r 4.5), 0.4 mm clearance all round. The leg swings 90° down, so the truck underside becomes the shin front.'],
+JOINTS = [['Hip hinge (each leg)', 'A silver pin (r 2.0) through grey lugs on the chassis and the thigh knuckle (r 4.5), 0.4 mm clearance all round. The leg swings 90° down, so the truck underside becomes the shin front. A bump on the knuckle clicks into dimples in the lug in both truck and robot mode.'],
           ['Thigh slider (each leg)', 'A solid grey thigh (26 × 37 mm) hides in a hollow inside the shin; the shin slides 30 mm down it, 0.3 mm clearance, detents at both ends.'],
           ['Thigh armour slider (each leg)', 'A 4.4 mm grey side block slides 5 mm out of a recess in the thigh on a tongue and lands flush, 0.3 mm clearance, detents.'],
           ['Thigh front slider (each leg)', 'A 4.4 mm grey front block slides 5 mm forward on a tongue and lands flush, 0.3 mm clearance, detents.'],
-          ['Stance slide (each leg)', 'The thigh knuckle slides 6 mm outwards along its hip pin, between the chassis lugs, so the legs stand apart.'],
+          ['Stance slide (each leg)', 'The thigh knuckle slides 6 mm outwards along its hip pin, between the chassis lugs, so the legs stand apart, and clicks into the outer lug.'],
           ['Ankle slider (each leg)', 'The foot (rear face plus the bottom of the shin between the wheels) slides 8 mm down on a grey tongue in a pocket in the shin frame, 0.3 mm clearance, detents at both ends.'],
           ['Toe slider (each foot)', 'The rear bumper half with the toe lights and shackle slides 8 mm forward on a tongue in the foot panel, 0.3 mm clearance, detents.'],
-          ['Knee cap hinge (each leg)', 'The grey pad on the shin front flips 180° up over the knee on a silver pin (r 1.0, 0.35 mm clearance), showing two amber knee lights.'],
+          ['Knee cap hinge (each leg)', 'The grey pad on the shin front flips 180° up over the knee on a silver pin (r 1.0, 0.35 mm clearance), showing two amber knee lights; it clicks down and up.'],
+          ['Heel slider (each foot)', 'The top of the rear face slides 6 mm back on a green tongue in the panel below it, 0.3 mm clearance, detents at both ends.'],
+          ['Leg magnets (truck)', 'Four 6 × 2 mm disc magnets per leg, pressed into pockets on the inner faces, hold the two leg halves together in truck mode (opposite poles out on the two legs).'],
           ['Wheel axles (all six)', 'Each wheel turns on a silver axle (r 2.0) with an outer retaining collar, printed in place with 0.4 mm clearance.']]
 
 NOTES = ['Only the legs move in step 2; the cab, chassis, fenders and stacks are still one rigid truck front.',

@@ -47,6 +47,10 @@ ANKLE_SLIDE, TOE_SLIDE = 8.0, 8.0       # how far each foot slides out of its sh
 TS_Y1 = 164.0                           # the front of the rear body (y < TS_Y1) is the thigh shell, fixed to the hip
 CORE = (1.9, 28.1, 147.4, TS_Y1 + 1.0, 17.0, 36.0)   # the shin's core: sits in the thigh shell's hollow bottom in truck mode
 KNEE_PIN = (150.0, 12.3)                # knee cap hinge (Y, Z), along X, on the shin front's (new) top edge
+HIP_DET = 3.4                           # hip detents: bumps on the knuckle's end faces at this radius from the pin
+MAG_R, MAG_D = 3.1, 2.2                 # magnet pockets for 6 x 2 mm disc magnets (press-fit after printing)
+HEEL_Z, HEEL_SLIDE = 52.9, 6.0          # the top of the rear face (above HEEL_Z) is the heel; it slides back this far
+HEEL_TONGUE = (27.0, 35.0, RB_Y1 + 0.9, RB_Y1 + 3.5, 38.0, 53.5)
 FOOT_CUT = 222.0                        # the shin's inner block below this (between the wheels) rides down with the foot
 FOOT_Y0 = RB_Y1 - 0.2                   # the rear face starts here (on the foot block; the shin's outer edge is clipped clear)
 ANKLE_TONGUE = (6.0, 24.0, 196.0, FOOT_CUT + 0.5, 18.0, 32.0)   # the foot's tongue in the shin frame (box)
@@ -515,10 +519,17 @@ def chassis():
     body = rbox(-30.0, 30.0, CAB_Y1, 141.0, 14.0, 60.0, 1.6)
     for s in (1, -1):                                                                          # room for each thigh knuckle
         body = body - cyl((s * 15.0, HIP[0], HIP[1]), 'x', HIP_R + PIN_C, 18.8, 96)
+        body = body - union([M.sphere(0.95, 20).translate([s * x, y, z]) for x, y, z in
+                             ((6.0, HIP[0], HIP[1] + HIP_DET), (6.0, HIP[0] + HIP_DET, HIP[1]), (24.0, HIP[0] + HIP_DET, HIP[1]))])
     P = [(body, DARK)]
     for s in (1, -1):                                                                          # hip: lugs either side of the knuckle, pin
         for x0, x1 in ((1.0, 5.6), (24.4, 29.6)):
             lug = cyl((s * (x0 + x1) / 2, HIP[0], HIP[1]), 'x', HIP_R, x1 - x0, 96)
+            if x0 < 10:     # inner lug: hip-swing detents, truck and robot
+                pts = [(6.0, HIP[0], HIP[1] + HIP_DET), (6.0, HIP[0] + HIP_DET, HIP[1])]
+            else:           # outer lug: stance detent (robot)
+                pts = [(24.0, HIP[0] + HIP_DET, HIP[1])]
+            lug = lug - union([M.sphere(0.95, 20).translate([s * x, y, z]) for x, y, z in pts])
             P.append((lug, GREY_D))
         P.append((cyl((s * 15.3, HIP[0], HIP[1]), 'x', PIN_R, 28.6, 64), SILVER))
     P += [(rbox(-24.0, 24.0, y, y + 2.0, 58.0, 61.2, 0.5), GREY_D) for y in (115.0, 123.0, 131.0)]   # deck ribs
@@ -641,19 +652,30 @@ def rear_body():
     frame = frame - cyl((15.0, ky, kz), 'x', 2.2 + 0.4, 24.4, 64)                               # channel for the knee cap's knuckle
     P.append((frame, DARK))                                                                     # lower frame inside the wheels
     i_frame = len(P) - 1
-    P += [(rbox(xa, xb, ky - 2.2, ky + 2.2, kz - 2.3, 14.6, 0.5), GREY_D)
-          for xa, xb in ((0.6, 2.8), (27.2, 29.6))]                                               # knee hinge lugs
+    P += [(rbox(xa, xb, ky - 2.2, ky + 2.2, kz - 2.3, 14.6, 0.5) -
+           union([M.sphere(0.8, 20).translate([26.95, ky + d, kz]) for d in (1.8, -1.8)]), GREY_D)
+          for xa, xb in ((0.6, 2.8), (27.2, 29.6))]                                               # knee hinge lugs (detents: down, up)
     P.append((cyl((15.1, ky, kz), 'x', 1.0, 28.6, 32), SILVER))                                  # knee pin
     for wy in AXLES[1:]:
         P += axle(wy, 28.6)
     # shin front (robot mode): the truck's underside of the lower frame, hidden in truck mode
-    P.append((rhull([(x, y, z) for x in (2.0, 28.0) for y, z in ((166.0, 14.2), (167.4, 12.0), (228.6, 12.0), (230.0, 14.2))], 0.6), GREEN))   # shin plate
-    P.append((rhull([(x, y, z) for x in (10.0, 20.0) for y, z in ((170.0, 12.2), (171.0, 11.4), (223.0, 11.4), (224.0, 12.2))], 0.3), GREY_L))
-    for x0, x1 in ((3.4, 8.8), (21.2, 26.6)):                                                  # yellow chevrons
+    zs = lambda x: 13.4 - (min(abs(x - 15.0), 13.0) - 5.5) * 2.2 / 7.5 if abs(x - 15.0) > 5.5 else 11.2   # faceted shin front surface
+    shin = rhull([(x, y, 14.2) for x in (2.0, 28.0) for y in (166.0, 230.0)] +
+                 [(x, y, zs(x)) for x in (2.0, 9.5, 20.5, 28.0) for y in (167.6, 228.4)], 0.5)
+    P.append((grooves(shin, [slot((2.0, 198.0, 13.4), (9.5, 198.0, 11.2), (0, 0, -1), 0.4, 0.4),
+                             slot((20.5, 198.0, 11.2), (28.0, 198.0, 13.4), (0, 0, -1), 0.4, 0.4)]), GREEN))   # shin plate, faceted
+    strip = rhull([(x, y, z) for x in (10.0, 20.0) for y, z in ((170.0, 11.6), (171.0, 10.4), (223.0, 10.4), (224.0, 11.6))], 0.3)
+    lights = [(11.4, 14.6), (15.4, 18.6)]
+    strip = strip - union([rbox(a, b, 173.6, 179.4, 9.8, 10.9, 0.3) for a, b in lights])
+    P.append((strip, GREY_L))
+    for a, b in lights:                                                                       # amber shin lights under the knee
+        P.append((rbox(a + 0.25, b - 0.25, 173.85, 179.15, 10.4, 10.95, 0.2), AMB))
+        P.append((rbox(a + 0.9, b - 0.9, 175.4, 177.6, 10.3, 10.6, 0.15), LAMP_W))
+    for x0, x1 in ((3.4, 8.8), (21.2, 26.6)):                                                  # yellow chevrons, on the facets
         for y in (180.0, 188.0):
-            P.append((rhull([(x, yy, z) for z in (11.4, 12.2) for x, yy in ((x0, y), (x1, y), (x1, y + 3.0), (x0, y + 3.0))] +
-                            [((x0 + x1) / 2, y + 5.0, z) for z in (11.4, 12.2)], 0.2), YEL))
-    P.append((bolts('z', 12.0, [(4.0, 170.0), (26.0, 170.0), (4.0, 226.0), (26.0, 226.0)], s=-1, r=0.4, h=0.6), GREY_D))
+            pts = [(x0, y), (x1, y), (x1, y + 3.0), (x0, y + 3.0), ((x0 + x1) / 2, y + 5.0)]
+            P.append((rhull([(x, yy, zs(x) + dz) for x, yy in pts for dz in (-0.7, 0.4)], 0.2), YEL))
+    P.append((bolts('z', 12.85, [(4.0, 170.0), (26.0, 170.0), (4.0, 226.0), (26.0, 226.0)], s=-1, r=0.4, h=0.6), GREY_D))
     for wy in AXLES[1:]:
         P.append((arch('x', 31.0, 47.4, wy, WR, ARCH_R - 1.2, ARCH_R + 0.05, deg0=24, deg1=156, n=32, k=0.3) - box(30.0, 48.0, RB_Y1, 260.0, 0.0, 70.0), BLACK))
         RB = [(wy - 26.0, 36.2), (wy - 19.0, 47.0), (wy + 19.0, 47.0), (wy + 26.0, 36.2)]
@@ -708,8 +730,12 @@ def rear_body():
     # subdivide 2: the inner block below FOOT_CUT (between the wheels) becomes the top of the foot
     inner = box(-1.0, 31.0, FOOT_CUT, 260.0, -5.0, 80.0)
     keep = union([box(-1.0, 31.0 + SC, FOOT_CUT - SC, 260.0, -5.0, 80.0), box(-1.0, 60.0, RB_Y1 - 0.5, 260.0, -5.0, 80.0)])
+    mags = [(205.0, 45.0), (205.0, 24.0), (228.0, 45.0), (228.0, 24.0)]                         # truck: the leg halves snap together
+    pockets = union([cyl((0.3 + MAG_D / 2 - 0.5, y, z), 'x', MAG_R, MAG_D + 1.0, 48) for y, z in mags])
     shin, foot, shell = [], [], []
     for i, (q, c) in enumerate(P):
+        q = q - pockets
+        if i == i_frame: shell_frame = shell_frame - pockets
         if i == i_frame:
             t, c_t = (shell_frame ^ front_) - cavity, GREY                                      # the shell's front face (robot) is grey
         else:
@@ -720,6 +746,8 @@ def rear_body():
         if t.volume() > 1e-3: shell.append((t, c_t))
         if a.volume() > 1e-3: shin.append((a, c))
         if b.volume() > 1e-3: foot.append((b, c))
+    for y, z in mags:                                                                         # the magnets, pressed in after printing
+        (foot if y > FOOT_CUT else shin).append((cyl((0.4 + MAG_D / 2, y, z), 'x', 3.0, MAG_D - 0.2, 48), SILVER))
     return shin, foot, shell
 
 THIGH_BLOCK = (1.9, 28.0, 146.6, 192.0, 17.0, 54.0)            # the thigh (box) that slides out of the hollow shin
@@ -734,6 +762,7 @@ def thigh():
     P = []
     kn = cyl((12.0, HIP[0], HIP[1]), 'x', HIP_R, 12.0, 96) - cyl((12.0, HIP[0], HIP[1]), 'x', PIN_R + PIN_C, 14.0, 64)
     P.append((kn, GREY))
+    P += [(M.sphere(0.55, 16).translate([x, HIP[0], HIP[1] + HIP_DET]), GREY_D) for x in (6.0, 18.0)]   # hip and stance detent bumps
     P.append((rbox(6.6, 17.4, HIP[0] + 2.9, 147.0, 14.6, 20.0, 0.5), GREY))                     # neck, clear of the pin
     x0, x1, y0, y1, z0, z1 = THIGH_BLOCK
     blk = rbox(x0, x1, y0, y1, z0, z1, 1.0)
@@ -795,7 +824,7 @@ def knee_cap():
     pad = grooves(pad, [slot((3.2, ky + 7.0, 11.0), (26.8, ky + 7.0, 11.0), (0, 0, -1), 0.4, 0.4)])
     lights = [(5.0, 12.0), (18.0, 25.0)]
     pad = pad - union([rbox(a, b, ky + 5.4, ky + 11.6, 13.0, 14.0, 0.3) for a, b in lights])           # light pockets in the inner face
-    P = [(pad, GREY_L)]
+    P = [(pad, GREY_L), (M.sphere(0.4, 16).translate([26.95, ky + 1.8, kz]), GREY_D)]             # detent bump
     for a, b in lights:
         P.append((rbox(a + 0.25, b - 0.25, ky + 5.65, ky + 11.35, 13.05, 13.45, 0.2), AMB))
         P.append((rbox(a + 1.2, b - 1.2, ky + 7.4, ky + 9.6, 12.9, 13.5, 0.15), LAMP_W))
@@ -873,7 +902,17 @@ def tail():
             P.append((rbox(xa + 0.8, xb - 0.8, y + 0.4, y + 1.2, 11.2, 11.7, 0.2), LAMP_W))
     F.append((rbox(34.0, 44.0, FOOT_Y0, y1 + 0.4, 57.0, 61.0, 0.7), YEL))                    # yellow top corner
     F.append((rbox(37.0, 41.0, y1 + 0.2, y1 + 0.9, 58.0, 60.2, 0.3), AMB))
-    return F, P
+    # the heel: the rear face above HEEL_Z slides back on a tongue in the panel below it
+    hreg = box(-1.0, 60.0, FOOT_Y0 + 0.5, 260.0, HEEL_Z, 90.0)
+    fcut = box(-1.0, 60.0, FOOT_Y0 - 0.1, 260.0, HEEL_Z - SC, 90.0)
+    x0, x1, ya, yb, z0, z1 = HEEL_TONGUE
+    pocket = union([box(x0 - SC, x1 + SC, ya - SC, yb + SC, z0 - SC, HEEL_Z + 1.0)] +
+                   [M.sphere(0.95, 20).translate([(x0 + x1) / 2, yb + SC, z]) for z in (45.0, 45.0 + HEEL_SLIDE)])
+    H = [(q ^ hreg, c) for q, c in F]
+    F = [((q - fcut - pocket) if c == GREEN else (q - fcut), c) for q, c in F]
+    H += [(rbox(x0, x1, ya, yb, z0, z1, 0.5), GREEN_D), (M.sphere(0.55, 16).translate([(x0 + x1) / 2, yb - 0.15, 45.0]), GREY_D)]
+    keep = lambda L: [(q, c) for q, c in L if q.volume() > 1e-3]
+    return keep(F), P, keep(H)
 
 # ================================================================== assembly
 GROUPS = dict(          # truck part -> what it is on the sheet (the robot part each becomes is decided as joints are added)
@@ -884,7 +923,7 @@ GROUPS = dict(          # truck part -> what it is on the sheet (the robot part 
     fender_='orange front fender with the faceted arch flare', fwh_='front wheel', step_='orange step box under the door',
     sbox_='silver stack boxes', stack_='chrome stacks with bent tops', tpan_='low side panel behind the step (silver block, green panel, yellow slashes)',
     thigh_='grey thigh on its hip pin: hidden in the hollow shin in truck mode, slides out in robot mode', rbody_='green armoured rear body half = shin (knee and shin armour on its underside)', rwh1_='first rear wheel', rwh2_='second rear wheel', tail_='rear face half with the lamps = foot (slides out of the shin on its ankle tongue)',
-    toe_='rear bumper half with the shackle and toe lights = toe (slides forward)', tfront_='grey thigh front plate on a tongue', tarm_='grey thigh armour plate on a tongue inside the thigh', knee_='grey knee cap on its pin (shin front, truck underside)')
+    heel_='top of the rear face half (upper vent, yellow corner) = heel (slides back)', toe_='rear bumper half with the shackle and toe lights = toe (slides forward)', tfront_='grey thigh front plate on a tongue', tarm_='grey thigh armour plate on a tongue inside the thigh', knee_='grey knee cap on its pin (shin front, truck underside)')
 
 def build():
     m = kin.Model('H: Rover Mk II truck (step 1)')
@@ -907,9 +946,10 @@ def build():
     m.side('rwh1_', 'rbody_', rear_wheel(1), 'wheel')
     m.side('rwh2_', 'rbody_', rear_wheel(2), 'wheel')
     clear = cyl((WX, AXLES[2], WR), 'x', WR + 1.0, 20.0, 128)                                   # the last wheel's clearance
-    foot, toe = tail()
+    foot, toe, heel = tail()
     m.side('tail_', 'rbody_', [(s - clear, c) for s, c in soft(foot)] + soft(fblock), 'rear')
     m.side('toe_', 'tail_', [(s - clear, c) for s, c in soft(toe)], 'rear')
+    m.side('heel_', 'tail_', soft(heel), 'rear')
     m.side('knee_', 'rbody_', soft(knee_cap()), 'leg')
     m.side('tarm_', 'thigh_', soft(thigh_armour()), 'leg')
     m.side('tfront_', 'thigh_', soft(thigh_front()), 'leg')
@@ -925,6 +965,8 @@ def build():
              kin.slide_move('tail_', (0, ANKLE_SLIDE, 0)))
     m.stroke('Legs', f'toes: each toe (bumper with the toe lights) slides {TOE_SLIDE:.0f} mm forward out of the foot',
              kin.slide_move('toe_', (0, 0, -TOE_SLIDE)))
+    m.stroke('Legs', f'heels: each heel (the top of the rear face) slides {HEEL_SLIDE:.0f} mm back on a tongue (detents at both ends)',
+             kin.slide_move('heel_', (0, 0, HEEL_SLIDE)))
     m.stroke('Legs', 'knees: each knee cap flips 180 degrees up over the knee on its pin, showing its amber knee lights',
              kin.rot_move('knee_', (15.0, KNEE_PIN[0], KNEE_PIN[1]), (1, 0, 0), -180.0))
     return m
