@@ -39,7 +39,10 @@ AXLES = (56.0, 172.0, 215.0)            # front axle, rear tandem
 ARCH_R = 23.4
 CAB_Y1 = 112.0                          # cab back
 ROOF_Z = 74.5
-RB_Y0, RB_Y1 = 140.0, 234.0             # rear body
+RB_Y0, RB_Y1 = 141.4, 234.0             # rear body (starts 0.4 mm behind the waist: the hip clearance)
+HIP = (141.0, 14.0)                     # hip pin axis (Y, Z), along X, at the waist's rear-bottom edge
+HIP_R, PIN_R, PIN_C = 4.5, 2.0, 0.4    # hip knuckle radius, pin radius, print-in-place clearance
+THIGH_SLIDE, SPREAD = 22.0, 6.0         # how far each shin slides down its thigh, how far each leg spreads
 XA = (1.0, 0.0, 0.0)                    # outward normal of a side-A face
 
 # ------------------------------------------------------------------ small helpers
@@ -337,6 +340,8 @@ def fender():
                     r=0.42, h=0.6), GREY_D))
     P.append((rbox(46.8, 47.6, 79.2, 82.0, 6.4, 9.0, 0.3), BLACK))                           # rubber foot of the guard
     P.append((arch('x', 30.6, 44.5, wy, WR, ARCH_R - 1.2, ARCH_R + 0.05, deg0=-26, deg1=206, n=48, k=0.3), BLACK))   # liner
+    P.append((rnd(px(26.0, 30.9, [(wy - 4.5, WR - 4.0), (wy + 4.5, WR - 4.0), (wy + 4.5, WR + ARCH_R - 0.4), (wy - 4.5, WR + ARCH_R - 0.4)], k=0.5), 0.5), DARK))   # axle hanger
+    P += axle(wy)
     plate = rnd(px(46.0, 47.3, [(80.2, 11.0), (80.2, 38.6), (88.6, 38.6), (88.6, 11.0)], k=0.5), 0.5)
     P.append((cut(plate, rbox(46.5, 48.5, 83.4, 86.0, 13.0, 35.6, 0.5)), ORANGE))             # rear plate
     P.append((box(46.4, 46.7, 83.4, 86.0, 13.0, 35.6), BLACK))                               # rear vent
@@ -347,8 +352,21 @@ def fender():
     P.append((bolts('x', 46.5, [(27.5, 36.0), (27.5, 30.0), (27.5, 12.0), (76.0, 43.6)]), GREY_D))
     return P
 
+AXLE_R, COLLAR_R = 2.0, 3.4                 # wheel axle pin and its captive collar
+
+def axle(wy):
+    """Side A axle pin for the wheel at Y = wy: from the body (x 27) through the wheel's bore to a collar captured in a
+    cavity inside the hub. Printed in place with PIN_C clearance all round."""
+    return [(cyl((34.25, wy, WR), 'x', AXLE_R, 14.5, 64), SILVER), (cyl((WX + 2.0, wy, WR), 'x', COLLAR_R, 1.0, 64), SILVER)]
+
+def wheel_on_axle(wy):
+    """The wheel at Y = wy, with the bore and collar cavity for its axle pin."""
+    bore = union([cyl((34.0, wy, WR), 'x', AXLE_R + PIN_C, 16.0, 64),
+                  cyl((WX + 2.0, wy, WR), 'x', COLLAR_R + PIN_C, 1.0 + 2 * PIN_C, 64)])
+    return [(s - bore, c) for s, c in rover_wheel((WX, wy, WR), r=WR, w=WW)]
+
 def front_wheel():
-    return rover_wheel((WX, AXLES[0], WR), r=WR, w=WW)
+    return wheel_on_axle(AXLES[0])
 
 # ================================================================== cab (windshield, roof, doors, mirrors)
 WS0, WS1 = (55.0, 59.8), (71.0, ROOF_Z)            # windshield base / top (Y, Z)
@@ -379,6 +397,7 @@ def cab():
     upper = rnd(hull(up), 1.0)
     body = union([lower, upper])
     cuts = [cyl((s * 33.0, AXLES[0], WR), 'x', ARCH_R, 6.0, 96) for s in (1, -1)]           # wheel clearance under the cab sides
+    cuts += [box(*sorted((s * 25.5, s * 31.4)), AXLES[0] - 5.0, AXLES[0] + 5.0, 30.0, 46.0) for s in (1, -1)]   # slot for the axle hanger
     for s in (1, -1):
         X0, X1 = s * 34.0, s * 30.0
         for y in (74.5, 106.2):                                                              # door outline grooves
@@ -484,7 +503,15 @@ def step_box():
 def chassis():
     """Frame and deck behind the cab: ribbed deck, a black octagonal frame holding the big round service hatch (truck
     sheet top view), bolted, with grab bars."""
-    P = [(rbox(-30.0, 30.0, CAB_Y1, RB_Y0 + 1.0, 14.0, 60.0, 1.6), DARK)]
+    body = rbox(-30.0, 30.0, CAB_Y1, 141.0, 14.0, 60.0, 1.6)
+    for s in (1, -1):                                                                          # room for each thigh knuckle
+        body = body - cyl((s * 15.0, HIP[0], HIP[1]), 'x', HIP_R + PIN_C, 18.8, 96)
+    P = [(body, DARK)]
+    for s in (1, -1):                                                                          # hip: lugs either side of the knuckle, pin
+        for x0, x1 in ((1.0, 5.6), (24.4, 29.6)):
+            lug = cyl((s * (x0 + x1) / 2, HIP[0], HIP[1]), 'x', HIP_R, x1 - x0, 96)
+            P.append((lug, GREY_D))
+        P.append((cyl((s * 15.3, HIP[0], HIP[1]), 'x', PIN_R, 28.6, 64), SILVER))
     P += [(rbox(-24.0, 24.0, y, y + 2.0, 58.0, 61.2, 0.5), GREY_D) for y in (115.0, 123.0, 131.0)]   # deck ribs
     c = (0.0, 128.4)
     octa = [(c[0] + 11.6 * np.cos(t), c[1] + 11.6 * np.sin(t)) for t in np.radians(np.arange(22.5, 360, 45))]
@@ -574,7 +601,7 @@ def thigh_panel():
     P += [(cyl((37.2, y, 36.4), 'y', 4.25, 1.1, 40), GREY_D) for y in (123.6, 136.0)]      # straps
     P += [(rbox(36.4, 38.0, y - 0.5, y + 0.5, 31.8, 33.4, 0.2), GREY_D) for y in (123.6, 136.0)]
     P.append((cyl((37.2, 119.6, 36.4), 'y', 1.0, 1.2, 16), SILVER))                          # end valve
-    P.append((rbox(0.3, 30.0, CAB_Y1 + 0.5, 149.0, 11.0, 14.0, 0.7), GREY_D))                # under the chassis
+    P.append((rbox(0.3, 30.0, CAB_Y1 + 0.5, 135.4, 11.0, 14.0, 0.7), GREY_D))                # under the chassis
     return P
 
 # ================================================================== rear body (legs), rear wheels, tail (feet)
@@ -593,7 +620,24 @@ def rear_body():
     seams = [slot((46.5, 192.9, 38.0), (46.5, 192.9, 52.6), XA, 0.8, 0.7),
              slot((46.5, 147.0, 52.7), (46.5, 230.0, 52.7), (0.9, 0, 0.4), 0.8, 0.7)]
     P.append((grooves(body, seams), GREEN))
-    P.append((rbox(0.3, 30.0, RB_Y0 + 1.0, RB_Y1, 14.0, 36.2, 1.0), DARK))                   # lower frame inside the wheels
+    frame = rbox(0.3, 30.0, RB_Y0, RB_Y1, 14.0, 36.2, 1.0)
+    frame = frame - cyl((15.0, HIP[0], HIP[1]), 'x', HIP_R + PIN_C, 32.0, 96)                  # clear of the hip lugs and knuckle
+    frame = frame - box(5.6, 18.4, RB_Y0 - 1.0, 147.4, 13.0, 20.4)                             # slot for the thigh's neck
+    frame = frame - box(*THIGH_SLEEVE)                                                          # sleeve the thigh slides in
+    frame = frame - union([M.sphere(0.8, 16).translate([15.0, y, THIGH_SLEEVE[5]]) for y in (150.0, 172.0)])   # detent dimples
+    P.append((frame, DARK))                                                                     # lower frame inside the wheels
+    for wy in AXLES[1:]:
+        P += axle(wy)
+    # shin front (robot mode): the truck's underside of the lower frame, hidden in truck mode
+    knee = rhull([(x, y, z) for x in (3.0, 27.0) for y, z in ((148.0, 14.2), (149.6, 11.4), (162.4, 11.4), (164.0, 14.2))], 0.6)
+    P.append((grooves(knee, [slot((3.0, 156.0, 11.4), (27.0, 156.0, 11.4), (0, 0, -1), 0.4, 0.4)]), GREY_L))   # knee pad
+    P.append((rhull([(x, y, z) for x in (2.0, 28.0) for y, z in ((166.0, 14.2), (167.4, 12.0), (228.6, 12.0), (230.0, 14.2))], 0.6), GREEN))   # shin plate
+    P.append((rhull([(x, y, z) for x in (10.0, 20.0) for y, z in ((170.0, 12.2), (171.0, 11.4), (223.0, 11.4), (224.0, 12.2))], 0.3), GREY_L))
+    for x0, x1 in ((3.4, 8.8), (21.2, 26.6)):                                                  # yellow chevrons
+        for y in (180.0, 188.0):
+            P.append((rhull([(x, yy, z) for z in (11.4, 12.2) for x, yy in ((x0, y), (x1, y), (x1, y + 3.0), (x0, y + 3.0))] +
+                            [((x0 + x1) / 2, y + 5.0, z) for z in (11.4, 12.2)], 0.2), YEL))
+    P.append((bolts('z', 12.0, [(4.0, 170.0), (26.0, 170.0), (4.0, 226.0), (26.0, 226.0)], s=-1, r=0.4, h=0.6), GREY_D))
     for wy in AXLES[1:]:
         P.append((arch('x', 31.0, 47.4, wy, WR, ARCH_R - 1.2, ARCH_R + 0.05, deg0=24, deg1=156, n=32, k=0.3), BLACK))
         RB = [(wy - 26.0, 36.2), (wy - 19.0, 47.0), (wy + 19.0, 47.0), (wy + 26.0, 36.2)]
@@ -642,8 +686,28 @@ def rear_body():
     P.append((rhull([(x, y, z) for x in (40.0, 46.6) for y, z in ((RB_Y0 + 5.0, 59.0), (RB_Y0 + 14.0, 61.4), (RB_Y0 + 14.0, 63.0), (RB_Y0 + 6.0, 61.4))], 0.4), YEL))
     return P
 
+THIGH_SLEEVE = (3.7, 26.3, RB_Y0 - 1.0, 186.3, 15.7, 32.3)       # the shin's sleeve for the thigh (box), 0.3 mm clearance
+
+def thigh():
+    """Side A grey thigh: the hip knuckle on the waist's pin, a neck, and a boxed beam that hides in the shin's sleeve in
+    truck mode and is pulled out THIGH_SLIDE mm in robot mode; detent bumps on top click into the sleeve's dimples."""
+    P = []
+    kn = cyl((12.0, HIP[0], HIP[1]), 'x', HIP_R, 12.0, 96) - cyl((12.0, HIP[0], HIP[1]), 'x', PIN_R + PIN_C, 14.0, 64)
+    P.append((kn, GREY))
+    P.append((rbox(6.6, 17.4, HIP[0] + 2.9, 147.0, 14.6, 20.0, 0.5), GREY))                     # neck, clear of the pin
+    beam = rbox(4.0, 26.0, 146.6, 186.0, 16.0, 32.0, 0.9)
+    beam = grooves(beam, [slot((4.0, 147.0, 24.0), (4.0, 185.6, 24.0), (-1, 0, 0), 0.4, 0.4),
+                          slot((26.0, 147.0, 24.0), (26.0, 185.6, 24.0), (1, 0, 0), 0.4, 0.4),
+                          slot((4.0, 152.0, 16.0), (26.0, 152.0, 16.0), (0, 0, -1), 0.4, 0.4)])
+    beam = beam - rbox(8.0, 22.0, 147.6, 161.0, 15.0, 16.8, 0.3)                                # recess on the thigh front (robot)
+    P.append((beam, GREY_L))                                                                     # thigh beam
+    P.append((rbox(8.6, 21.4, 148.2, 160.4, 16.6, 17.0, 0.2), DARK))                             # dark floor of the recess
+    P += [(rbox(9.6, 20.4, y, y + 0.8, 16.4, 16.9, 0.2), GREY_D) for y in (150.0, 153.0, 156.0)]   # ribs in it
+    P += [(M.sphere(0.55, 16).translate([15.0, y, 32.0]), GREY_D) for y in (150.0, 172.0)]       # detent bumps
+    return P
+
 def rear_wheel(k):
-    return rover_wheel((WX, AXLES[k], WR), r=WR, w=WW)
+    return wheel_on_axle(AXLES[k])
 
 def tail():
     """Side A half of the rear face: green panel; black centre recess with the three-bar yellow light and a vent above
@@ -661,8 +725,8 @@ def tail():
     P.append((rbox(0.3, 13.0, y1 - 0.4, y1 + 0.6, 53.6, 60.0, 0.4), BLACK))                  # upper vent
     P += [(rbox(0.3, 12.0, y1 + 0.2, y1 + 0.9, z, z + 0.8, 0.2), GREY_D) for z in (54.6, 56.3, 58.0)]
     P.append((rnd(py(y1 - 0.5, y1 + 3.0, [(15.0, 34.5), (24.0, 34.5), (24.0, 60.0), (15.0, 60.0)], k=1.3), 0.8), GREEN))   # chamfered green block
-    P.append((grooves(rbox(16.6, 22.4, y1 + 2.6, y1 + 3.5, 39.0, 55.6, 0.4), [slot((16.6, y1 + 3.5, 47.3), (22.4, y1 + 3.5, 47.3), (0, 1, 0), 0.35, 0.35)]), GREEN))
-    P.append((bolts('y', y1 + 3.0, [(17.0, 36.8), (22.0, 36.8), (17.0, 57.8), (22.0, 57.8)], r=0.4, h=0.6), GREY_D))
+    P.append((grooves(rbox(16.6, 22.4, y1 + 2.3, y1 + 2.95, 39.0, 55.6, 0.3), [slot((16.6, y1 + 3.5, 47.3), (22.4, y1 + 3.5, 47.3), (0, 1, 0), 0.35, 0.35)]), GREEN_D))
+    P.append((bolts('y', y1 + 2.4, [(17.0, 36.8), (22.0, 36.8), (17.0, 57.8), (22.0, 57.8)], r=0.4, h=0.6), GREY_D))
     P.append((rnd(py(y1 - 0.5, y1 + 1.6, [(24.0, 37.0), (37.0, 37.0), (37.0, 55.5), (24.0, 55.5)], k=0.9), 0.6), GREEN))   # lamp block
     P.append((rbox(27.0, 34.0, y1 + 0.9, y1 + 1.6, 43.0, 53.6, 0.4), BLACK))
     P.append((rhull([(x, y, z) for x in (28.0, 33.0) for y in (y1 + 1.3, y1 + 1.8) for z in (49.2, 52.6)] +
@@ -675,24 +739,29 @@ def tail():
     P.append((rnd(py(y1 - 0.5, y1 + 2.4, bezel, k=0.6), 0.5), BLACK))                       # tail lamp bezel
     P.append((rnd(hull([(x, y, z) for x, z in lamp for y in (y1 + 2.0, y1 + 2.6)] +
                        [(x * 0.9 + 3.0, y1 + 3.0, (z - 32.0) * 0.6 + 32.0) for x, z in lamp]), 0.3), LAMP_R))
-    P.append((rbox(25.0, 36.6, y1 + 2.8, y1 + 3.3, 31.4, 32.6, 0.25), LAMP_RW))
+    P.append((rbox(25.0, 36.6, y1 + 2.4, y1 + 2.98, 31.4, 32.6, 0.25), LAMP_RW))
     P.append((rbox(0.3, 19.6, y1 - 0.5, y1 + 0.8, 24.0, 34.6, 0.4), BLACK))                  # lower frame
     P.append((cut(rbox(0.3, 38.0, y0 + 1.0, y1 + 3.0, 12.0, 24.0, 1.3), cyl((WX, AXLES[2], WR), 'x', WR + 1.0, 20.0, 96)), BLACK))   # bumper
     P += mud_flap(32.6, 46.2, y0 + 3.2, 3.0, 12.6)                                              # mud flap behind the last wheel
     P.append((rnd(px(38.6, 45.6, [(y0 + 3.0, 12.0), (y0 + 3.0, 24.6), (y0 + 4.6, 24.6), (y0 + 4.6, 12.0)], k=0.4), 0.4), SILVER))   # flap hanger
     P.append((bolts('y', y0 + 4.6, [(40.2, 22.6), (44.0, 22.6), (40.2, 14.6), (44.0, 14.6)], r=0.35, h=0.5), GREY_D))
-    P += [(rbox(x0, x0 + 8.0, y1 + 2.6, y1 + 3.5, 12.8, 15.4, 0.3), DARK) for x0 in (2.0, 22.0)]   # step plates
-    P.append((bolts('y', y1 + 3.0, [(9.0, 22.4), (24.0, 22.4), (34.0, 22.4), (34.0, 14.0)], r=0.42, h=0.6), GREY_D))
-    P.append((rbox(0.3, 6.5, y1 + 2.8, y1 + 3.8, 16.0, 21.0, 0.4), SILVER))                 # hitch plate
-    P.append((rbox(0.3, 4.0, y1 + 3.6, y1 + 4.1, 17.4, 19.4, 0.2), BLACK))
-    P.append((rnd(py(y1 + 2.4, y1 + 4.8, [(13.2, 17.0), (19.8, 17.0), (19.8, 22.0), (13.2, 22.0)], k=0.6), 0.5), SILVER))   # shackle bracket
-    P += [(rbox(x - 0.9, x + 0.9, y1 + 4.4, y1 + 6.6, 16.0, 21.0, 0.45), SILVER) for x in (13.9, 19.1)]   # clevis ears
-    ring = [(16.5 + 3.6 * np.cos(t), 15.6 + 3.6 * np.sin(t)) for t in np.radians(np.linspace(200, 340, 9))]
-    ring = [(13.9, 19.6)] + ring + [(19.1, 19.6)]
-    P.append((union([rod((a[0], y1 + 5.5, a[1]), (b[0], y1 + 5.5, b[1]), 0.75, 24) for a, b in zip(ring[:-1], ring[1:])] +
-                     [M.sphere(0.75, 24).translate([q[0], y1 + 5.5, q[1]]) for q in ring[1:-1]]), SILVER))   # one smooth D-ring
-    P.append((cyl((16.5, y1 + 5.5, 19.6), 'x', 0.75, 7.6, 24), GREY_L))                       # pin
-    P += [(cyl((16.5 + s * 3.95, y1 + 5.5, 19.6), 'x', 1.0, 0.6, 6), GREY_D) for s in (1, -1)]
+    P += [(rbox(x0, x0 + 8.0, y1 + 2.4, y1 + 2.98, 12.8, 15.4, 0.25), DARK) for x0 in (2.0, 22.0)]   # step plates
+    P.append((bolts('y', y1 + 2.4, [(9.0, 22.4), (24.0, 22.4), (34.0, 22.4), (34.0, 14.0)], r=0.42, h=0.6), GREY_D))
+    P.append((rbox(0.3, 6.5, y1 + 2.4, y1 + 2.98, 16.0, 21.0, 0.25), SILVER))                 # hitch plate
+    P.append((rbox(0.3, 4.0, y1 + 2.7, y1 + 3.0, 17.4, 19.4, 0.1), BLACK))
+    yc = y0 + 4.5                                                                             # shackle under the bumper (sheet rear view)
+    P.append((rnd(pz(9.4, 12.4, [(13.2, yc - 2.0), (19.8, yc - 2.0), (19.8, yc + 2.0), (13.2, yc + 2.0)], k=0.5), 0.4), SILVER))
+    P += [(rbox(x - 0.9, x + 0.9, yc - 1.1, yc + 1.1, 6.0, 10.0, 0.4), SILVER) for x in (13.9, 19.1)]   # clevis ears
+    ring = [(16.5 + 2.9 * np.cos(t), 6.6 + 2.9 * np.sin(t)) for t in np.radians(np.linspace(200, 340, 9))]
+    ring = [(13.9, 7.4)] + ring + [(19.1, 7.4)]
+    P.append((union([rod((a[0], yc, a[1]), (b[0], yc, b[1]), 0.7, 24) for a, b in zip(ring[:-1], ring[1:])] +
+                     [M.sphere(0.7, 24).translate([q[0], yc, q[1]]) for q in ring[1:-1]]), SILVER))   # D-ring
+    P.append((cyl((16.5, yc, 7.4), 'x', 0.7, 7.4, 24), GREY_L))                                  # pin
+    P += [(cyl((16.5 + s * 3.9, yc, 7.4), 'x', 0.95, 0.6, 6), GREY_D) for s in (1, -1)]
+    for y in (y0 + 2.6, y0 + 5.2):                                                             # toe lights (robot mode), bumper underside
+        for xa, xb in ((2.4, 12.4), (20.6, 31.0)):
+            P.append((rbox(xa, xb, y, y + 1.6, 11.5, 12.4, 0.3), AMB))
+            P.append((rbox(xa + 0.8, xb - 0.8, y + 0.4, y + 1.2, 11.2, 11.7, 0.2), LAMP_W))
     P.append((rbox(34.0, 44.0, y0, y1 + 0.4, 57.0, 61.0, 0.7), YEL))                         # yellow top corner
     P.append((rbox(37.0, 41.0, y1 + 0.2, y1 + 0.9, 58.0, 60.2, 0.3), AMB))
     return P
@@ -705,7 +774,7 @@ GROUPS = dict(          # truck part -> what it is on the sheet (the robot part 
     bend_='silver bumper end with the fog lamp', lamp_='black headlight housing: wedge upper lamp, lower lamp in an orange fascia',
     fender_='orange front fender with the faceted arch flare', fwh_='front wheel', step_='orange step box under the door',
     sbox_='silver stack boxes', stack_='chrome stacks with bent tops', tpan_='low side panel behind the step (silver block, green panel, yellow slashes)',
-    rbody_='green armoured rear body half', rwh1_='first rear wheel', rwh2_='second rear wheel', tail_='rear face half with the lamps and bumper')
+    thigh_='grey thigh on its hip pin (hidden in the shin in truck mode)', rbody_='green armoured rear body half = shin (knee and shin armour on its underside)', rwh1_='first rear wheel', rwh2_='second rear wheel', tail_='rear face half with the lamps and bumper')
 
 def build():
     m = kin.Model('H: Rover Mk II truck (step 1)')
@@ -722,13 +791,18 @@ def build():
     m.side('sbox_', 'chassis', soft(stack_boxes()), 'stack')
     m.side('stack_', 'sbox_', stacks(), 'stack')
     m.side('tpan_', 'chassis', soft(thigh_panel()), 'side')
-    m.side('rbody_', 'chassis', soft(rear_body()), 'rear')
+    m.side('thigh_', 'chassis', soft(thigh()), 'leg')
+    m.side('rbody_', 'thigh_', soft(rear_body()), 'rear')
     m.side('rwh1_', 'rbody_', rear_wheel(1), 'wheel')
     m.side('rwh2_', 'rbody_', rear_wheel(2), 'wheel')
     clear = cyl((WX, AXLES[2], WR), 'x', WR + 1.0, 20.0, 128)                                   # the last wheel's clearance
     m.side('tail_', 'rbody_', [(s - clear, c) for s, c in soft(tail())], 'rear')
-    # step 1 is the truck alone: one placeholder step so the viewer has something to show (nothing moves yet)
-    m.stroke('Truck', 'step 1: the truck, built from the Rover Mk II truck sheet (no joints yet)', kin.slide_move('chassis', (0, 0, 0.001)))
+    # step 2: the legs (robot sheet): hips, thighs, stance
+    m.stroke('Legs', 'hips: each leg (the green rear-body half with its two wheels and the rear face) swings down 90 degrees on its hip pin',
+             kin.rot_move('thigh_', (12.0, HIP[0], HIP[1]), (1, 0, 0), -90.0))
+    m.stroke('Legs', f'thighs: each shin slides {THIGH_SLIDE:.0f} mm down its grey thigh (detents at both ends)',
+             kin.slide_move('rbody_', (0, THIGH_SLIDE, 0)))
+    m.stroke('Legs', f'stance: each leg slides {SPREAD:.0f} mm outwards along its hip pin', kin.slide_move('thigh_', (SPREAD, 0, 0)))
     return m
 
 if __name__ == '__main__':

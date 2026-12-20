@@ -7,7 +7,7 @@ Model H starts again from nothing.
 
 Every joint gets its modelled link, collision check and attachment check when it is added.
 
-`Truck_to_Rover.html` is the interactive viewer. `renders/truck_vs_sheet.jpg` shows the truck sheet above model H in the same views; `renders/truck_details.jpg` shows close-ups of the latest pass.
+`Truck_to_Rover.html` is the interactive viewer. `renders/truck_vs_sheet.jpg` shows the truck sheet above model H in the same views; `renders/truck_details.jpg` shows close-ups of the truck's latest pass. `renders/legs_steps.jpg` shows the legs step.
 
 ## Step 1: the truck (done)
 
@@ -90,7 +90,26 @@ The truck was built in four passes:
   - glowing cores in the three yellow bars;
   - black bumper with two D-ring shackles (clevis ears, a pin and a smooth D-ring) and a centre hitch plate.
 
-Every part is rigid in step 1. The viewer has a placeholder step.
+Every part was rigid in step 1.
+
+## Step 2: the legs (done)
+
+The green rear body splits down the middle into two legs. `renders/legs_steps.jpg` shows the three strokes and close-ups of the hip, thigh and feet.
+
+| stroke | joint | travel | print-in-place detail |
+|---|---|---|---|
+| hips | pin along X at the chassis's rear-bottom edge (y 141, z 14) | 90° down | silver pin r 2.0 through grey chassis lugs and the thigh knuckle r 4.5; 0.4 mm clearance |
+| thighs | grey thigh beam in a sleeve in the shin frame | 22 mm | 0.3 mm clearance; detent bump and dimple at both ends |
+| stance | thigh knuckle slides along the hip pin | 6 mm outwards | knuckle is 12 mm long between lugs 18.8 mm apart |
+
+- When a leg swings down, the truck underside becomes the shin front. It carries the shin armour: grey knee pad, green shin plate, grey centre strip and four yellow chevrons, out of sight in truck mode.
+- The rear tandem wheels stay on the outside of each shin, two per leg, like the robot sheet.
+- The rear face is the foot. The bumper back face is the flat sole; the D-ring shackles moved under the bumper (they sit at the toes in robot mode) and amber toe lights sit on the bumper underside.
+- All six wheels now turn on captive axles: silver axle r 2.0 with a retaining collar, 0.4 mm bore clearance. The front axles hang from dark hangers inside the fenders.
+
+Checks (all poses, 12 samples per stroke, 0.3 mm tolerance): no clashes in any leg stroke; hip gap 0.4 mm, thigh gap 0.3 mm and axle gap 0.4 mm in every pose; closest wheel gaps 1.1 mm (last wheel to the foot) and 1.3 mm (front wheel to the cab).
+
+Still to do on the legs: the legs end behind the waist (the cab still sticks out forward), so they move under it when the torso is reworked; a knee and ankle may be added if the robot sheet's pose needs them.
 
 ## Planned breakdown
 

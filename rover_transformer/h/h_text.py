@@ -3,7 +3,8 @@ import model_h
 
 BLURB = ('Model H: Rover Mk II rebuilt from scratch. Step 1 is the truck alone, modelled from the Rover Mk II truck sheet '
          '(240 mm long, so the robot comes out about 235 mm tall like the robot sheet). Next, pieces are broken off it one '
-         'joint at a time until it is the robot.')
+         'joint at a time until it is the robot. Step 2 is the legs: the green rear body splits into two legs that swing down on hip pins, '
+         'extend on grey thighs and spread apart; the rest of the truck is still rigid.')
 
 WHERE = [[k.replace('_', ' (each side)'), v] for k, v in model_h.GROUPS.items()]
 
@@ -27,10 +28,19 @@ ADDED = ['<strong>Truck sheet</strong>: orange cab and nose, tall chrome grille 
          'a big octagon-framed deck hatch with a grab bar; rear side markers, a louvred vent and a rack rail; chamfered rear blocks and clevis D-ring shackles. '
          'Bigger wheels (radius 21 mm) in deeper arches with thick angular arch bands like the sheet: the orange front band drops straight down behind the wheel as its mudguard, green bands over the rear wheels; mud flaps on silver hangers behind the last wheels; every wheel clears its neighbours by at least 0.66 mm.']
 
-JOINTS = [['None yet', 'Step 1 is the truck. Joints are added one at a time in the next steps.']]
+JOINTS = [['Hip hinge (each leg)', 'A silver pin (r 2.0) through grey lugs on the chassis and the thigh knuckle (r 4.5), 0.4 mm clearance all round. The leg swings 90° down, so the truck underside becomes the shin front.'],
+          ['Thigh slider (each leg)', 'The grey thigh beam slides 22 mm out of a sleeve in the shin frame, 0.3 mm clearance, with a detent bump and dimple at each end of travel.'],
+          ['Stance slide (each leg)', 'The thigh knuckle slides 6 mm outwards along its hip pin, between the chassis lugs, so the legs stand apart.'],
+          ['Wheel axles (all six)', 'Each wheel turns on a silver axle (r 2.0) with an outer retaining collar, printed in place with 0.4 mm clearance.']]
 
-NOTES = ['Every part is rigid in step 1.']
+NOTES = ['Only the legs move in step 2; the cab, chassis, fenders and stacks are still one rigid truck front.',
+         'The legs hang behind the waist for now; they move under it when the torso is reworked with the arms.',
+         'Shin armour (knee pad, green shin plate, yellow chevrons) sits on the truck underside, out of sight until the legs swing down.',
+         'The D-ring shackles moved under the rear bumper, so the foot sole (the bumper back face) is flat; the toe lights are on the bumper underside.']
 
 def checks(f):
     t, tb = f['truck'], f['truck_body']
-    return [f'Truck L × W × H: {t[1]:.0f} × {t[0]:.0f} × {tb[2]:.0f} mm ({t[2]:.0f} to the stack tops).']
+    r = f['robot']
+    return [f'Truck L × W × H: {t[1]:.0f} × {t[0]:.0f} × {tb[2]:.0f} mm ({t[2]:.0f} to the stack tops).',
+            f'After the legs: {r[0]:.0f} mm wide, {r[2]:.0f} mm from the foot soles to the stack tops.',
+            f'Collision sweep: {sum(len(w) for _, _, w in f["sweep"])} clashing pairs over {len(f["sweep"])} strokes.']
