@@ -1,6 +1,6 @@
 # Model F: reference truck → Rover Mk II
 
-Model F starts clean from the toy truck reference sheet. The truck is modelled first, part by part, then transformed the way video 2 does it. After that, the robot's parts are being swapped one by one for the real Rover Mk II kit parts. The waist (pelvis), legs and shin wheels are done.
+Model F starts clean from the toy truck reference sheet. The truck is modelled first, part by part, then transformed the way video 2 does it. After that, the robot's parts are being swapped one by one for the real Rover Mk II kit parts. The waist (pelvis), legs, shin wheels and helmet are done.
 
 Open `Truck_to_Rover.html` in a browser for the interactive viewer. It has a slider over the 16 steps, paint and part-group modes, and tables showing where each part goes.
 
@@ -78,6 +78,10 @@ Three sculpted parts, all cut to hug the kit meshes and carved from the swept pa
 - **Calf cover** (`ccov_`, on the greave): covers the dark greave face above the wheel arms. The wheel and arm sweeps are carved out of it, so the wheels sit in arches.
 - **Tail pieces** (`tail_`, on each boot): gold radiator and red tail lamps on the flat boot heel.
 
+## Helmet: Rover Mk II part, swapped in exactly
+
+- Head = kit `02_Helmet` at the leg scale (1.15), kit colours, on our captive neck post and stop collar. Its neck pivot sits where the old sculpted helmet's base was, so it hides in the chest in truck mode and pops up 6 mm in step 13 as before. No collisions, no truck change.
+
 ## Waist and legs: Rover Mk II parts, swapped in exactly
 
 - Waist = kit `03_Pelvis`, on the torso at the leg scale, grown into a housing for the hips (the video's M-shaped skirt): the outer wings are 28% wider beyond |x| = 14 kit mm (the centre block stays put so it clears the thighs), 25% deeper front to back, and 12% taller, hung down from its top edge. It replaces the old blue pelvis band, and in truck mode it fills the deck between the cab and the legs. Limits: any taller and the wing tips hit the greave tops; any wider (above 30%) and the truck-mode forearms hit it.
@@ -138,7 +142,7 @@ Three sculpted parts, all cut to hug the kit meshes and carved from the swept pa
 ## Rover Mk II touches
 
 - Legs and shin wheels: the kit parts themselves (see Legs above).
-- Helmet: blue, with tall raked antennae, a silver faceplate, yellow eyes, a gold crest stripe and blue ear discs (front reference).
+- Helmet: the kit helmet (see above).
 - Chest: red round the grille; a silver housing with two stacked gold lamps each side and three black stripes below (front reference).
 - Gauntlets: red cuff band with an amber light.
 - Abdomen: grey plates with grooves and bolts.

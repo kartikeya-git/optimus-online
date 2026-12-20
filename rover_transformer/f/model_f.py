@@ -57,6 +57,7 @@ GLINK_E = (0.0, 28.0, 26.0)             # link to grille hinge
 STACK_DROP = 35.4                       # upper stack tubes telescope into the lower ones
 STRIP_SLIDE = 45.0
 WING_X0, WING_X1, WING_Y0 = 38.0, 64.0, 26.0   # raised fender panel on the hood half (side A, pod frame)
+HELMET_SHIFT = (0.0, -41.75, -19.0)       # kit helmet (leg scale) moved so its neck pivot sits on our neck post
 HEAD_UP = 6.0                           # head pops up out of the chest (robot up = -Y in the torso frame)
 FLIP_PIV = (0.0, 183.0, 60.0)
 STAND_PIV = (0.0, 32.0, 32.0)
@@ -165,6 +166,17 @@ def head_pieces():
         H.append((cyl((s * 16.0, 2, 12.5), 'x', 4.0, 2.6, 16), BLUE))                   # ear discs
         H.append((cyl((s * 17.1, 2, 12.5), 'x', 2.2, 0.8, 16), SILVER))
     return [(R2T(s, 0, 95, 46), c) for s, c in H]
+
+def kit_helmet(m):
+    """Swap: the Rover Mk II helmet (kit 02_Helmet, leg scale 1.15, kit colours) on our captive neck post. Its neck pivot
+    sits where the old sculpted helmet's base was, so the pop-up and the chest cavity work as before."""
+    from rover_parts import RoverPart
+    rp = RoverPart('02_Helmet', move(HELMET_SHIFT) @ leg_place())
+    post = [(R2T(cyl((0, 1, -5.5), 'z', 5.5, 19, 24), 0, 95, 46), GREY),       # neck post (pops up HEAD_UP)
+            (R2T(cyl((0, 1, -14), 'z', 7.0, 2, 24), 0, 95, 46), GREY_D)]       # stop collar, captive in the chest
+    m.add('head', 'torso', [(rp.solid, BLUE)], 'head')
+    m.parts['head'].display = rp.display
+    add_pieces(m, 'head', post)
 
 def cab_pieces():
     P = []
@@ -729,7 +741,7 @@ LINKS = {}
 def build(cavities=True):
     m = kin.Model('F: reference truck -> Rover Mk II')
     m.add('torso', None, torso_pieces(), 'torso')
-    m.add('head', 'torso', head_pieces(), 'head')
+    kit_helmet(m)
     m.add('cab', 'torso', cab_pieces(), 'cab')
     m.add('strip', 'cab', strip_pieces(), 'hood')
     m.add('glink', 'torso', glink_pieces(), 'link')
