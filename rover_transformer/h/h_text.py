@@ -7,7 +7,15 @@ BLURB = ('Model H: Rover Mk II rebuilt from scratch. Step 1 is the truck alone, 
 
 WHERE = [[k.replace('_', ' (each side)'), v] for k, v in model_h.GROUPS.items()]
 
-ADDED = ['<strong>Truck sheet</strong>: orange cab and nose, tall chrome grille between black headlight housings with two slanted amber strips each, silver bumper with fog lamps and shackles, black windshield, roof light bar and black fairing, mirrors, twin chrome stacks with bent tops on silver boxes behind the cab, orange step boxes, green armoured rear body with yellow chevrons and corner caps, six equal wheels, rear face with a yellow light bar, red tail lamps and a black bumper.']
+ADDED = ['<strong>Truck sheet</strong>: orange cab and nose, tall chrome grille between black headlight housings with two slanted amber strips each, silver bumper with fog lamps and shackles, black windshield, roof light bar and black fairing, mirrors, twin chrome stacks with bent tops on silver boxes behind the cab, orange step boxes, green armoured rear body with yellow chevrons and corner caps, six equal wheels, rear face with a yellow light bar, red tail lamps and a black bumper.',
+         '<strong>Detail pass</strong> (from the sheet\'s close-ups): off-road wheels with big staggered tread blocks running onto the shoulders, '
+         'gunmetal eight-spoke rims, silver hubs and lug nuts; thick faceted arch flares; bevelled chrome grille with five heavy bars and a badge; '
+         'wedge upper headlights in dark bezels with a running lamp, lower lamps in orange fascias; bolted silver bumper posts, tow frame, skid plate, '
+         'fog lamps over vent slats; black power bulge and scoop between raised orange hood shoulders; black A-pillars, cowl and wipers; '
+         'four-lamp light bar in separate housings with end markers; roof pods; door vents and B-pillar trims; ringed stacks with collars; '
+         'L brackets on the stack boxes; layered rear armour plates with bolts, a vent and a bracket between the wheels; rack boxes; '
+         'rear face with a three-bar light, upper vent, lamp blocks in yellow C-brackets, red tail lamps standing out in black bezels, '
+         'D-ring shackles and a hitch plate.']
 
 JOINTS = [['None yet', 'Step 1 is the truck. Joints are added one at a time in the next steps.']]
 
