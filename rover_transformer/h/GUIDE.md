@@ -175,9 +175,16 @@ Strength figures are estimates for PLA (E ≈ 3.5 GPa) from the modelled sizes; 
 | Heel | `heel_` (foot) | prismatic | 6 mm | 0.3 | detents | two positions | in |
 | Wheels (6) | `rwh1_`, `rwh2_`, front wheels | revolute, free | X | axle r 2.0 with retaining collar, 0.4 | none | free | free |
 
-**What the clicks can hold (honest limits):**
-- **Standing poses:** the weight runs down the leg, so the hip and knee pawls hold easily: wide stance, walk, crouch and kneel.
-- **Lifted legs** (a high kick) put roughly 0.05 N·m on the hip (a leg is about 210 cm³, about 100 g printed, centre of mass about 70 mm below the hip), more than the pawl's roughly 0.01 N·m. A raised leg will step down a click unless it is supported. To stiffen it, thicken the pawl fingers (1.4 → 1.8 mm roughly doubles the force) or lengthen the tooth. Re-check the strain after either change.
+**What the clicks can hold (honest limits):** the robot weighs about 490 g (4.8 N); each pawl holds about 0.01 N·m.
+
+| Pose | Knee load per leg (half the weight × foot-to-knee lever) | Holds? |
+|---|---|---|
+| Straight / wide stance | 0.006 to 0.03 N·m, pushing the knee **into** its straight hard stop (the knee block meets the thigh at 0°; it cannot bend backwards) | **yes**: self-locking |
+| Walk | 0.09 (front leg) and 0.16 N·m (back leg, knee 30°) | **no**: the knee folds |
+| Kneel / deep crouch | 0.16 N·m on each bent knee | **no**: 15× the pawl |
+| Lifted leg (kick) | about 0.05 N·m on the hip | **no**: drops a click |
+
+So the pawls index the joints (you feel each 15° step) but only the straight-legged poses stand unaided. Bent-knee and lifted-leg poses need a lock (section 11, open items).
 
 ---
 
@@ -194,7 +201,9 @@ Values are in degrees, per leg. In the viewer, open robot mode and use **Pose th
 | ank_x | toe up | −15 .. +15 | every 15 |
 | ank_z | roll (+ keeps the sole flat with the leg out) | −15 .. +15 | every 15 |
 
-**Presets** (all checked clear):
+**Presets:**
+
+(All presets are collision-checked clear. Walk, Kneel, Deep crouch and Kick need the knee/hip lock to hold under the toy's own weight; see 7.2.)
 
 | Preset | Values (A / B) |
 |---|---|
@@ -289,6 +298,6 @@ Renders:
 
 **Open items**
 - [ ] Physical test print of one leg (hip to foot) to confirm the clearances and click feel; record the results here.
-- [ ] If kicks should hold unsupported: stronger hip pawl (see 7.2).
+- [ ] Knee lock (and the same for the hip) so bent-knee and lifted-leg poses hold under the toy's weight (see 7.2).
 - [ ] Waist / torso rework, so the legs sit under the robot.
 - [ ] Arms, head, backpack (steps 3 onwards). Each joint added gets a row in sections 5, 7 and 9, and a check in section 10.
