@@ -54,11 +54,11 @@ TWIST_AX = (15.0, 35.5)                 # thigh twist axis (along Y) at this X, 
 CARRIER_Y0 = 145.9                      # top of the twist carrier (0.3 below the plate)
 ABD_PIV = (15.0, 165.3)                 # abduction pin (along Z) at this X, Y
 ABD_R = 13.5                            # radius of the thigh's domed top (the carrier's concave bottom is 0.3 bigger)
-KNEE_AX = (172.0, 48.0)                 # knee pin (along X) at this Y, Z: at the back of the thigh's bottom face
-THIGH_SLIDE = KNEE_AX[0] + 6.6 - (RB_Y0 - 1.0)   # the shin slides down until its top is 6.6 mm under the knee pin (38.2)
+KNEE_AX = (178.0, 48.0)                 # knee pin (along X) at this Y, Z: at the back of the thigh's bottom face
+THIGH_SLIDE = 50.0                      # the shin slides down until its top is 13.4 mm under the knee pin: the knee block shows as the knee
 ANK_A = (223.8, 28.0)                   # ankle pin for toe up / down (along X) at this Y, Z (foot frame)
 ANK_B = (15.0, 229.2)                   # ankle pin for rolling the foot (along Z) at this X, Y
-KEY_ANG = -45.0                         # knee lock key: its angle round the knee axis in the knee block (0 = +Y, towards +Z)
+KEY_ANG = -60.0                         # knee lock key: its angle round the knee axis in the knee block (0 = +Y, towards +Z)
 KEY_TRAVEL = 7.0                        # the key slides this far out (along +X) to unlock the knee
 KEY_TOOTH_X = (18.4, 25.0)              # where its tooth sits in the knuckle when locked
 KNEE_LOCKS = (0, 30, 60, 90)            # knee angles the key can lock at
@@ -796,7 +796,7 @@ def rear_body():
 
 THIGH_SLEEVE = (1.6, 28.3, RB_Y0 - 1.0, 192.3, 16.7, 54.3)     # the hollow in the shin (0.3 mm clearance round the thigh stack)
 SLEEVE_EXT = (3.7, 28.3, 192.0, 210.3, 34.5, 54.3)            # its deeper back half, for the knee block's tail
-KB_BUMP_Y = 186.0                                             # the shin-slide detent bump on the knee block (dimples at this Y and THIGH_SLIDE above)
+KB_BUMP_Y = 205.0                                             # the shin-slide detent bump on the knee block (dimples at this Y and THIGH_SLIDE above)
 FLAP_SLIDE = 5.0
 FRONT_SLIDE = 5.0                       # the thigh's front plate pops forward this far
 FLAP_TONGUE = (14.0, 24.0, 164.5, 169.5, 22.5, 28.0)          # the side armour's tongue (box), housed in the thigh body
@@ -938,6 +938,11 @@ def knee_block():
     kb = kb - box(12.0, 18.0, ky + 5.9, ky + 8.15, kz - 11.6, kz + 1.0)                                # slot for the knee pawl
     kb = kb - key_channel()
     kb = grooves(kb, [slot((TH_X[0], 185.0, TH_Z[0]), (TH_X[1], 185.0, TH_Z[0]), (0, 0, -1), 0.4, 0.4)])
+    # the part that shows between thigh and shin in robot mode: a ring round the pin on each side face, ribs across the back
+    for xf, sg in ((TH_X[0], 1), (TH_X[1], -1)):
+        ring = cyl((xf, ky, kz), 'x', 10.3, 1.0, 96) - cyl((xf, ky, kz), 'x', 9.6, 1.4, 96)
+        kb = kb - ring
+    kb = grooves(kb, [slot((5.0, y, TH_Z[1]), (25.0, y, TH_Z[1]), (0, 0, 1), 0.6, 0.5) for y in (182.0, 184.5, 187.0)])
     P = [(kb, DARK)]
     for xa, xb in ((1.9, 4.5), (25.4, 28.0)):
         P.append((union([cyl(((xa + xb) / 2, ky, kz), 'x', 5.0, xb - xa, 64), box(xa, xb, ky + 0.3, ky + 7.5, kz - 6.5, kz - 0.4)]) - key_channel(), GREY_D))
@@ -949,10 +954,11 @@ def key_channel():
     """The knee block's channel for the lock key (bar and tooth, 0.3 mm clearance, through both side faces) and its two
     detent dimples (locked / unlocked)."""
     ky, kz = KNEE_AX; c = (0.0, ky, kz)
-    ch = union([radial_box(c, KEY_ANG, 1.0, 29.0, 6.1, 7.9, 2.2),
-                radial_box(c, KEY_ANG, KEY_TOOTH_X[0] - 0.3, KEY_TOOTH_X[1] + KEY_TRAVEL + 0.3, 4.85, 6.8, 1.7)])
+    ch = union([radial_box(c, KEY_ANG, 1.0, 29.0, 6.1, 8.9, 3.0),
+                radial_box(c, KEY_ANG, KEY_TOOTH_X[0] - 0.3, KEY_TOOTH_X[1] + KEY_TRAVEL + 0.3, 4.85, 6.8, 1.7),
+                radial_box(c, KEY_ANG, TH_X[1] - 1.7, TH_X[1] + 1.0, 5.4, 10.0, 4.6)])               # pocket for the button
     a = np.radians(KEY_ANG)
-    dims = union([M.sphere(0.95, 20).translate([x, ky + 7.9 * np.cos(a), kz + 7.9 * np.sin(a)]) for x in (18.6, 18.6 + KEY_TRAVEL)])
+    dims = union([M.sphere(0.95, 20).translate([x, ky + 8.9 * np.cos(a), kz + 8.9 * np.sin(a)]) for x in (18.6, 18.6 + KEY_TRAVEL)])
     return union([ch, dims])
 
 def knee_key():
@@ -961,12 +967,13 @@ def knee_key():
     leg) to unlock: it pops 7 mm out of the outer face and the knee moves on its 15 deg clicks; push the stud back flush to
     lock. A detent bump holds it in either position."""
     ky, kz = KNEE_AX; c = (0.0, ky, kz)
-    bar = radial_box(c, KEY_ANG, TH_X[0], TH_X[1], 6.4, 7.6, 1.6)
+    bar = radial_box(c, KEY_ANG, TH_X[0], TH_X[1] - 1.2, 6.4, 8.6, 2.4)
     tooth = radial_box(c, KEY_ANG, KEY_TOOTH_X[0], KEY_TOOTH_X[1], 5.15, 6.5, 1.1)
+    head = rnd(radial_box(c, KEY_ANG, TH_X[1] - 1.4, TH_X[1], 5.7, 9.7, 4.0), 0.4)                 # 4 x 4 mm button, flush when locked
     a = np.radians(KEY_ANG)
-    bump = M.sphere(0.55, 16).translate([18.6, ky + 7.45 * np.cos(a), kz + 7.45 * np.sin(a)])
-    grip = union([radial_box(c, KEY_ANG, TH_X[1] - 0.25, TH_X[1], 6.6, 7.4, 1.2), radial_box(c, KEY_ANG, TH_X[0], TH_X[0] + 0.25, 6.6, 7.4, 1.2)])
-    return [(union([bar, tooth]), YEL), (bump, YEL), (grip, GREY_D)]
+    bump = M.sphere(0.55, 16).translate([18.6, ky + 8.45 * np.cos(a), kz + 8.45 * np.sin(a)])
+    ribs = union([radial_box(c, KEY_ANG, TH_X[1] - 0.2, TH_X[1] + 0.0, 6.2 + 1.0 * i, 6.6 + 1.0 * i, 3.0) for i in range(3)])
+    return [(union([bar, tooth, head]) - ribs, YEL), (bump, YEL)]
 
 def knee_pawl():
     """Side A knee pawl, fused to the knee block at its root: a spring finger under the knee knuckle; its tooth drops into

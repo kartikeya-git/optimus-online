@@ -99,7 +99,7 @@ The green rear body splits down the middle into two legs. Each leg then opens up
 | stroke | joint | travel | print-in-place detail |
 |---|---|---|---|
 | 1 hips | toothed hip knuckle on a pin along X (y 141, z 14) | 90° down | silver pin r 2.0, 0.4 mm clearance; spring pawl clicks every 15° |
-| 2 thighs | the shin slides down the thigh and knee block | 38 mm | 0.3 mm sleeve; detents at both ends |
+| 2 thighs | the shin slides down the thigh and knee block | 50 mm | 0.3 mm sleeve; detents at both ends |
 | 3 thigh armour | grey side plate on a tongue | 5 mm out, lands flush | 0.3 mm; detents; amber lamp |
 | 4 thigh front | grey front plate on a tongue | 5 mm forward, lands flush | 0.3 mm; detents |
 | 5 stance | hip knuckle slides along the hip pin | 6 mm out | clicks into an arc groove in the outer lug |
@@ -120,13 +120,13 @@ The green rear body splits down the middle into two legs. Each leg then opens up
 | ankle roll | ±15° | face detents, 15° |
 
 **Locks** (`renders/locks_section.png`, `renders/locks_viewer.jpg`): the pawls only index the clicks (about 0.01 N·m), so the joints that carry the weight lock:
-- **knee:** a yellow key runs through the knee block along the pin. Its tooth sits in one of four slots in the thigh's knee knuckle. Push its inner end to unlock (it pops 7 mm out of the outer side); push the stud flush to lock. Holds about 0.33 N·m, 2× the worst knee load.
+- **knee:** a yellow key runs through the knee block along the pin. Its tooth sits in one of four slots in the thigh's knee knuckle. The bar is 2.4 × 2.2 mm with a 4 × 4 mm yellow button flush in the knee's outer side. Push its inner end to unlock (the button pops 7 mm out); push the button flush to lock. Holds about 0.33 N·m, 2× the worst knee load.
 - **hip:** dog teeth on the knuckle's outer end drop into sockets in the waist's outer lug when the leg slides out (the stance slide). Slide the leg in to unlock, swing it, slide it out to lock.
 
 Limits: spread the legs before twisting them; with the toe down keep the roll at 0. To re-pose a hip, set its twist to 0 first. The viewer's **Pose the robot** panel has sliders on the clicks and presets (wide stance, lunge, kneel, deep crouch, kick; all on lock positions). `pose_check_h.py` checks every stroke, every joint over its range, the joints with their neighbours at their ends and the presets; see GUIDE.md section 10.
 
 How the leg is divided:
-- **Thigh**: a solid grey thigh hangs from the hip knuckle. In truck mode it hides in a hollow inside the shin: the hollow runs up through the frame into the green body (37 mm deep, leaving a 1.7 mm skin under the body's front edge and the rack on top), so the thigh is nearly as deep as the shin. The shin slides 38 mm down it on a knee block that hangs from the thigh's knee knuckle. The thigh houses two blocks that slide out and land flush (0.3 mm off its faces) so they read as bolted-on armour, not fins: a side block (5 mm outwards, with an amber lamp) and a front block (5 mm forward). Its back carries a vent recess with four slats; grooves ring it at the knee line. To widen it, the first rear axle's inner stub was shortened by 1.6 mm (it now starts at x 28.6 in the shin's outer wall).
+- **Thigh**: a solid grey thigh hangs from the hip knuckle. In truck mode it hides in a hollow inside the shin: the hollow runs up through the frame into the green body (37 mm deep, leaving a 1.7 mm skin under the body's front edge and the rack on top), so the thigh is nearly as deep as the shin. The shin slides 50 mm down it on a knee block that hangs from the thigh's knee knuckle; the top 13 mm of the block shows as the knee, with a ring round the pin and ribs across the back. The thigh houses two blocks that slide out and land flush (0.3 mm off its faces) so they read as bolted-on armour, not fins: a side block (5 mm outwards, with an amber lamp) and a front block (5 mm forward). Its back carries a vent recess with four slats; grooves ring it at the knee line. To widen it, the first rear axle's inner stub was shortened by 1.6 mm (it now starts at x 28.6 in the shin's outer wall).
 - **Knee**: the shin's dark core between the thigh shell and the shin, with the knee cap flipped up over it. The knee cap's hidden inner face carries two amber knee lights, which face forward in robot mode. 
 - **Shin**: the green rear-body half, with the shin armour on what was the truck underside: a faceted green plate (the outer thirds slope back 2.2 mm to a flat centre, with a groove across each facet), a raised grey centre strip with two amber shin lights under the knee, and four yellow chevrons on the facets and the two rear wheels on its outer side, like the robot sheet.
 - **Foot**: the bottom 12 mm of the shin's inner block, between the wheels (below y 222), is split off and rides down with the rear face. That makes the foot a block instead of a 5 mm plate. The cut leaves a panel line in truck mode.
@@ -137,7 +137,7 @@ How the leg is divided:
 ### Snaps and magnets
 
 Every stroke now ends in a click, so the pose holds without friction tuning:
-- **Slides** (thigh 38 mm, thigh armour, thigh front, ankle 10 mm, toe, heel): a 0.55 mm bump on each tongue drops into 0.95 mm dimples at both ends of its travel.
+- **Slides** (thigh 50 mm, thigh armour, thigh front, ankle 10 mm, toe, heel): a 0.55 mm bump on each tongue drops into 0.95 mm dimples at both ends of its travel.
 - **Hip**: a spring pawl finger in the chassis clicks into the toothed hip knuckle every 15° (truck at 0°, robot at 90°, then ±45° for posing).
 - **Stance**: the same kind of bump on the knuckle's outer end clicks into a dimple in the outer lug once the leg has slid out.
 - **Knee cap**: a 0.4 mm bump on the end of its knuckle clicks into dimples in the outer knee lug, cap down (truck) and cap up (robot).

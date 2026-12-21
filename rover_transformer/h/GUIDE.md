@@ -33,7 +33,7 @@ The toy prints as **one closed truck** (244 × 99 × 88 mm, 99 mm to the stack t
 | Head | to do | Inside the cab, under the roof light bar |
 | Backpack | to do | Roof, fairing and stacks |
 
-Robot so far: 110 mm wide, 235 mm from the soles to the stack tops.
+Robot so far: 110 mm wide, 247 mm from the soles to the stack tops.
 
 ---
 
@@ -113,7 +113,7 @@ Start in truck mode on a table. Do both legs (A and B) at each step. Each stroke
 | # | Stroke | What moves | How | Ends with |
 |---|---|---|---|---|
 | 1 | Hips | each green rear-body half (shin, both wheels, rear face) | pull the two halves apart (magnets release), swing each down 90° on its hip | the hip pawl clicks every 15°; stop at the 90° click |
-| 2 | Thighs | shin slides down the thigh and knee block | pull the shin 38 mm down | detent at the end |
+| 2 | Thighs | shin slides down the thigh and knee block | pull the shin 50 mm down | detent at the end |
 | 3 | Thigh armour | grey side plate | slide 5 mm outwards | lands flush, detent |
 | 4 | Thigh front | grey front plate | slide 5 mm forward | lands flush, detent |
 | 5 | Stance | whole leg | slide 6 mm outwards along the hip pin (the hip must be on its 90° click) | the knuckle's bump clicks into the outer lug's arc groove and its dogs drop into the sockets: **the hip is now locked** |
@@ -140,7 +140,7 @@ Robot mode. All joints are at zero; hips and knees are locked (knee keys stay fl
    5. stance in 6 mm (this also unlocks the hip);
    6. thigh front back 5 mm;
    7. thigh armour in 5 mm;
-   8. shins up 38 mm;
+   8. shins up 50 mm;
    9. hips up 90° until the two halves meet and the magnets pull them together.
 
 ---
@@ -158,7 +158,7 @@ Strength figures are estimates for PLA (E ≈ 3.5 GPa) from the modelled sizes; 
 | **Arc groove** | a bump on the knuckle end runs in a groove cut in the outer lug | positive stop at the end of the stance slide | stance |
 | **Hard stops** | stop peg in an arc groove; fan slot ends | define the range so a joint cannot be over-driven | twist (±30), abduction (−3..33 slot) |
 | **Magnets** | 6 × 2 mm discs, 4 pairs | hold the leg halves together in truck mode only | rear body centre line |
-| **Sliding key lock** | yellow bar 1.6 × 1.2 mm through the knee block along the knee pin, with a 1.1 × 1.35 mm tooth 6.6 mm long; 4 slots 1.7 wide, 0.85 deep in the thigh's knee knuckle, 30° apart; 7 mm travel; detent bump at both ends. Parallel-sided tooth, so load can't push it out | holds about 0.33 N·m (tooth bending at 35 MPa), 2× the worst knee load; 3° free play | knee (0, 30, 60, 90°) |
+| **Sliding key lock** | yellow bar 2.4 × 2.2 mm through the knee block along the knee pin, with a 4 × 4 mm ribbed button flush in the knee's outer face and a 1.1 × 1.35 mm tooth 6.6 mm long; 4 slots 1.7 wide, 0.85 deep in the thigh's knee knuckle, 30° apart; 7 mm travel; detent bump at both ends. Parallel-sided tooth, so load can't push it out | holds about 0.33 N·m (tooth bending at 35 MPa), 2× the worst knee load; 3° free play | knee (0, 30, 60, 90°) |
 | **Stance dog clutch** | 3 dog teeth (r 4.9 to 6.1, 20° wide, 1.5 mm proud) on the hip knuckle's outer end; 3 sockets in the waist's outer lug face (the one at 135° bears the load). The stance slide (6 mm) engages them | about 0.15 N·m with one tooth bearing (two or three bear at 0°), 2× the current hip load; about 5° free play | hip (−45, 0, +45°) |
 
 ### 7.2 Joint by joint (per leg)
@@ -168,12 +168,12 @@ Strength figures are estimates for PLA (E ≈ 3.5 GPa) from the modelled sizes; 
 | Hip | `hipj_` (chassis) | revolute ratchet | X through (y 141, z 14) | silver pin r 2.0 in the knuckle bore, 0.4; knuckle r 6 in a 6.4 housing | pawl `hpawl_` every 15° | 0 (truck) to 90 (robot), then ±45 posing | 0° click, plus the magnets |
 | Thigh twist | `tcap_` (hip yoke) | revolute, captive post | Y (robot vertical) through (x 15, z 35.5) | post r 3.0 in a 3.35 bore; head r 5.5 in a 5.9 cavity (captive) | face detent at r 10, every 15° | ±30, hard stop peg | 0° detent; the thigh is inside the shin |
 | Leg out (abduction) | `thigh_` (carrier) | revolute hinge | Z (robot front-back) through (y 165.3, z 35.5) | pin r 2.0 on the thigh in the carrier tongue bore r 2.35 | face detent at r 9: 0, 15, 30 | 0 to 30, fan slot stops | 0° detent |
-| Thigh slide | `rbody_` on the thigh / knee block | prismatic | 38.2 mm | 0.3 sleeve | detents at both ends | two positions | in |
+| Thigh slide | `rbody_` on the thigh / knee block | prismatic | 50 mm | 0.3 sleeve | detents at both ends | two positions | in |
 | Thigh armour | `tarm_` (thigh) | prismatic | 5 mm out | 0.3 | detents | two positions | in |
 | Thigh front | `tfront_` (thigh) | prismatic | 5 mm forward | 0.3 | detents | two positions | in |
 | Stance | hip knuckle along the hip pin | prismatic on the pin | 6 mm | 0.4 | arc groove | two positions | in |
 | **Hip lock** | dogs on `hipj_` into sockets in the chassis | dog clutch, engaged by the stance slide | 6 mm | 0.32 | stance detent | locks at −45, 0, +45 | not used (truck held by the pawl and magnets) |
-| Knee | `kneeb_` (thigh) | revolute ratchet | X through (y 172, z 48) | pin r 2.0 (25.6 long) in the thigh knuckle bore r 2.35 | pawl `kpawl_` every 15° | 0 to 90 | 0° click |
+| Knee | `kneeb_` (thigh) | revolute ratchet | X through (y 178, z 48) | pin r 2.0 (25.6 long) in the thigh knuckle bore r 2.35 | pawl `kpawl_` every 15° | 0 to 90 | 0° click |
 | **Knee lock** | `klock_` key (knee block) | sliding key, push-push | 7 mm along X | 0.3 | detents at both ends | locks at 0, 30, 60, 90 | locked at 0, key flush |
 | Knee cap | `knee_` (shin) | revolute flip | X | pin r 1.0, 0.35 | bump r 0.4 | 0 / 180 | down |
 | Ankle slide | `ankle_` (shin) | prismatic | 10 mm | 0.3 | detents | two positions | in |
@@ -325,7 +325,8 @@ Renders:
 | Date | Change | Checked |
 |---|---|---|
 | 2026-12-21 | Hip and knee locks:<br>• knee: push-push yellow key through the knee block, tooth in 4 slots in the thigh's knee knuckle (0/30/60/90°);<br>• hip: dog teeth on the knuckle's outer end engage sockets in the waist's outer lug when the leg slides out (−45/0/+45°);<br>• presets moved onto lock positions (Walk replaced by Lunge);<br>• viewer shows lock state (🔒) and the unlocked positions;<br>• GUIDE corrected on what the pawls can hold. | full `pose_check_h.py` run (lock section), cross-sections, renders |
-| 2026-12-20 | Posable legs:<br>• hip ratchet with pawl (replaces the plain detent hip);<br>• thigh twist carrier on a captive post;<br>• leg-out hinge on a thigh dome;<br>• knee hinge with pawl in a new knee block (the shin slides on it, 38 mm);<br>• ankle gimbal (tilt + roll) on a 10 mm ankle slide;<br>• pose presets and sliders in the viewer;<br>• roll-clearance chamfer on the foot;<br>• inner-corner chamfer on the thigh front plate. | full `pose_check_h.py` run, renders |
+| 2026-12-21 | Longer thigh and a visible knee:<br>• knee pin 6 mm lower (y 172 → 178), so the thigh is 6 mm longer;<br>• the shin slides 50 mm (was 38), so the knee block now stands 13 mm proud between thigh and shin instead of hiding in the shin; the shin still rides on the block's 19 mm back tail;<br>• sculpted knee block: ring groove round the pin on both sides, three ribs across the back;<br>• bigger knee key: bar 2.4 × 2.2 mm (was 1.6 × 1.2), a 4 × 4 mm ribbed yellow button flush in the knee's outer face, key turned to −60° round the pin; the tooth and slots are unchanged, so it still holds about 0.33 N·m;<br>• shin-slide detent moved to the block's tail (y 205).<br>Robot 12 mm taller (247 mm). | full `pose_check_h.py` run (no new clashes), renders, lock diagram |
+| 2026-12-20 | Posable legs:<br>• hip ratchet with pawl (replaces the plain detent hip);<br>• thigh twist carrier on a captive post;<br>• leg-out hinge on a thigh dome;<br>• knee hinge with pawl in a new knee block (the shin slides on it, 38 mm; 50 mm from 2026-12-21);<br>• ankle gimbal (tilt + roll) on a 10 mm ankle slide;<br>• pose presets and sliders in the viewer;<br>• roll-clearance chamfer on the foot;<br>• inner-corner chamfer on the thigh front plate. | full `pose_check_h.py` run, renders |
 | 2026-12-20 | Snaps: detents on the hips, stance and knee caps; 8 leg magnets; faceted shins with lights; heel slider | stroke sweep, gaps |
 | earlier | Legs step: hips, thighs, thigh armour and front, stance, ankles, toes, knee caps | stroke sweep |
 | earlier | Truck from scratch (step 1) | renders vs sheet |
@@ -333,6 +334,6 @@ Renders:
 **Open items**
 - [ ] Physical test print of one leg (hip to foot) to confirm the clearances and click feel; record the results here.
 - [x] Knee and hip locks (2026-12-21).
-- [ ] Test print: check the knee key's feel (1.6 × 1.2 mm bar) and the hip dogs' free play; widen the key if it is too fiddly.
+- [ ] Test print: check the knee key's feel (2.4 × 2.2 mm bar, 4 × 4 mm button) and the hip dogs' free play; widen the key if it is too fiddly.
 - [ ] Waist / torso rework, so the legs sit under the robot.
 - [ ] Arms, head, backpack (steps 3 onwards). Each joint added gets a row in sections 5, 7 and 9, and a check in section 10.

@@ -4,7 +4,7 @@ import model_h
 BLURB = ('Model H: Rover Mk II rebuilt from scratch. Step 1 is the truck alone, modelled from the Rover Mk II truck sheet '
          '(240 mm long, so the robot comes out about 235 mm tall like the robot sheet). Next, pieces are broken off it one '
          'joint at a time until it is the robot. Step 2 is the legs: the green rear body splits into two legs that swing down on ratchet hips, '
-         'slide 38 mm down grey thighs hidden inside them and spread apart, then open up: the feet slide out of the shins, the toes slide forward and the knee caps flip up. '
+         'slide 50 mm down grey thighs hidden inside them and spread apart, then open up: the feet slide out of the shins, the toes slide forward and the knee caps flip up. '
          'In robot mode each leg poses on six clicking print-in-place joints (hip, thigh twist, leg out, knee, ankle tilt and roll), and the hips and knees lock so the poses hold: use Pose the robot. '
          'The rest of the truck is still rigid. GUIDE.md has the full build, transformation and joint guide.')
 
@@ -33,11 +33,11 @@ ADDED = ['<strong>Truck sheet</strong>: orange cab and nose, tall chrome grille 
 JOINTS = [['Hip ratchet (each leg)', 'Toothed knuckle (r 6, grooves every 15°) on a silver pin (r 2.0, 0.4 mm clearance) in the chassis; a spring pawl finger (5.2 × 1.4 mm) clicks into it. Swings 90° down to robot mode, then ±45° for posing.'],
           ['Thigh twist (each leg)', 'Carrier under the hip plate turns on a captive post (r 3, head r 5.5, 0.35 to 0.4 mm clearance); face detents every 15°, stop peg at ±30°.'],
           ['Leg out (each leg)', 'The thigh rocks sideways on a dome under the carrier, on a pin (r 2.0, 0.35 mm); detents at 0, 15 and 30°, fan slot stops.'],
-          ['Thigh slider (each leg)', 'The shin slides 38 mm down the thigh and knee block, 0.3 mm clearance, detents at both ends.'],
+          ['Thigh slider (each leg)', 'The shin slides 50 mm down the thigh and knee block (the top of the knee block shows as the knee), 0.3 mm clearance, detents at both ends.'],
           ['Thigh armour and front plates', 'Grey side and front plates slide 5 mm out on tongues and land flush, 0.3 mm clearance, detents.'],
           ['Stance slide (each leg)', 'The hip knuckle slides 6 mm out along its pin and clicks into an arc groove in the outer lug.'],
           ['Knee ratchet (each leg)', 'Knee block hangs on a pin (r 2.0, 0.35 mm) through a toothed knuckle on the thigh; a pawl in the block clicks every 15°, 0 to 90°.'],
-          ['Knee lock (each leg)', 'A yellow push-push key runs through the knee block along the pin. Its tooth sits in one of four slots in the knee knuckle (0, 30, 60, 90°). Push the inner end to unlock (it pops 7 mm out of the outer side); push it flush to lock. 0.3 mm clearance, detents at both ends.'],
+          ['Knee lock (each leg)', 'A yellow push-push key (2.4 × 2.2 mm bar, 4 × 4 mm button on the outer side) runs through the knee block along the pin. Its tooth sits in one of four slots in the knee knuckle (0, 30, 60, 90°). Push the inner end to unlock (it pops 7 mm out of the outer side); push it flush to lock. 0.3 mm clearance, detents at both ends.'],
           ['Hip lock (each leg)', 'Dog teeth on the hip knuckle\'s outer end drop into sockets in the waist\'s outer lug when the leg slides out (the stance slide): locked at −45, 0 and +45°. Slide the leg in to unlock and swing it.'],
           ['Knee cap hinge (each leg)', 'The grey pad flips 180° up on a pin (r 1.0, 0.35 mm), showing two amber knee lights; clicks down and up.'],
           ['Ankle gimbal (each foot)', 'The foot slides 10 mm out on a tongue, then tilts on an X pin (r 1.5) in an ankle block and rolls on a Z pin (r 1.5), 0.35 mm clearance, detents at −15, 0 and +15° on both.'],
