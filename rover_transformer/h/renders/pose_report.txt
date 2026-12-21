@@ -1,6 +1,6 @@
 == 1. transformation
 stroke 1: clear  (pawl ride-over 0.33 mm^3)  Legs: hips: each leg (the green rear-body half with its two wheels and
-stroke 2: clear  Legs: thighs: each hollow shin slides 50 mm down its thigh and knee bl
+stroke 2: clear  Legs: thighs: each hollow shin slides 59 mm down its thigh and knee bl
 stroke 3: clear  Legs: thigh armour: each grey thigh plate slides 5 mm outwards on a to
 stroke 4: clear  Legs: thigh front: each thigh front plate pops 5 mm forward on its ton
 stroke 5: clear  Legs: stance: each leg slides 6 mm outwards along its hip pin (clicks 
@@ -34,13 +34,13 @@ rwh2_A   rbody_A   0.40 /  0.40
 hipj    one solid  4895
 hpawl   one solid  85
 tcap    one solid  7796
-thigh   one solid  18527
+thigh   one solid  27208
 tarm    one solid  854
 tfront  one solid  1220
-kneeb   one solid  20069
+kneeb   one solid  15531
 kpawl   one solid  92
-klock   one solid  160
-rbody   one solid  97525
+klock   one solid  155
+rbody   one solid  93141
 knee    one solid  901
 ankle   one solid  5527
 anklb   one solid  2868
@@ -61,20 +61,20 @@ ank_x   -15.. +15 deg: clear
 ank_z   -15.. +15 deg: clear
         gap to its parent at each click {-15: 0.3, 0: 0.3, 15: 0.3}
 -- each joint swept with its neighbours at their ends
-hip swept with twist=-30: {('rbody_A', 'kneeb_B'): 23.8, ('rbody_A', 'rbody_B'): 585.92, ('knee_A', 'rbody_B'): 13.78, ('toe_A', 'tail_B'): 296.98, ('toe_A', 'heel_B'): 14.88, ('tail_A', 'tail_B'): 60.28, ('toe_A', 'toe_B'): 4.23, ('rbody_A', 'knee_B'): 2.02}
-hip swept with twist=+30: {('rbody_A', 'rbody_B'): 2286.28, ('rbody_A', 'kneeb_B'): 3.59, ('tail_A', 'anklb_B'): 1.09, ('tail_A', 'tail_B'): 210.35, ('tail_A', 'toe_B'): 41.8, ('heel_A', 'tail_B'): 67.75, ('rbody_A', 'ankle_B'): 9.78, ('heel_A', 'toe_B'): 115.26}
+hip swept with twist=-30: {('knee_A', 'rbody_B'): 13.66, ('rbody_A', 'rbody_B'): 577.9, ('toe_A', 'tail_B'): 308.71, ('toe_A', 'heel_B'): 27.67, ('tail_A', 'tail_B'): 59.34, ('toe_A', 'toe_B'): 0.64, ('rbody_A', 'knee_B'): 1.26}
+hip swept with twist=+30: {('rbody_A', 'rbody_B'): 2191.78, ('rbody_A', 'kneeb_B'): 3.68, ('heel_A', 'tail_B'): 73.21, ('tail_A', 'anklb_B'): 1.09, ('tail_A', 'tail_B'): 207.32, ('tail_A', 'toe_B'): 31.62, ('rbody_A', 'ankle_B'): 9.78, ('heel_A', 'toe_B'): 137.87}
 twist swept with abd=+0: {('toe_A', 'toe_B'): 0.64, ('rbody_A', 'rbody_B'): 3.3}
 abd swept with twist=-30: {('toe_A', 'toe_B'): 0.64}
 abd swept with twist=+30: {('rbody_A', 'rbody_B'): 3.3}
-ank_x swept with ank_z=-15: {('tail_A', 'rbody_A'): 170.21, ('heel_A', 'rbody_A'): 258.29}
+ank_x swept with ank_z=-15: {('heel_A', 'rbody_A'): 258.29, ('tail_A', 'rbody_A'): 170.21}
 ank_x swept with ank_z=+15: {('tail_A', 'rbody_A'): 41.59}
-ank_z swept with ank_x=-15: {('tail_A', 'rbody_A'): 170.21, ('heel_A', 'rbody_A'): 258.29}
+ank_z swept with ank_x=-15: {('heel_A', 'rbody_A'): 258.29, ('tail_A', 'rbody_A'): 170.21}
    (no line above = all clear)
 == 5. locks (knee key, hip stance dogs)
 knee  locked at  +0: gap 0.30 mm, free play -3.0 / +3.0 deg, forced 8 deg: BLOCKED
 knee  locked at +30: gap 0.30 mm, free play -3.0 / +3.0 deg, forced 8 deg: BLOCKED
-knee  locked at +60: gap 0.30 mm, free play -3.0 / +3.0 deg, forced 8 deg: BLOCKED
-knee  locked at +90: gap 0.30 mm, free play -3.0 / +3.0 deg, forced 8 deg: BLOCKED
+knee  locked at +60: gap 0.30 mm, free play -3.0 / +3.25 deg, forced 8 deg: BLOCKED
+knee  locked at +90: gap 0.30 mm, free play -3.25 / +3.25 deg, forced 8 deg: BLOCKED
 hip   locked at -45: gap 0.32 mm, free play -4.75 / +4.75 deg, forced 8 deg: BLOCKED
 hip   locked at  +0: gap 0.32 mm, free play -4.75 / +4.75 deg, forced 8 deg: BLOCKED
 hip   locked at +45: gap 0.32 mm, free play -4.75 / +4.75 deg, forced 8 deg: BLOCKED
@@ -90,11 +90,11 @@ tilt  -15     X    .    X
 tilt   +0     .    .    .
 tilt  +15     .    .    .
 -- combined poses
-Wide stance        clear   lowest point z -133.7
-Lunge              clear   lowest point z -159.1
-Kneel              clear   lowest point z -154.7
-Deep crouch        clear   lowest point z -154.7
-Kick               clear   lowest point z -147.1
-all max            {('kneeb_A', 'kneeb_B'): 583.98, ('kneeb_A', 'rbody_B'): 1893.49, ('kneeb_B', 'rbody_A'): 1893.49, ('rbody_A', 'rbody_B'): 35116.34, ('rbody_A', 'rwh1_B'): 2417.95, ('rbody_A', 'rwh2_B'): 2120.29, ('rbody_A', 'ankle_B'): 480.04, ('rbody_B', 'rwh1_A'): 2417.95, ('rbody_B', 'rwh2_A'): 2120.29, ('rbody_B', 'ankle_A'): 480.04, ('rwh1_A', 'ankle_B'): 46.38, ('rwh1_B', 'ankle_A'): 46.38, ('rwh2_A', 'rwh2_B'): 4267.61, ('rwh2_A', 'ankle_B'): 2225.64, ('rwh2_A', 'anklb_B'): 478.57, ('rwh2_A', 'tail_B'): 484.91, ('rwh2_B', 'ankle_A'): 2225.64, ('rwh2_B', 'anklb_A'): 478.57, ('rwh2_B', 'tail_A'): 484.91, ('ankle_A', 'ankle_B'): 1.3, ('toe_A', 'toe_B'): 28.05}   lowest point z -152.7
-all min            {('rbody_A', 'rbody_B'): 1478.57, ('rbody_A', 'knee_B'): 13.3, ('rbody_A', 'tail_A'): 170.21, ('rbody_A', 'heel_A'): 258.29, ('rbody_B', 'knee_A'): 13.3, ('rbody_B', 'tail_B'): 170.21, ('rbody_B', 'heel_B'): 258.29, ('knee_A', 'knee_B'): 64.75, ('tail_A', 'tail_B'): 123.1, ('toe_A', 'toe_B'): 76.65}   lowest point z -116.3
-twist in, leg out  clear   lowest point z -130.6
+Wide stance        clear   lowest point z -141.5
+Lunge              clear   lowest point z -165.5
+Kneel              clear   lowest point z -161.1
+Deep crouch        clear   lowest point z -161.1
+Kick               clear   lowest point z -156.1
+all max            {('kneeb_A', 'kneeb_B'): 38.21, ('kneeb_A', 'rbody_B'): 589.74, ('kneeb_B', 'rbody_A'): 589.74, ('rbody_A', 'rbody_B'): 36205.61, ('rbody_A', 'rwh1_B'): 1814.51, ('rbody_A', 'rwh2_B'): 1561.31, ('rbody_A', 'ankle_B'): 1890.0, ('rbody_A', 'anklb_B'): 0.77, ('rbody_B', 'rwh1_A'): 1814.51, ('rbody_B', 'rwh2_A'): 1561.31, ('rbody_B', 'ankle_A'): 1890.0, ('rbody_B', 'anklb_A'): 0.77, ('rwh2_A', 'rwh2_B'): 2531.14, ('rwh2_A', 'ankle_B'): 1529.95, ('rwh2_A', 'anklb_B'): 1366.77, ('rwh2_A', 'tail_B'): 1095.28, ('rwh2_B', 'ankle_A'): 1529.95, ('rwh2_B', 'anklb_A'): 1366.77, ('rwh2_B', 'tail_A'): 1095.28, ('ankle_A', 'ankle_B'): 235.27, ('toe_A', 'toe_B'): 84.84}   lowest point z -159.8
+all min            {('rbody_A', 'rbody_B'): 1478.57, ('rbody_A', 'knee_B'): 13.3, ('rbody_A', 'tail_A'): 170.21, ('rbody_A', 'heel_A'): 258.29, ('rbody_B', 'knee_A'): 13.3, ('rbody_B', 'tail_B'): 170.21, ('rbody_B', 'heel_B'): 258.29, ('knee_A', 'knee_B'): 64.75, ('tail_A', 'tail_B'): 123.1, ('toe_A', 'toe_B'): 76.65}   lowest point z -122.7
+twist in, leg out  clear   lowest point z -138.4
