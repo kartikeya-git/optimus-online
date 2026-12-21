@@ -112,14 +112,18 @@ The green rear body splits down the middle into two legs. Each leg then opens up
 
 | joint | range | click |
 |---|---|---|
-| hip (forward/back) | ±45° | pawl ratchet, 15° |
+| hip (forward/back) | ±45° | pawl ratchet, 15°; **locked** at −45/0/+45 by dog teeth that engage when the leg slides out |
 | thigh twist | ±30° | face detents, 15°, stop peg |
 | leg out | 0 to 30° | face detents, 15° |
-| knee | 0 to 90° | pawl ratchet, 15° |
+| knee | 0 to 90° | pawl ratchet, 15°; **locked** at 0/30/60/90 by a push-push yellow key |
 | ankle tilt | ±15° | face detents, 15° |
 | ankle roll | ±15° | face detents, 15° |
 
-Limits: spread the legs before twisting them; with the toe down keep the roll at 0. The viewer's **Pose the robot** panel has sliders on the clicks and presets (wide stance, walk, kneel, deep crouch, kick). `pose_check_h.py` checks every stroke, every joint over its range, the joints with their neighbours at their ends and the presets; see GUIDE.md section 10.
+**Locks** (`renders/locks_section.png`, `renders/locks_viewer.jpg`): the pawls only index the clicks (about 0.01 N·m), so the joints that carry the weight lock:
+- **knee:** a yellow key runs through the knee block along the pin. Its tooth sits in one of four slots in the thigh's knee knuckle. Push its inner end to unlock (it pops 7 mm out of the outer side); push the stud flush to lock. Holds about 0.33 N·m, 2× the worst knee load.
+- **hip:** dog teeth on the knuckle's outer end drop into sockets in the waist's outer lug when the leg slides out (the stance slide). Slide the leg in to unlock, swing it, slide it out to lock.
+
+Limits: spread the legs before twisting them; with the toe down keep the roll at 0. To re-pose a hip, set its twist to 0 first. The viewer's **Pose the robot** panel has sliders on the clicks and presets (wide stance, lunge, kneel, deep crouch, kick; all on lock positions). `pose_check_h.py` checks every stroke, every joint over its range, the joints with their neighbours at their ends and the presets; see GUIDE.md section 10.
 
 How the leg is divided:
 - **Thigh**: a solid grey thigh hangs from the hip knuckle. In truck mode it hides in a hollow inside the shin: the hollow runs up through the frame into the green body (37 mm deep, leaving a 1.7 mm skin under the body's front edge and the rack on top), so the thigh is nearly as deep as the shin. The shin slides 38 mm down it on a knee block that hangs from the thigh's knee knuckle. The thigh houses two blocks that slide out and land flush (0.3 mm off its faces) so they read as bolted-on armour, not fins: a side block (5 mm outwards, with an amber lamp) and a front block (5 mm forward). Its back carries a vent recess with four slats; grooves ring it at the knee line. To widen it, the first rear axle's inner stub was shortened by 1.6 mm (it now starts at x 28.6 in the shin's outer wall).

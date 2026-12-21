@@ -58,6 +58,13 @@ KNEE_AX = (172.0, 48.0)                 # knee pin (along X) at this Y, Z: at th
 THIGH_SLIDE = KNEE_AX[0] + 6.6 - (RB_Y0 - 1.0)   # the shin slides down until its top is 6.6 mm under the knee pin (38.2)
 ANK_A = (223.8, 28.0)                   # ankle pin for toe up / down (along X) at this Y, Z (foot frame)
 ANK_B = (15.0, 229.2)                   # ankle pin for rolling the foot (along Z) at this X, Y
+KEY_ANG = -45.0                         # knee lock key: its angle round the knee axis in the knee block (0 = +Y, towards +Z)
+KEY_TRAVEL = 7.0                        # the key slides this far out (along +X) to unlock the knee
+KEY_TOOTH_X = (18.4, 25.0)              # where its tooth sits in the knuckle when locked
+KNEE_LOCKS = (0, 30, 60, 90)            # knee angles the key can lock at
+HIP_LOCKS = (-45, 0, 45)                # hip pose angles the stance dogs lock at (robot mode, legs slid out)
+HIP_TEETH = (180.0, 225.0, 270.0)       # dog teeth on the hip knuckle's outer end (angles in the hip yoke)
+HIP_SOCKETS = (90.0, 135.0, 180.0)      # sockets in the waist's outer lug face (135 is the load-bearing one)
 FACE_DET = dict(twist=10.0, abd=9.0, ank_x=8.5, ank_z=10.5)   # face detents: bump radius from each axis
 TS_Y1 = 164.0                           # the front of the rear body (y < TS_Y1) is the thigh shell, fixed to the hip
 CORE = (1.9, 28.1, 147.4, TS_Y1 + 1.0, 17.0, 36.0)   # the shin's core: sits in the thigh shell's hollow bottom in truck mode
@@ -544,6 +551,13 @@ def hip_pawl():
     t = cyl((15.0, HIP[0], HIP[1] + TOOTH_C), 'x', TOOTH_R, 5.2, 24)
     return [(f + t, GREY_D)]
 
+def hip_sockets(s):
+    """Sockets in the outer hip lug's inner face (and the frame round it) that take the knuckle's stance dogs when the
+    leg slides out: the hip locks at -45, 0 and +45 deg (robot mode)."""
+    c = (0.0, HIP[0], HIP[1])
+    cut_ = union([sector_x(c, 4.55, 6.45, g - 14.5, g + 14.5, 24.0, 25.8) for g in HIP_SOCKETS])
+    return cut_ if s > 0 else cut_.mirror([1, 0, 0])
+
 def chassis():
     """Frame and deck behind the cab: ribbed deck, a black octagonal frame holding the big round service hatch (truck
     sheet top view), bolted, with grab bars."""
@@ -552,12 +566,14 @@ def chassis():
         body = body - cyl((s * 15.0, HIP[0], HIP[1]), 'x', RATCHET_R + PIN_C, 18.8, 96)         # room for the toothed knuckle
         body = body - union([M.sphere(0.95, 20).translate([s * x, y, z]) for x, y, z in stance_groove()])
         body = body - box(*mirror_box((12.0, 18.0, 130.2, 142.0, 19.95, 22.15), s))           # slot for the hip pawl
+        body = body - hip_sockets(s)                                                          # stance-dog sockets (hip lock)
     P = [(body, DARK)]
     for s in (1, -1):                                                                          # hip: lugs either side of the knuckle, pin
         for x0, x1 in ((1.0, 5.6), (24.4, 29.6)):
             lug = cyl((s * (x0 + x1) / 2, HIP[0], HIP[1]), 'x', HIP_R, x1 - x0, 96)
             if x0 > 10:     # outer lug: an arc groove holds the stance (legs apart) at any hip angle in robot mode
                 lug = lug - union([M.sphere(0.95, 20).translate([s * x, y, z]) for x, y, z in stance_groove()])
+                lug = lug - hip_sockets(s)
             P.append((lug, GREY_D))
         P.append((cyl((s * 15.3, HIP[0], HIP[1]), 'x', PIN_R, 28.6, 64), SILVER))
     P += [(rbox(-24.0, 24.0, y, y + 2.0, 58.0, 61.2, 0.5), GREY_D) for y in (115.0, 123.0, 131.0)]   # deck ribs
@@ -792,6 +808,21 @@ def rot_about(solid, p, axis, deg):
     r = [deg if axis == a else 0.0 for a in 'xyz']
     return solid.translate([-p[0], -p[1], -p[2]]).rotate(r).translate(list(p))
 
+def radial_box(c, ang, x0, x1, u0, u1, w):
+    """Box along X from x0 to x1, from u0 to u1 out from the axis (through c, along X) and w wide, turned to angle `ang`
+    (deg, 0 = +Y, towards +Z)."""
+    b = box(x0, x1, c[1] + u0, c[1] + u1, c[2] - w / 2, c[2] + w / 2)
+    return rot_about(b, (0.0, c[1], c[2]), 'x', ang)
+
+def sector_x(c, r0, r1, a0, a1, x0, x1, n=6):
+    """Annular sector prism along X (convex hull: fine for a narrow arc): radii r0..r1, angles a0..a1 (0 = +Y towards +Z)."""
+    pts = []
+    for a in np.linspace(np.radians(a0), np.radians(a1), n):
+        for r in (r0, r1):
+            for x in (x0, x1):
+                pts.append((x, c[1] + r * np.cos(a), c[2] + r * np.sin(a)))
+    return hull(pts)
+
 def grooves_on(c, axis, r_c, angles, length, plane):
     """Axial grooves (radius GROOVE_R) round a knuckle along `axis` centred at c, at `angles` (deg) measured in `plane`
     (the two other axes, first = 0 deg): the teeth a pawl clicks into."""
@@ -813,6 +844,8 @@ def hip_yoke():
     c = (12.0, HIP[0], HIP[1])
     kn = cyl(c, 'x', RATCHET_R, 12.0, 96) - cyl(c, 'x', PIN_R + PIN_C, 14.0, 64)
     kn = kn - grooves_on(c, 'x', GROOVE_C, [90 - t for t in HIP_CLICKS], 13.0, 'yz')
+    kn = union([kn] + [sector_x(c, 4.9, 6.08, b - 10.0, b + 10.0, 17.9, 19.4, 9) for b in HIP_TEETH])   # stance dogs: lock the hip when the leg slides out
+    kn = kn - cyl(c, 'x', PIN_R + PIN_C, 30.0, 64)
     P.append((kn, GREY))
     P.append((M.sphere(0.55, 16).translate([18.0, HIP[0], HIP[1] + HIP_DET]), GREY_D))          # stance detent bump
     y0, y1 = PLATE_Y
@@ -886,6 +919,7 @@ def thigh_body():
     blk = union([blk, cyl(kc, 'x', RATCHET_R, 20.3, 96)])
     blk = blk - cyl(kc, 'x', 2.0 + 0.35, 30.0, 40)
     blk = blk - grooves_on(kc, 'x', GROOVE_C, list(range(0, 91, 15)), 20.3, 'yz')
+    blk = blk - union([radial_box(kc, KEY_ANG + a, KEY_TOOTH_X[0] - 0.3, 26.0, 4.85, 6.6, 1.7) for a in KNEE_LOCKS])   # knee lock slots
     for xa, xb in ((1.5, 4.8), (25.1, 28.4)):
         blk = blk - cyl(((xa + xb) / 2, ky, kz), 'x', 5.0 + 0.4, xb - xa, 64)                        # room for the lugs
     P = [(blk, GREY_L),
@@ -902,13 +936,37 @@ def knee_block():
     kb = union([rbox(TH_X[0], TH_X[1], ky + 0.3, 192.0, TH_Z[0], TH_Z[1], 0.8), rbox(4.0, 28.0, 191.0, 210.0, 34.8, 54.0, 0.6)])
     kb = kb - cyl((15.0, ky, kz), 'x', RATCHET_R + 0.4, 27.0, 96) - box(1.5, 28.5, ky - 1.0, ky + 6.4, kz, 56.0)
     kb = kb - box(12.0, 18.0, ky + 5.9, ky + 8.15, kz - 11.6, kz + 1.0)                                # slot for the knee pawl
+    kb = kb - key_channel()
     kb = grooves(kb, [slot((TH_X[0], 185.0, TH_Z[0]), (TH_X[1], 185.0, TH_Z[0]), (0, 0, -1), 0.4, 0.4)])
     P = [(kb, DARK)]
     for xa, xb in ((1.9, 4.5), (25.4, 28.0)):
-        P.append((union([cyl(((xa + xb) / 2, ky, kz), 'x', 5.0, xb - xa, 64), box(xa, xb, ky + 0.3, ky + 7.5, kz - 6.5, kz - 0.4)]), GREY_D))
+        P.append((union([cyl(((xa + xb) / 2, ky, kz), 'x', 5.0, xb - xa, 64), box(xa, xb, ky + 0.3, ky + 7.5, kz - 6.5, kz - 0.4)]) - key_channel(), GREY_D))
     P.append((cyl((15.0, ky, kz), 'x', 2.0, 25.6, 40), SILVER))                                         # knee pin
     P.append((union([M.sphere(0.55, 16).translate([26.5, KB_BUMP_Y, TH_Z[1] - 0.15]), box(25.9, 27.1, KB_BUMP_Y - 0.6, KB_BUMP_Y + 0.6, TH_Z[1] - 0.5, TH_Z[1] - 0.1)]), GREY_D))
     return P
+
+def key_channel():
+    """The knee block's channel for the lock key (bar and tooth, 0.3 mm clearance, through both side faces) and its two
+    detent dimples (locked / unlocked)."""
+    ky, kz = KNEE_AX; c = (0.0, ky, kz)
+    ch = union([radial_box(c, KEY_ANG, 1.0, 29.0, 6.1, 7.9, 2.2),
+                radial_box(c, KEY_ANG, KEY_TOOTH_X[0] - 0.3, KEY_TOOTH_X[1] + KEY_TRAVEL + 0.3, 4.85, 6.8, 1.7)])
+    a = np.radians(KEY_ANG)
+    dims = union([M.sphere(0.95, 20).translate([x, ky + 7.9 * np.cos(a), kz + 7.9 * np.sin(a)]) for x in (18.6, 18.6 + KEY_TRAVEL)])
+    return union([ch, dims])
+
+def knee_key():
+    """Side A knee lock key: a yellow bar through the knee block (flush with both side faces when locked) whose tooth sits
+    in one of four deep slots in the thigh's knee knuckle (knee at 0, 30, 60 or 90 deg). Push its inner end (inside of the
+    leg) to unlock: it pops 7 mm out of the outer face and the knee moves on its 15 deg clicks; push the stud back flush to
+    lock. A detent bump holds it in either position."""
+    ky, kz = KNEE_AX; c = (0.0, ky, kz)
+    bar = radial_box(c, KEY_ANG, TH_X[0], TH_X[1], 6.4, 7.6, 1.6)
+    tooth = radial_box(c, KEY_ANG, KEY_TOOTH_X[0], KEY_TOOTH_X[1], 5.15, 6.5, 1.1)
+    a = np.radians(KEY_ANG)
+    bump = M.sphere(0.55, 16).translate([18.6, ky + 7.45 * np.cos(a), kz + 7.45 * np.sin(a)])
+    grip = union([radial_box(c, KEY_ANG, TH_X[1] - 0.25, TH_X[1], 6.6, 7.4, 1.2), radial_box(c, KEY_ANG, TH_X[0], TH_X[0] + 0.25, 6.6, 7.4, 1.2)])
+    return [(union([bar, tooth]), YEL), (bump, YEL), (grip, GREY_D)]
 
 def knee_pawl():
     """Side A knee pawl, fused to the knee block at its root: a spring finger under the knee knuckle; its tooth drops into
@@ -1107,7 +1165,7 @@ GROUPS = dict(          # truck part -> what it is on the sheet (the robot part 
     fender_='orange front fender with the faceted arch flare', fwh_='front wheel', step_='orange step box under the door',
     sbox_='silver stack boxes', stack_='chrome stacks with bent tops', tpan_='low side panel behind the step (silver block, green panel, yellow slashes)',
     thigh_='grey thigh body: domed top on the abduction pin, armour recesses, toothed knee knuckle', rbody_='green armoured rear body half = shin (knee and shin armour on its underside)', rwh1_='first rear wheel', rwh2_='second rear wheel', tail_='rear face half with the lamps = foot (on the ankle block)',
-    hpawl_='hip pawl: spring finger in the chassis that clicks into the hip knuckle', hipj_='hip yoke: toothed hip knuckle, plate over the thigh, twist post', tcap_='twist carrier: turns under the hip plate, rocks on the thigh dome', kneeb_='knee block: hangs on the knee pin, slides in the shin', kpawl_='knee pawl: spring finger in the knee block', ankle_='ankle tongue with its fork (slides out of the shin)', anklb_='ankle block: gimbal between the tongue and the foot', heel_='top of the rear face half (upper vent, yellow corner) = heel (slides back)', toe_='rear bumper half with the shackle and toe lights = toe (slides forward)', tfront_='grey thigh front plate on a tongue', tarm_='grey thigh armour plate on a tongue inside the thigh', knee_='grey knee cap on its pin (shin front, truck underside)')
+    hpawl_='hip pawl: spring finger in the chassis that clicks into the hip knuckle', hipj_='hip yoke: toothed hip knuckle, plate over the thigh, twist post', tcap_='twist carrier: turns under the hip plate, rocks on the thigh dome', kneeb_='knee block: hangs on the knee pin, slides in the shin', kpawl_='knee pawl: spring finger in the knee block', klock_='yellow knee lock key: push-push bar through the knee block, its tooth locks the knee at 0/30/60/90 deg', ankle_='ankle tongue with its fork (slides out of the shin)', anklb_='ankle block: gimbal between the tongue and the foot', heel_='top of the rear face half (upper vent, yellow corner) = heel (slides back)', toe_='rear bumper half with the shackle and toe lights = toe (slides forward)', tfront_='grey thigh front plate on a tongue', tarm_='grey thigh armour plate on a tongue inside the thigh', knee_='grey knee cap on its pin (shin front, truck underside)')
 
 def build():
     m = kin.Model('H: Rover Mk II truck (step 1)')
@@ -1133,6 +1191,7 @@ def build():
     m.side('tfront_', 'thigh_', soft(thigh_front()), 'leg')
     m.side('kneeb_', 'thigh_', soft(knee_block()), 'leg')
     m.side('kpawl_', 'kneeb_', knee_pawl(), 'leg')
+    m.side('klock_', 'kneeb_', knee_key(), 'leg')
     m.side('rbody_', 'kneeb_', soft(shin), 'rear')
     m.side('rwh1_', 'rbody_', rear_wheel(1), 'wheel')
     m.side('rwh2_', 'rbody_', rear_wheel(2), 'wheel')
@@ -1177,16 +1236,28 @@ POSES = [
     ('ank_z', 'Ankle roll (+ keeps the sole flat with the leg out)', 'tail_', (ANK_B[0], ANK_B[1], 28.0), (0, 0, 1), 1, -15, 15, 15)]
 
 # named poses (values on the clicks): {key: (side A, side B)}; checked by pose_check_h.py, offered in the viewer
-PRESETS = {
+PRESETS = {      # every preset sits on lock positions (hip -45/0/45, knee 0/30/60/90), so the toy holds it
     'Wide stance': {'abd': (30, 30), 'ank_z': (15, 15), 'twist': (15, 15)},
-    'Walk': {'hip': (30, -15), 'knee': (15, 30), 'ank_x': (-15, 15)},
+    'Lunge': {'hip': (45, 0), 'knee': (90, 0), 'ank_x': (0, -15)},
     'Kneel': {'hip': (45, 0), 'knee': (90, 0), 'ank_x': (15, 0)},
     'Deep crouch': {'hip': (45, 45), 'knee': (90, 90), 'ank_x': (15, 15)},
-    'Kick': {'hip': (45, -30), 'knee': (0, 45), 'ank_x': (-15, 0)}}
+    'Kick': {'hip': (45, 0), 'knee': (0, 0), 'ank_x': (-15, 0)}}
 
-def pose_moves(values, poses=POSES):
-    """values: {key: (side A deg, side B deg)} -> kin moves in root-to-leaf order (apply with kin.apply on the robot pose)."""
+# locks: a joint off its lock positions is shown unlocked (hip: leg slid in along its pin; knee: key pushed out)
+LOCKS = {'hip': ('hipj_', (-SPREAD, 0.0, 0.0), HIP_LOCKS), 'knee': ('klock_', (KEY_TRAVEL, 0.0, 0.0), KNEE_LOCKS)}
+
+def locked(key, v):
+    return key not in LOCKS or any(abs(v - a) < 1e-6 for a in LOCKS[key][2])
+
+def pose_moves(values, poses=POSES, unlock=()):
+    """values: {key: (side A deg, side B deg)} -> kin moves in root-to-leaf order (apply with kin.apply on the robot pose).
+    A lockable joint off its lock positions (or named in `unlock`) gets its unlock move first."""
     mv = []
+    for key, (part, vec, _) in LOCKS.items():
+        a, b = values.get(key, (0.0, 0.0))
+        for suf, v in (('A', a), ('B', b)):
+            if not locked(key, v) or key in unlock:
+                mv.append(('slide', part + suf, tuple(np.array(vec) * ([1, 1, 1] if suf == 'A' else [-1, 1, 1])), None, None, None, False))
     for key, _, part, p, ax, sg, lo, hi, _c in poses:
         a, b = values.get(key, (0.0, 0.0))
         for suf, v in (('A', a), ('B', b)):

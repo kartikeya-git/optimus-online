@@ -12,11 +12,12 @@ import model_h as mh, kin
 
 HERE = Path(__file__).resolve().parent
 TOL = 0.3
-PAWL = {('hipj', 'hpawl'): 1.2, ('kneeb', 'kpawl'): 1.2, ('kpawl', 'thigh'): 1.2}      # pawl tooth riding over a tooth crest: expected, small
-JOINTS = [('hipj', 'chassis'), ('hpawl', 'hipj'), ('tcap', 'hipj'), ('thigh', 'tcap'), ('kneeb', 'thigh'), ('kpawl', 'thigh'),
+PAWL = {('hipj', 'hpawl'): 1.2, ('kneeb', 'kpawl'): 1.2, ('kpawl', 'thigh'): 1.2}
+      # pawl tooth riding over a tooth crest: expected, small
+JOINTS = [('hipj', 'chassis'), ('hpawl', 'hipj'), ('tcap', 'hipj'), ('thigh', 'tcap'), ('kneeb', 'thigh'), ('kpawl', 'thigh'), ('klock', 'kneeb'), ('klock', 'thigh'),
           ('rbody', 'kneeb'), ('rbody', 'thigh'), ('tarm', 'thigh'), ('tfront', 'thigh'), ('knee', 'rbody'), ('ankle', 'rbody'),
           ('anklb', 'ankle'), ('tail', 'anklb'), ('tail', 'ankle'), ('toe', 'tail'), ('heel', 'tail'), ('rwh1', 'rbody'), ('rwh2', 'rbody')]
-LEG = ('hipj', 'hpawl', 'tcap', 'thigh', 'tarm', 'tfront', 'kneeb', 'kpawl', 'rbody', 'knee', 'ankle', 'anklb', 'tail', 'toe', 'heel')
+LEG = ('hipj', 'hpawl', 'tcap', 'thigh', 'tarm', 'tfront', 'kneeb', 'kpawl', 'klock', 'rbody', 'knee', 'ankle', 'anklb', 'tail', 'toe', 'heel')
 
 def base(n): return n[:-2] if n[-2] == '_' else n
 
@@ -95,6 +96,26 @@ def main(quick=False):
                     w, _ = sweep_joint(key, {nb: (end, 0)})
                     if w: say(f'{key} swept with {nb}={end:+d}: {w}')
         say('   (no line above = all clear)')
+    say('== 5. locks (knee key, hip stance dogs)')
+    def nudge(key, v, d):
+        P = posed(m, R, {key: (v, 0)})
+        pt_, pnt, ax, sg = [(p[2], p[3], p[4], p[5]) for p in mh.POSES if p[0] == key][0]
+        return kin.apply(m, P, [('rot', pt_ + 'A', pnt, ax, sg * d, None, False)], 1.0)
+    def ovl(P, a, b): return (kin.placed(m, P, a) ^ kin.placed(m, P, b)).volume()
+    for key, a_, b_ in (('knee', 'klock_A', 'thigh_A'), ('hip', 'hipj_A', 'chassis')):
+        for v in mh.LOCKS[key][2]:
+            P = posed(m, R, {key: (v, 0)})
+            play = [next((d for d in np.arange(0.25, 10.01, 0.25) if ovl(nudge(key, v, sg_ * d), a_, b_) > 0), None) for sg_ in (-1, 1)]
+            say(f'{key:5s} locked at {v:+3d}: gap {gap(m, P, a_, b_):.2f} mm, free play -{play[0]} / +{play[1]} deg, '
+                f'forced 8 deg: {"BLOCKED" if min(ovl(nudge(key, v, 8), a_, b_), ovl(nudge(key, v, -8), a_, b_)) > 0.3 else "NOT BLOCKED"}')
+    for key in ('knee', 'hip'):
+        lo, hi, _ = lim[key]
+        bad = {}
+        for v in np.arange(lo, hi + 0.01, 2.5):
+            P = kin.apply(m, R, mh.pose_moves({key: (v, 0)}, unlock=(key,)), 1.0)
+            b2, _ = clashes(m, P, set(m.subtree(part[key], ch)) | ({'klock_A'} if key == 'knee' else set()), names)
+            for k2, v2 in b2.items(): bad[k2] = max(bad.get(k2, 0), v2)
+        say(f'{key:5s} unlocked, swept {lo:+d}..{hi:+d} every 2.5 deg: {"free" if not bad else bad}')
     if not quick:
         say('-- twist: free range (in 5 degree steps)')
         def free(vals_of):

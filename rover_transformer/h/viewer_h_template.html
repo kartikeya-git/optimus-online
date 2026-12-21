@@ -48,7 +48,7 @@ ul{margin:8px 0 0;padding-left:17px;font-size:12px;color:var(--ink)}li{margin:3p
 body.bare aside,body.bare header,body.bare #caption,body.bare #zoom,body.bare #views,body.bare #hint{display:none!important}
 body.bare main{display:block!important;height:100dvh!important}body.bare #stage{height:100dvh!important;position:relative!important;background:#eef3f2}
 @media(max-width:820px){main{display:block;height:auto}#stage{height:62dvh;position:sticky;top:0;z-index:3}aside{border-top:1px solid var(--trim);padding:15px 18px 28px}header{top:12px;left:14px}h1{font-size:18px}#caption{top:60px;left:14px;font-size:12px;max-width:80%}#views{bottom:8px}#views button{padding:7px}#zoom{top:10px;right:9px}}
-.prow{display:grid;grid-template-columns:1fr 120px 38px;gap:6px;align-items:center;font-size:12px;margin:3px 0}.prow output{text-align:right;font-variant-numeric:tabular-nums}#poseside,#presets{margin:6px 0;display:flex;flex-wrap:wrap;gap:4px}
+.prow{display:grid;grid-template-columns:1fr 110px 52px;gap:6px;align-items:center;font-size:12px;margin:3px 0}.prow output{text-align:right;font-variant-numeric:tabular-nums}#poseside,#presets{margin:6px 0;display:flex;flex-wrap:wrap;gap:4px}
 </style></head>
 <body>
 <main>
@@ -81,7 +81,7 @@ body.bare main{display:block!important;height:100dvh!important}body.bare #stage{
 <div id="legend"></div>
 </section>
 <section id="posebox"><b>Pose the robot</b> <small>(robot mode · each notch is one click on the printed joint)</small>
-<nav id="poseside" aria-label="Which leg"></nav><nav id="presets" aria-label="Pose presets"></nav><div id="sliders"></div></section>
+<nav id="poseside" aria-label="Which leg"></nav><label class="check"><input id="unl" type="checkbox"> Show the hip and knee unlocked (legs slid in, knee keys out)</label><nav id="presets" aria-label="Pose presets"></nav><div id="sliders"></div><small>🔒 = locked: hip by the stance dogs (leg slid out), knee by the yellow key (flush). Off a lock position the joint is shown unlocked: leg slid in 6 mm, knee key pushed 7 mm out of the knee's outer side.</small></section>
 <section><b>Where each truck part goes</b><table id="where" class="w1"></table></section>
 <section><b>Rover Mk II touches</b><ul id="added"></ul></section>
 <section><b>Print-in-place joints</b>
@@ -191,11 +191,14 @@ function setdown(t){
  return mul(trans([S[12]*t,S[13]*t,S[14]*t]),W);
 }
 // posable joints: slider values (degrees) per side, applied root to leaf on top of robot mode
-const JP=c.poses||[],PV={};JP.forEach(j=>PV[j.key]=[0,0]);
+const JP=c.poses||[],PV={},UNLOCK={};JP.forEach(j=>PV[j.key]=[0,0]);
 function posed(P0){
- if(!JP.some(j=>PV[j.key][0]||PV[j.key][1]))return P0;
+ if(!JP.some(j=>PV[j.key][0]||PV[j.key][1]||UNLOCK[j.key]))return P0;
  const P=P0.slice();
- for(const j of JP)for(const [sd,v] of [['A',PV[j.key][0]],['B',PV[j.key][1]]])if(v)applyStroke(P,j[sd],v);
+ for(const j of JP)for(const [sd,v] of [['A',PV[j.key][0]],['B',PV[j.key][1]]]){
+  if(j.lock&&(UNLOCK[j.key]||!j.lock.at.includes(v)))applyStroke(P,j.lock[sd],1);   // unlocked: leg slid in / key pushed out
+  if(v)applyStroke(P,j[sd],v);
+ }
  return P;
 }
 function poseAt(s){
@@ -207,7 +210,7 @@ function poseAt(s){
 }
 // ------------------------------------------------------------------ state
 const MODES=['Paint','Part groups'];const GROUP={torso:[.62,.64,.66],head:[.25,.55,.95],cab:[.95,.35,.3],hood:[.98,.6,.2],link:[.5,.5,.5],grille:[.85,.85,.3],pod:[.9,.2,.55],arm:[.95,.6,.15],stack:[.6,.9,.95],leg:[.2,.45,.9],wheel:[.15,.15,.15]};
-let mode=0,showHL=true,s=0,az=29,el=14,zoom=1,dx=0,dy=0,request=0,anim=null,forceHL=null,hlParts=null;
+let mode=0,showHL=true,s=0,az=29,el=14,zoom=1,dx=0,dy=0,request=0,anim=null,forceHL=null,hlParts=null,focus=null;
 function drawMesh(m,M,o){
  gl.uniformMatrix4fv(U.model,false,Float32Array.from(M));
  gl.uniform1i(U.mode,o.tint?1:0);gl.uniform3fv(U.tint,o.tint||[1,1,1]);gl.uniform1f(U.glow,o.glow?1:0);gl.uniform1f(U.alpha,o.alpha||1);
@@ -223,7 +226,8 @@ function sceneBox(world){
 function camera(){const D2=Math.PI/180,a=az*D2,b=el*D2,cc=Math.cos(a),s_=Math.sin(a),Cc=Math.cos(b),Sn=Math.sin(b);return [cc,-s_*Sn,s_*Cc,s_,cc*Sn,-cc*Cc,0,Cc,Sn]}
 function drawScene(sv,w,h){
  const {P,W,k,t}=poseAt(sv),world=P.map(M=>mul(W,M));
- const [lo,hi]=sceneBox(world),ctr=[(lo[0]+hi[0])/2,(lo[1]+hi[1])/2,(lo[2]+hi[2])/2];
+ let [lo,hi]=sceneBox(world),ctr=[(lo[0]+hi[0])/2,(lo[1]+hi[1])/2,(lo[2]+hi[2])/2];
+ if(focus){const i=c.parts.findIndex(p=>p.name===focus[0]);if(i>=0){const b=c.parts[i].bb,q=pt(world[i],[(b[0]+b[3])/2+(focus[1]||0),(b[1]+b[4])/2+(focus[2]||0),(b[2]+b[5])/2+(focus[3]||0)]);ctr=q}}
  gl.uniformMatrix3fv(U.camera,false,camera());gl.uniform3fv(U.center,ctr);
  const bare=document.body.classList.contains('bare'),f=zoom*2*Math.min((h-(bare?16:150))/440,(w-(bare?8:24))/440);
  gl.uniform2f(U.scale,f/w,f/h);gl.uniform2f(U.pan,2*dx/w,2*(dy-(bare?0:10))/h);
@@ -340,6 +344,8 @@ window.viewer={set(o){
  if('forceHL' in o)forceHL=o.forceHL;
  if('hlParts' in o)hlParts=o.hlParts?o.hlParts.map(nm=>c.parts.findIndex(p=>p.name===nm)).filter(i=>i>=0):null;
  if('preset' in o){const pr=PR[o.preset]||{};JP.forEach(j=>PV[j.key]=(pr[j.key]||[0,0]).slice());poseUI()}
+ if('focus' in o)focus=o.focus;
+ if('unlock' in o){UNLOCK.hip=UNLOCK.knee=!!o.unlock;$('unl').checked=!!o.unlock;poseUI()}
  if('pose' in o){JP.forEach(j=>PV[j.key]=(o.pose[j.key]||[0,0]).slice());poseUI()}
  if('bare' in o)document.body.classList.toggle('bare',o.bare);
  stop();legend();draw();return {N};
@@ -350,9 +356,10 @@ function poseUI(){
  const box=$('sliders');box.innerHTML='';
  JP.forEach(j=>{
   const v=PV[j.key][side===2?1:0],row=document.createElement('label');row.className='prow';
-  row.innerHTML='<span>'+j.label+'</span><input type="range" min="'+j.lo+'" max="'+j.hi+'" step="'+j.step+'" value="'+v+'" aria-label="'+j.label+'"><output>'+v+'°</output>';
+  const tag=x=>x+'°'+(j.lock?(j.lock.at.includes(x)&&!UNLOCK[j.key]?' 🔒':' ·'):'');
+  row.innerHTML='<span>'+j.label+(j.lock?' <small>(locks at '+j.lock.at.join(', ')+')</small>':'')+'</span><input type="range" min="'+j.lo+'" max="'+j.hi+'" step="'+j.step+'" value="'+v+'" aria-label="'+j.label+'"><output>'+tag(v)+'</output>';
   const inp=row.querySelector('input'),out=row.querySelector('output');
-  inp.oninput=()=>{const x=+inp.value;if(side!==2)PV[j.key][0]=x;if(side!==1)PV[j.key][1]=x;out.textContent=x+'°';toRobot()};
+  inp.oninput=()=>{const x=+inp.value;if(side!==2)PV[j.key][0]=x;if(side!==1)PV[j.key][1]=x;out.textContent=tag(x);toRobot()};
   box.appendChild(row);
  });
 }
@@ -361,6 +368,7 @@ buttons('poseside',SIDES,i=>{side=i;pick('poseside',i);poseUI()});pick('poseside
 const PR=Object.assign({Reset:{}},c.presets||{});
 buttons('presets',Object.keys(PR),(i,k)=>{JP.forEach(j=>PV[j.key]=(PR[k][j.key]||[0,0]).slice());poseUI();toRobot()});
 if(!JP.length)$('posebox').hidden=true;
+$('unl').onchange=e=>{UNLOCK.hip=UNLOCK.knee=e.target.checked;poseUI();toRobot()};
 poseUI();
 $('err').hidden=true;
 strokeList();tables();legend();pick('views',0);

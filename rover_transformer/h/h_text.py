@@ -5,7 +5,7 @@ BLURB = ('Model H: Rover Mk II rebuilt from scratch. Step 1 is the truck alone, 
          '(240 mm long, so the robot comes out about 235 mm tall like the robot sheet). Next, pieces are broken off it one '
          'joint at a time until it is the robot. Step 2 is the legs: the green rear body splits into two legs that swing down on ratchet hips, '
          'slide 38 mm down grey thighs hidden inside them and spread apart, then open up: the feet slide out of the shins, the toes slide forward and the knee caps flip up. '
-         'In robot mode each leg poses on six clicking print-in-place joints (hip, thigh twist, leg out, knee, ankle tilt and roll): use Pose the robot. '
+         'In robot mode each leg poses on six clicking print-in-place joints (hip, thigh twist, leg out, knee, ankle tilt and roll), and the hips and knees lock so the poses hold: use Pose the robot. '
          'The rest of the truck is still rigid. GUIDE.md has the full build, transformation and joint guide.')
 
 WHERE = [[k.replace('_', ' (each side)'), v] for k, v in model_h.GROUPS.items()]
@@ -37,6 +37,8 @@ JOINTS = [['Hip ratchet (each leg)', 'Toothed knuckle (r 6, grooves every 15°) 
           ['Thigh armour and front plates', 'Grey side and front plates slide 5 mm out on tongues and land flush, 0.3 mm clearance, detents.'],
           ['Stance slide (each leg)', 'The hip knuckle slides 6 mm out along its pin and clicks into an arc groove in the outer lug.'],
           ['Knee ratchet (each leg)', 'Knee block hangs on a pin (r 2.0, 0.35 mm) through a toothed knuckle on the thigh; a pawl in the block clicks every 15°, 0 to 90°.'],
+          ['Knee lock (each leg)', 'A yellow push-push key runs through the knee block along the pin. Its tooth sits in one of four slots in the knee knuckle (0, 30, 60, 90°). Push the inner end to unlock (it pops 7 mm out of the outer side); push it flush to lock. 0.3 mm clearance, detents at both ends.'],
+          ['Hip lock (each leg)', 'Dog teeth on the hip knuckle\'s outer end drop into sockets in the waist\'s outer lug when the leg slides out (the stance slide): locked at −45, 0 and +45°. Slide the leg in to unlock and swing it.'],
           ['Knee cap hinge (each leg)', 'The grey pad flips 180° up on a pin (r 1.0, 0.35 mm), showing two amber knee lights; clicks down and up.'],
           ['Ankle gimbal (each foot)', 'The foot slides 10 mm out on a tongue, then tilts on an X pin (r 1.5) in an ankle block and rolls on a Z pin (r 1.5), 0.35 mm clearance, detents at −15, 0 and +15° on both.'],
           ['Toe and heel sliders', 'The toe slides 8 mm forward and the heel 6 mm back on tongues, 0.3 mm clearance, detents.'],
@@ -45,7 +47,7 @@ JOINTS = [['Hip ratchet (each leg)', 'Toothed knuckle (r 6, grooves every 15°) 
 
 NOTES = ['Only the legs move in step 2; the cab, chassis, fenders and stacks are still one rigid truck front.',
          'The legs hang behind the waist for now; they move under it when the torso is reworked with the arms.',
-         'Posing limits: spread the legs before twisting them (legs together: ±10° both, ±25° one); with the toe down, keep the ankle roll at 0. Return every joint to 0 before folding back to the truck.',
+         'Hips lock at −45/0/+45 (leg slid out) and knees at 0/30/60/90 (yellow key flush); off those angles only the pawl holds. Posing limits: spread the legs before twisting them (legs together: ±10° both, ±25° one); with the toe down, keep the ankle roll at 0. Return every joint to 0 before folding back to the truck.',
          'Shin armour (knee pad, green shin plate, yellow chevrons) sits on the truck underside, out of sight until the legs swing down.',
          'The D-ring shackles moved under the rear bumper, so the foot sole (the bumper back face) is flat; the toe lights are on the bumper underside.']
 
