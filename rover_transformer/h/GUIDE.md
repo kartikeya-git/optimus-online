@@ -346,6 +346,6 @@ Renders:
 - [x] Knee and hip locks (2026-12-21).
 - [ ] Test print: check the knee key's feel (2.4 × 2.2 mm bar, 3.6 × 3.4 mm button) and the hip dogs' free play; widen the key if it is too fiddly.
 - [x] Waist: legs under the torso (2026-12-22).
-- [ ] Torso / chest: the cab nose still sticks out in front; it becomes the chest (shorter, upright).
+- [ ] Torso / chest: the cab nose still sticks out in front. Three layouts studied as rigid re-posings (`renders/chest_options.jpg`): A hood flips 180° back onto the roof and the grille unit slides back under the windshield; B the upper body turns 180° at the waist; C the grille unit flips 180° over the cab, then the upper body turns 180°. Waiting for the choice.
 - [ ] Arms from the step boxes and side panels: frees the hip's −45 lock (limit 7).
 - [ ] Arms, head, backpack (steps 3 onwards). Each joint added gets a row in sections 5, 7 and 9, and a check in section 10.
