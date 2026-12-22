@@ -14,7 +14,7 @@ HERE = Path(__file__).resolve().parent
 TOL = 0.3
 PAWL = {('hipj', 'hpawl'): 1.2, ('kneeb', 'kpawl'): 1.2, ('kpawl', 'thigh'): 1.2}
       # pawl tooth riding over a tooth crest: expected, small
-JOINTS = [('hipj', 'chassis'), ('hpawl', 'hipj'), ('tcap', 'hipj'), ('thigh', 'tcap'), ('kneeb', 'thigh'), ('kpawl', 'thigh'), ('klock', 'kneeb'), ('klock', 'thigh'),
+JOINTS = [('hipj', 'waist'), ('waist', 'chassis'), ('waist', 'cab'), ('hpawl', 'hipj'), ('tcap', 'hipj'), ('thigh', 'tcap'), ('kneeb', 'thigh'), ('kpawl', 'thigh'), ('klock', 'kneeb'), ('klock', 'thigh'),
           ('rbody', 'kneeb'), ('rbody', 'thigh'), ('tarm', 'thigh'), ('tfront', 'thigh'), ('knee', 'rbody'), ('ankle', 'rbody'),
           ('anklb', 'ankle'), ('tail', 'anklb'), ('tail', 'ankle'), ('toe', 'tail'), ('heel', 'tail'), ('rwh1', 'rbody'), ('rwh2', 'rbody')]
 LEG = ('hipj', 'hpawl', 'tcap', 'thigh', 'tarm', 'tfront', 'kneeb', 'kpawl', 'klock', 'rbody', 'knee', 'ankle', 'anklb', 'tail', 'toe', 'heel')
@@ -56,7 +56,7 @@ def main(quick=False):
         if bad: say(f'pose {i} static overlaps', bad)
     say('== 2. joint gaps (mm), truck / robot')
     for a, b in JOINTS:
-        a_, b_ = (a + '_A' if a != 'chassis' else a), (b + '_A' if b != 'chassis' else b)
+        a_, b_ = (a + '_A' if a not in ('chassis', 'waist', 'cab') else a), (b + '_A' if b not in ('chassis', 'waist', 'cab') else b)
         say(f'{a_:8s} {b_:8s} {gap(m, poses[0], a_, b_):5.2f} / {gap(m, R, a_, b_):5.2f}')
     say('== 3. connectivity (volume of each separate body, mm^3)')
     for n in LEG:
@@ -102,7 +102,7 @@ def main(quick=False):
         pt_, pnt, ax, sg = [(p[2], p[3], p[4], p[5]) for p in mh.POSES if p[0] == key][0]
         return kin.apply(m, P, [('rot', pt_ + 'A', pnt, ax, sg * d, None, False)], 1.0)
     def ovl(P, a, b): return (kin.placed(m, P, a) ^ kin.placed(m, P, b)).volume()
-    for key, a_, b_ in (('knee', 'klock_A', 'thigh_A'), ('hip', 'hipj_A', 'chassis')):
+    for key, a_, b_ in (('knee', 'klock_A', 'thigh_A'), ('hip', 'hipj_A', 'waist')):
         for v in mh.LOCKS[key][2]:
             P = posed(m, R, {key: (v, 0)})
             play = [next((d for d in np.arange(0.25, 10.01, 0.25) if ovl(nudge(key, v, sg_ * d), a_, b_) > 0), None) for sg_ in (-1, 1)]

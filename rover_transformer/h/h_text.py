@@ -30,7 +30,8 @@ ADDED = ['<strong>Truck sheet</strong>: orange cab and nose, tall chrome grille 
          'a big octagon-framed deck hatch with a grab bar; rear side markers, a louvred vent and a rack rail; chamfered rear blocks and clevis D-ring shackles. '
          'Bigger wheels (radius 21 mm) in deeper arches with thick angular arch bands like the sheet: the orange front band drops straight down behind the wheel as its mudguard, green bands over the rear wheels; mud flaps on silver hangers behind the last wheels; every wheel clears its neighbours by at least 0.66 mm.']
 
-JOINTS = [['Hip ratchet (each leg)', 'Toothed knuckle (r 6, grooves every 15°) on a silver pin (r 2.0, 0.4 mm clearance) in the chassis; a spring pawl finger (5.2 × 1.4 mm) clicks into it. Swings 90° down to robot mode, then ±45° for posing.'],
+JOINTS = [['Waist slide', 'The pelvis (holding both hips) slides 55 mm forward on a T-rail in the underside of the deck and cab, 0.3 mm clearance; the closed ends of the slot are the stops, detents at both ends.'],
+          ['Hip ratchet (each leg)', 'Toothed knuckle (r 6, grooves every 15°) on a silver pin (r 2.0, 0.4 mm clearance) in the pelvis; a spring pawl finger (5.2 × 1.4 mm) clicks into it. Swings 90° down to robot mode, then ±45° for posing.'],
           ['Thigh twist (each leg)', 'Carrier under the hip plate turns on a captive post (r 3, head r 5.5, 0.35 to 0.4 mm clearance); face detents every 15°, stop peg at ±30°.'],
           ['Leg out (each leg)', 'The thigh rocks sideways on a dome under the carrier, on a pin (r 2.0, 0.35 mm); detents at 0, 15 and 30°, fan slot stops.'],
           ['Thigh slider (each leg)', 'The shin slides 59 mm down the thigh and knee block (the top of the knee block shows as the knee), 0.3 mm clearance, detents at both ends.'],
@@ -45,7 +46,7 @@ JOINTS = [['Hip ratchet (each leg)', 'Toothed knuckle (r 6, grooves every 15°) 
           ['Leg magnets (truck)', 'Eight 6 × 2 mm disc magnets, four per leg on the inner faces, hold the legs together in truck mode (north out on the left leg, south out on the right).'],
           ['Wheel axles (all six)', 'Each wheel turns on a silver axle (r 2.0) with an outer retaining collar, printed in place with 0.4 mm clearance.']]
 
-NOTES = ['Only the legs move in step 2; the cab, chassis, fenders and stacks are still one rigid truck front.',
+NOTES = ['The legs and the waist move so far; the cab, deck, fenders and stacks are still one rigid truck front. The pelvis slides 55 mm forward under the cab (stroke 3), so the legs stand under the torso.',
          'The legs hang behind the waist for now; they move under it when the torso is reworked with the arms.',
          'Hips lock at −45/0/+45 (leg slid out) and knees at 0/30/60/90 (yellow key flush); off those angles only the pawl holds. Posing limits: spread the legs before twisting them (legs together: ±10° both, ±25° one); with the toe down, keep the ankle roll at 0. Return every joint to 0 before folding back to the truck.',
          'Shin armour (knee pad, green shin plate, yellow chevrons) sits on the truck underside, out of sight until the legs swing down.',

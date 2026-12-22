@@ -150,7 +150,7 @@ Checks (every pose, 12 samples per stroke, 0.3 mm tolerance):
 - the low side panel behind the step box now ends at the hip line (y 141), where the rear body starts, so the thick thigh clears it when the legs spread;
 - closest wheel gaps: 1.1 mm (last wheel to the foot) and 1.3 mm (front wheel to the cab).
 
-Still to do on the legs: they hang behind the waist (the cab still sticks out forward), so they move under it when the torso is reworked.
+**Waist:** the pelvis (the dark-green lower half of the frame behind the cab, holding both hips) slides 55 mm forward on a T-rail along the hollow under the cab, so the legs stand under the torso and the robot balances on its feet. The tops of the legs swing up into a hidden relief pocket in the deck and cab floor when the hips are posed. Until the arms are made from the step boxes and side panels, a hip locked at −45 (leg back) hits them.
 
 ## Planned breakdown
 

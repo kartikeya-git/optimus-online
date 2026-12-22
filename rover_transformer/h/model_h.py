@@ -43,6 +43,11 @@ RB_Y0, RB_Y1 = 141.4, 234.0             # rear body (starts 0.4 mm behind the wa
 HIP = (141.0, 14.0)                     # hip pin axis (Y, Z), along X, at the waist's rear-bottom edge
 HIP_R, PIN_R, PIN_C = 4.5, 2.0, 0.4    # hip knuckle radius, pin radius, print-in-place clearance
 SPREAD = 6.0                            # how far each leg spreads (stance)
+WAIST_SLIDE = 55.0                      # the pelvis (with the hips and legs) slides this far forward under the cab (robot)
+WAIST_TOP = 32.7                        # top of the pelvis block (the cab and deck undersides are at z 33)
+WAIST_X = 29.7                          # pelvis half-width (0.3 mm inside the side panels)
+RAIL_Z = 44.8                           # bottom of the rail tongue's head (above the hip relief pocket)
+WAIST_BUMP_Y = 126.0                    # its detent bump, on top of the rail tongue (dimples at this Y and WAIST_SLIDE ahead)
 ANKLE_SLIDE, TOE_SLIDE = 10.0, 8.0      # how far each foot slides out of its shin, how far each toe slides forward
 # ------------------------------------------------------------------ posable leg joints (robot mode), see GUIDE.md
 RATCHET_R = 6.0                         # toothed knuckles (hip, knee): radius
@@ -526,7 +531,7 @@ def cab():
 
 def step_box():
     """Side A: orange step box under the cab door behind the front wheel, with a pocketed black step and ribs."""
-    body = cut(rnd(bev(34.0, 44.0, 89.5, 108.0, 11.0, 33.0, k=1.4), 1.1), rbox(42.6, 46.0, 93.0, 104.5, 14.0, 24.0, 0.8))
+    body = cut(rnd(bev(34.6, 44.0, 89.5, 108.0, 11.0, 33.0, k=1.4), 1.1), rbox(42.6, 46.0, 93.0, 104.5, 14.0, 24.0, 0.8))
     body = grooves(body, [slot((44.0, 89.6, 26.2), (44.0, 107.9, 26.2), XA, 0.4, 0.45)])
     P = [(body, ORANGE), (box(42.6, 43.2, 93.0, 104.5, 14.0, 24.0), BLACK)]
     P += [(rbox(42.9, 43.8, 93.6, 103.9, z, z + 0.8, 0.2), GREY_D) for z in (16.0, 18.6, 21.2)]
@@ -561,21 +566,8 @@ def hip_sockets(s):
 def chassis():
     """Frame and deck behind the cab: ribbed deck, a black octagonal frame holding the big round service hatch (truck
     sheet top view), bolted, with grab bars."""
-    body = rbox(-30.0, 30.0, CAB_Y1, 141.0, 14.0, 60.0, 1.6)
-    for s in (1, -1):                                                                          # room for each thigh knuckle
-        body = body - cyl((s * 15.0, HIP[0], HIP[1]), 'x', RATCHET_R + PIN_C, 18.8, 96)         # room for the toothed knuckle
-        body = body - union([M.sphere(0.95, 20).translate([s * x, y, z]) for x, y, z in stance_groove()])
-        body = body - box(*mirror_box((12.0, 18.0, 130.2, 142.0, 19.95, 22.15), s))           # slot for the hip pawl
-        body = body - hip_sockets(s)                                                          # stance-dog sockets (hip lock)
+    body = rbox(-30.0, 30.0, CAB_Y1, 141.0, WAIST_TOP + 0.3, 60.0, 1.6) - rail_slot() - hip_relief()           # the pelvis rides under it
     P = [(body, DARK)]
-    for s in (1, -1):                                                                          # hip: lugs either side of the knuckle, pin
-        for x0, x1 in ((1.0, 5.6), (24.4, 29.6)):
-            lug = cyl((s * (x0 + x1) / 2, HIP[0], HIP[1]), 'x', HIP_R, x1 - x0, 96)
-            if x0 > 10:     # outer lug: an arc groove holds the stance (legs apart) at any hip angle in robot mode
-                lug = lug - union([M.sphere(0.95, 20).translate([s * x, y, z]) for x, y, z in stance_groove()])
-                lug = lug - hip_sockets(s)
-            P.append((lug, GREY_D))
-        P.append((cyl((s * 15.3, HIP[0], HIP[1]), 'x', PIN_R, 28.6, 64), SILVER))
     P += [(rbox(-24.0, 24.0, y, y + 2.0, 58.0, 61.2, 0.5), GREY_D) for y in (115.0, 123.0, 131.0)]   # deck ribs
     c = (0.0, 128.4)
     octa = [(c[0] + 11.6 * np.cos(t), c[1] + 11.6 * np.sin(t)) for t in np.radians(np.arange(22.5, 360, 45))]
@@ -589,6 +581,51 @@ def chassis():
     P.append((rod((-4.6, c[1] - 2.4, 65.0), (4.6, c[1] - 2.4, 65.0), 0.4, 20), SILVER))
     P += [(M.sphere(0.4, 16).translate([dx, c[1] - 2.4, 65.0]), SILVER) for dx in (-4.6, 4.6)]
     P += [(rbox(x - 2.2, x + 2.2, y - 2.2, y + 2.2, 61.8, 62.8, 0.4), GREY_D) for x in (-20.0, 20.0) for y in (118.0, 136.0)]   # tie-down pads
+    return P
+
+def rail_slot():
+    """The T-slot in the underside of the deck and cab that the pelvis's rail tongue slides in (0.3 mm clearance), closed
+    at both ends (the stops), with the detent dimples in its ceiling."""
+    neck = box(-4.0, 4.0, 113.0 - WAIST_SLIDE - 0.3, 140.3, WAIST_TOP - 1.0, RAIL_Z + 0.3)
+    head = box(-8.0, 8.0, 113.0 - WAIST_SLIDE - 0.3, 140.3, RAIL_Z - 0.3, RAIL_Z + 2.7)
+    dims = union([M.sphere(0.95, 20).translate([0.0, y, RAIL_Z + 2.7]) for y in (WAIST_BUMP_Y, WAIST_BUMP_Y - WAIST_SLIDE)])
+    return union([neck, head, dims])
+
+def hip_relief(s=0):
+    """The pocket in the underside of the deck and cab floor (and two hidden notches in the side panel's inner block and
+    the stack box) that the tops of the legs swing up into when the hips are posed with the pelvis forward: the swept
+    envelope of the hip yoke, carrier, thigh and its plates over hip -45..45, twist -30..30, leg out 0..30, locked and
+    unlocked, plus 0.45 mm. s = 0: deck and cab; s = +-1: that side's panel and stack box notches."""
+    if s == 0:
+        return union([box(-30.0, 30.0, 101.0, 129.5, WAIST_TOP - 0.2, 42.8), box(-34.6, 34.6, 101.0, 113.6, WAIST_TOP - 0.2, 41.0)])
+    return union([box(*mirror_box((29.0, 34.7, 119.0, 124.8, 31.5, 38.3), s)), box(*mirror_box((29.0, 34.7, 113.2, 116.6, 40.5, 42.8), s))])
+
+def waist():
+    """The pelvis: the lower half of the frame behind the cab. It carries both hips (lugs, pins, the pawl slots, the stance
+    grooves and the lock sockets) and hangs from the deck on a T-rail tongue. In robot mode it slides WAIST_SLIDE mm
+    forward along the hollow under the cab, taking the legs under the torso (detents at both ends, the slot's closed ends
+    are the stops). Its front is narrowed to pass the fender lips."""
+    body = rbox(-WAIST_X, WAIST_X, CAB_Y1, 141.0, 14.0, WAIST_TOP, 1.0)
+    for s in (1, -1):
+        body = body - box(*mirror_box((25.6, 31.0, CAB_Y1 - 1.0, CAB_Y1 + 6.0, 13.0, 34.0), s))   # past the fender lips
+        body = body - cyl((s * 15.0, HIP[0], HIP[1]), 'x', RATCHET_R + PIN_C, 18.8, 96)         # room for the toothed knuckle
+        body = body - union([M.sphere(0.95, 20).translate([s * x, y, z]) for x, y, z in stance_groove()])
+        body = body - box(*mirror_box((12.0, 18.0, 130.2, 142.0, 19.95, 22.15), s))           # slot for the hip pawl
+        body = body - hip_sockets(s)                                                          # stance-dog sockets (hip lock)
+    body = grooves(body, [slot((-WAIST_X, y, 20.0), (-WAIST_X, y, 31.0), (-1, 0, 0), 0.45, 0.45) for y in (118.0, 124.0)] +
+                         [slot((WAIST_X, y, 20.0), (WAIST_X, y, 31.0), (1, 0, 0), 0.45, 0.45) for y in (118.0, 124.0)])
+    tongue = union([box(-3.7, 3.7, 113.0, 140.0, WAIST_TOP - 0.5, RAIL_Z), box(-7.7, 7.7, 113.0, 140.0, RAIL_Z, RAIL_Z + 2.4)])
+    P = [(union([body, tongue]), GREEN_D)]
+    P.append((M.sphere(0.55, 16).translate([0.0, WAIST_BUMP_Y, RAIL_Z + 2.4 - 0.15]), GREY_D))       # slide detent bump
+    for s in (1, -1):                                                                          # hip: lugs either side of the knuckle, pin
+        for x0, x1 in ((1.0, 5.6), (24.4, 29.6)):
+            lug = cyl((s * (x0 + x1) / 2, HIP[0], HIP[1]), 'x', HIP_R, x1 - x0, 96)
+            if x0 > 10:     # outer lug: an arc groove holds the stance (legs apart) at any hip angle in robot mode
+                lug = lug - union([M.sphere(0.95, 20).translate([s * x, y, z]) for x, y, z in stance_groove()])
+                lug = lug - hip_sockets(s)
+            P.append((lug, GREY_D))
+        P.append((cyl((s * 15.3, HIP[0], HIP[1]), 'x', PIN_R, 28.6, 64), SILVER))
+        P.append((rbox(*mirror_box((0.3, 29.7, CAB_Y1 + 0.5, 134.0, 11.0, 14.0), s), 0.7), GREY_D))   # belly plate (clear of the knuckle)
     return P
 
 STK = (118.5, 131.5)
@@ -648,12 +685,13 @@ def stacks():
 def thigh_panel():
     """Side A: the low side panel behind the step box: angled silver block, dark-green panel with yellow slashes."""
     P = []
-    P.append((rhull([(x, y, z) for x in (34.0, 44.0) for y, z in ((108.4, 13.0), (108.4, 31.0), (114.0, 32.0), (119.0, 32.0),
+    P.append((rhull([(x, y, z) for x in (34.6, 44.0) for y, z in ((108.4, 13.0), (108.4, 31.0), (114.0, 32.0), (119.0, 32.0),
                                                                      (119.0, 12.0), (112.0, 11.5))], 0.9), SILVER))
     P.append((rhull([(x, y, z) for x in (43.6, 44.6) for y, z in ((110.0, 20.0), (110.0, 30.0), (114.6, 30.6), (117.8, 30.6),
                                                                      (117.8, 20.0))], 0.3), GREY_L))   # raised face on the block
     pan = grooves(rbox(30.0, 44.0, 119.4, 141.0, 11.0, 31.0, 1.0), [slot((44.0, 119.6, 15.4), (44.0, 140.8, 15.4), XA, 0.45, 0.5),
                                                                     slot((44.0, 137.0, 15.4), (44.0, 137.0, 30.8), XA, 0.45, 0.5)])
+    pan = pan - box(29.0, 34.7, 118.0, 128.5, 10.0, 21.0)                                      # room for the spread hip yoke once the pelvis is forward
     P.append((pan, GREEN))
     for y in (126.0, 131.5):                                                                  # yellow //
         P.append((rhull([(x, yy, z) for x in (43.7, 44.5) for yy, z in ((y, 16.4), (y + 3.0, 16.4), (y + 8.0, 29.6), (y + 5.0, 29.6))], 0.25), YEL))
@@ -665,7 +703,6 @@ def thigh_panel():
     P += [(cyl((37.2, y, 36.4), 'y', 4.25, 1.1, 40), GREY_D) for y in (123.6, 136.0)]      # straps
     P += [(rbox(36.4, 38.0, y - 0.5, y + 0.5, 31.8, 33.4, 0.2), GREY_D) for y in (123.6, 136.0)]
     P.append((cyl((37.2, 119.6, 36.4), 'y', 1.0, 1.2, 16), SILVER))                          # end valve
-    P.append((rbox(0.3, 30.0, CAB_Y1 + 0.5, 134.0, 11.0, 14.0, 0.7), GREY_D))                # under the chassis (clear of the hip knuckle)
     return P
 
 # ================================================================== rear body (legs), rear wheels, tail (feet)
@@ -1164,7 +1201,7 @@ def foot_joint_parts():
 
 # ================================================================== assembly
 GROUPS = dict(          # truck part -> what it is on the sheet (the robot part each becomes is decided as joints are added)
-    chassis='frame and deck behind the cab, under the stacks', cab='cab: windshield, roof with light bar and fairing, doors, mirrors',
+    chassis='deck behind the cab, under the stacks (the T-slot for the pelvis rail is in its underside and the cab\'s)', waist='pelvis: the frame block behind the cab that holds both hips; slides forward under the cab on a T-rail', cab='cab: windshield, roof with light bar and fairing, doors, mirrors',
     hood='hood: black power bulge and scoop between raised orange shoulders', grille='chrome grille, five bars, badge',
     bumper='bumper centre: bolted silver posts, tow frame, skid plate',
     bend_='silver bumper end with the fog lamp', lamp_='black headlight housing: wedge upper lamp, lower lamp in an orange fascia',
@@ -1176,7 +1213,8 @@ GROUPS = dict(          # truck part -> what it is on the sheet (the robot part 
 def build():
     m = kin.Model('H: Rover Mk II truck (step 1)')
     m.add('chassis', None, soft(chassis()), 'frame')
-    m.add('cab', 'chassis', soft(cab()), 'cab')
+    m.add('waist', 'chassis', soft(waist()), 'frame')
+    m.add('cab', 'chassis', [(q - rail_slot() - hip_relief(), c) for q, c in soft(cab())], 'cab')
     m.add('hood', 'cab', soft(hood()), 'hood')
     m.add('grille', 'cab', soft(grille()), 'grille')
     m.add('bumper', 'cab', soft(bumper_centre()), 'bumper')
@@ -1185,12 +1223,12 @@ def build():
     m.side('fender_', 'cab', soft(fender()), 'fender')
     m.side('fwh_', 'fender_', front_wheel(), 'wheel')
     m.side('step_', 'cab', soft(step_box()), 'step')
-    m.side('sbox_', 'chassis', soft(stack_boxes()), 'stack')
+    m.side('sbox_', 'chassis', [(q - hip_relief(1), c) for q, c in soft(stack_boxes())], 'stack')
     m.side('stack_', 'sbox_', stacks(), 'stack')
-    m.side('tpan_', 'chassis', soft(thigh_panel()), 'side')
+    m.side('tpan_', 'chassis', [(q - hip_relief(1), c) for q, c in soft(thigh_panel())], 'side')
     shin, fblock, tshell = rear_body()
-    m.side('hpawl_', 'chassis', hip_pawl(), 'leg')
-    m.side('hipj_', 'chassis', soft(hip_yoke()), 'leg')
+    m.side('hpawl_', 'waist', hip_pawl(), 'leg')
+    m.side('hipj_', 'waist', soft(hip_yoke()), 'leg')
     m.side('tcap_', 'hipj_', soft(thigh_carrier()), 'leg')
     m.side('thigh_', 'tcap_', soft(thigh_body()), 'leg')
     m.side('tarm_', 'thigh_', soft(thigh_armour()), 'leg')
@@ -1217,6 +1255,8 @@ def build():
              kin.rot_move('hipj_', (12.0, HIP[0], HIP[1]), (1, 0, 0), -90.0))
     m.stroke('Legs', f'thighs: each hollow shin slides {THIGH_SLIDE:.0f} mm down its thigh and knee block (detents at both ends)',
              kin.slide_move('rbody_', (0, THIGH_SLIDE, 0)))
+    m.stroke('Waist', f'pelvis: the pelvis (the frame block holding both hips) slides {WAIST_SLIDE:.0f} mm forward on its T-rail along the hollow under the cab, taking the legs under the torso (detents at both ends)',
+             kin.slide_move('waist', (0.0, -WAIST_SLIDE, 0.0), sides=False))
     m.stroke('Legs', f'thigh armour: each grey thigh plate slides {FLAP_SLIDE:.0f} mm outwards on a tongue inside the thigh', kin.slide_move('tarm_', (FLAP_SLIDE, 0, 0)))
     m.stroke('Legs', f'thigh front: each thigh front plate pops {FRONT_SLIDE:.0f} mm forward on its tongue', kin.slide_move('tfront_', (0, 0, -FRONT_SLIDE)))
     m.stroke('Legs', f'stance: each leg slides {SPREAD:.0f} mm outwards along its hip pin (clicks into the arc groove)', kin.slide_move('hipj_', (SPREAD, 0, 0)))

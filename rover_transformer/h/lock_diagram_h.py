@@ -35,7 +35,7 @@ def main():
     m = mh.build(); P = kin.run(m); R = P[-1]
     ky, kz = mh.KNEE_AX
     kc = {'thigh_A': ('#c9ccce', '#555'), 'kneeb_A': ('#3a3f44', '#111'), 'klock_A': ('#f6c324', '#7a5d00'), 'rbody_A': ('#21493c', '#0c1f19')}
-    hc = {'chassis': ('#3a3f44', '#111'), 'hipj_A': ('#8d9296', '#333')}
+    hc = {'waist': ('#3a3f44', '#111'), 'hipj_A': ('#8d9296', '#333')}
     fig, axs = plt.subplots(2, 4, figsize=(15, 8.6))
     xk = 21.7                                                     # through the key's tooth
     a = np.radians(mh.KEY_ANG)
@@ -49,17 +49,17 @@ def main():
         draw(ax, section(m, PP, 'thigh_A', list(kc), xk), kc, t, (ky + 2.0, kz - 2.0), 11.0, notes)
         ax.plot([ky], [kz], 'k+', ms=6)
     hy, hz = mh.HIP
-    xh = 24.9                                                    # through the outer lug's sockets (chassis frame)
+    xh = 24.9                                                    # through the outer lug's sockets (pelvis frame)
     steps = [('HIP 5  Locked at 0°: the leg is slid out and\n    its knuckle\'s dogs sit in the lug\'s sockets', {'hip': (0, 0)}, ()),
              ('6  Slide the leg 6 mm in: the dogs leave\n    the sockets (cut shows the empty sockets)', {'hip': (0, 0)}, ('hip',)),
              ('7  Unlocked: swing the hip (15° clicks)', {'hip': (25, 0)}, ('hip',)),
              ('8  At +45° slide the leg out: locked again', {'hip': (45, 0)}, ())]
     for ax, (t, vals, unl) in zip(axs[1], steps):
         PP = kin.apply(m, R, mh.pose_moves(vals, unlock=unl), 1.0)
-        draw(ax, section(m, PP, 'chassis', list(hc), xh), hc, t, (hy - 1.0, hz + 1.0), 9.0)
+        draw(ax, section(m, PP, 'waist', list(hc), xh), hc, t, (hy - 1.0, hz + 1.0), 9.0)
         ax.plot([hy], [hz], 'k+', ms=6)
     handles = [plt.Rectangle((0, 0), 1, 1, fc=kc[k][0], ec=kc[k][1]) for k in kc] + [plt.Rectangle((0, 0), 1, 1, fc=hc['hipj_A'][0], ec='#333')]
-    fig.legend(handles, ['thigh (knee knuckle with 4 lock slots)', 'knee block', 'yellow knee lock key', 'shin', 'hip knuckle with its dogs (waist in dark grey)'],
+    fig.legend(handles, ['thigh (knee knuckle with 4 lock slots)', 'knee block', 'yellow knee lock key', 'shin', 'hip knuckle with its dogs (pelvis in dark grey)'],
                loc='lower center', ncol=5, fontsize=8.5, frameon=False)
     fig.suptitle('Model H: how the knee and hip locks work.  Top: cut across the knee pin through the key\'s tooth.  Bottom: cut across the hip pin at the waist\'s outer lug', fontsize=12, weight='bold', x=0.02, ha='left')
     fig.tight_layout(rect=(0, 0.04, 1, 0.95), h_pad=3.0)
