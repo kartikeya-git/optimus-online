@@ -184,7 +184,7 @@ Robot mode. All joints are at zero; hips and knees are locked (knee keys stay fl
    6. nose: fold the grille up first, then lift the hood 3.2 mm to unlock it and fold it down. The grille hits the hinge arms if the hood goes down first with the grille folded;
    7. shoulders: pull each side 2.5 mm out to unlock; headlights out, over and in; then swing the side down and leave it out;
    8. chest: slide it back 23 mm off its cleats, then turn it 180°;
-   9. push the sides in, both stages, until the seams close. The shoulder only slides in along its pin when the link is down and lined up with its channel. Then then push the stacks into the silver boxes.
+   9. push the sides in, both stages, until the seams close. The shoulder only slides in along its pin when the link is down and lined up with its channel. Then push the stacks into the silver boxes.
 
 ---
 
