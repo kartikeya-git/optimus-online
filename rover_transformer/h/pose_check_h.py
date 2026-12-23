@@ -165,6 +165,9 @@ def j_arm_locks():
         for part_, other, p, ax, what in (('slink_A', 'cab', (0.0, *mh.SHP), (1, 0, 0), 'shoulder link'), ('lamp_A', 'fender_A', (mh.LAMP_AX[0], 20.5, mh.LAMP_AX[1] - 20.5), (0, 1, -1), 'headlight')):
             v = [forced(P, part_, other, p, ax, s * 8.0) for s in (1, -1)]
             out.append(f'{what} in {lab} mode, forced 8 deg either way: {"BLOCKED" if min(v) > 0.3 else "NOT BLOCKED"} ({v[0]:.1f} / {v[1]:.1f} mm^3)')
+    push = lambda P, d: (lambda Q: (kin.placed(m, Q, 'fender_A') ^ kin.placed(m, Q, 'slink_A')).volume())(kin.apply(m, P, [('slide', 'fender_A', (d, 0.0, 0.0), None, None, None, False)], 1.0))
+    n = next(i for i, x in enumerate(m.strokes) if x[1].startswith('arms: each side of'))
+    out.append(f'side pushed 4 mm back in along the shoulder pin: {push(poses[n + 1], -4.0):.1f} mm^3 before the link swings (free), {push(poses[n + 4], -4.0):.1f} after, {push(R, -4.0):.1f} with the arm down ({"BLOCKED" if min(push(poses[n + 4], -4.0), push(R, -4.0)) > 0.3 else "NOT BLOCKED"})')
     return out
 
 def j_body_locks():

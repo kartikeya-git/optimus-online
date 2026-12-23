@@ -29,7 +29,7 @@ def rod(p0, p1, r, n=16):
 
 # ------------------------------------------------------------------ fillets
 _US = {}
-_ROUND = set()                                  # ids of solids that are already filleted
+_ROUND = {}                                     # solids that are already filleted, by id (kept here, so an id can't be reused)
 
 def _usph(n):
     if n not in _US:
@@ -63,7 +63,7 @@ def rnd(solid, r, n=None):
         return solid
     n = n or (12 if r < 0.5 else 20 if r < 1.2 else 28)
     out = M.hull_points((pts[:, None, :] + r * _usph(n)[None]).reshape(-1, 3))
-    _ROUND.add(id(out))
+    _ROUND[id(out)] = out
     return out
 
 def is_convex(solid):

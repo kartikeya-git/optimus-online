@@ -21,21 +21,28 @@ Files: `model_h.py` (geometry and joints), `pose_check_h.py` (all checks, writes
 
 ## 1. Overview and status
 
-The toy prints as **one closed truck** (244 × 99 × 94 mm, 99 mm to the stack tops) plus **two pairs of stacks** that plug in. Every joint is printed in place: no assembly, no screws, no balls. The stacks are the only loose parts; everything else stays connected. The only bought parts are 8 disc magnets that hold the two leg halves together in truck mode.
+The toy prints as **one closed truck** (244 × 103 × 94 mm, 99 mm to the stack tops) plus **two pairs of stacks** that plug in. Every joint is printed in place: no assembly, no screws, no balls. The stacks are the only loose parts; everything else stays connected. The only bought parts are 8 disc magnets that hold the two leg halves together in truck mode.
 
 | Area | Status | Notes |
 |---|---|---|
 | Truck (step 1) | done | Matches the Rover Mk II truck sheet (`renders/truck_seams.jpg`). The cab above the hood line is 6 mm taller and 8 % wider than in the first version, for the chest and the arms |
 | Legs (step 2) | done | 10 transformation strokes, then 6 posable click joints per leg, with locks on the hip and knee (`renders/legs_steps.jpg`, `legs_joints.jpg`, `legs_poses.jpg`, `locks_section.png`, `locks_viewer.jpg`) |
 | Skirt | done | A part of its own between the torso and the legs, and the joint for both: it carries the hip pins, the torso's lift-and-turn post, and the front and side skirts (`renders/skirt.jpg`) |
-| Arms | done | Bulkier, and raised level with the roof. Each whole side of the front of the truck is one arm: headlight folded onto the front fender = shoulder, step box = upper arm, side panel + stack boxes + cab side with its door = forearm, fist inside the door (`renders/arms.jpg`) |
+| Arms | done | Broad shoulders and bulky forearms, to the robot sheet's proportions. Each side pulls out in two stages, so a shoulder half that is folded into the empty engine bay in truck mode fills the space beside the chest. Each whole side of the front of the truck is one arm: headlight folded onto the front fender = shoulder, step box = upper arm, side panel + stack boxes + cab side with its door = forearm, fist inside the door (`renders/arms.jpg`) |
 | Stacks | done | Removable plugs: on the silver boxes in truck mode, either side of the grille on the robot's back in robot mode |
 | Chest | done | The upper cab turns 180° and slides forward: the windshield, in one piece, is the chest, over a lower chest (slanted lamps, grille) that was hidden behind the deck (`renders/chest.jpg`) |
 | Nose | done | The hood folds up behind the chest and locks, the grille folds down over it: the robot's back, with the stacks in two channels either side of the grille |
 | Head | to do | Inside the cab, under the roof light bar |
 | Belly panel, back skirt, bigger fists | to do | From the video study: a slatted panel over the waist post, a green skirt behind the hips, larger fold-out fists |
 
-Robot so far: 148 mm wide, 118 mm deep and 262 mm tall. The shoulders are level with the cab roof, which stands 259 mm high until the head step.
+Robot so far: 176 mm wide, 118 mm deep and 269 mm tall to the tops of the shoulder pads. The cab roof stands 259 mm high until the head step. Shoulder width against the height of the roof is 0.68; on the robot sheet it is about 0.69 to the top of the head.
+
+| Front view, mm | Before | Now | Robot sheet, at our size |
+|---|---|---|---|
+| Width over the arms | 148 | 176 | about 179 |
+| Shoulder armour | 39 | 51 | 52 to 54 |
+| Forearm with its armour | 26 | 33 | about 38 |
+| Fist | 11 | 15 | about 24 (a bigger fold-out fist is still to do) |
 
 ---
 
@@ -43,7 +50,7 @@ Robot so far: 148 mm wide, 118 mm deep and 262 mm tall. The shoulders are level 
 
 | Item | Qty | Spec | Where |
 |---|---|---|---|
-| Filament | about 400 to 500 g (solid volume 885 cm³) | PLA or PLA+ (PETG works with clearance tuning, see 3) | the truck in one print, the two pairs of stacks beside it |
+| Filament | about 550 g plus supports (solid volume 926 cm³) | PLA or PLA+ (PETG works with clearance tuning, see 3) | the truck in one print, the two pairs of stacks beside it |
 | Disc magnets | **8** | 6 mm Ø × 2 mm, neodymium N35 or stronger | 4 per leg, inner faces of the rear body (2 shin, 2 foot) |
 | Glue (optional) | a drop each | thin CA, only if a magnet is loose in its pocket | magnet pockets |
 
@@ -107,7 +114,7 @@ If your printer fuses 0.3 mm gaps, the scale-up fix is not to enlarge the whole 
    2. hips: rock gently a few degrees each way until the pawl clicks freely;
    3. twist, abduction, knee, ankle tilt and roll: work each a few clicks;
    4. slides: thigh, armour, front plate, ankle, toe and heel, a little at a time;
-   5. arms: slide each side out before trying to swing it, then work the elbow, door, headlight and fist;
+   5. arms: slide each side all the way out (both stages, 39.2 mm) before trying to swing it, then work the elbow, door, headlight and fist;
    6. chest and nose: with both sides pulled out, turn the upper cab a little each way before sliding it; then lift the hood and work the grille hinge;
    7. knee lock keys: push each in and out a few times (inner end to unlock, outer stud to lock) until it clicks cleanly at both ends.
 3. If a joint is stiff, **work it back and forth**; don't force it to the end in one go. A slide that is fused can be freed with a thin blade along the seam (0.3 mm).
@@ -124,10 +131,10 @@ Start in truck mode on a table. Do both legs (A and B) at each step. Each stroke
 | # | Stroke | What moves | How | Ends with |
 |---|---|---|---|---|
 | 1 | Stacks off | each pair of stacks | pull it 62 mm straight up out of its boxes | loose in your hand |
-| 2 | Sides out | each whole side of the front: headlight, fender, wheel, step box, cab side, side panel | pull it 27.2 mm straight out | the shoulder shaft's wing stops it |
+| 2 | Sides out | each whole side of the front: headlight, fender, wheel, step box, cab side, side panel | pull it 39.2 mm straight out, in two stages: 27.2 mm on the shoulder shaft and 12 mm along the shoulder pin | both stops: the shaft's wing, and the link's eye against the hub on the pin's inner end |
 | 3 | Chest turn | the upper cab: windshield, roof, light bar | turn it 180° | click; the windshield faces the robot's front |
 | 4 | Chest forward | the same, on its carriage | slide it 23 mm over the deck, away from the hood | click; it runs onto two cleats on the deck: **can't turn back** |
-| 5 | Shoulders up | each side, on the hidden shoulder link | swing the link 148° up and back; keep the side level | beside the chest |
+| 5 | Shoulders up | each side, on the hidden shoulder link | swing the link 148° up and back; keep the side level | beside the chest; the link has left its channel, so the 12 mm stage **can't slide back in** |
 | 6 | Headlights out | headlight, bumper end and brow as one unit | pull it 10 mm out along its 45° pin | free to turn |
 | 7 | Headlights over | the same | turn it 180° on the pin, inwards | lamps face forward |
 | 8 | Headlights in | the same | push it back in | its stepped back locks in the shoulder |
@@ -177,7 +184,7 @@ Robot mode. All joints are at zero; hips and knees are locked (knee keys stay fl
    6. nose: fold the grille up first, then lift the hood 3.2 mm to unlock it and fold it down. The grille hits the hinge arms if the hood goes down first with the grille folded;
    7. shoulders: pull each side 2.5 mm out to unlock; headlights out, over and in; then swing the side down and leave it out;
    8. chest: slide it back 23 mm off its cleats, then turn it 180°;
-   9. push the sides in until the seams close, then push the stacks into the silver boxes.
+   9. push the sides in, both stages, until the seams close. The shoulder only slides in along its pin when the link is down and lined up with its channel. Then then push the stacks into the silver boxes.
 
 ---
 
@@ -200,6 +207,7 @@ Strength figures are estimates for PLA (E ≈ 3.5 GPa) from the modelled sizes; 
 | **Stepped back** | the back of the headlight unit is stepped and sits in a matching step in the shoulder | can't turn unless pulled 10 mm out | headlight |
 | **Deck cleats** | two 4.8 mm wide cleats, 2 mm proud, at the front corners of the deck; the chest's front edge slides over them into two notches, 0.3 mm clearance | blocks a 4° forced turn; strength not yet estimated | chest |
 | **Flat pin and slot** | the ends of the hood's hinge pin are flat bars, 1.6 × 5.4 mm. They turn in round chambers (r 3.12) and drop into 2.2 mm slots when the folded hood drops 3.2 mm | blocks an 8° forced turn; strength not yet estimated. The hood's own weight keeps it down | hood |
+| **Link and channel** | the shoulder's inner half has a channel that the link lies in while the side is in. Once the link has swung, it is out of line with the channel | pushing the side 4 mm back in along the pin is blocked with the arm up and down; strength not yet estimated | shoulder, 12 mm stage |
 | **Friction plug** | r 2.5 plugs, 7 mm deep, 0.15 mm clearance | holds by friction only; not tested | stacks |
 
 ### 7.2 Joint by joint (per leg)
@@ -213,8 +221,8 @@ Strength figures are estimates for PLA (E ≈ 3.5 GPa) from the modelled sizes; 
 | **Chest turn** | `chest` upper cab (carriage) | revolute, captive | Z through (x 0, y 83.4) in the truck, 180° | boss r 6.5 with a coned flange r 9.0, 0.35 | bump and dimples at 0 and 180 | two positions | the cab sides hold it |
 | **Hood** | `hood` (lower cab) | revolute, then a 3.2 mm drop | X through (y 46.2, z 51.5), 90° | round pin r 1.8 in a 2.15 bore between two arms; flat bars outside them | bumps and dimples: flat, up, dropped | flat, or up and locked | flat, click |
 | **Grille** | `grille` with the bumper centre (hood) | hinge | X through (y 9, z 48), 90° | pin r 1.2, 0.3 | bumps and dimples at both ends | two positions | hangs down, click |
-| **Shoulder link** | `slink_` (cab) and `fender_` (link) | slide and swing on the shaft; the arm turns on the link's eye, which keeps the side level | X through (y 63.7, z 42.8) and (y 56, z 21) | shaft r 5.2, pin r 3.0 with a captive head, 0.3 | locks by pushing back in 2.5 mm | up and locked, or down | wing in its keyway |
-| Arm swing | `fender_` (link) | revolute | X through the wheel's axle line (y 56, z 21) | pin r 3.0, head r 4.6, 0.3 | face detent every 15° | 0 to 90 forward | level |
+| **Shoulder link** | `slink_` (cab) and `fender_` (link) | slide and swing on the shaft; the arm turns on the link's eye, which keeps the side level | X through (y 63.7, z 42.8) and (y 56, z 21) | shaft r 5.2, pin r 3.0 held at both ends, 0.3 | locks by pushing back in 2.5 mm | up and locked, or down | wing in its keyway |
+| Arm swing and **shoulder slide** | `fender_` (link) | revolute, and a 12 mm slide along the same pin | X through the wheel's axle line (y 56, z 21) | pin r 3.0 held at both ends, 0.3 | a bump on the link in dimples in the shoulder every 15°; two small bumps on the pin hold the slide in | 0 to 90 forward; in or out | level, slid in |
 | Headlight | `lamp_` (fender) | slide and turn | 45° line through (x 33, y + z = 67.5); 10 mm, 180° | boss r 4.8, head r 6.0, 0.3 | face detent at 0 and 180 | two positions | stepped back |
 | Elbow | `farm_` (fender) | revolute | X through (y 108.2, z 29.6) | pin r 1.7, 0.3 | face detent at 0, 30, 60 | 0 to 60 | 0° |
 | Door | `door_` (forearm) | hinge | X through (y 111, z 44), 180° | pin r 2.0, 0.3 | face detent at both ends | two positions | shut, as the cab side |
@@ -238,7 +246,7 @@ Strength figures are estimates for PLA (E ≈ 3.5 GPa) from the modelled sizes; 
 | Heel | `heel_` (foot) | prismatic | 6 mm | 0.3 | detents | two positions | in |
 | Wheels (6) | `rwh1_`, `rwh2_`, front wheels | revolute, free | X | axle r 2.0 with retaining collar, 0.4 | none | free | free |
 
-**What holds the weight.** The robot weighs about 520 g (5.1 N; the loads below were estimated at 490 g, 6 % less). The pawls give the 15° clicks but hold only about 0.01 N·m, so the hip and knee carry the weight on their **locks**:
+**What holds the weight.** The robot weighs about 545 g (5.3 N; the loads below were estimated at 490 g, so add 11 %). The pawls give the 15° clicks but hold only about 0.01 N·m, so the hip and knee carry the weight on their **locks**:
 
 | Pose | Load | Held by |
 |---|---|---|
@@ -331,7 +339,7 @@ waist        skirt: waist block, both hip pins, post bore, centre plate
 │       │   └── grille       grille and bumper centre (hinge)
 │       ├── stack_       pair of stacks (removable plugs)
 │       └── slink_       shoulder link (slide, swing, lock)
-│           └── fender_      shoulder and upper arm: fender, core, grey arm block, step box (arm swing)
+│           └── fender_      shoulder and upper arm: fender, core, inner shoulder half, grey arm block, step box (12 mm slide, arm swing)
 │               ├── fwh_         front wheel
 │               ├── lamp_        headlight, bumper end and brow (45° pin)
 │               └── farm_        forearm core: side panel, tank, stack boxes (elbow)
@@ -362,21 +370,23 @@ Each part is one connected solid (checked).
 
 ## 10. Checks
 
-Run `python pose_check_h.py` (about 20 min in 3 processes; `--quick` leaves out the neighbour sweeps and limits). It writes `renders/pose_report.txt`. Results for the current version:
+Run `python pose_check_h.py` (15 to 20 min in 3 processes; `--quick` leaves out the neighbour sweeps and limits). It writes `renders/pose_report.txt`. Results for the current version:
 
 | Check | Result |
 |---|---|
 | Transformation sweep (34 strokes, 12 samples each, 0.3 mm³ tolerance) | all clear; hip pawl ride-over 0.33 mm³ (expected) |
 | Static overlaps in every stroke pose | none |
-| Joint gaps, truck | skirt to torso 0.29; skirt hinges 0.30; shoulder link 0.30; headlight 0.27; elbow 0.30; door 0.20; fist 0.30; fender to cab 0.17; chest carriage 0.35; upper cab to lower cab 0.40; hood 0.30; grille 0.30; hip 0.40; all others 0.25 to 0.40 |
+| Joint gaps, truck | skirt to torso 0.29; skirt hinges 0.30; shoulder link 0.30 on its shaft and 0.25 to the shoulder; headlight 0.27; elbow 0.30; door 0.20; fist 0.30; fender to cab 0.17; chest carriage 0.35; upper cab to lower cab 0.40; hood 0.30; grille 0.30; hip 0.40; all others 0.25 to 0.40 |
 | Seams | tightest seam between moving neighbours in truck mode is fender to cab, 0.17 mm (not touching, but the first place to look if a print fuses). The stacks sit on their boxes, so print them separately |
 | Connectivity | all 34 checked parts are single solids |
 | Each joint swept over its range (one side) | hip, abd, knee, ankle, skirts, arm and elbow clear; twist: see limit 2 |
-| Gap to the parent at every click | 0.25 to 0.32 mm; the elbow touches its stop at 60° |
+| Gap to the parent at every click | 0.25 to 0.32 mm; the elbow keeps at least 0.2 mm all the way from 0 to 60° |
 | Folded nose | the hood's rounded rear end clears the lower cab by 0.30 mm all the way up and in the locked position |
 | Each joint swept with its neighbours at their ends | clear, except the limits listed in section 8 |
 | Knee lock | locked at 0/30/60/90: 0.30 mm gap, 3° free play, an 8° forced turn is blocked; unlocked, the knee sweeps 0..90 freely |
 | Shoulder lock | an 8° forced turn is blocked in truck and robot mode |
+| Shoulder slide | pushed 4 mm back in along the pin: free while the link lies in its channel, blocked once it has swung, with the arm up and down |
+| Side skirt and thigh plate | no overlap in any preset; the closest is 0.34 mm with the hip at 45° |
 | Headlight | an 8° forced turn is blocked in truck and robot mode |
 | Chest | a 4° forced turn is blocked in truck and robot mode |
 | Hood | folded and dropped, an 8° forced turn is blocked both ways; before the drop it is free to fold back |
@@ -405,6 +415,7 @@ Renders:
 
 | Date | Change | Checked |
 |---|---|---|
+| 2026-12-23 | Wide shoulders and bulky arms:<br>• each side now pulls out in two stages, 39.2 mm in all (was 27.2): the second stage is 12 mm along the shoulder pin, and it locks itself once the link has swung;<br>• new inner shoulder half, in the empty engine bay in truck mode: a wedge-shaped pad with four black slots and an amber marker beside the chest, sculpted back with a louvre panel;<br>• the shoulder pin is held at both ends (it had one head);<br>• side panel, tank, stack boxes and stacks 4 mm further out, cab side 3 mm deeper: thicker forearms; the fist is 14.6 mm wide (was 11.4) with four fingers;<br>• wheel arches 2 mm wider; the truck is 103 mm wide (was 99), the robot 176 mm (was 148);<br>• side skirt cleared from the thigh plate (they overlapped by about 0.2 mm with the hip at 45°);<br>• elbow: at least 0.2 mm clear from 0 to 60° (it rubbed from 50°);<br>• `pose_check_h.py` also checks that the shoulder can't slide back in along its pin;<br>• `shape_h.py`: a few small pieces could skip their rounding by chance, so two builds differed slightly; every build is now the same. | full `pose_check_h.py` run, renders |
 | 2026-12-23 | Chest, folding nose and new cab proportions:<br>• the cab above the hood line is 6 mm taller and 8 % wider;<br>• the cab splits at the hood line: the upper part turns 180° on a carriage and slides 23 mm forward, so the windshield, in one piece, is the chest; two cleats on the deck lock it;<br>• lower chest (slanted amber lamps, silver grille, ribs) sculpted on the end of the deck;<br>• the hood folds 90° up behind the chest and drops 3.2 mm to lock; its rear end is rounded, so no gap shows between hood and cab; the grille and bumper centre are one part that folds down over it, so the back shows the grille between the two pairs of stacks;<br>• the hood's underside is sculpted, with plug boxes for the stacks; the four round ports in the hood's top are gone;<br>• shoulders raised level with the roof (link swing 148°, was 170°), shoulder and upper arm thicker on the inside;<br>• the robot is 25 mm less deep, because the nose no longer sticks out behind;<br>• 34 strokes (was 27);<br>• Wide stance preset: arms at 45° (were 30°);<br>• `pose_check_h.py` also checks the chest and hood locks. | full `pose_check_h.py` run, renders |
 | 2026-12-23 | Bulkier arms:<br>• each whole side of the front of the truck is now one arm;<br>• the headlight, bumper end and brow fold over a 45° pin onto the fender and become the front of the shoulder;<br>• the cab side with its door, window and roof edge unfolds 180° at the elbow as orange forearm armour, with the fist inside it;<br>• new shoulder link on a 10 mm shaft, with a wing lock;<br>• the stacks are removable plugs that move to the robot's back (the only loose parts); the forearm stacks and their slider are gone;<br>• 27 strokes (was 22);<br>• `pose_check_h.py` also checks the shoulder and headlight locks. | full `pose_check_h.py` run, renders |
 | 2026-12-23 | Skirt and arms:<br>• chest studies rolled back; no chest moves in the model;<br>• the skirt is a part of its own between torso and legs (`waist`), made of no truck body pieces: hip pins over the middle of the thighs, lift-and-turn post, centre plate, hinged front skirts, side skirts with blades;<br>• the 55 mm waist slide is gone: the torso lifts 24 mm and turns 180°, which puts it over the legs;<br>• arms: hidden locking shoulder link, arm swing, elbow, fist, stacks on the forearms;<br>• front and side skirts follow the thigh when posing;<br>• loose truck pieces tied in;<br>• `pose_check_h.py` now runs its jobs in parallel and also checks seams, arms and balance. | full `pose_check_h.py` run, renders |
@@ -429,5 +440,8 @@ Renders:
 - [x] Loose pieces in the truck body: the step boxes, side panels, stacks and small deck and cab details are now joined to their parts (2026-12-23).
 - [x] Arms (2026-12-23).
 - [x] Arms against the robot sheet: bulkier, with orange forearms and headlight shoulders (2026-12-23).
+- [x] Shoulders and arms to the robot sheet's width (2026-12-23).
+- [x] Side skirt and thigh plate overlapped by about 0.2 mm with the hip at 45° (cleared 2026-12-23).
+- [ ] Test print: the two-stage pull of the sides, and whether the two grip bumps on the shoulder pin hold the truck's sides in.
 - [ ] Test print: check the grip of the stack plugs (0.15 mm clearance) and the 0.17 mm fender seam.
 - [ ] Head and roof. Each joint added gets a row in sections 5, 7 and 9, and a check in section 10.

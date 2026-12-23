@@ -32,7 +32,7 @@ The truck was built in four passes:
 
 **Scale:**
 - The sheet's side view measures to L = 240 mm. At that size the robot comes out about 235 mm tall, like the robot sheet.
-- Truck size: 244 L × 99 W × 94 H mm, 99 mm to the stack tops (the cab grew 6 mm in height and 8 % in width above the hood line in step 4).
+- Truck size: 244 L × 103 W × 94 H mm, 99 mm to the stack tops (the cab grew 6 mm in height and 8 % in width above the hood line in step 4, and the wheel arches 2 mm a side for the bigger arms).
 - Wheels: radius 21 mm, 14 mm wide, all six equal; arches radius 23.4 mm.
 - Axles at Y 56 (front), 172 and 215 (rear tandem).
 
@@ -148,11 +148,12 @@ Checks (every pose, 12 samples per stroke, 0.3 mm tolerance):
 - **Looks:** grey and green centre plate with a yellow tongue, two green front skirts with yellow bars that lift with the thighs, and side skirts that slide out, flare and drop a blade.
 
 **Arms** (`renders/arms.jpg`): each whole side of the front of the truck is one arm.
-- **Shoulder:** the front fender with its wheel, on an armour core that fills the space behind the headlight. The headlight, bumper end and brow are one unit that folds over a 45° pin onto the front of the shoulder, lamps forward.
+- **Shoulder:** the front fender with its wheel, on an armour core that fills the space behind the headlight. Its inner half, a wedge-shaped pad with four black slots, is folded into the empty engine bay in truck mode and comes out beside the chest. The headlight, bumper end and brow are one unit that folds over a 45° pin onto the front of the shoulder, lamps forward.
 - **Upper arm:** a light grey block with the orange step box, fixed to the shoulder.
 - **Forearm:** the low side panel, air tank and stack boxes, on the elbow. The cab side (door, window, B-pillar and roof edge) unfolds 180° at the elbow and lies along it as orange armour.
 - **Fist:** lives inside the door and slides out of its end.
-- **Shoulder link:** hidden behind the front wheel. It slides the side out, swings it up level with the cab roof and locks.
+- **Shoulder link:** hidden behind the front wheel. The side pulls out in two stages (27.2 mm on the shaft, 12 mm along the shoulder pin), swings up beside the chest and locks. Once the link has swung, the second stage can't slide back in.
+- **Size:** the robot is 176 mm across the arms and 259 mm to the roof, a ratio of 0.68. The robot sheet is about 0.69.
 
 **Stacks:** two plug-in pairs, the only loose parts. They stand on the silver boxes in truck mode and on the robot's back in robot mode.
 
@@ -160,7 +161,7 @@ Checks (every pose, 12 samples per stroke, 0.3 mm tolerance):
 
 `renders/chest.jpg` shows the strokes, `renders/robot_step4.jpg` the robot beside the robot sheet.
 
-**Proportions:** above the hood line the cab is 6 mm taller and 8 % wider. That makes a bigger windshield chest and gives the arms thicker forearm armour. The shoulders and upper arms are thicker on the inside, and the shoulders stand level with the roof.
+**Proportions:** above the hood line the cab is 6 mm taller and 8 % wider. That makes a bigger windshield chest and gives the arms thicker forearm armour. The sides of the truck are 2 mm wider each, for thicker forearms. The shoulder pads stand 10 mm above the roof.
 
 **Chest:** the cab splits at the hood line.
 - The upper cab turns 180° on a carriage hidden in the lower cab, then slides 23 mm forward over the deck. The windshield stays in one piece and becomes the chest.
