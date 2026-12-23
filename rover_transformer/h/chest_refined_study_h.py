@@ -16,6 +16,10 @@ OUT=21.0
 PV=(88.0,48.0)              # pivot of the grille arms on the cab side
 HOOD=-113.0
 SL=(26.0,25.0)              # last slide of the grille (truck frame before the flip)
+SKH=(108.6,30.4)              # front skirt hinge (Y, Z), along X
+SSH=(36.4,41.2)              # side skirt hinge (X, Z), along Y
+STH=(45.0,108.4)             # step box hinge (X, Y), vertical
+FLARE=12.0                   # the side skirts' flare in robot mode
 GLASS=(0.03,0.035,0.045)
 def both(s): return s+mx(s)
 def rx(s,p,a): return s.translate([0,-p[0],-p[1]]).rotate([a,0,0]).translate([0,p[0],p[1]])
@@ -35,14 +39,14 @@ def pelvis(m):
     core=box(-29.7,29.7,112.2,121,40,58)-sw-well
     p=[(both(lug)-both(cyl((15,HY,HZ),'x',2.0,40)),mh.GREY_D),(both(cyl((17.3,HY,HZ),'x',1.9,25)),mh.SILVER),(core,mh.GREEN_D)]
     # M-skirt front: centre plate and two front skirts, hidden under the cab floor in truck mode
-    c1=hullp([(sx*w,y,z) for sx in (1,-1) for w,z in ((9,32.4),(9,24),(5.5,12)) for y in (103.5,107.5)])
-    c2=hullp([(sx*w,y,z) for sx in (1,-1) for w,z in ((3,27),(2.2,13.5)) for y in (102.8,104)])
-    sk=hullp([(w,y,z) for w,z in ((11,32.4),(31,32.4),(33,22),(27,13),(12,19)) for y in (105.0,111.0)])
-    st=hullp([(w,y,z) for w,z in ((14,30),(26,30),(26,26.5),(14,26.5)) for y in (104.4,106)])
-    hang=box(-29.7,29.7,106.5,113.5,27,32.4)+box(-29.7,29.7,112.0,116,27,41)-sw
-    p+=[(c1,mh.SILVER),(c2,mh.YEL),(both(sk),mh.GREEN),(both(st),mh.YEL),(hang,mh.GREEN_D)]
+    c1=hullp([(sx*w,y,z) for sx in (1,-1) for w,z in ((7.5,32.4),(7.5,27),(5.4,21)) for y in (102.6,107.5)])
+    c0=hullp([(sx*w,y,z) for sx in (1,-1) for w,z in ((7.5,31),(7.5,22),(5.5,11.5)) for y in (104.2,109)])
+    c2=hullp([(sx*w,y,z) for sx in (1,-1) for w,z in ((3.4,20.6),(2.6,12.6)) for y in (103.4,105)])
+    hang=box(-29.7,29.7,111.4,113.5,27,32.4)+box(-29.7,29.7,112.0,116,27,41)-sw
+    hang=hang+box(-7.5,7.5,106.5,113.5,27,32.4)-sw+both(box(5,12.6,107,113.5,29.6,32.4)+box(29.0,30.2,107,113.5,28.5,32.4)-sw)+both(cyl((20.8,SKH[0],SKH[1]),'x',0.9,18.6))
+    p+=[(c1,mh.SILVER),(c0,mh.GREEN),(c2,mh.YEL),(hang,mh.GREEN_D)]
     mast=cyl((0,PY,35.4),'z',3.6,48.4)+cyl((0,PY,12.6),'z',5.6,2.8)+box(-5,5,104,PY,11.2,14)
-    ab=hullp([(sx*w,y,z) for sx in (1,-1) for w,z in ((11,49.4),(14,30)) for y in (103.6,107.4)]); ab2=hullp([(sx*w,y,z) for sx in (1,-1) for w,z in ((5,47),(7,34)) for y in (102.6,104)])
+    ab=hullp([(sx*w,y,z) for sx in (1,-1) for w,z in ((11,49.4),(12.2,32.4)) for y in (103.6,107.4)]); ab2=hullp([(sx*w,y,z) for sx in (1,-1) for w,z in ((5,47),(7,34)) for y in (102.6,104)])
     p+=[(mast,STEEL),(ab,mh.GREY_D),(ab2,mh.SILVER)]
     m.parts['waist']=kin.Part('waist',None,keep+p,'frame')
     m.parts['chassis']=None; del m.parts['chassis']
@@ -58,13 +62,39 @@ def pelvis(m):
     # side panels: hip skirts on the pelvis
     for s,g in (('A',lambda q:q),('B',mx)):
         reparent(m,'tpan_'+s,'waist'); reparent(m,'step_'+s,'tpan_'+s);  recut(m,'tpan_'+s,g(box(20,34.9,100,150,5,60)))
-        pp=m.parts['tpan_'+s]; tie=box(34.9,36.6,109,140,30,40)+box(29.0,36.6,112.4,116,41.6,44)+box(35,36.6,112.4,116,38,44)+box(35.5,38,100,112,18,29)
+        pp=m.parts['tpan_'+s]; tie=box(34.9,36.6,109,140,30,39.6)+cyl((SSH[0],128.9,SSH[1]),'y',1.7,14)+box(35.0,37.6,122.4,135.4,38,41)-cyl((SSH[0],128.9,SSH[1]),'y',1.15,30)
         m.parts['tpan_'+s]=kin.Part('tpan_'+s,'waist',pp.pieces+[(g(tie),mh.GREEN_D)],pp.role)
         # hip yoke: new knuckle over the middle of the thigh
         h=m.parts['hipj_'+s]; cut=box(-60,60,100,141.5,0,70)+box(-60,60,100,200,0,16.4)
         pc=[(q-cut,c) for q,c in h.pieces]; pc=[(q,c) for q,c in pc if not q.is_empty()]
         kn=cyl((15,HY,HZ),'x',5.4,6)+box(12,18,HY,143,31,40)-cyl((15,HY,HZ),'x',2.0,20)
         m.parts['hipj_'+s]=kin.Part('hipj_'+s,'waist',pc+[(g(kn),mh.GREY_D)],h.role)
+def skirts(m):
+    """front skirts on a hinge along X; step boxes fold back over the side skirts as their second layer; a blade slides down out of each"""
+    y,z=SKH; bore=cyl((20.8,y,z),'x',1.2,40)
+    sk=hullp([(w,q,h) for w,h in ((13.0,29.6),(28.6,29.6),(32.6,22),(27,12.5),(13.0,17.5)) for q in (104.6,110.4)])
+    sk=sk+cyl((20.8,y,z),'x',1.9,15.4)-bore
+    top=hullp([(w,q,h) for w,h in ((14.5,28.6),(27.6,28.6),(28.6,25.2),(14.5,25.2)) for q in (103.9,106)])
+    dots=cyl((16,104.4,19.6),'y',0.8,1.2)+cyl((27,104.4,16.4),'y',0.8,1.2)
+    m.side('fsk_','waist',[(sk,mh.GREEN),(top,mh.YEL),(dots,mh.YEL)],'frame')
+    hx,hy=STH
+    for s_,g in (('A',lambda q:q),('B',mx)):
+        st=m.parts['step_'+s_]; hole=g(box(38.2,41.4,91.8,106.4,9,30.2)); skin=g(box(30,36.0,80,112,5,36)); 
+        pc=[]
+        for q,c in st.pieces:
+            q=q-hole
+            for u,cc in ((q-skin,c),(q^skin,mh.GREEN)):
+                if not u.is_empty(): pc.append((u,cc))
+        band=g(hullp([(x,q,h) for x in (34.2,35.2) for q,h in ((93.5,27),(97.5,27),(104.5,15),(100.5,15))]))
+        brl=cyl((hx,hy,18),'z',1.7,6)+cyl((hx,hy,28),'z',1.7,6)+box(41.8,hx,104,hy,15,21)+box(41.8,hx,104,hy,25,31)
+        pc+=[(band,mh.YEL),(g(brl),mh.GREEN_D)]; m.parts['step_'+s_]=kin.Part('step_'+s_,'tpan_'+s_,pc,st.role)
+        bl=hullp([(x,q,h) for x in (38.6,41.0) for q,h in ((92.2,29.8),(106,29.8),(106,14),(99,11.4),(92.2,17))])
+        m.add('blade_'+s_,'step_'+s_,[(g(bl),mh.GREEN),(g(box(38.45,38.8,97.5,100.5,13.5,24)),mh.YEL)],'frame')
+        t=m.parts['tpan_'+s_]; mid=cyl((hx,hy,23),'z',1.7,3.4)+cyl((hx,hy,23),'z',0.8,14)+box(41.5,hx,hy,112,21.4,24.6)
+        t_=[(q-g(cyl((hx,hy,23),'z',2.1,18)),c) for q,c in t.pieces]
+        m.parts['tpan_'+s_]=kin.Part('tpan_'+s_,'waist',t_+[(g(mid),mh.GREEN_D)],t.role)
+        w=m.parts['waist']; ax,az=SSH; pn=cyl((ax,130,az),'y',0.9,18)+box(29,ax,119.4,121.6,az-1.2,az+1.2)+box(29,ax,136.4,138.4,az-1.2,az+1.2)
+        m.parts['waist']=kin.Part('waist',None,w.pieces+[(g(pn),mh.GREEN_D)],w.role)
 def shoulders(m):
     v0,v1,a=para((40,44),34,+1)
     tips=[(45.5,46.0),(38.5,38.5)]; piv=[(t[0]-v0[0],t[1]-v0[1]) for t in tips]
@@ -128,7 +158,7 @@ def chest(m):
 def build():
     m=_BUILD(); leg=[s for s in m.strokes]
     m.strokes=[]
-    pelvis(m); a,piv,tips,S0,E=shoulders(m); face(m); chest(m)
+    pelvis(m); skirts(m); a,piv,tips,S0,E=shoulders(m); face(m); chest(m)
     hinge=(54.0,60.0); recut(m,'cab',box(-24.3,24.3,53,56.2,56.6,62)); p=m.parts['hood']; g=box(-26,-24,53,55.6,57,62)*0 if False else box(-24,24,50,54.5,57.0,59.0)+cyl((0,*hinge),'x',1.6,48)
     m.add('hlink','cab',[(g-both(box(8,14,30,53,50,70)),STEEL)],'link')
     m.parts['hood']=kin.Part('hood','hlink',p.pieces+[(both(box(8.3,13.7,42,54.4,55.6,57.0)),STEEL)],p.role)
@@ -147,9 +177,12 @@ def build():
     m.stroke('Chest','the grille rolls 180 degrees on its centre pin, so it lands upright',R('face',(0,18,30.0),Y,180,sides=False))
     m.stroke('Chest','the arms swing on down in front of the new chest',R('garm',(0,*PV),X,-90,sides=False))
     m.stroke('Chest','the arms shorten: the grille slides in and down against the chest, under the black glass',S('grod',(0,SL[0],SL[1]),sides=False))
+    m.stroke('Skirts','each step box folds 180 degrees back over the green side panel: the second layer of the side skirt',R('step_',(STH[0],STH[1],0),Z,180))
+    m.stroke('Skirts','a green blade slides 13 mm down out of each folded box',S('blade_',(0,0,-13)))
+    m.stroke('Skirts','the side skirts flare out on their top hinges',R('tpan_',(SSH[0],0,SSH[1]),Y,-FLARE))
     m.stroke('Arms','two parallel links lift each fender to the shoulder',R('flink0_',(40,*piv[0]),X,a),R('flink1_',(40,*piv[1]),X,a),R('fender_',(40,*tips[0]),X,-a,ref='flink0_'))
     m.stroke('Arms','each arm swings down from the shoulder',R('uarm_',(45,*S0),X,-84))
-    m.stroke('Arms','the forearms unfold; the stacks point down along them',R('sbox_',(42,*E),X,-90))
+    m.stroke('Arms','the forearms unfold; the stacks point down along them',R('sbox_',(42,*E),X,-84))
     return m
 def check(m,ks=None,ts=9):
     P=kin.run(m); names=list(m.parts); ch=m.children()
