@@ -96,7 +96,7 @@ Every part was rigid in step 1.
 
 The green rear body splits down the middle into two legs. Each leg then opens up into thigh, knee, shin, ankle, foot and toe, using only pieces the truck already has: the extra joints come from subdividing existing parts, not from new panels. `renders/legs_steps.jpg` shows the strokes and close-ups; `renders/legs_snaps.jpg` shows the snap joints, the shins and the heel.
 
-The full list of 22 strokes (arms, legs and skirt, in order) is in GUIDE.md section 5. The leg strokes: the shin slides 59 mm down the thigh; the leg slides 4.4 mm out, swings 90° down on its hip pin and locks with a last 1.6 mm push; the thigh armour and front pop 5 mm; the ankle slides 10 mm, the toe 8 mm, the heel 6 mm; the knee cap flips up.
+The full list of 27 strokes (arms, legs and skirt, in order) is in GUIDE.md section 5. The leg strokes: the shin slides 59 mm down the thigh; the leg slides 4.4 mm out, swings 90° down on its hip pin and locks with a last 1.6 mm push; the thigh armour and front pop 5 mm; the ankle slides 10 mm, the toe 8 mm, the heel 6 mm; the knee cap flips up.
 
 **Posable joints (robot mode), all print-in-place, no balls:**
 
@@ -147,11 +147,14 @@ Checks (every pose, 12 samples per stroke, 0.3 mm tolerance):
 - **Torso:** a post under the deck runs in the skirt. The torso lifts 24 mm, turns 180° and rests on its key. This puts the torso straight over the legs, so the old 55 mm waist slide is gone.
 - **Looks:** grey and green centre plate with a yellow tongue, two green front skirts with yellow bars that lift with the thighs, and side skirts that slide out, flare and drop a blade.
 
-**Arms** (`renders/arms.jpg`):
-- **Shoulder:** the front fender with its wheel. A link hidden between the door and the fender lifts it beside the cab, and locks there.
-- **Upper arm:** a dark bar hidden behind the wheel, with the orange step box on it. It swings on the wheel's axle line.
-- **Forearm:** the low side panel, on an elbow. The fist slides out of its end.
-- **Guns:** the stacks slide along the forearm and fold down to point past the fist.
+**Arms** (`renders/arms.jpg`): each whole side of the front of the truck is one arm.
+- **Shoulder:** the front fender with its wheel, on an armour core that fills the space behind the headlight. The headlight, bumper end and brow are one unit that folds over a 45° pin onto the front of the shoulder, lamps forward.
+- **Upper arm:** a light grey block with the orange step box, fixed to the shoulder.
+- **Forearm:** the low side panel, air tank and stack boxes, on the elbow. The cab side (door, window, B-pillar and roof edge) unfolds 180° at the elbow and lies along it as orange armour.
+- **Fist:** lives inside the door and slides out of its end.
+- **Shoulder link:** hidden behind the front wheel. It slides the side out, swings it up beside the cab and locks.
+
+**Stacks:** two plug-in pairs, the only loose parts. They stand on the silver boxes in truck mode and on the robot's back in robot mode.
 
 The cab nose sticks out behind the robot until the chest is made.
 
@@ -161,10 +164,11 @@ These parts are already separate. Which truck part becomes which robot part, fol
 
 | truck (step 1) | robot |
 |---|---|
-| cab front: grille, lamp housings, bumper, hood, windshield | chest: windshield above the grille, amber lights at its lower corners |
-| front fenders with the front wheels | shoulders (done) |
-| step boxes and low side panels | upper arms and forearms (done) |
-| stacks on their boxes | forearm guns (done) |
+| cab front: grille, bumper centre, hood, windshield | chest: windshield above the grille, amber lights at its lower corners |
+| front fenders with the front wheels, headlights, bumper ends | shoulders (done) |
+| step boxes | upper arms (done) |
+| low side panels, stack boxes, cab sides with doors and roof edges | forearms (done) |
+| stacks | on the robot's back, plugged in (done) |
 | cab roof, fairing | backpack |
 | inside the cab, under the roof light bar | head |
 | deck behind the cab | torso base, on the skirt's post (done) |
