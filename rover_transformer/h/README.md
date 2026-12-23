@@ -96,17 +96,7 @@ Every part was rigid in step 1.
 
 The green rear body splits down the middle into two legs. Each leg then opens up into thigh, knee, shin, ankle, foot and toe, using only pieces the truck already has: the extra joints come from subdividing existing parts, not from new panels. `renders/legs_steps.jpg` shows the strokes and close-ups; `renders/legs_snaps.jpg` shows the snap joints, the shins and the heel.
 
-| stroke | joint | travel | print-in-place detail |
-|---|---|---|---|
-| 1 hips | toothed hip knuckle on a pin along X (y 141, z 14) | 90° down | silver pin r 2.0, 0.4 mm clearance; spring pawl clicks every 15° |
-| 2 thighs | the shin slides down the thigh and knee block | 59 mm | 0.3 mm sleeve; detents at both ends |
-| 3 thigh armour | grey side plate on a tongue | 5 mm out, lands flush | 0.3 mm; detents; amber lamp |
-| 4 thigh front | grey front plate on a tongue | 5 mm forward, lands flush | 0.3 mm; detents |
-| 5 stance | hip knuckle slides along the hip pin | 6 mm out | clicks into an arc groove in the outer lug |
-| 6 ankles | ankle tongue slides out of the shin, taking the foot | 10 mm | 0.3 mm; detents |
-| 7 toes | bumper half on a tongue in the foot | 8 mm forward | 0.3 mm; detents |
-| 8 heels | top of the rear face on a tongue | 6 mm back | 0.3 mm; detents |
-| 9 knees | knee cap on a pin along X | 180° up | pin r 1.0, 0.35 mm; clicks down and up |
+The full list of 22 strokes (arms, legs and skirt, in order) is in GUIDE.md section 5. The leg strokes: the shin slides 59 mm down the thigh; the leg slides 4.4 mm out, swings 90° down on its hip pin and locks with a last 1.6 mm push; the thigh armour and front pop 5 mm; the ankle slides 10 mm, the toe 8 mm, the heel 6 mm; the knee cap flips up.
 
 **Posable joints (robot mode), all print-in-place, no balls:**
 
@@ -121,7 +111,7 @@ The green rear body splits down the middle into two legs. Each leg then opens up
 
 **Locks** (`renders/locks_section.png`, `renders/locks_viewer.jpg`): the pawls only index the clicks (about 0.01 N·m), so the joints that carry the weight lock:
 - **knee:** a yellow key runs through the knee block along the pin. Its tooth sits in one of four slots in the thigh's knee knuckle. The bar is 2.4 × 2.2 mm with a 3.6 × 3.4 mm yellow button flush in the knee's outer side. Push its inner end to unlock (the button pops 7 mm out); push the button flush to lock. Holds about 0.33 N·m, 2× the worst knee load.
-- **hip:** dog teeth on the knuckle's outer end drop into sockets in the waist's outer lug when the leg slides out (the stance slide). Slide the leg in to unlock, swing it, slide it out to lock.
+- **hip:** dog teeth on the knuckle's outer end drop into sockets in the skirt's outer lug when the leg is pushed the last 1.6 mm out. Slide the leg in to unlock, swing it, slide it out to lock.
 
 Limits: spread the legs before twisting them; with the toe down keep the roll at 0. To re-pose a hip, set its twist to 0 first. The viewer's **Pose the robot** panel has sliders on the clicks and presets (wide stance, lunge, kneel, deep crouch, kick; all on lock positions). `pose_check_h.py` checks every stroke, every joint over its range, the joints with their neighbours at their ends and the presets; see GUIDE.md section 10.
 
@@ -138,19 +128,32 @@ How the leg is divided:
 
 Every stroke now ends in a click, so the pose holds without friction tuning:
 - **Slides** (thigh 59 mm, thigh armour, thigh front, ankle 10 mm, toe, heel): a 0.55 mm bump on each tongue drops into 0.95 mm dimples at both ends of its travel.
-- **Hip**: a spring pawl finger in the chassis clicks into the toothed hip knuckle every 15° (truck at 0°, robot at 90°, then ±45° for posing).
+- **Hip**: a spring pawl finger in the skirt clicks into the toothed hip knuckle every 15° (truck at 0°, robot at 90°, then ±45° for posing).
 - **Stance**: the same kind of bump on the knuckle's outer end clicks into a dimple in the outer lug once the leg has slid out.
 - **Knee cap**: a 0.4 mm bump on the end of its knuckle clicks into dimples in the outer knee lug, cap down (truck) and cap up (robot).
 - **Magnets** hold the two leg halves together in truck mode, so the rear body doesn't gap along its centre line: four pockets per leg on the inner face (6.2 mm across, 2.2 mm deep, for 6 × 2 mm disc magnets pressed in after printing), two on the shin and two on the foot. Fit them with opposite poles facing out on the two legs (north out on side A, south out on side B), so each pair attracts.
 
 Checks (every pose, 12 samples per stroke, 0.3 mm tolerance):
-- no clashes in any stroke (9 strokes);
+- no clashes in any stroke;
 - joint gaps in every pose: hip 0.4 mm, thigh 0.3, ankle 0.3, toe 0.3, knee pin 0.35, axles 0.4;
 - each moving leg part is one connected solid (no loose bits). Two tie-down loops that floated above the rear deck were lowered onto it;
 - the low side panel behind the step box now ends at the hip line (y 141), where the rear body starts, so the thick thigh clears it when the legs spread;
 - closest wheel gaps: 1.1 mm (last wheel to the foot) and 1.3 mm (front wheel to the cab).
 
-**Waist:** the pelvis (the dark-green lower half of the frame behind the cab, holding both hips) slides 55 mm forward on a T-rail along the hollow under the cab, so the legs stand under the torso and the robot balances on its feet. The tops of the legs swing up into a hidden relief pocket in the deck and cab floor when the hips are posed. Until the arms are made from the step boxes and side panels, a hip locked at −45 (leg back) hits them.
+## Step 3: the skirt and the arms (done)
+
+**Skirt** (`renders/skirt.jpg`): a part of its own between the torso and the legs, and the joint for both. No truck body piece is used for it. In truck mode it is hidden under the cab floor and inside the deck.
+- **Legs:** it carries both hip pins, over the middle of the thighs, with the hip clicks and locks.
+- **Torso:** a post under the deck runs in the skirt. The torso lifts 24 mm, turns 180° and rests on its key. This puts the torso straight over the legs, so the old 55 mm waist slide is gone.
+- **Looks:** grey and green centre plate with a yellow tongue, two green front skirts with yellow bars that lift with the thighs, and side skirts that slide out, flare and drop a blade.
+
+**Arms** (`renders/arms.jpg`):
+- **Shoulder:** the front fender with its wheel. A link hidden between the door and the fender lifts it beside the cab, and locks there.
+- **Upper arm:** a dark bar hidden behind the wheel, with the orange step box on it. It swings on the wheel's axle line.
+- **Forearm:** the low side panel, on an elbow. The fist slides out of its end.
+- **Guns:** the stacks slide along the forearm and fold down to point past the fist.
+
+The cab nose sticks out behind the robot until the chest is made.
 
 ## Planned breakdown
 
@@ -159,11 +162,12 @@ These parts are already separate. Which truck part becomes which robot part, fol
 | truck (step 1) | robot |
 |---|---|
 | cab front: grille, lamp housings, bumper, hood, windshield | chest: windshield above the grille, amber lights at its lower corners |
-| front fenders with the front wheels | pauldrons, with the wheels behind them |
-| step boxes and low side panels | arms, forearms and fists |
-| cab roof, fairing, stacks on their boxes | backpack with the stacks on the back |
+| front fenders with the front wheels | shoulders (done) |
+| step boxes and low side panels | upper arms and forearms (done) |
+| stacks on their boxes | forearm guns (done) |
+| cab roof, fairing | backpack |
 | inside the cab, under the roof light bar | head |
-| chassis behind the cab | waist |
+| deck behind the cab | torso base, on the skirt's post (done) |
 | the two green rear-body halves | legs (green shins with yellow chevrons) |
 | rear tandem wheels | shin wheels, two per leg |
 | rear face halves | feet (the lamps become the toe lights) |

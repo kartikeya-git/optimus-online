@@ -5,8 +5,9 @@ BLURB = ('Model H: Rover Mk II rebuilt from scratch. Step 1 is the truck alone, 
          '(240 mm long, so the robot comes out about 235 mm tall like the robot sheet). Next, pieces are broken off it one '
          'joint at a time until it is the robot. Step 2 is the legs: the green rear body splits into two legs that swing down on ratchet hips, '
          'slide 59 mm down grey thighs hidden inside them and spread apart, then open up: the feet slide out of the shins, the toes slide forward and the knee caps flip up. '
-         'In robot mode each leg poses on six clicking print-in-place joints (hip, thigh twist, leg out, knee, ankle tilt and roll), and the hips and knees lock so the poses hold: use Pose the robot. '
-         'The rest of the truck is still rigid. GUIDE.md has the full build, transformation and joint guide.')
+         'Step 3 is the skirt and the arms: a separate skirt joins the torso to the legs and lets the torso lift and turn 180 degrees; the front fenders become shoulders, the step boxes and side panels the arms, and the stacks the forearm guns. '
+         'In robot mode each leg poses on six clicking print-in-place joints (hip, thigh twist, leg out, knee, ankle tilt and roll), and the hips and knees lock so the poses hold; the arms swing and bend: use Pose the robot. '
+         'The chest, head and backpack come next. GUIDE.md has the full build, transformation and joint guide.')
 
 WHERE = [[k.replace('_', ' (each side)'), v] for k, v in model_h.GROUPS.items()]
 
@@ -30,24 +31,28 @@ ADDED = ['<strong>Truck sheet</strong>: orange cab and nose, tall chrome grille 
          'a big octagon-framed deck hatch with a grab bar; rear side markers, a louvred vent and a rack rail; chamfered rear blocks and clevis D-ring shackles. '
          'Bigger wheels (radius 21 mm) in deeper arches with thick angular arch bands like the sheet: the orange front band drops straight down behind the wheel as its mudguard, green bands over the rear wheels; mud flaps on silver hangers behind the last wheels; every wheel clears its neighbours by at least 0.66 mm.']
 
-JOINTS = [['Waist slide', 'The pelvis (holding both hips) slides 55 mm forward on a T-rail in the underside of the deck and cab, 0.3 mm clearance; the closed ends of the slot are the stops, detents at both ends.'],
-          ['Hip ratchet (each leg)', 'Toothed knuckle (r 6, grooves every 15°) on a silver pin (r 2.0, 0.4 mm clearance) in the pelvis; a spring pawl finger (5.2 × 1.4 mm) clicks into it. Swings 90° down to robot mode, then ±45° for posing.'],
+JOINTS = [['Skirt: torso lift and turn', 'The torso\'s post (r 3.6, 0.3 mm clearance, captive flange) lifts 24 mm in the skirt and turns 180°. Its key then rests on top of the skirt, so the torso can\'t drop.'],
+          ['Skirt: front and side skirts', 'Front skirts hinge along X and lift with the thighs. Side skirts slide 9.8 mm out on captive pins, flare 12° and drop a 14 mm blade.'],
+          ['Shoulder link (each arm)', 'A 33 mm link hidden between door and fender lifts the fender beside the cab. Pushed back in 2.7 mm it locks: a dog in the cab side and wings in its tip.'],
+          ['Arm swing and elbow (each arm)', 'The arm swings 0 to 90° forward on the wheel\'s axle line (clicks every 15°); the elbow bends 0 to 60° (clicks every 30°).'],
+          ['Fist and stacks (each arm)', 'The fist slides 13 mm out of the forearm. The stacks slide 18 mm on a T-rail and fold 90° to point along the forearm.'],
+          ['Hip ratchet (each leg)', 'Toothed knuckle (r 6, grooves every 15°) on a silver pin (r 2.0, 0.4 mm clearance) in the skirt; a spring pawl finger (5.2 × 1.4 mm) clicks into it. Swings 90° down to robot mode, then ±45° for posing.'],
           ['Thigh twist (each leg)', 'Carrier under the hip plate turns on a captive post (r 3, head r 5.5, 0.35 to 0.4 mm clearance); face detents every 15°, stop peg at ±30°.'],
           ['Leg out (each leg)', 'The thigh rocks sideways on a dome under the carrier, on a pin (r 2.0, 0.35 mm); detents at 0, 15 and 30°, fan slot stops.'],
           ['Thigh slider (each leg)', 'The shin slides 59 mm down the thigh and knee block (the top of the knee block shows as the knee), 0.3 mm clearance, detents at both ends.'],
           ['Thigh armour and front plates', 'Grey side and front plates slide 5 mm out on tongues and land flush, 0.3 mm clearance, detents.'],
-          ['Stance slide (each leg)', 'The hip knuckle slides 6 mm out along its pin and clicks into an arc groove in the outer lug.'],
+          ['Stance slide (each leg)', 'The hip knuckle slides 4.4 mm out along its pin, clear of the other leg; the last 1.6 mm locks the hip.'],
           ['Knee ratchet (each leg)', 'Knee block hangs on a pin (r 2.0, 0.35 mm) through a toothed knuckle on the thigh; a pawl in the block clicks every 15°, 0 to 90°.'],
           ['Knee lock (each leg)', 'A yellow push-push key (2.4 × 2.2 mm bar, 3.6 × 3.4 mm button on the outer side) runs through the knee block along the pin. Its tooth sits in one of four slots in the knee knuckle (0, 30, 60, 90°). Push the inner end to unlock (it pops 7 mm out of the outer side); push it flush to lock. 0.3 mm clearance, detents at both ends.'],
-          ['Hip lock (each leg)', 'Dog teeth on the hip knuckle\'s outer end drop into sockets in the waist\'s outer lug when the leg slides out (the stance slide): locked at −45, 0 and +45°. Slide the leg in to unlock and swing it.'],
+          ['Hip lock (each leg)', 'Dog teeth on the hip knuckle\'s outer end drop into sockets in the skirt\'s outer lug with the last 1.6 mm of the stance slide: locked at −45, 0 and +45°. Slide the leg in to unlock and swing it.'],
           ['Knee cap hinge (each leg)', 'The grey pad flips 180° up on a pin (r 1.0, 0.35 mm), showing two amber knee lights; clicks down and up.'],
           ['Ankle gimbal (each foot)', 'The foot slides 10 mm out on a tongue, then tilts on an X pin (r 1.5) in an ankle block and rolls on a Z pin (r 1.5), 0.35 mm clearance, detents at −15, 0 and +15° on both.'],
           ['Toe and heel sliders', 'The toe slides 8 mm forward and the heel 6 mm back on tongues, 0.3 mm clearance, detents.'],
           ['Leg magnets (truck)', 'Eight 6 × 2 mm disc magnets, four per leg on the inner faces, hold the legs together in truck mode (north out on the left leg, south out on the right).'],
           ['Wheel axles (all six)', 'Each wheel turns on a silver axle (r 2.0) with an outer retaining collar, printed in place with 0.4 mm clearance.']]
 
-NOTES = ['The legs and the waist move so far; the cab, deck, fenders and stacks are still one rigid truck front. The pelvis slides 55 mm forward under the cab (stroke 3), so the legs stand under the torso.',
-         'The legs hang behind the waist for now; they move under it when the torso is reworked with the arms.',
+NOTES = ['The skirt is a part of its own between the torso and the legs. Turning the torso on it puts the cab over the legs; the nose sticks out behind until the chest is made.',
+         'With the arms hanging, raise them (Arm swing 30° or more) before spreading the legs, twisting them or swinging a hip more than 15° forward.',
          'Hips lock at −45/0/+45 (leg slid out) and knees at 0/30/60/90 (yellow key flush); off those angles only the pawl holds. Posing limits: spread the legs before twisting them (legs together: ±10° both, ±25° one); with the toe down, keep the ankle roll at 0. Return every joint to 0 before folding back to the truck.',
          'Shin armour (knee pad, green shin plate, yellow chevrons) sits on the truck underside, out of sight until the legs swing down.',
          'The D-ring shackles moved under the rear bumper, so the foot sole (the bumper back face) is flat; the toe lights are on the bumper underside.']
@@ -56,5 +61,5 @@ def checks(f):
     t, tb = f['truck'], f['truck_body']
     r = f['robot']
     return [f'Truck L × W × H: {t[1]:.0f} × {t[0]:.0f} × {tb[2]:.0f} mm ({t[2]:.0f} to the stack tops).',
-            f'After the legs: {r[0]:.0f} mm wide, {r[2]:.0f} mm from the foot soles to the stack tops.',
+            f'Robot so far: {r[0]:.0f} mm wide, {r[2]:.0f} mm from the foot soles to the roof.',
             f'Collision sweep: {sum(len(w) for _, _, w in f["sweep"])} clashing pairs over {len(f["sweep"])} strokes.']

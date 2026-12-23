@@ -1,6 +1,6 @@
 """Cross-sections that show how the knee and hip locks work:  python lock_diagram_h.py  ->  renders/locks_section.png
 Knee: a cut across the knee (perpendicular to the knee pin) through the lock key's tooth, in the thigh's frame.
-Hip: a cut across the hip pin through the outer lug's sockets, in the waist's frame."""
+Hip: a cut across the hip pin through the outer lug's sockets, in the skirt's frame."""
 from pathlib import Path
 import numpy as np
 import matplotlib
@@ -49,9 +49,9 @@ def main():
         draw(ax, section(m, PP, 'thigh_A', list(kc), xk), kc, t, (ky + 2.0, kz - 2.0), 11.0, notes)
         ax.plot([ky], [kz], 'k+', ms=6)
     hy, hz = mh.HIP
-    xh = 24.9                                                    # through the outer lug's sockets (pelvis frame)
+    xh = 24.9                                                    # through the outer lug's sockets (skirt frame)
     steps = [('HIP 5  Locked at 0°: the leg is slid out and\n    its knuckle\'s dogs sit in the lug\'s sockets', {'hip': (0, 0)}, ()),
-             ('6  Slide the leg 6 mm in: the dogs leave\n    the sockets (cut shows the empty sockets)', {'hip': (0, 0)}, ('hip',)),
+             ('6  Slide the leg 1.6 mm in: the dogs leave\n    the sockets (cut shows the empty sockets)', {'hip': (0, 0)}, ('hip',)),
              ('7  Unlocked: swing the hip (15° clicks)', {'hip': (25, 0)}, ('hip',)),
              ('8  At +45° slide the leg out: locked again', {'hip': (45, 0)}, ())]
     for ax, (t, vals, unl) in zip(axs[1], steps):
@@ -59,10 +59,11 @@ def main():
         draw(ax, section(m, PP, 'waist', list(hc), xh), hc, t, (hy - 1.0, hz + 1.0), 9.0)
         ax.plot([hy], [hz], 'k+', ms=6)
     handles = [plt.Rectangle((0, 0), 1, 1, fc=kc[k][0], ec=kc[k][1]) for k in kc] + [plt.Rectangle((0, 0), 1, 1, fc=hc['hipj_A'][0], ec='#333')]
-    fig.legend(handles, ['thigh (knee knuckle with 4 lock slots)', 'knee block', 'yellow knee lock key', 'shin', 'hip knuckle with its dogs (pelvis in dark grey)'],
+    fig.legend(handles, ['thigh (knee knuckle with 4 lock slots)', 'knee block', 'yellow knee lock key', 'shin', 'hip knuckle with its dogs (skirt in dark grey)'],
                loc='lower center', ncol=5, fontsize=8.5, frameon=False)
-    fig.suptitle('Model H: how the knee and hip locks work.  Top: cut across the knee pin through the key\'s tooth.  Bottom: cut across the hip pin at the waist\'s outer lug', fontsize=12, weight='bold', x=0.02, ha='left')
+    fig.suptitle('Model H: how the knee and hip locks work.  Top: cut across the knee pin through the key\'s tooth.  Bottom: cut across the hip pin at the skirt\'s outer lug', fontsize=12, weight='bold', x=0.02, ha='left')
     fig.tight_layout(rect=(0, 0.04, 1, 0.95), h_pad=3.0)
+    fig.subplots_adjust(hspace=0.3)
     out = HERE / 'renders' / 'locks_section.png'
     fig.savefig(out, dpi=130)
     print(out)

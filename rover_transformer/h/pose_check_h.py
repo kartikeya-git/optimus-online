@@ -1,155 +1,225 @@
-"""Checks for model H's legs:  python pose_check_h.py [--quick]
+"""Checks for model H:  python pose_check_h.py [--quick]      (runs its jobs in 3 processes: more run out of memory on a 16 GB machine)
 1. transformation: every stroke swept (12 samples, 0.3 mm^3 tolerance), static overlaps in every pose;
-2. joints: closest gap of every jointed pair in truck and robot mode;
-3. connectivity: every leg part is one solid;
+2. joints: closest gap of every jointed pair in truck and robot mode, and of every pair of moving neighbours in the truck
+   (anything that touches there would print fused);
+3. connectivity: every moving part is one solid;
 4. posing: each posable joint swept over its range (others neutral and at the ends of the neighbouring joints),
-   gaps at every click, and a set of combined poses.
+   gaps at every click, and a set of combined poses;
+5. locks: knee key and hip dogs.
+Leg joints are swept with the arms swung 60 deg forward: hanging arms are beside the thighs, in the legs' way.
 Prints a report and writes renders/pose_report.txt."""
-import sys, itertools
+import sys, os, time, functools
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 import numpy as np
 import model_h as mh, kin
 
 HERE = Path(__file__).resolve().parent
 TOL = 0.3
-PAWL = {('hipj', 'hpawl'): 1.2, ('kneeb', 'kpawl'): 1.2, ('kpawl', 'thigh'): 1.2}
-      # pawl tooth riding over a tooth crest: expected, small
-JOINTS = [('hipj', 'waist'), ('waist', 'chassis'), ('waist', 'cab'), ('hpawl', 'hipj'), ('tcap', 'hipj'), ('thigh', 'tcap'), ('kneeb', 'thigh'), ('kpawl', 'thigh'), ('klock', 'kneeb'), ('klock', 'thigh'),
+PAWL = {('hipj', 'hpawl'): 1.2, ('kneeb', 'kpawl'): 1.2, ('kpawl', 'thigh'): 1.2, ('uarm', 'farm'): 0.6, ('uarm', 'fender'): 0.6}
+      # pawl tooth or detent bump riding over: expected, small
+SINGLE = ('chassis', 'waist', 'cab', 'hood')
+JOINTS = [('waist', 'chassis'), ('waist', 'fskirt'), ('waist', 'shang'), ('shang', 'sskirt'), ('sskirt', 'sblade'),
+          ('cab', 'slink'), ('slink', 'fender'), ('fender', 'uarm'), ('uarm', 'farm'), ('farm', 'fist'), ('farm', 'gslide'), ('gslide', 'sbox'), ('fender', 'fwh'), ('cab', 'fender'),
+          ('hipj', 'waist'), ('hpawl', 'hipj'), ('tcap', 'hipj'), ('thigh', 'tcap'), ('kneeb', 'thigh'), ('kpawl', 'thigh'), ('klock', 'kneeb'), ('klock', 'thigh'),
           ('rbody', 'kneeb'), ('rbody', 'thigh'), ('tarm', 'thigh'), ('tfront', 'thigh'), ('knee', 'rbody'), ('ankle', 'rbody'),
           ('anklb', 'ankle'), ('tail', 'anklb'), ('tail', 'ankle'), ('toe', 'tail'), ('heel', 'tail'), ('rwh1', 'rbody'), ('rwh2', 'rbody')]
-LEG = ('hipj', 'hpawl', 'tcap', 'thigh', 'tarm', 'tfront', 'kneeb', 'kpawl', 'klock', 'rbody', 'knee', 'ankle', 'anklb', 'tail', 'toe', 'heel')
+SOLID = ('waist', 'chassis', 'cab', 'fskirt', 'shang', 'sskirt', 'sblade', 'slink', 'fender', 'uarm', 'farm', 'fist', 'gslide', 'sbox',
+         'hipj', 'hpawl', 'tcap', 'thigh', 'tarm', 'tfront', 'kneeb', 'kpawl', 'klock', 'rbody', 'knee', 'ankle', 'anklb', 'tail', 'toe', 'heel')
+ARMS = ('arm', 'elbow')
+FREE_ARMS = {'arm': (60, 60)}
 
 def base(n): return n[:-2] if n[-2] == '_' else n
+def full(n): return n if n in SINGLE else n + '_A'
 
 def allowed(a, b, v):
     k = tuple(sorted((base(a), base(b))))
-    for (p, q), lim in PAWL.items():
-        if k == tuple(sorted((p, q))) and a[-1] == b[-1]:
-            return v <= lim
-    return False
+    return any(k == tuple(sorted(pq)) and a[-1] == b[-1] and v <= lim for pq, lim in PAWL.items())
 
-def clashes(m, P, moving, names):
+@functools.lru_cache(None)
+def ctx():
+    m = mh.build(); poses = kin.run(m)
+    return m, poses, poses[-1], list(m.parts), m.children()
+
+LIM = {p[0]: (p[6], p[7], p[8]) for p in mh.POSES}
+KEYS = [p[0] for p in mh.POSES]
+def part(key): return [p[2] for p in mh.POSES if p[0] == key][0] + ('B' if key in mh.TURNED else 'A')     # the robot's left
+
+def clashes(P, moving):
+    m, _, _, names, _ = ctx()
     sub = set(moving)
-    pairs = [(a, b) for a in sub for b in names if b not in sub]
-    hits = kin.overlaps(m, P, pairs, TOL)
+    hits = kin.overlaps(m, P, [(a, b) for a in sub for b in names if b not in sub], TOL)
     return {k: round(v, 2) for k, v in hits.items() if not allowed(*k, v)}, {k: round(v, 2) for k, v in hits.items() if allowed(*k, v)}
 
-def gap(m, P, a, b, cap=3.0):
+def gap(P, a, b, cap=3.0):
+    m = ctx()[0]
     return kin.placed(m, P, a).min_gap(kin.placed(m, P, b), cap)
 
-def posed(m, R, values):
-    return kin.apply(m, R, mh.pose_moves(values), 1.0)
+def posed(values, unlock=()):
+    m, _, R, _, _ = ctx()
+    v = dict(values)
+    if not any(k in v for k in ARMS) and any(k not in ARMS for k in v): v.update(FREE_ARMS)
+    return kin.apply(m, R, mh.pose_moves(v, unlock=unlock), 1.0)
+
+def tree(key):
+    m, *_, ch = ctx()
+    return set(m.subtree(part(key), ch)) | {'hip': {'fskirt_A'}, 'twist': {'sskirt_A', 'sblade_A'}}.get(key, set())
+
+# ------------------------------------------------------------------ jobs: each returns its report lines
+def j_stroke(ks):
+    m, poses, _, names, ch = ctx(); out = []
+    pairs = kin.rigid_pairs(m, poses)
+    rel = lambda Q, a, b: np.linalg.inv(Q[a]) @ Q[b]
+    for k in ks:
+        phase, label, mv = m.strokes[k]
+        mp = [(a, b) for i, a in enumerate(names) for b in names[i + 1:]
+              if not np.allclose(rel(poses[k], a, b), rel(poses[k + 1], a, b), atol=1e-6)]
+        bad, ok = {}, {}
+        for t in np.linspace(0, 1, 13):
+            for p, v in kin.overlaps(m, kin.apply(m, poses[k], mv, t, ch), mp, TOL).items():
+                d = ok if allowed(*p, v) else bad
+                d[p] = max(d.get(p, 0), round(v, 2))
+        out.append(f'stroke {k + 1:2d}: {"clear" if not bad else bad}{f"  (click ride-over {max(ok.values())} mm^3)" if ok else ""}  {label[:78]}')
+        for i in (k, k + 1):
+            b2 = {p: round(v, 2) for p, v in kin.overlaps(m, poses[i], pairs, TOL).items() if not allowed(*p, v)}
+            if b2: out.append(f'pose {i} static overlaps {b2}')
+    return out
+
+def j_gaps():
+    _, poses, R, _, _ = ctx()
+    return [f'{full(a):9s} {full(b):9s} {gap(poses[0], full(a), full(b)):5.2f} / {gap(R, full(a), full(b)):5.2f}' for a, b in JOINTS]
+
+def j_seams():
+    m, poses, _, names, _ = ctx(); out = []
+    B = {n: np.array(m.parts[n].solid.bounding_box()) for n in names}
+    def rigid(a, b): return all(np.allclose(np.linalg.inv(Q[a]) @ Q[b], np.linalg.inv(poses[0][a]) @ poses[0][b], atol=1e-6) for Q in poses)
+    fused = {('hpawl', 'waist'), ('kneeb', 'kpawl')}
+    tight = []
+    for i, a in enumerate(names):
+        for b in names[i + 1:]:
+            if a.endswith('_B') or b.endswith('_B') or rigid(a, b) or tuple(sorted((base(a), base(b)))) in fused: continue
+            if (B[a][:3] > B[b][3:] + .2).any() or (B[b][:3] > B[a][3:] + .2).any(): continue
+            g = gap(poses[0], a, b, 1.0)
+            if g < 0.17: tight.append(f'{a}/{b} {g:.2f}')
+    return ['truck mode, moving neighbours closer than 0.17 mm: ' + (', '.join(tight) or 'none')]
+
+def j_solid():
+    m, poses, _, _, _ = ctx(); out = []
+    for n in SOLID:
+        vols = sorted((round(u.volume()) for u in kin.placed(m, poses[0], full(n)).decompose()), reverse=True)
+        out.append(f'{n:7s} {"one solid" if len(vols) == 1 else "SPLIT " + str(vols)}  {vols[0]}')
+    return out
+
+def sweep_joint(key, others, n):
+    lo, hi, _ = LIM[key]; worst, pawl = {}, 0.0
+    for v in np.linspace(lo, hi, n):
+        bad, ok = clashes(posed({**others, key: (v, 0.0)}), tree(key))
+        for k2, v2 in bad.items(): worst[k2] = max(worst.get(k2, 0), v2)
+        if ok: pawl = max(pawl, max(ok.values()))
+    return worst, pawl
+
+def j_joint(key, quick):
+    lo, hi, step = LIM[key]; m = ctx()[0]
+    w, pw = sweep_joint(key, {}, 4 if quick else 13)
+    out = [f'{key:6s} {lo:+4d}..{hi:+4d} deg: {"clear" if not w else w}{f"  (click ride-over {pw})" if pw else ""}']
+    clicks = list(range(lo, hi + 1, step if key not in ('fskirt', 'sskirt') else 20)); gaps = []
+    for v in clicks: gaps.append(round(float(gap(posed({key: (v, v)}), part(key), m.parts[part(key)].parent)), 2))
+    return out + [f'        gap to its parent at each click {dict(zip(clicks, gaps))}']
+
+def j_neigh(key):
+    i = KEYS.index(key); out = []
+    group = [k for k in KEYS if (k in ARMS) == (key in ARMS) and k not in ('fskirt', 'sskirt')]
+    if key not in group: return out
+    i = group.index(key)
+    for nb in group[max(0, i - 1):i] + group[i + 1:i + 2]:
+        for end in (LIM[nb][0], LIM[nb][1]):
+            w, _ = sweep_joint(key, {nb: (end, 0)}, 7)
+            if w: out.append(f'{key} swept with {nb}={end:+d}: {w}')
+    return out
+
+def j_locks(key):
+    m, _, _, _, _ = ctx(); out = []
+    a_, b_ = {'knee': ('klock_A', 'thigh_A'), 'hip': ('hipj_A', 'waist')}[key]
+    _, _, _, pnt, ax, sg = [p[:6] for p in mh.POSES if p[0] == key][0]
+    ovl = lambda P: (kin.placed(m, P, a_) ^ kin.placed(m, P, b_)).volume()
+    for v in mh.LOCKS[key][2]:
+        P = posed({key: (v, 0)})
+        nudge = lambda d: kin.apply(m, P, [('rot', part(key), pnt, ax, sg * d, None, False)], 1.0)
+        play = [next((d for d in np.arange(0.25, 10.01, 0.25) if ovl(nudge(s * d)) > 0), None) for s in (-1, 1)]
+        out.append(f'{key:5s} locked at {v:+3d}: gap {gap(P, a_, b_):.2f} mm, free play -{play[0]} / +{play[1]} deg, '
+                   f'forced 8 deg: {"BLOCKED" if min(ovl(nudge(8)), ovl(nudge(-8))) > 0.3 else "NOT BLOCKED"}')
+    lo, hi, _ = LIM[key]; bad = {}
+    for v in np.arange(lo, hi + 0.01, 2.5):
+        b2, _ = clashes(posed({key: (v, 0)}, unlock=(key,)), tree(key) | ({'klock_A'} if key == 'knee' else set()))
+        for k2, v2 in b2.items(): bad[k2] = max(bad.get(k2, 0), v2)
+    return out + [f'{key:5s} unlocked, swept {lo:+d}..{hi:+d} every 2.5 deg: {"free" if not bad else bad}']
+
+def j_twist(ab):
+    def free(vals_of):
+        ok = [t for t in range(-30, 31, 5) if not clashes(posed(vals_of(t)), tree('twist'))[0]]
+        return f'{min(ok):+d}..{max(ok):+d}' if ok else 'none'
+    return [f'legs out {ab:2d}: one leg twisting {free(lambda t: {"abd": (ab, ab), "twist": (t, 0)})}, '
+            f'both twisting {free(lambda t: {"abd": (ab, ab), "twist": (t, t)})}']
+
+def j_ankle():
+    out = ['ankle tilt x roll at the clicks (one foot; . = clear, X = clash)', '        roll ' + ' '.join(f'{z:+4d}' for z in range(-15, 16, 15))]
+    for x in range(-15, 16, 15):
+        out.append(f'tilt {x:+4d}  ' + ' '.join('   X' if clashes(posed({'ank_x': (x, 0), 'ank_z': (z, 0)}), tree('ank_x'))[0] else '   .' for z in range(-15, 16, 15)))
+    return out
+
+def j_arms_down():
+    """How far the legs may move while the arms hang straight down."""
+    out = []
+    for key in ('hip', 'abd', 'twist', 'knee'):
+        lo, hi, step = LIM[key]
+        ok = [v for v in range(lo, hi + 1, step) if not clashes(posed({key: (v, v), 'arm': (0, 0)}), tree(key))[0]]
+        out.append(f'arms hanging: {key} clear at {ok}')
+    return out
+
+COMBOS = dict(mh.PRESETS)
+_leg = [k for k in KEYS if k not in ARMS]
+COMBOS.update({'legs all max': {k: (LIM[k][1],) * 2 for k in _leg}, 'legs all min': {k: (LIM[k][0],) * 2 for k in _leg},
+               'twist in, leg out': {'twist': (-30, -30), 'abd': (30, 30), 'knee': (45, 45)}, 'arms max': {'arm': (90, 90), 'elbow': (LIM['elbow'][1],) * 2}})
+
+def j_combo(name):
+    m, _, R, names, _ = ctx(); P = posed(COMBOS[name])
+    bad = {p: round(v, 2) for p, v in kin.overlaps(m, P, [(a, b) for i, a in enumerate(names) for b in names[i + 1:]
+           if not np.allclose(np.linalg.inv(R[a]) @ R[b], np.linalg.inv(P[a]) @ P[b], atol=1e-6)], TOL).items() if not allowed(*p, v)}
+    low = min(kin.placed(m, P, n).bounding_box()[2] for n in names)
+    return [f'{name:18s} {"clear" if not bad else bad}   lowest point z {low:.1f}']
+
+def j_balance():
+    m, _, R, names, _ = ctx(); c, V = np.zeros(3), 0.0
+    for n in names:
+        me = kin.placed(m, R, n).to_mesh(); v = np.asarray(me.vert_properties)[:, :3].astype(float); f = np.asarray(me.tri_verts)
+        a, b, d = v[f[:, 0]], v[f[:, 1]], v[f[:, 2]]; w = np.einsum('ij,ij->i', a, np.cross(b, d)) / 6
+        c += (w[:, None] * (a + b + d) / 4).sum(0); V += w.sum()
+    c /= V
+    bb = np.array([kin.placed(m, R, n + '_A').bounding_box() for n in ('tail', 'toe', 'heel')])
+    return [f'centre of mass (solid) x {c[0]:.1f}, y {c[1]:.1f}; the feet reach from y {bb[:, 1].min():.1f} to {bb[:, 4].max():.1f}: '
+            f'{"stands" if bb[:, 1].min() < c[1] < bb[:, 4].max() else "FALLS"}']
+
+def run(job):
+    t = time.time(); r = globals()[job[0]](*job[1:])
+    if "--time" in sys.argv: print(f"{time.time() - t:6.1f} s  {job}", file=sys.stderr, flush=True)
+    return r
 
 def main(quick=False):
-    out = []
-    say = lambda *a: (print(*a), out.append(' '.join(str(x) for x in a)))
-    m = mh.build(); poses = kin.run(m); R = poses[-1]; names = list(m.parts); ch = m.children()
-    say('== 1. transformation')
-    sw = kin.sweep(m, poses, samples=12, tol=TOL)
-    for k, label, w in sw:
-        bad = {p: round(v, 2) for p, v in w.items() if not allowed(*p, v)}
-        ok = {p: round(v, 2) for p, v in w.items() if allowed(*p, v)}
-        say(f'stroke {k + 1}: {"clear" if not bad else bad}{"  (pawl ride-over " + str(max(ok.values())) + " mm^3)" if ok else ""}  {label[:70]}')
-    pairs = kin.rigid_pairs(m, poses)
-    for i, P in enumerate(poses):
-        bad = {p: round(v, 2) for p, v in kin.overlaps(m, P, pairs, TOL).items() if not allowed(*p, v)}
-        if bad: say(f'pose {i} static overlaps', bad)
-    say('== 2. joint gaps (mm), truck / robot')
-    for a, b in JOINTS:
-        a_, b_ = (a + '_A' if a not in ('chassis', 'waist', 'cab') else a), (b + '_A' if b not in ('chassis', 'waist', 'cab') else b)
-        say(f'{a_:8s} {b_:8s} {gap(m, poses[0], a_, b_):5.2f} / {gap(m, R, a_, b_):5.2f}')
-    say('== 3. connectivity (volume of each separate body, mm^3)')
-    for n in LEG:
-        vols = [round(u.volume()) for u in kin.placed(m, poses[0], n + '_A').decompose()]
-        say(f'{n:7s} {"one solid" if len(vols) == 1 else "SPLIT " + str(vols)}  {vols[0]}')
-    say('== 4. posing (side A moves, side B stands straight; B is the mirror of A)')
-    keys = [p[0] for p in mh.POSES]
-    lim = {p[0]: (p[6], p[7], p[8]) for p in mh.POSES}
-    part = {p[0]: p[2] + 'A' for p in mh.POSES}
-    def sweep_joint(key, others):
-        lo, hi, step = lim[key]
-        worst, pawl = {}, 0.0
-        mov = m.subtree(part[key], ch)
-        for v in np.linspace(lo, hi, 4 if quick else 13):
-            vals = dict(others); vals[key] = (v, 0.0)                # one leg moves, the other stands straight
-            P = posed(m, R, vals)
-            bad, ok = clashes(m, P, mov, names)
-            for k2, v2 in bad.items(): worst[k2] = max(worst.get(k2, 0), v2)
-            if ok: pawl = max(pawl, max(ok.values()))
-        return worst, pawl
-    for key in keys:
-        lo, hi, step = lim[key]
-        w, pw = sweep_joint(key, {})
-        say(f'{key:6s} {lo:+4d}..{hi:+4d} deg: {"clear" if not w else w}{f"  (pawl ride-over {pw})" if pw else ""}')
-        clicks = list(range(lo, hi + 1, step))
-        gaps = []
-        for v in clicks:
-            P = posed(m, R, {key: (v, v)})
-            mov = set(m.subtree(part[key], ch)); par = m.parts[part[key]].parent
-            gaps.append(round(gap(m, P, part[key], par), 2))
-        say(f'        gap to its parent at each click {dict(zip(clicks, gaps))}')
+    n = len(ctx()[0].strokes)
+    S = [('== 1. transformation', [('j_stroke', (k,)) for k in range(n)]),
+         ('== 2. joint gaps (mm), truck / robot', [('j_gaps',), ('j_seams',)]),
+         ('== 3. connectivity (volume, mm^3)', [('j_solid',)]),
+         ('== 4. posing (robot left moves, right stands straight; right is the mirror)', [('j_joint', k, quick) for k in KEYS])]
     if not quick:
-        say('-- each joint swept with its neighbours at their ends')
-        for i, key in enumerate(keys):
-            for nb in keys[max(0, i - 1):i] + keys[i + 1:i + 2]:
-                for end in (lim[nb][0], lim[nb][1]):
-                    w, _ = sweep_joint(key, {nb: (end, 0)})
-                    if w: say(f'{key} swept with {nb}={end:+d}: {w}')
-        say('   (no line above = all clear)')
-    say('== 5. locks (knee key, hip stance dogs)')
-    def nudge(key, v, d):
-        P = posed(m, R, {key: (v, 0)})
-        pt_, pnt, ax, sg = [(p[2], p[3], p[4], p[5]) for p in mh.POSES if p[0] == key][0]
-        return kin.apply(m, P, [('rot', pt_ + 'A', pnt, ax, sg * d, None, False)], 1.0)
-    def ovl(P, a, b): return (kin.placed(m, P, a) ^ kin.placed(m, P, b)).volume()
-    for key, a_, b_ in (('knee', 'klock_A', 'thigh_A'), ('hip', 'hipj_A', 'waist')):
-        for v in mh.LOCKS[key][2]:
-            P = posed(m, R, {key: (v, 0)})
-            play = [next((d for d in np.arange(0.25, 10.01, 0.25) if ovl(nudge(key, v, sg_ * d), a_, b_) > 0), None) for sg_ in (-1, 1)]
-            say(f'{key:5s} locked at {v:+3d}: gap {gap(m, P, a_, b_):.2f} mm, free play -{play[0]} / +{play[1]} deg, '
-                f'forced 8 deg: {"BLOCKED" if min(ovl(nudge(key, v, 8), a_, b_), ovl(nudge(key, v, -8), a_, b_)) > 0.3 else "NOT BLOCKED"}')
-    for key in ('knee', 'hip'):
-        lo, hi, _ = lim[key]
-        bad = {}
-        for v in np.arange(lo, hi + 0.01, 2.5):
-            P = kin.apply(m, R, mh.pose_moves({key: (v, 0)}, unlock=(key,)), 1.0)
-            b2, _ = clashes(m, P, set(m.subtree(part[key], ch)) | ({'klock_A'} if key == 'knee' else set()), names)
-            for k2, v2 in b2.items(): bad[k2] = max(bad.get(k2, 0), v2)
-        say(f'{key:5s} unlocked, swept {lo:+d}..{hi:+d} every 2.5 deg: {"free" if not bad else bad}')
-    if not quick:
-        say('-- twist: free range (in 5 degree steps)')
-        def free(vals_of):
-            ok = []
-            for t in range(-30, 31, 5):
-                P = posed(m, R, vals_of(t))
-                bad, _ = clashes(m, P, set(m.subtree('tcap_A', ch)), names)
-                if not bad: ok.append(t)
-            return f'{min(ok):+d}..{max(ok):+d}' if ok else 'none'
-        for ab in (0, 15, 30):
-            say(f'legs out {ab:2d}: one leg twisting {free(lambda t: {"abd": (ab, ab), "twist": (t, 0)})}, '
-                f'both twisting {free(lambda t: {"abd": (ab, ab), "twist": (t, t)})}')
-        say('-- ankle: tilt x roll at the clicks (one foot; . = clear, X = clash)')
-        say('        roll ' + ' '.join(f'{z:+4d}' for z in range(-15, 16, 15)))
-        for x in range(-15, 16, 15):
-            row = []
-            for z in range(-15, 16, 15):
-                P = posed(m, R, {'ank_x': (x, 0), 'ank_z': (z, 0)})
-                bad, _ = clashes(m, P, set(m.subtree('anklb_A', ch)), names)
-                row.append('   X' if bad else '   .')
-            say(f'tilt {x:+4d}  ' + ' '.join(row))
-    say('-- combined poses')
-    COMBOS = dict(mh.PRESETS)
-    COMBOS.update({
-        'all max': {k: (lim[k][1], lim[k][1]) for k in keys},
-        'all min': {k: (lim[k][0], lim[k][0]) for k in keys},
-        'twist in, leg out': {'twist': (-30, -30), 'abd': (30, 30), 'knee': (45, 45)},
-    })
-    for name, vals in COMBOS.items():
-        P = posed(m, R, vals)
-        bad = {p: round(v, 2) for p, v in kin.overlaps(m, P, [(a, b) for i, a in enumerate(names) for b in names[i + 1:]
-               if not np.allclose(np.linalg.inv(R[a]) @ R[b], np.linalg.inv(P[a]) @ P[b], atol=1e-6)], TOL).items() if not allowed(*p, v)}
-        low = min(np.array(kin.placed(m, P, n).bounding_box()[2]) for n in names)
-        say(f'{name:18s} {"clear" if not bad else bad}   lowest point z {low:.1f}')
+        S += [('-- each joint swept with its neighbours at their ends (nothing listed = clear)', [('j_neigh', k) for k in KEYS]),
+              ('-- limits', [('j_twist', a) for a in (0, 15, 30)] + [('j_ankle',), ('j_arms_down',)])]
+    S += [('== 5. locks (knee key, hip stance dogs)', [('j_locks', 'knee'), ('j_locks', 'hip')]),
+          ('-- combined poses', [('j_combo', c) for c in COMBOS]), ('== 6. balance', [('j_balance',)])]
+    ctx.cache_clear()
+    jobs = [j for _, js in S for j in js]; out = []
+    with ProcessPoolExecutor(min(3, os.cpu_count())) as ex: res = dict(zip(jobs, ex.map(run, jobs)))
+    for title, js in S: out += [title] + [l for j in js for l in res[j]]
+    print('\n'.join(out))
     (HERE / 'renders' / 'pose_report.txt').write_text('\n'.join(out) + '\n')
 
 if __name__ == '__main__':

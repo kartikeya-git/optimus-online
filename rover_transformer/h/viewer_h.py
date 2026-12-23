@@ -113,7 +113,9 @@ def build(out='Truck_to_Rover.html'):
     names = list(m.parts); idx = {n: i for i, n in enumerate(names)}
     parts = []
     meshes = [part_mesh(m, n) for n in names]
-    bake_ao(meshes, poses[0], names)
+    bake_ao(meshes, poses[0], names); truck_ao = [mm['ao'].copy() for mm in meshes]
+    bake_ao(meshes, poses[-1], names)                       # the lighter of truck and robot: faces hidden in one mode aren't black in the other
+    for mm, ao in zip(meshes, truck_ao): mm['ao'] = np.maximum(mm['ao'], ao)
     for n, mm in zip(names, meshes):
         big = len(mm['v']) >= 65535
         lo, hi = mm['v'].min(0), mm['v'].max(0)
@@ -153,7 +155,7 @@ def build(out='Truck_to_Rover.html'):
     F = facts(m, poses, sweep, pairs)
     data = dict(q=Q, parts=parts, base=b64(base), nparts=len(names), strokes=strokes, S=colmajor(np.eye(4)), tips=[],
                 blurb=f_text.BLURB, where=f_text.WHERE, added=f_text.ADDED, joints=f_text.JOINTS, notes=f_text.NOTES,
-                checks=f_text.checks(F), poses=jp, presets=getattr(model_f, 'PRESETS', {}))
+                checks=f_text.checks(F), poses=jp, presets=getattr(model_f, 'PRESETS', {}), skirt=dict(fskirt=['hip', *model_f.SKIRT_LIFT], sskirt=['twist', *model_f.TWIST_LIFT]))
     html = (HERE / 'viewer_h_template.html').read_text().replace('__DATA__', json.dumps(data, separators=(',', ':')))
     p = HERE / out; p.write_text(html)
     return p, F

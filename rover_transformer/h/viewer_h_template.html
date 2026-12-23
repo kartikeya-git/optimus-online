@@ -81,7 +81,7 @@ body.bare main{display:block!important;height:100dvh!important}body.bare #stage{
 <div id="legend"></div>
 </section>
 <section id="posebox"><b>Pose the robot</b> <small>(robot mode · each notch is one click on the printed joint)</small>
-<nav id="poseside" aria-label="Which leg"></nav><label class="check"><input id="unl" type="checkbox"> Show the hip and knee unlocked (legs slid in, knee keys out)</label><nav id="presets" aria-label="Pose presets"></nav><div id="sliders"></div><small>🔒 = locked: hip by the stance dogs (leg slid out), knee by the yellow key (flush). Off a lock position the joint is shown unlocked: leg slid in 6 mm, knee key pushed 7 mm out of the knee's outer side.</small></section>
+<nav id="poseside" aria-label="Which side"></nav><label class="check"><input id="unl" type="checkbox"> Show the hip and knee unlocked (legs slid in, knee keys out)</label><nav id="presets" aria-label="Pose presets"></nav><div id="sliders"></div><small>🔒 = locked: hip by the stance dogs (leg slid out), knee by the yellow key (flush). Off a lock position the joint is shown unlocked: leg slid in 6 mm, knee key pushed 7 mm out of the knee's outer side.</small></section>
 <section><b>Where each truck part goes</b><table id="where" class="w1"></table></section>
 <section><b>Rover Mk II touches</b><ul id="added"></ul></section>
 <section><b>Print-in-place joints</b>
@@ -351,15 +351,20 @@ window.viewer={set(o){
  stop();legend();draw();return {N};
 },info(){return {N,END,strokes:c.strokes.map(x=>x.phase+': '+x.label)}}};
 // pose panel
-let side=0;const SIDES=['Both legs','Left leg (A)','Right leg (B)'];
+let side=0;const SIDES=['Both sides','Robot left','Robot right'];
+// the thigh pushes its skirts out of the way (same tables as model_h.SKIRT_LIFT and TWIST_LIFT)
+function skirtFollow(){for(const [k,[src,X,Y]] of Object.entries(c.skirt||{}))if(PV[k])for(const i of [0,1]){const h=PV[src][i];let n=0;
+ for(let q=1;q<X.length;q++)if(h>X[q-1])n=Y[q-1]+(Y[q]-Y[q-1])*Math.min(1,(h-X[q-1])/(X[q]-X[q-1]));
+ PV[k][i]=Math.max(PV[k][i],Math.ceil(n/5)*5)}}
 function poseUI(){
+ skirtFollow();
  const box=$('sliders');box.innerHTML='';
  JP.forEach(j=>{
   const v=PV[j.key][side===2?1:0],row=document.createElement('label');row.className='prow';
   const tag=x=>x+'°'+(j.lock?(j.lock.at.includes(x)&&!UNLOCK[j.key]?' 🔒':' ·'):'');
   row.innerHTML='<span>'+j.label+(j.lock?' <small>(locks at '+j.lock.at.join(', ')+')</small>':'')+'</span><input type="range" min="'+j.lo+'" max="'+j.hi+'" step="'+j.step+'" value="'+v+'" aria-label="'+j.label+'"><output>'+tag(v)+'</output>';
   const inp=row.querySelector('input'),out=row.querySelector('output');
-  inp.oninput=()=>{const x=+inp.value;if(side!==2)PV[j.key][0]=x;if(side!==1)PV[j.key][1]=x;out.textContent=tag(x);toRobot()};
+  inp.oninput=()=>{const x=+inp.value;if(side!==2)PV[j.key][0]=x;if(side!==1)PV[j.key][1]=x;out.textContent=tag(x);skirtFollow();for(const k in c.skirt||{}){const f=box.querySelector('[data-k='+k+']');if(f){f.value=PV[k][side===2?1:0];f.nextElementSibling.textContent=f.value+'°'}}toRobot()};inp.dataset.k=j.key;
   box.appendChild(row);
  });
 }
