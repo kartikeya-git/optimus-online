@@ -1,48 +1,61 @@
 == 1. transformation
-stroke  1: clear  stacks: pull each pair of pipes 44 mm up out of its boxes (they are plugs, the
-stroke  2: clear  stacks: carry them over to the two pairs of round ports in the hood (the robot
-stroke  3: clear  stacks: push them in; they stand on the robot's back
-stroke  4: clear  arms: each side of the front of the truck (headlight, fender, wheel, step, doo
+stroke  1: clear  stacks: pull each pair of pipes up out of its boxes and keep them to hand (the
+stroke  2: clear  arms: each side of the front of the truck (headlight, fender, wheel, step, doo
+stroke  3: clear  chest: the upper cab turns 180 degrees on its carriage, so the windshield face
+stroke  4: clear  chest: it slides 23 mm forward over the deck, until the windshield stands over
 stroke  5: clear  shoulders: the shoulder link swings the whole side back and up beside the cab;
-stroke  6: clear  shoulder lock: push each side back in 2.5 mm; the wing on the shaft drops into
-stroke  7: clear  thighs: each hollow shin slides 59 mm down its thigh and knee block (detents a
-stroke  8: clear  waist: the torso lifts 24 mm on its post, up off the skirt that joins it to th
-stroke  9: clear  side skirts: each slides 9.8 mm out on its hanger, clear of the leg
-stroke 10: clear  stance: each leg slides 4.4 mm outwards along its hip pin
-stroke 11: clear  (click ride-over 0.33 mm^3)  hips: each leg swings down 90 degrees on its hip pin in the skirt (the hip paw
-stroke 12: clear  hip lock: push each leg the last 1.6 mm out, and the lock dogs engage
-stroke 13: clear  waist: the torso turns 180 degrees on the skirt; its key rests on the skirt an
-stroke 14: clear  thigh armour: each grey thigh plate slides 5 mm outwards on a tongue inside th
-stroke 15: clear  thigh front: each thigh front plate pops 5 mm forward on its tongue
-stroke 16: clear  ankles: each ankle tongue slides 10 mm out of its shin, taking the foot (deten
-stroke 17: clear  toes: each toe (bumper with the toe lights) slides 8 mm forward out of the foo
-stroke 18: clear  heels: each heel (the top of the rear face) slides 6 mm back on a tongue (dete
-stroke 19: clear  knees: each knee cap flips 180 degrees up over the knee on its pin, showing it
-stroke 20: clear  arms: each side turns 90 degrees down on the shoulder joint: fender on top wit
-stroke 21: clear  headlights: pull each headlight unit (lamps, bumper end and brow) 10 mm out al
-stroke 22: clear  headlights: turn each one 180 degrees on the pin, over to the front of the sho
-stroke 23: clear  headlights: push them back in; their stepped backs lock into the shoulders
-stroke 24: clear  forearms: each cab side (door, window and roof edge) unfolds 180 degrees at th
-stroke 25: clear  fists: each fist slides 14 mm out of the end of the door
-stroke 26: clear  side skirts: flare out 12 degrees
-stroke 27: clear  side skirts: a blade slides 12 mm down out of each
+stroke  6: clear  headlights: pull each headlight unit (lamps, bumper end and brow) 10 mm out al
+stroke  7: clear  headlights: turn each one 180 degrees on the pin, over to the front of the sho
+stroke  8: clear  headlights: push them back in; their stepped backs lock into the shoulders
+stroke  9: clear  shoulder lock: push each side back in 2.5 mm; the wing on the shaft drops into
+stroke 10: clear  nose: the hood folds 90 degrees up behind the chest
+stroke 11: clear  nose lock: the hood drops 3.2 mm on its hinge; the flat pin slides into its sl
+stroke 12: clear  nose: the grille and centre bumper fold 90 degrees down flat against the hood;
+stroke 13: clear  stacks: carry them over to the robot's back, bends turned outwards
+stroke 14: clear  stacks: lower them behind the folded hood
+stroke 15: clear  stacks: move them in against the back
+stroke 16: clear  stacks: push them down into the plug boxes at the foot of the hood
+stroke 17: clear  thighs: each hollow shin slides 59 mm down its thigh and knee block (detents a
+stroke 18: clear  waist: the torso lifts 24 mm on its post, up off the skirt that joins it to th
+stroke 19: clear  side skirts: each slides 9.8 mm out on its hanger, clear of the leg
+stroke 20: clear  stance: each leg slides 4.4 mm outwards along its hip pin
+stroke 21: clear  (click ride-over 0.33 mm^3)  hips: each leg swings down 90 degrees on its hip pin in the skirt (the hip paw
+stroke 22: clear  hip lock: push each leg the last 1.6 mm out, and the lock dogs engage
+stroke 23: clear  waist: the torso turns 180 degrees on the skirt; its key rests on the skirt an
+stroke 24: clear  thigh armour: each grey thigh plate slides 5 mm outwards on a tongue inside th
+stroke 25: clear  thigh front: each thigh front plate pops 5 mm forward on its tongue
+stroke 26: clear  ankles: each ankle tongue slides 10 mm out of its shin, taking the foot (deten
+stroke 27: clear  toes: each toe (bumper with the toe lights) slides 8 mm forward out of the foo
+stroke 28: clear  heels: each heel (the top of the rear face) slides 6 mm back on a tongue (dete
+stroke 29: clear  knees: each knee cap flips 180 degrees up over the knee on its pin, showing it
+stroke 30: clear  arms: each side turns 90 degrees down on the shoulder joint: fender on top wit
+stroke 31: clear  forearms: each cab side (door, window and roof edge) unfolds 180 degrees at th
+stroke 32: clear  fists: each fist slides 14 mm out of the end of the door
+stroke 33: clear  side skirts: flare out 12 degrees
+stroke 34: clear  side skirts: a blade slides 12 mm down out of each
 == 2. joint gaps (mm), truck / robot
+cab       turn       0.35 /  0.35
+turn      chest      0.35 /  0.35
+cab       chest      0.40 /  0.40
+chassis   chest      0.75 /  0.28
+cab       hood       0.30 /  0.30
+hood      grille     0.30 /  0.30
 waist     chassis    0.29 /  0.10
 waist     fskirt_A   0.30 /  0.30
 waist     shang_A    0.30 /  0.10
 shang_A   sskirt_A   0.30 /  0.30
 sskirt_A  sblade_A   0.30 /  0.30
 cab       slink_A    0.30 /  0.15
-slink_A   fender_A   0.30 /  0.29
+slink_A   fender_A   0.30 /  0.30
 fender_A  lamp_A     0.27 /  0.00
 fender_A  farm_A     0.30 /  0.30
 farm_A    door_A     0.20 /  0.20
 door_A    fist_A     0.30 /  0.30
 cab       door_A     0.25 /  3.00
 fender_A  fwh_A      0.40 /  0.40
-cab       fender_A   0.17 /  3.00
+cab       fender_A   0.17 /  0.46
 farm_A    stack_A    0.00 /  3.00
-hood      stack_A    3.00 /  0.15
+hood      stack_A    3.00 /  0.05
 hipj_A    waist      0.40 /  0.32
 hpawl_A   hipj_A     0.30 /  0.30
 tcap_A    hipj_A     0.30 /  0.30
@@ -66,20 +79,24 @@ rwh1_A    rbody_A    0.40 /  0.40
 rwh2_A    rbody_A    0.40 /  0.40
 truck mode, moving neighbours closer than 0.17 mm: cab/fender_A 0.17
 == 3. connectivity (volume, mm^3)
-waist   one solid  31897
-chassis one solid  12203
-cab     one solid  108607
+waist   one solid  31898
+chassis one solid  15357
+cab     one solid  50246
+turn    one solid  3489
+chest   one solid  70442
+hood    one solid  33672
+grille  one solid  8777
 fskirt  one solid  1475
 shang   one solid  1771
 sskirt  one solid  1150
 sblade  one solid  265
 slink   one solid  3183
-fender  one solid  40626
-lamp    one solid  13430
-farm    one solid  9593
-door    one solid  12108
+fender  one solid  51282
+lamp    one solid  13468
+farm    one solid  9595
+door    one solid  17534
 fist    one solid  3519
-stack   one solid  3565
+stack   one solid  3550
 hipj    one solid  5174
 hpawl   one solid  111
 tcap    one solid  7854
@@ -99,7 +116,7 @@ heel    one solid  2269
 == 4. posing (robot left moves, right stands straight; right is the mirror)
 hip     -45.. +45 deg: clear  (click ride-over 0.33)
         gap to its parent at each click {-45: 0.32, -30: 0.32, -15: 0.32, 0: 0.32, 15: 0.32, 30: 0.32, 45: 0.32}
-twist   -30.. +30 deg: {('toe_A', 'toe_B'): 0.64, ('tfront_A', 'waist'): 0.6, ('rbody_A', 'rbody_B'): 3.3}
+twist   -30.. +30 deg: {('tfront_A', 'waist'): 0.6, ('toe_A', 'toe_B'): 0.64, ('rbody_A', 'rbody_B'): 3.3}
         gap to its parent at each click {-30: 0.3, -15: 0.3, 0: 0.3, 15: 0.3, 30: 0.3}
 abd      +0.. +30 deg: clear
         gap to its parent at each click {0: 0.25, 15: 0.3, 30: 0.25}
@@ -114,19 +131,19 @@ fskirt   +0.. +80 deg: clear
 sskirt   +0.. +40 deg: clear
         gap to its parent at each click {0: 0.3, 20: 0.3, 40: 0.29}
 arm      +0.. +90 deg: clear
-        gap to its parent at each click {0: 0.29, 15: 0.3, 30: 0.3, 45: 0.29, 60: 0.29, 75: 0.29, 90: 0.29}
+        gap to its parent at each click {0: 0.3, 15: 0.3, 30: 0.3, 45: 0.3, 60: 0.3, 75: 0.3, 90: 0.3}
 elbow    +0.. +60 deg: clear
         gap to its parent at each click {0: 0.3, 30: 0.29, 60: 0.0}
 -- each joint swept with its neighbours at their ends (nothing listed = clear)
-hip swept with twist=-30: {('toe_A', 'heel_B'): 43.22, ('toe_A', 'toe_B'): 0.64, ('tfront_A', 'waist'): 231.19, ('thigh_A', 'waist'): 340.73, ('tcap_A', 'waist'): 189.14, ('thigh_A', 'sblade_A'): 0.34, ('tcap_A', 'sskirt_A'): 0.39}
-hip swept with twist=+30: {('rbody_A', 'rbody_B'): 64.47, ('heel_A', 'toe_B'): 24.73, ('thigh_A', 'waist'): 16.52, ('tcap_A', 'shang_A'): 0.45, ('tcap_A', 'sskirt_A'): 49.95, ('tfront_A', 'sskirt_A'): 0.44}
-twist swept with hip=+45: {('thigh_A', 'waist'): 340.73, ('tcap_A', 'waist'): 189.14, ('tfront_A', 'waist'): 186.16, ('tcap_A', 'shang_A'): 5.16}
-twist swept with abd=+0: {('toe_A', 'toe_B'): 0.64, ('tfront_A', 'waist'): 0.6, ('rbody_A', 'rbody_B'): 3.3}
+hip swept with twist=-30: {('toe_A', 'heel_B'): 44.08, ('tfront_A', 'waist'): 231.19, ('toe_A', 'toe_B'): 0.64, ('tcap_A', 'waist'): 189.14, ('thigh_A', 'waist'): 340.73, ('tcap_A', 'sskirt_A'): 0.39, ('thigh_A', 'sblade_A'): 0.34}
+hip swept with twist=+30: {('rbody_A', 'rbody_B'): 64.47, ('heel_A', 'toe_B'): 24.85, ('tcap_A', 'shang_A'): 0.45, ('tcap_A', 'sskirt_A'): 49.95, ('tfront_A', 'sskirt_A'): 0.44, ('thigh_A', 'waist'): 16.52}
+twist swept with hip=+45: {('tcap_A', 'waist'): 189.14, ('tfront_A', 'waist'): 186.16, ('thigh_A', 'waist'): 340.73, ('tcap_A', 'shang_A'): 5.16}
+twist swept with abd=+0: {('tfront_A', 'waist'): 0.6, ('toe_A', 'toe_B'): 0.64, ('rbody_A', 'rbody_B'): 3.3}
 abd swept with twist=-30: {('tfront_A', 'waist'): 0.6, ('toe_A', 'toe_B'): 0.64}
 abd swept with twist=+30: {('rbody_A', 'rbody_B'): 3.3}
-ank_x swept with ank_z=-15: {('heel_A', 'rbody_A'): 258.29, ('tail_A', 'rbody_A'): 170.21}
+ank_x swept with ank_z=-15: {('tail_A', 'rbody_A'): 170.21, ('heel_A', 'rbody_A'): 261.79}
 ank_x swept with ank_z=+15: {('tail_A', 'rbody_A'): 41.59}
-ank_z swept with ank_x=-15: {('heel_A', 'rbody_A'): 258.29, ('tail_A', 'rbody_A'): 170.21}
+ank_z swept with ank_x=-15: {('tail_A', 'rbody_A'): 170.21, ('heel_A', 'rbody_A'): 258.29}
 -- limits
 legs out  0: one leg twisting -20..+25, both twisting -10..+10
 legs out 15: one leg twisting -30..+30, both twisting -30..+30
@@ -140,7 +157,7 @@ arms hanging: hip clear at [-45, -30, -15, 0, 15, 30, 45]
 arms hanging: abd clear at [0, 15]
 arms hanging: twist clear at [0]
 arms hanging: knee clear at [0, 15, 30, 45, 60, 75, 90]
-== 5. locks (knee key, hip stance dogs, shoulders, headlights)
+== 5. locks (knee key, hip stance dogs, shoulders, headlights, chest, hood)
 knee  locked at  +0: gap 0.30 mm, free play -3.0 / +3.0 deg, forced 8 deg: BLOCKED
 knee  locked at +30: gap 0.30 mm, free play -3.0 / +3.0 deg, forced 8 deg: BLOCKED
 knee  locked at +60: gap 0.30 mm, free play -3.0 / +3.25 deg, forced 8 deg: BLOCKED
@@ -151,9 +168,13 @@ hip   locked at  +0: gap 0.32 mm, free play -4.5 / +4.75 deg, forced 8 deg: BLOC
 hip   locked at +45: gap 0.32 mm, free play -4.5 / +2.0 deg, forced 8 deg: BLOCKED
 hip   unlocked, swept -45..+45 every 2.5 deg: free
 shoulder link in truck mode, forced 8 deg either way: BLOCKED (3.9 / 4.9 mm^3)
-headlight in truck mode, forced 8 deg either way: BLOCKED (162.4 / 207.8 mm^3)
-shoulder link in robot mode, forced 8 deg either way: BLOCKED (3.7 / 3.7 mm^3)
-headlight in robot mode, forced 8 deg either way: BLOCKED (59.3 / 68.1 mm^3)
+headlight in truck mode, forced 8 deg either way: BLOCKED (197.5 / 207.8 mm^3)
+shoulder link in robot mode, forced 8 deg either way: BLOCKED (2.7 / 3.7 mm^3)
+headlight in robot mode, forced 8 deg either way: BLOCKED (59.3 / 19.8 mm^3)
+chest in truck mode, forced 4 deg either way: BLOCKED (1172.5 / 1172.5 mm^3)
+chest in robot mode, forced 4 deg either way: BLOCKED (24.6 / 24.6 mm^3)
+hood folded, before the drop, forced 8 deg out / in: 0.0 / 31.3 mm^3 (free to fold back)
+hood folded and dropped, forced 8 deg out / in: 8.2 / 75.0 mm^3 (BLOCKED)
 -- combined poses
 Wide stance        clear   lowest point z -126.0
 Lunge              clear   lowest point z -145.8
@@ -167,4 +188,4 @@ legs all min       {('rbody_A', 'rbody_B'): 1516.19, ('rbody_A', 'knee_B'): 13.3
 twist in, leg out  clear   lowest point z -122.9
 arms max           clear   lowest point z -140.6
 == 6. balance
-centre of mass (solid) x 0.0, y 142.2; the feet reach from y 94.5 to 166.5: stands
+centre of mass (solid) x -0.0, y 138.6; the feet reach from y 94.5 to 166.5: stands

@@ -209,7 +209,7 @@ function poseAt(s){
  return {P,W:I,k,t};
 }
 // ------------------------------------------------------------------ state
-const MODES=['Paint','Part groups'];const GROUP={torso:[.62,.64,.66],head:[.25,.55,.95],cab:[.95,.35,.3],hood:[.98,.6,.2],link:[.5,.5,.5],grille:[.85,.85,.3],pod:[.9,.2,.55],arm:[.95,.6,.15],stack:[.6,.9,.95],leg:[.2,.45,.9],wheel:[.15,.15,.15]};
+const MODES=['Paint','Part groups'];const GROUP={frame:[.62,.64,.66],cab:[.45,.5,.55],chest:[.95,.35,.3],hood:[.98,.6,.2],grille:[.85,.85,.3],fender:[.9,.2,.55],lamp:[.99,.6,.8],arm:[.6,.35,.85],stack:[.6,.9,.95],leg:[.2,.45,.9],rear:[.1,.6,.45],wheel:[.15,.15,.15]};
 let mode=0,showHL=true,s=0,az=29,el=14,zoom=1,dx=0,dy=0,request=0,anim=null,forceHL=null,hlParts=null,focus=null;
 function drawMesh(m,M,o){
  gl.uniformMatrix4fv(U.model,false,Float32Array.from(M));
@@ -282,7 +282,7 @@ function syncUI(){
 function legend(){
  const L=$('legend');L.innerHTML='';
  const add=(rgb,t)=>{const s_=document.createElement('span');s_.innerHTML='<i style="background:rgb('+rgb.join(',')+')"></i>'+t;L.appendChild(s_)};
- if(mode===1){const nm={torso:'Torso',head:'Head',cab:'Cab / backpack',hood:'Hood panel',grille:'Grille / chest',pod:'Fenders / shoulders',arm:'Arms',stack:'Stacks',leg:'Legs',wheel:'Rear wheels'};for(const k in nm)add(GROUP[k].map(x=>Math.round(x*255)),nm[k])}
+ if(mode===1){const nm={frame:'Skirt and torso base',cab:'Lower cab',chest:'Upper cab / chest',hood:'Hood / back',grille:'Grille / back',fender:'Fenders / shoulders',lamp:'Headlights / shoulder fronts',arm:'Cab sides / arms',stack:'Stacks',leg:'Hips, thighs, knees, ankles',rear:'Rear body / shins and feet',wheel:'Wheels'};for(const k in nm)add(GROUP[k].map(x=>Math.round(x*255)),nm[k])}
  else L.innerHTML='<small>Red and blue Optimus paint with silver, gold and amber trim, as on the reference truck and the Rover.</small>';
  if(showHL){const s_=document.createElement('span');s_.innerHTML='<i style="background:var(--hl)"></i>Moving now';L.appendChild(s_)}
 }

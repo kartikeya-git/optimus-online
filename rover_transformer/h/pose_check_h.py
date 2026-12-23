@@ -16,15 +16,15 @@ import model_h as mh, kin
 
 HERE = Path(__file__).resolve().parent
 TOL = 0.3
-PAWL = {('hipj', 'hpawl'): 1.2, ('kneeb', 'kpawl'): 1.2, ('kpawl', 'thigh'): 1.2, ('farm', 'fender'): 0.6, ('fender', 'slink'): 0.6, ('fender', 'lamp'): 0.6, ('door', 'farm'): 0.6}
+PAWL = {('hipj', 'hpawl'): 1.2, ('kneeb', 'kpawl'): 1.2, ('kpawl', 'thigh'): 1.2, ('farm', 'fender'): 0.6, ('fender', 'slink'): 0.6, ('fender', 'lamp'): 0.6, ('door', 'farm'): 0.6, ('cab', 'turn'): 0.6, ('chest', 'turn'): 0.6, ('cab', 'hood'): 0.6}
       # pawl tooth or detent bump riding over: expected, small
-SINGLE = ('chassis', 'waist', 'cab', 'hood')
-JOINTS = [('waist', 'chassis'), ('waist', 'fskirt'), ('waist', 'shang'), ('shang', 'sskirt'), ('sskirt', 'sblade'),
+SINGLE = ('chassis', 'waist', 'cab', 'turn', 'chest', 'hood', 'grille')
+JOINTS = [('cab', 'turn'), ('turn', 'chest'), ('cab', 'chest'), ('chassis', 'chest'), ('cab', 'hood'), ('hood', 'grille'), ('waist', 'chassis'), ('waist', 'fskirt'), ('waist', 'shang'), ('shang', 'sskirt'), ('sskirt', 'sblade'),
           ('cab', 'slink'), ('slink', 'fender'), ('fender', 'lamp'), ('fender', 'farm'), ('farm', 'door'), ('door', 'fist'), ('cab', 'door'), ('fender', 'fwh'), ('cab', 'fender'), ('farm', 'stack'), ('hood', 'stack'),
           ('hipj', 'waist'), ('hpawl', 'hipj'), ('tcap', 'hipj'), ('thigh', 'tcap'), ('kneeb', 'thigh'), ('kpawl', 'thigh'), ('klock', 'kneeb'), ('klock', 'thigh'),
           ('rbody', 'kneeb'), ('rbody', 'thigh'), ('tarm', 'thigh'), ('tfront', 'thigh'), ('knee', 'rbody'), ('ankle', 'rbody'),
           ('anklb', 'ankle'), ('tail', 'anklb'), ('tail', 'ankle'), ('toe', 'tail'), ('heel', 'tail'), ('rwh1', 'rbody'), ('rwh2', 'rbody')]
-SOLID = ('waist', 'chassis', 'cab', 'fskirt', 'shang', 'sskirt', 'sblade', 'slink', 'fender', 'lamp', 'farm', 'door', 'fist', 'stack',
+SOLID = ('waist', 'chassis', 'cab', 'turn', 'chest', 'hood', 'grille', 'fskirt', 'shang', 'sskirt', 'sblade', 'slink', 'fender', 'lamp', 'farm', 'door', 'fist', 'stack',
          'hipj', 'hpawl', 'tcap', 'thigh', 'tarm', 'tfront', 'kneeb', 'kpawl', 'klock', 'rbody', 'knee', 'ankle', 'anklb', 'tail', 'toe', 'heel')
 ARMS = ('arm', 'elbow')
 FREE_ARMS = {'arm': (60, 60)}
@@ -167,6 +167,21 @@ def j_arm_locks():
             out.append(f'{what} in {lab} mode, forced 8 deg either way: {"BLOCKED" if min(v) > 0.3 else "NOT BLOCKED"} ({v[0]:.1f} / {v[1]:.1f} mm^3)')
     return out
 
+def j_body_locks():
+    """The chest on the deck's cleats, and the folded hood on its flat pin (before and after the drop)."""
+    m, poses, R, _, ch = ctx(); out = []
+    def forced(P, part_, others, p, ax, d):
+        Q = kin.apply(m, P, [('rot', part_, p, ax, d, None, False)], 1.0)
+        return sum((kin.placed(m, Q, n) ^ kin.placed(m, Q, o)).volume() for n in m.subtree(part_, ch) for o in others)
+    n = next(i for i, x in enumerate(m.strokes) if x[1].startswith('nose lock'))
+    for lab, P in (('truck', poses[0]), ('robot', R)):
+        v = [forced(P, 'chest', ('cab', 'chassis', 'door_A', 'door_B'), (0.0, mh.CHEST_Y, 0.0), (0, 0, 1), s * 4.0) for s in (1, -1)]
+        out.append(f'chest in {lab} mode, forced 4 deg either way: {"BLOCKED" if min(v) > 0.3 else "NOT BLOCKED"} ({v[0]:.1f} / {v[1]:.1f} mm^3)')
+    for lab, P in (('folded, before the drop', poses[n]), ('folded and dropped', R)):
+        v = [forced(P, 'hood', ('cab',), (0.0, *mh.NOSE), (1, 0, 0), s * 8.0) for s in (1, -1)]
+        out.append(f'hood {lab}, forced 8 deg out / in: {v[0]:.1f} / {v[1]:.1f} mm^3 ({"BLOCKED" if v[0] > 0.3 else "free to fold back"})')
+    return out
+
 def j_twist(ab):
     def free(vals_of):
         ok = [t for t in range(-30, 31, 5) if not clashes(posed(vals_of(t)), tree('twist'))[0]]
@@ -226,7 +241,7 @@ def main(quick=False):
     if not quick:
         S += [('-- each joint swept with its neighbours at their ends (nothing listed = clear)', [('j_neigh', k) for k in KEYS]),
               ('-- limits', [('j_twist', a) for a in (0, 15, 30)] + [('j_ankle',), ('j_arms_down',)])]
-    S += [('== 5. locks (knee key, hip stance dogs, shoulders, headlights)', [('j_locks', 'knee'), ('j_locks', 'hip'), ('j_arm_locks',)]),
+    S += [('== 5. locks (knee key, hip stance dogs, shoulders, headlights, chest, hood)', [('j_locks', 'knee'), ('j_locks', 'hip'), ('j_arm_locks',), ('j_body_locks',)]),
           ('-- combined poses', [('j_combo', c) for c in COMBOS]), ('== 6. balance', [('j_balance',)])]
     ctx.cache_clear()
     jobs = [j for _, js in S for j in js]; out = []
