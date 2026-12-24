@@ -43,14 +43,19 @@ CAB_Y1 = 112.0                          # cab back
 ROOF_Z = 74.5
 RB_Y0, RB_Y1 = 141.4, 234.0             # rear body (starts 0.4 mm behind the waist: the hip clearance)
 HIP = (135.0, 35.5)                     # hip pin axis (Y, Z), along X, in the skirt: over the middle of the thigh
-HIP_R, PIN_R, PIN_C = 4.5, 2.0, 0.4    # hip knuckle radius, pin radius, print-in-place clearance
+HIP_R, PIN_R, PIN_C = 5.6, 2.4, 0.4    # hip knuckle radius, pin radius, print-in-place clearance
 LIFT, SETTLE = 29.2, 5.2                  # the torso rises this far on its post before it turns; turned, it drops back this far and its foot sinks into the skirt
 POST_Y = 114.0                           # the torso's lift-and-turn post: vertical axis at this Y, X = 0
 BLOCK_TOP = 56.0                         # top of the skirt's waist block (hidden in the deck and cab floor in truck mode)
 UNLOCK = 1.6                             # the last bit of the stance slide pushes the hip's lock dogs home
 SKH = (99.4, 39.0)                       # front skirt hinge (Y, Z), along X
 SSH = (27.0, 36.6)                       # side skirt hinge (X, Z), along Y, on its hanger
-HANG_PINS = ((107.6, 50.4), (122.4, 51.0))   # the hanger's two guide pins (Y, Z)
+HANG_PINS = ((107.6, 50.4), (122.4, 48.2))   # the hanger's two guide pins (Y, Z)
+BSH, BFH = (138.2, 54.0), (132.6, 54.4)     # back skirt (Y, Z), along X, stowed in the deck: the hinge of its brackets on the skirt's rear edge, and of its flap on the brackets
+BS_TURN, BFLARE = -270.0, 26.0             # the brackets swing up, back and down behind the hips; the flap hangs this far out (deg)
+BS_X, BRK_X = (6.3, 31.0), (6.9, 11.3)     # the brackets' part: full width; the arm that carries the torso's back (X)
+BED_Z = 53.3                               # floor of the bed in the waist block's top that the back skirt lies in (truck)
+LATCH, LATCH_OPEN = (137.4, 47.8), 28.0    # the waist latch's pivot (Y, Z), along X; its lower end pulls this far out (deg) to open it
 SIDE_OUT, FLARE, BLADE = 9.8, 12.0, 12.0 # side skirts: slide out, flare (deg), blade slide
 SHP = (63.7, 42.8)                         # shoulder shaft (Y, Z), along X, in the cab side: the shoulder link swings on it
 SHT = (56.0, 21.0)                         # the shoulder joint (Y, Z): the front wheel's axle line; the link's tip carries the whole arm here
@@ -95,7 +100,7 @@ KEY_TOOTH_X = (18.4, 25.0)              # where its tooth sits in the knuckle wh
 KNEE_LOCKS = (0, 30, 60, 90)            # knee angles the key can lock at
 HIP_LOCKS = (-45, 0, 45)                # hip pose angles the stance dogs lock at (robot mode, legs slid out)
 HIP_TEETH = (180.0, 225.0, 270.0)       # dog teeth on the hip knuckle's outer end (angles in the hip yoke)
-HIP_SOCKETS = (45.0, 90.0, 135.0, 180.0)      # sockets in the waist's outer lug face (135 is the load-bearing one)
+HIP_SOCKETS = (45.0, 90.0, 135.0, 180.0, 225.0)      # sockets in the waist's outer lug face (135 is the load-bearing one)
 FACE_DET = dict(twist=10.0, abd=9.0, ank_x=8.5, ank_z=10.5)   # face detents: bump radius from each axis
 TS_Y1 = 164.0                           # the front of the rear body (y < TS_Y1) is the thigh shell, fixed to the hip
 CORE = (1.9, 28.1, 147.4, TS_Y1 + 1.0, 17.0, 36.0)   # the shin's core: sits in the thigh shell's hollow bottom in truck mode
@@ -1354,24 +1359,105 @@ def hip_sockets(s):
     return cut_ if s > 0 else cut_.mirror([1, 0, 0])
 
 def chassis():
-    """The torso's foot: the lift-and-turn post, and the rib that joins it to the cab. The torso rises on the post and turns; then it drops
-    SETTLE mm and the foot of the rib sinks into a socket in the skirt."""
+    """The torso's foot: the lift-and-turn post, the rib behind it, and a wide web across the back of the cab that stands on two feet.
+    The torso rises on the post and turns; then it drops SETTLE mm and rib and feet sink into their sockets in the skirt."""
     y = POST_Y
     q = union([cyl((0.0, y, 23.6), 'z', 3.6, 20.6, 64) - box(-5.0, 5.0, y + 0.5, y + 5.0, 17.9, 40.0), cyl((0.0, y, 14.4), 'z', 4.6, 2.2, 64),        # above its foot the post has a flat: on the robot the grille's foot closes against it
                box(-RIB_X, RIB_X, 101.6, y + 1.0, FOOT_Z, 34.0),
-               box(-RIB_X, RIB_X, 101.6, RIB_Y, FOOT_Z, 59.4), box(-RIB_X, RIB_X, 98.0, 102.0, 44.7, 59.4)] + [M.sphere(0.45, 16).translate([s * RIB_X, 104.6, 29.6]) for s in (1, -1)])
+               box(-RIB_X, RIB_X, 101.6, RIB_Y, FOOT_Z, 59.4), box(-RIB_X, RIB_X, 98.0, 102.0, 44.7, 59.4), box(-FEET_X[1], FEET_X[1], FEET_Y[0], FEET_Y[0] + 2.4, 32.3, 59.4), box(-FEET_X[1], FEET_X[1], 101.6, FEET_Y[0] + 0.5, 45.2, 59.4)] + torso_feet() + [M.sphere(0.45, 16).translate([s * RIB_X, 104.6, 29.6]) for s in (1, -1)])
     return [(q, GREY)]
 
-def waist_deck():
-    """The top of the skirt's waist block behind the cab: it finishes the truck's deck, with the round service hatch (truck sheet)."""
-    T = BLOCK_TOP; P = []
-    P.append((rnd(px(-33.6, 33.6, [(127.4, 50.6), (127.4, T), (139.4, T), (139.4, 50.6)], k=0.8), 0.5) - box(-24.0, 24.0, 126.0, 133.0, 40.0, 54.0), DARK))
-    c = (0.0, 133.1); k = 0.77                                                                   # behind the socket for the torso's foot
-    P.append((pz(T - 0.8, T + 0.6, [(c[0] + 8.0 * k * np.cos(t), c[1] + 8.0 * k * np.sin(t)) for t in np.radians(np.arange(22.5, 360, 45))]) - cyl((*c, T + 1.0), 'z', 6.6 * k, 2.0, 64), BLACK))
-    P.append((_zrev([(r * k, z) for r, z in ((0.0, -1.4), (6.2, -1.4), (6.2, -0.3), (5.8, 0.1), (4.4, 0.1), (4.1, -0.3), (2.4, -0.3), (2.1, 0.2), (0.0, 0.3))], (*c, T), 72), GREY))
-    P += [(rbox(*sorted((s * 11.0, s * 31.0)), y, y + 1.6, T - 0.6, T + 0.6, 0.3), GREY_D) for s in (1, -1) for y in (129.0, 133.4, 137.2)]
+FEET_X, FEET_Y = (6.2, 14.0), (102.4, 111.5)                # the torso's two feet (truck): X, Y
+
+def torso_feet(c=0.0, up=0.0):
+    """The two feet under the web; grown by c and stretched upwards: the space they need."""
+    return [box(*mirror_box((FEET_X[0] - c, FEET_X[1] + c, FEET_Y[0] - c, FEET_Y[1] + c, FOOT_Z - c, 33.6 + up), s)) for s in (1, -1)]
+
+def latch_pt(r, a):
+    """A point (Y, Z) round the latch's pivot: r mm away, a degrees from straight up towards the robot's front."""
+    a = np.radians(a); return (LATCH[0] - r * np.sin(a), LATCH[1] + r * np.cos(a))
+
+def latch_arc(x0, x1, r0, r1, a0, a1, n=9):
+    """A curved bar round the latch's pivot, along X."""
+    A = np.linspace(a0, a1, n)
+    return union([hull([(x, *latch_pt(r, a)) for x in (x0, x1) for r in (r0, r1) for a in ab]) for ab in zip(A, A[1:])])
+
+def latch_bar():
+    """The bar under the torso's floor that the waist latch's hook closes over (drawn where it stands on the robot, moved to the truck's cab)."""
+    q = latch_arc(-3.7, 3.7, 5.2, 7.0, 11.0, 35.0) + box(-1.4, 1.4, 133.9, 136.2, 53.0, 57.6)
+    return q.rotate([0.0, 0.0, 180.0]).translate([0.0, 2 * POST_Y, -(LIFT - SETTLE)])
+
+def latch():
+    """The waist latch: the grey plate with the yellow tongue on the skirt's back is a lever. Pressed in, its forked hook closes over the bar under
+    the torso's floor. The hook is an arc round its own pivot, so pulling the torso up can't turn it open."""
+    y, z = LATCH; fork = [latch_arc(*sorted((s * 1.7, s * 3.9)), 7.25, 8.9, 12.0, 42.0) for s in (1, -1)]
+    hook = union(fork + [latch_arc(-3.9, 3.9, 0.6, 8.9, 40.0, 62.0), cyl((0.0, y, z), 'x', 2.6, 7.8, 64), hull([(x, b, c) for x in (-3.9, 3.9) for b, c in ((y - 0.6, z - 2.4), (y + 2.5, z - 0.4), (140.4, 43.4), (138.7, 43.4))])])
+    bore = cyl((0.0, y, z), 'x', 1.4, 20.0, 40)
+    hook = grooves(hook - bore, [latch_arc(-5.0, 5.0, 8.4, 9.8, a - 1.6, a + 1.6, 2) for a in (47.0, 55.0)])
+    return [(hook, GREY), (rhull([(s * w, b, h) for s in (1, -1) for w, h in ((3.9, 45.0), (4.9, 43.0), (4.9, 35.0), (3.4, 29.6)) for b in (138.7, 140.5)], 0.5), GREY_L),
+            (rhull([(s * w, b, h) for s in (1, -1) for w, h in ((2.4, 39.4), (2.4, 34.0), (1.7, 31.0)) for b in (139.6, 140.95)], 0.3), YEL), (bolts('y', 140.5, [(-3.6, 42.2), (3.6, 42.2)], r=0.4, h=0.35), GREY_D)]
+
+def latch_room():
+    """Cut from the skirt: the pocket the latch swings in, open at the top for the torso's bar."""
+    y, z = LATCH
+    return union([cyl((0.0, y, z), 'x', 9.3, 8.4, 96) ^ box(-5.0, 5.0, 120.0, y + 0.1, z - 0.3, 60.0), cyl((0.0, y, z), 'x', 2.95, 8.4, 64), box(-4.2, 4.2, y, 145.0, 44.0, 60.0), box(-4.2, 4.2, 132.8, y + 0.1, 51.0, 60.0),
+                  hull([(x, b, c) for x in (-4.2, 4.2) for b, c in ((y - 1.4, z - 2.4), (y + 3.0, z), (145.0, 41.0), (138.3, 41.0))]), box(-5.3, 5.3, 138.35, 145.0, 20.0, 45.6)])
+
+def back_turned(pts):
+    """Points (Y, Z) of the brackets as they stand on the robot -> where they are drawn, stowed in the truck."""
+    return [(BSH[0] + z - BSH[1], BSH[1] - (y - BSH[0])) for y, z in pts]
+
+BLUGS = ((4.2, 6.0), (13.0, 15.2), (31.3, 33.6))            # the skirt's hinge lugs for the brackets (X); the brackets' barrels fill the gaps between them
+
+def back_lug(x0, x1, c=0.0):
+    """One hinge lug on the block's rear edge; it stays in the corner that the brackets leave free in the truck and on the robot."""
+    y, z = BSH
+    return hull([(x, y + (1.9 + c) * np.cos(t), z + (1.9 + c) * np.sin(t)) for x in (x0 - c, x1 + c) for t in np.linspace(0, 2 * np.pi, 33)] + [(x, a, b) for x in (x0 - c, x1 + c) for a, b in ((133.6 - c, 50.0 - c), (135.9 + c, 50.0 - c))])
+
+def back_shelf():
+    """Side A bracket of the back skirt (drawn stowed in the truck's deck). On the robot it hangs behind the waist block: its top arm reaches back
+    under the torso's floor and carries it, its lower edge leans against the block, like a shelf bracket. The flap hangs from it."""
+    (y, z), (fy, fz) = BSH, BFH; x0, x1 = BS_X; T = BLOCK_TOP
+    body = px(x0, x1, [(134.5, 53.6), (134.5, T), (y, T), (y + 1.4, z + 1.4), (y + 1.4, z - 1.0), (y - 1.0, 53.6)]) + cyl(((x0 + x1) / 2, y, z), 'x', 2.1, x1 - x0, 64)
+    kn = union([box(a, b, fy, 135.0, 53.6, T) + cyl(((a + b) / 2, fy, fz), 'x', 1.6, b - a, 48) for a, b in ((x0, 12.6), (26.6, x1))]) - cyl((19.0, fy, fz), 'x', 0.8 + SC, 60.0, 32)
+    body = body - cyl(((12.6 + 26.6) / 2, fy, fz), 'x', 1.95, 14.0, 48)
+    arm = px(*BRK_X, back_turned([(138.0, 56.6), (149.0, 56.75), (149.0, 54.0), (141.4, 50.6), (138.6, 50.4), (137.4, 52.0)]), k=0.3)
+    q = body + kn + arm - cyl((19.0, y, z), 'x', 1.0 + SC, 60.0, 40)
+    lug = back_lug(*BLUGS[1], SC); q = q - lug - lug.transform(np.linalg.inv(kin.about((0.0, y, z), (1, 0, 0), BS_TURN))[:3].tolist())
+    q = q - M.sphere(0.6, 16).translate([31.3, 135.4, 54.9])
+    top = box(0.0, 40.0, 100.0, 150.0, 55.2, 60.0)
+    P = [(q - top - arm, GREEN), (q ^ arm, GREY_L), ((q ^ top) - arm, DARK)]
+    return P + [(rbox(12.0, 30.4, a, b, T - 0.6, T + 0.5, 0.3) - box(12.6, 15.6, 130.0, 142.0, 50.0, 60.0), GREY_D) for a, b in ((134.9, 136.1),)]
+
+def back_flap():
+    """Side A flap of the back skirt (drawn stowed: its green face lies down in the truck's deck and looks out behind the hip on the robot)."""
+    fy, fz = BFH; T = BLOCK_TOP
+    out = [(6.3, 130.5), (27.9, 130.5), (27.9, 120.6), (22.8, 113.4), (10.2, 113.4), (6.3, 117.4)]
+    pl = pz(54.2, T, out); pl = pl + union([box(12.9, 26.3, 130.0, fy, 53.7, T), cyl((19.6, fy, fz), 'x', 1.6, 13.4, 48)]) - cyl((19.0, fy, fz), 'x', 0.8 + SC, 60.0, 32)
+    pl = pl - M.sphere(0.6, 16).translate([5.95, 127.4, 55.0])
+    top = box(0.0, 40.0, 100.0, 140.0, 55.2, 60.0)
+    P = [(pl - top, GREEN), (grooves(pl ^ top, [slot((8.0, a, T), (26.0, a, T), (0, 0, 1), 0.5, 0.45) for a in (117.6, 121.6, 125.6)]), GREY_D)]
+    P.append((rhull([(x, a, b) for (x, a), b in [(p, 54.9) for p in ((8.2, 129.4), (26.4, 129.4), (26.4, 121.4), (22.0, 115.2), (11.0, 115.2), (8.2, 118.0))] + [(p, 53.6) for p in ((9.6, 128.4), (25.2, 128.4), (25.2, 122.0), (21.2, 116.4), (12.0, 116.4), (9.6, 118.8))]], 0.3), GREEN))
+    P += [(rhull([(x, a, b) for x, a in ((11.0, 127.4), (23.8, 127.4), (23.8, 124.6), (11.0, 124.6)) for b in (53.5, 54.6)], 0.25), YEL), (rhull([(x, a, b) for x, a in ((19.4, 119.6), (21.8, 119.6), (21.0, 117.4), (18.6, 117.4)) for b in (53.5, 54.6)], 0.2), YEL)]
     return P
 
+def back_room():
+    """Cut from the skirt: the bed the back skirt lies in, the slots its arms swing through, and the rear face it hangs against."""
+    (y, z), (fy, fz) = BSH, BFH; Q = []
+    n = np.array([np.cos(np.radians(BFLARE)), np.sin(np.radians(BFLARE))]); b = np.array([y - (fz - z), z + fy - y]); u = np.array([n[1], -n[0]]); e = b - (1.6 + 0.35) * n
+    for s in (1, -1):
+        X = lambda a, c: sorted((s * a, s * c))
+        Q += [box(*X(6.0, 31.3), 126.9, 145.0, BED_Z, 60.0), box(*X(5.9, 28.2), 112.9, 128.0, BED_Z, 60.0), box(*X(5.9, 15.6), 111.0, 113.0, BED_Z, 60.0), cyl((s * 18.65, fy, fz), 'x', 2.0, 25.3, 48),
+              cyl((s * (BRK_X[0] + BRK_X[1]) / 2, y, z), 'x', 11.45, BRK_X[1] - BRK_X[0] + 0.6, 96), cyl((s * 18.65, y, z), 'x', 2.45, 25.3, 64),
+              box(*X(6.0, 31.3), 135.95, 150.0, 46.4, 60.0), box(*X(11.6, 31.3), 135.2, 137.0, 50.4, 52.4),
+              px(*X(6.0, 34.0), [tuple(e + 3.0 * -u), tuple(e + 30.0 * u), tuple(e + 30.0 * u + 30.0 * n), tuple(e - 3.0 * u + 30.0 * n)])]
+    return union(Q)
+
+def waist_deck():
+    """The rear of the skirt's waist block: with the back skirt lying in it, it finishes the truck's deck behind the cab."""
+    T = BLOCK_TOP
+    q = rnd(px(-33.6, 33.6, [(127.4, 50.6), (127.4, T), (139.4, T), (139.4, 50.6)], k=0.8), 0.5) - box(-24.0, 24.0, 126.0, 133.0, 40.0, 53.0)
+    return [(q - back_room() - latch_room() - box(-31.3, 31.3, 120.0, 145.0, BED_Z - 0.15, 60.0), DARK)]
 
 def skirt_room():
     """The hollow in the underside of the deck and cab floor that the skirt's waist block sits in (truck mode)."""
@@ -1407,7 +1493,7 @@ def waist():
         blk = blk - hull([(s * x, y, z) for x in (5.9, 30.0) for y, z in ((128.2, 33.8), (117.0, 45.0), (95.0, 45.0), (95.0, 20.0), (128.2, 20.0))])
     body = union([blk, col])
     for s in (1, -1):
-        for x0, x1 in ((1.0, 5.6), (24.4, 28.4)):
+        for x0, x1 in ((1.0, 5.6), (24.4, 30.0)):
             body = body + px(*sorted((s * x0, s * x1)), [(hy - 5.0, hz + 2.0), (hy - 7.5, 47.5), (hy + 4.6, 47.5), (hy + 4.6, hz + 2.0)], k=0.2) + cyl((s * (x0 + x1) / 2, hy, hz), 'x', HIP_R, x1 - x0, 96)
         body = body - cyl((s * 15.0, hy, hz), 'x', RATCHET_R + PIN_C, 18.8, 96)                  # room for the toothed knuckle
         body = body - box(*mirror_box((12.0, 18.0, hy - 8.4, hy - 5.7, 33.0, 48.0), s))        # slot for the hip pawl
@@ -1419,12 +1505,17 @@ def waist():
     body = body - cyl((0.0, y, 48.0), 'z', 3.6 + SC, 20.0, 64) - cyl((0.0, y, 13.0 + (LIFT + 2.8) / 2), 'z', 4.6 + SC, LIFT + 2.8, 64)
     keys = box(-RIB_X - SC, RIB_X + SC, 101.3, y + 1.0 + SC, FOOT_Z - SC, T + 1.0) + box(-RIB_X - SC, RIB_X + SC, 113.0 - SC, 126.4 + SC, FOOT_Z + LIFT - SETTLE - SC, T + 1.0)
     keys = keys + union([M.sphere(0.65, 16).translate([s * (RIB_X + 0.05), yy, zz]) for s in (1, -1) for yy, zz in ((104.6, 29.6), (228.0 - 104.6, 29.6 + LIFT - SETTLE))])      # the foot's slot in the truck, its socket on the robot, and the clicks
+    keys = keys + union(torso_feet(SC, 40.0)) + union([q.rotate([0.0, 0.0, 180.0]).translate([0.0, 2 * POST_Y, LIFT - SETTLE]) for q in torso_feet(SC, 10.0)])      # the shaft the torso's feet rise through in the truck, and their sockets on the robot
+    keys = keys + box(-FEET_X[1] - SC, FEET_X[1] + SC, FEET_Y[0] - SC, FEET_Y[0] + 2.4 + SC, 32.0, 60.0)
     keys = keys + grille_socket()                                                                  # the socket in the front for the grille's foot
-    body = body - keys
+    body = body - keys - back_room() - latch_room()
+    lug = [back_lug(*sorted((s * a, s * b))) for s in (1, -1) for a, b in BLUGS]
+    body = body + (union(lug) - latch_room() - keys)
     body = grooves(body, [slot((-24.0, 103.0, zz), (24.0, 103.0, zz), (0, -1, 0), 0.6, 0.6) for zz in (47.6, 52.0)])
     rib = keys
     body = body - box(-33.0, 33.0, 127.8, 139.0, T - 1.0, T + 1.0)                                # the deck lies over it there
-    P = [(body, GREY_D)]
+    P = [(body, GREY_D), (union([cyl((s * 18.9, *BSH), 'x', 1.0, 29.4, 40) for s in (1, -1)] + [cyl((0.0, *LATCH), 'x', 1.1, 9.4, 40)]), SILVER)]
+    P.append((union([M.sphere(0.42, 16).translate([s * x, a, b]) for s in (1, -1) for x, (a, b) in ((31.3, (135.4, 54.9)), (5.95, (127.4, 55.0)), (4.2, latch_pt(5.6, 66.5)))]), GREY_D))      # clicks: back skirt in its bed, latch shut and open
     P += [(px_(-6.5, 6.5, [(101.0, zz), (101.0, zz + 2.6), (103.6, zz + 3.0), (103.6, zz - 0.4)], 0.4, 0.3) ^ box(-7, 7, 102.6, 104, 30, 60) - rib, GREY) for zz in (47.0, 50.0, 53.0)]
     P += [(cyl((s * 14.6, hy, hz), 'x', PIN_R, 27.0, 64), SILVER) for s in (1, -1)]
     # centre plate (robot front): light grey over green with a yellow tongue
@@ -1434,8 +1525,8 @@ def waist():
     P.append((bolts('y', 97.4, [(-6.2, 38.6), (6.2, 38.6)], s=-1, r=0.45), GREY_D))
     # bridge from the block to the front skirts' hinge bar
     a, z = SKH
-    P.append((union([box(-28.4, 28.4, 101.4, 104.4, 39.4, 40.7), box(-28.4, 28.4, 102.8, 104.4, 39.9, 44.0), box(-24.0, 24.0, 102.8, 104.8, 43.0, 47.0) - rib] +
-                    [box(*mirror_box((x0, x0 + 1.6, a, 103.0, z - 1.4, z + 1.4), s)) for s in (1, -1) for x0 in (9.6, 26.8)] +
+    P.append((union([box(-28.4, 28.4, 98.9, 101.9, 41.1, 42.4), box(-7.0, 7.0, 98.9, 101.9, 38.0, 42.4)] + [box(*mirror_box(b, s)) for s in (1, -1) for b in ((17.7, 24.0, 98.9, 104.6, 41.1, 44.0), (17.7, 24.0, 102.8, 104.8, 43.0, 47.0))] +
+                    [box(*mirror_box((x0, x0 + 1.6, a - 0.5, 101.9, z - 1.4, 42.0), s)) for s in (1, -1) for x0 in (9.6, 26.8)] +
                     [cyl((s * 19.0, a, z), 'x', 0.9, 17.6, 32) for s in (1, -1)]) - keys, GREEN_D))
     return P
 
@@ -1451,11 +1542,11 @@ def front_skirt():
 
 def side_hanger():
     """Side A side-skirt hanger: a plate flush in the waist block's side; slides out on two captive pins."""
-    pl = rbox(24.5, 28.4, 105.1, 126.8, 38.8, 55.4, 0.6)
+    pl = rbox(24.5, 28.4, 105.1, 126.8, 38.8, 55.4, 0.6) - box(20.0, 28.5, 112.6, 130.0, BED_Z - 0.3, 60.0)
     P = [(grooves(pl, [slot((28.4, 106.0, 47.0), (28.4, 125.0, 47.0), XA, 0.4, 0.4)]), GREEN_D)]
     P.append((union([cyl((17.6, y, z), 'x', 1.8, 15.0, 40) for y, z in HANG_PINS] +
                     [cyl((10.6, y, z), 'x', 2.5, 1.0, 40) for y, z in HANG_PINS]), GREY))
-    P.append((grooves(rnd(hull([(a, b, c) for a, b, c in ((28.0, 113.0, 56.0), (33.0, 113.0, 56.0), (33.7, 113.0, 55.0), (33.7, 113.0, 48.4), (31.0, 113.0, 45.0), (28.0, 113.0, 45.0))] + [(a, b, c) for a, b, c in ((28.0, 126.8, 56.0), (33.0, 126.8, 56.0), (33.7, 126.8, 55.0), (33.7, 126.8, 48.4), (31.0, 126.8, 45.0), (28.0, 126.8, 45.0))]), 0.4), [slot((33.7, 114.0, z), (33.7, 126.0, z), XA, 0.5, 0.5) for z in (50.2, 52.6)]), DARK))      # fills the deck beside the block; on the robot, the hip
+    P.append((grooves(rnd(hull([(a, b, c) for a, b, c in ((28.3, 113.0, 56.0), (33.0, 113.0, 56.0), (33.7, 113.0, 55.0), (33.7, 113.0, 48.4), (31.0, 113.0, 45.0), (28.0, 113.0, 45.0))] + [(a, b, c) for a, b, c in ((28.3, 126.8, 56.0), (33.0, 126.8, 56.0), (33.7, 126.8, 55.0), (33.7, 126.8, 48.4), (31.0, 126.8, 45.0), (28.0, 126.8, 45.0))]), 0.4), [slot((33.7, 114.0, z), (33.7, 126.0, z), XA, 0.5, 0.5) for z in (50.2, 52.6)]), DARK))      # fills the deck beside the block; on the robot, the hip
     x, z = SSH
     P.append((union([box(x - 1.3, x + 1.3, y0, y0 + 2.0, z, 39.4) for y0 in (105.0, 124.2)] + [cyl((x, 115.6, z), 'y', 0.9, 20.8, 32)]), GREEN_D))
     return P
@@ -2371,16 +2462,12 @@ def head_well(hd, nk):
     return union(cuts)
 
 GROUPS = dict(          # truck part -> what it is on the sheet (the robot part each becomes is decided as joints are added)
-    chest='upper cab: windshield, roof with light bar and fairing, mirrors, black frame on its back. It turns 180 degrees with the nose hanging on it: the nose is then the chest and this is the backpack', spine='nose slide: a flat tongue hidden in the hood, hinged at the foot of the windshield; the folded nose slides down it to lock',
-    chassis='torso base: the short deck behind the cab, hollow underneath; carries the lift-and-turn post, and the T that locks the folded nose', waist='skirt: a part of its own that joins the torso to the legs. Waist block with the post\'s bore and both hip pins, and the grey, green and yellow centre plate',
-    fskirt_='front skirt: green plate with a yellow bar, hinged; lifts with the thigh', shang_='side skirt hanger: slides out on two captive pins', sskirt_='side skirt: green armour plate, black panel, yellow bar; flares out', sblade_='side skirt\'s lower blade, slides down out of it',
+    chest='upper cab: roof with light bar and fairing, mirrors, the frame of the windshield, black frame on its back. It turns 180 degrees with the nose hanging on it: its front carries the two chest halves and the rest is the backpack', spine='rear half of the hood: a swing arm on a hinge in the foot of the windshield; it lowers the front half with the grille below the windows', chassis='torso base: the lift-and-turn post, and a wide web across the back of the cab that stands on a rib and two feet in the skirt', waist="skirt: a part of its own that joins the torso to the legs and carries the load between them. Waist block with the post's bore, the sockets for the torso's feet, both hip pins, the bed of the back skirt, and the grey, green and yellow centre plate", fskirt_='front skirt: green plate with a yellow bar, hinged; lifts with the thigh', shang_='side skirt hanger: slides out on two captive pins', sskirt_='side skirt: green armour plate, black panel, yellow bar; flares out', sblade_='side skirt\'s lower blade, slides down out of it',
     slink_='shoulder link: hidden behind the front wheel; its shaft slides, turns and locks in the cab side', 
-    farm_='forearm core: low side panel (silver block, green panel, yellow slashes), air tank and stack boxes, with the plug sockets for the pipes', fist_='fist, inner half (thumb, index and middle finger): slides out of the end of the door on its neck', fing_='fist, outer half (ring and little finger): stored folded on top of the inner half, swings round beside it',  cab="lower cab: cab floor and door bases; carries the shoulder shafts, the round boss the upper cab turns on, and the plug boxes for the stacks on its front wall (the robot's lower back)",
-    roof='roof hatch: the middle of the cab roof and fairing; opens 180 degrees back and lies behind the robot\'s head', neck='collar under the head: swings up out of the cab with it', head='the robot\'s head: stored face down in the cab under the roof hatch; turns on its post',
-    hood='nose: the middle of the hood, with its two rear corners and the black power bulge and scoop. It folds up in front of the windshield; its dark underside is the chest plate behind the grille', grille="chrome grille with five bars and a badge, and the bumper centre: folds down flat on the nose, the middle of the robot's chest",
-    door_='forearm armour: the cab side with its window and roof edge, unfolds at the elbow; the fist lives in it. The ribbed air tank behind the cab is part of it: the drum that hides the elbow', lamp_='headlight unit: a shell on a hinge beside the grille; it rides up with the grille and sweeps back 24 degrees, the angled side of the chest',
-    fender_='shoulder and upper arm in one: front fender; layered shoulder block (slotted cap, ribbed black gap, bent rim with a light grey band, raised centre plate); light grey upper arm; step box', wing_="shoulder wing: the hood's outer strip, the brow and the front of the fender's top in one plate on a hidden post; lifts, turns 135 degrees and drops back in, where a key locks it as a swept blade: its low end is a V point over the arm joint, its high end a sharp tip beyond the shoulder", bump_='bumper end with the fog lamp: folds 180 degrees round and lies flat behind the shoulder', fwh_='front wheel', lflap_='chest side plate: folded up behind the headlight unit, swings 180 degrees down under it and closes the side of the lower chest', belly='belly plate: dark ribs, slides down out of the centre bumper', fplate_='forearm plate: orange armour under the door, slides up over the hollow at the elbow', scap_='cap on the stack boxes: slides along to cover the plug holes once the pipes are on the back', acov_='joint cover: a grey plate in the front of the upper arm; flips 180 degrees up over the shoulder joint',  stack_="pair of chrome stacks on a foot plate: removable plugs, moved from the stack boxes to the robot's back",
-    thigh_='grey thigh body: domed top on the abduction pin, armour recesses, toothed knee knuckle', rbody_='inner half of the green rear body = shin: V-frame, ribs and ankle plate on its underside', pod_='wheel pod: the outer part of the shin with both rear wheels, their arches and the side armour; pulls out, turns 180 degrees and presses back in, so the wheels are at the back of the leg', rwh1_='first rear wheel', rwh2_='second rear wheel', tail_='rear face half with the lamps = foot (on the ankle block)',
+    farm_='forearm core: low side panel (silver block, green panel, yellow slashes), air tank and silver stack boxes', fist_='fist, inner half (thumb, index and middle finger): slides out of the end of the door on its neck', fing_='fist, outer half (ring and little finger): stored folded on top of the inner half, swings round beside it',  cab="lower cab: cab floor and door bases; carries the shoulder shafts, the round boss the upper cab turns on, and under its floor the bar the waist latch closes over (the robot's lower back)", roof='roof hatch: the middle of the cab roof and fairing; opens 180 degrees back and lies behind the robot\'s head', neck='collar under the head: swings up out of the cab with it', head='the robot\'s head: stored face down in the cab under the roof hatch; turns on its post',
+    hood='front half of the hood, with the black power bulge: carries the grille; folds flat against the rear half, out of sight behind the grille', grille="chrome grille with five bars and a badge, and the black bay of the bumper centre: the robot's abs; its foot stands in a socket in the front of the skirt", door_='forearm armour: the cab side with its window and roof edge, unfolds at the elbow; the fist lives in it. The ribbed air tank behind the cab is part of it: the drum that hides the elbow', lamp_='headlight unit: on a pivot beside the grille; its outer end swings 15 degrees up, so the light strips make a V under the windows', fender_='shoulder and upper arm in one: front fender; layered shoulder block (slotted cap, ribbed black gap, bent rim with a light grey band, raised centre plate); light grey upper arm; step box', wing_="shoulder wing: the hood's outer strip, the brow and the front of the fender's top in one plate on a hidden post; lifts, turns 130 degrees and drops back in, where a key locks it as a swept blade: its low end is a V point over the arm joint, its high end a sharp tip beyond the shoulder", bump_='bumper end with the fog lamp and the silver post: folds 180 degrees round and lies flat behind the shoulder', fwh_='front wheel', fplate_='forearm plate: orange armour under the door, slides up over the hollow at the elbow', acov_='joint cover: a grey plate in the front of the upper arm; flips 180 degrees up over the shoulder joint',  stack_='pair of chrome stacks: slides up on the rail of its arm; rises over the shoulder beside the head', thigh_='grey thigh body: domed top on the abduction pin, armour recesses, toothed knee knuckle', rbody_='inner half of the green rear body = shin: V-frame, ribs and ankle plate on its underside', pod_='wheel pod: the outer part of the shin with both rear wheels, their arches and the side armour; pulls out, turns 180 degrees and presses back in, so the wheels are at the back of the leg', rwh1_='first rear wheel', rwh2_='second rear wheel', tail_='rear face half with the lamps = foot (on the ankle block)',
+    pec_='half of the windshield: opens 28 degrees on its hinge along the A-pillar and is one side of the chest; its inner side is ribbed', sarm_='stack arm: on a pin on the back of the upper cab, with the rail the stacks slide on; swings 90 degrees in',
+    bshelf_='back skirt bracket: lies in the truck\'s deck; swings 270 degrees up, back and down behind the hip. The arm on its back carries the back of the torso, its lower edge leans on the skirt', bskirt_='back skirt flap: green plate with yellow bars, hinged on the bracket; lifts when the thigh swings back', latch='waist latch: the grey plate with the yellow tongue on the skirt\'s back is a lever; pressed in, its hook holds the torso down on the skirt',
     hpawl_='hip pawl: spring finger in the skirt that clicks into the hip knuckle', hipj_='hip yoke: toothed hip knuckle, plate over the thigh, twist post', tcap_='twist carrier: turns under the hip plate, rocks on the thigh dome', kneeb_='knee block: hangs on the knee pin, slides in the shin', kpawl_='knee pawl: spring finger in the knee block', klock_='yellow knee lock key: push-push bar through the knee block, its tooth locks the knee at 0/30/60/90 deg', ankle_='ankle tongue with its fork (slides out of the shin)', anklb_='ankle block: gimbal between the tongue and the foot', heel_='top of the rear face half (upper vent, yellow corner) = heel (slides back)', toe_='rear bumper half with the shackle and toe lights = toe (slides forward)', tfront_='grey thigh front plate on a tongue', tarm_='grey thigh armour plate on a tongue inside the thigh', knee_='grey knee cap on its pin (shin front, truck underside)')
 
 def _dark_in(reg, P, c=BLACK):
@@ -2413,6 +2500,9 @@ def build():
     m.side('shang_', 'waist', side_hanger(), 'frame')
     m.side('sskirt_', 'shang_', soft(side_skirt()), 'frame')
     m.side('sblade_', 'sskirt_', side_blade(), 'frame')
+    m.side('bshelf_', 'waist', back_shelf(), 'frame')
+    m.side('bskirt_', 'bshelf_', back_flap(), 'frame')
+    m.add('latch', 'waist', latch(), 'frame')
     m.add('chassis', 'waist', soft(chassis()), 'frame')
     full = [(q - skirt_room(), c) for q, c in cab_grow(soft(cab()))]
     dz = door_zone(0.25); dz = dz + dz.mirror([1, 0, 0])
@@ -2423,7 +2513,7 @@ def build():
     back = box(-33.2, 33.2, 94.8, 120.0, 0.0, 70.0)                                             # its back wall, inside the deck, is dark: on the robot it shows above the waist
     dk = box(-30.6, 30.6, 97.0, 114.0, 33.0, 62.0)                                                 # round the hollow for the folded nose the lower cab is dark
     cabp = [((q ^ low) - lowcut - back, c) for q, c in inner_dark(full)] + [((q ^ low ^ back) - lowcut, DARK) for q, c in full] + [(q - sc - fins, c) for q, c in cab_front() + cab_front_slats()]
-    m.add('cab', 'chassis', _dark_in(dk, cabp) + chest_boss(), 'cab')
+    m.add('cab', 'chassis', _dark_in(dk, cabp) + chest_boss() + [(latch_bar(), GREY)], 'cab')
     hd, nk = head(), collar()
     dr = cyl(((DRUM_X[0] + DRUM_X[1]) / 2, DRUM[0], DRUM[1]), 'x', DRUM[2] + 0.35, DRUM_X[1] - DRUM_X[0] + 0.8, 72); dr = dr + dr.mirror([1, 0, 0])      # clear of the elbow drums
     pr = pec_room(); room = dr + dz + chest_room() + cyl((0.0, *NOSE), 'x', NOSE_R + 0.35, 9.6, 48) + head_well(hd, nk) + pr + pr.mirror([1, 0, 0])
@@ -2491,13 +2581,16 @@ def build():
     m.stroke('Stacks', 'stacks: each pair swings 90 degrees in on its arm and stands side by side behind the cab, bends outwards: the robot\'s exhausts, rising over the shoulders', kin.rot_move('sarm_', (*SARM, 0), (0, 0, 1), -90.0))
     m.stroke('Legs', f'thighs: each hollow shin slides {THIGH_SLIDE:.0f} mm down its thigh and knee block (detents at both ends)',
              kin.slide_move('rbody_', (0, THIGH_SLIDE, 0)))
+    m.stroke('Skirt', f'side skirts: each slides {SIDE_OUT:.1f} mm out on its hanger, clear of the leg; the ends of its two pins leave the shaft over the torso\'s feet, and the torso is free to lift', kin.slide_move('shang_', (SIDE_OUT, 0, 0)))
     m.stroke('Skirt', f'waist: the torso lifts {LIFT:.0f} mm on its post, up off the skirt that joins it to the legs',
              kin.slide_move('chassis', (0, 0, LIFT), sides=False))
-    m.stroke('Skirt', f'side skirts: each slides {SIDE_OUT:.1f} mm out on its hanger, clear of the leg', kin.slide_move('shang_', (SIDE_OUT, 0, 0)))
     m.stroke('Legs', f'stance: each leg slides {SPREAD - UNLOCK:.1f} mm outwards along its hip pin', kin.slide_move('hipj_', (SPREAD - UNLOCK, 0, 0)))
     m.stroke('Legs', 'hips: each leg swings down 90 degrees on its hip pin in the skirt (the hip pawl clicks every 15 degrees)',
              kin.rot_move('hipj_', (12.0, HIP[0], HIP[1]), (1, 0, 0), -90.0))
     m.stroke('Legs', f'hip lock: push each leg the last {UNLOCK:.1f} mm out, and the lock dogs engage', kin.slide_move('hipj_', (UNLOCK, 0, 0)))
+    m.stroke('Skirt', f'back skirt: each green plate swings {-BS_TURN:.0f} degrees up out of the deck, back and down behind its hip, and its flap hangs {BFLARE:.0f} degrees out. The grey arm on its back now reaches out under the torso\'s place',
+             kin.rot_move('bshelf_', (0, *BSH), (1, 0, 0), BS_TURN), kin.rot_move('bskirt_', (0, *BFH), (1, 0, 0), BFLARE))
+    m.stroke('Skirt', f'waist latch: pull the grey plate on the skirt\'s back {LATCH_OPEN:.0f} degrees out; its hook opens', kin.rot_move('latch', (0, *LATCH), (1, 0, 0), LATCH_OPEN, sides=False))
     m.stroke('Chest', 'chest: the whole nose (hood, grille and headlights) folds 90 degrees up in front of the windshield', kin.rot_move('spine', (0, *NOSE), (1, 0, 0), -90.0, sides=False))
     m.stroke('Chest', 'chest: the upper cab turns 180 degrees, and the nose turns with it to the robot\'s front; the cab behind it is the backpack',
              kin.rot_move('chest', (0, CHEST_Y, 0), (0, 0, 1), 180.0, sides=False))
@@ -2506,8 +2599,9 @@ def build():
     m.stroke('Arms', f'shoulder lock: push each side back in {SH_LOCK:.1f} mm; the wing on the shaft drops into its socket in the cab', kin.slide_move('slink_', (-SH_LOCK, 0, 0)))
     m.stroke('Skirt', 'waist: the torso turns 180 degrees on the skirt; this also brings it over the legs',
              kin.rot_move('chassis', (0, POST_Y, 0), (0, 0, 1), 180.0, sides=False))
-    m.stroke('Skirt', f'waist lock: the torso drops {SETTLE:.0f} mm onto the skirt, and its foot sinks into the socket: it can\'t turn any more', kin.slide_move('chassis', (0, 0, -SETTLE), sides=False))
-    m.stroke('Chest', 'grille: it folds 90 degrees on its hinge under the hood\'s front lip, and hangs in front of the raised hood', kin.rot_move('grille', (0, *GRL), (1, 0, 0), GRL_FOLD, sides=False))
+    m.stroke('Skirt', f'waist lock: the torso drops {SETTLE:.0f} mm onto the skirt: its feet sink into their sockets, its back lands on the back skirt\'s two arms, and it can\'t turn any more', kin.slide_move('chassis', (0, 0, -SETTLE), sides=False))
+    m.stroke('Skirt', 'waist latch: press the grey plate back in; its hook closes over the bar under the torso, which can\'t lift off any more', kin.rot_move('latch', (0, *LATCH), (1, 0, 0), -LATCH_OPEN, sides=False))
+    m.stroke('Chest', f'grille: it folds {GRL_FOLD:.0f} degrees on its hinge under the hood\'s front lip, and hangs in front of the raised hood', kin.rot_move('grille', (0, *GRL), (1, 0, 0), GRL_FOLD, sides=False))
     m.stroke('Chest', 'nose: the rear half of the hood swings down on its hinge in front of the windshield, and lowers the front half with the grille below the windows: the robot\'s abs. The two halves of the hood close flat on each other behind it',
              kin.rot_move('spine', (0, *NOSE), (1, 0, 0), 180.0, sides=False), kin.rot_move('hood', (0, *FOLD), (1, 0, 0), -180.0, sides=False))
     m.stroke('Chest', f'headlights: the outer end of each unit swings {WING_ROLL:.0f} degrees up on its pivot beside the grille: the light strips make a V under the windows', kin.rot_move('lamp_', (WING_AX[0], 0, WING_AX[1]), (0, 1, 0), -WING_ROLL))
@@ -2560,6 +2654,7 @@ POSES = [
     ('ank_x', 'Ankle: toe up +', 'anklb_', (15.0, ANK_A[0], ANK_A[1]), (1, 0, 0), -1, -15, 15, 15),
     ('ank_z', 'Ankle roll (+ keeps the sole flat with the leg out)', 'tail_', (ANK_B[0], ANK_B[1], 28.0), (0, 0, 1), 1, -15, 15, 15),
     ('fskirt', 'Front skirt lifts with the thigh', 'fskirt_', (19.0, *SKH), (1, 0, 0), -1, 0, 80, 5),
+    ('bskirt', 'Back skirt lifts with the thigh', 'bskirt_', (19.0, *BFH), (1, 0, 0), 1, 0, 60, 5),
     ('sskirt', 'Side skirt swings out with the thigh', 'sskirt_', (SSH[0], 115.6, SSH[1]), (0, 1, 0), -1, 0, 40, 5),
     ('arm', 'Arm swing (forward +)', 'fender_', (24.0, *SHT), (1, 0, 0), 1, 0, 90, 15),
     ('elbow', 'Elbow bend', 'farm_', (36.0, *ELB), (1, 0, 0), 1, 0, 60, 30),
@@ -2577,6 +2672,8 @@ PRESETS = {      # every preset sits on lock positions (hip -45/0/45, knee 0/30/
 
 SKIRT_LIFT = ((0, 15, 30, 45), (0, 10, 40, 75))      # hip forward (deg) -> front skirt lift (deg)
 
+BACK_LIFT = ((0, 15, 30, 45), (0, 20, 45, 60))       # hip back (deg) -> back skirt lift (deg)
+
 TWIST_LIFT = ((0, 15, 30), (0, 5, 20))               # thigh twist toe-out (deg) -> side skirt pushed out (deg)
 
 # locks: a joint off its lock positions is shown unlocked (hip: leg slid in along its pin; knee: key pushed out)
@@ -2590,6 +2687,10 @@ TURNED = ('arm', 'elbow')      # joints on the torso, which has turned round: th
 def skirt_lift(hip):
     """How far (deg) a thigh swung `hip` degrees forward has pushed its front skirt up."""
     return float(np.interp(hip, SKIRT_LIFT[0], SKIRT_LIFT[1]))
+
+def back_lift(hip):
+    """How far (deg) a thigh swung `hip` degrees forward (negative: back) has pushed its back skirt up."""
+    return float(np.interp(-hip, BACK_LIFT[0], BACK_LIFT[1]))
 
 def side_lift(twist):
     """How far (deg) a thigh twisted `twist` degrees toe-out has pushed its side skirt out."""
@@ -2609,6 +2710,8 @@ def pose_moves(values, poses=POSES, unlock=()):
         if key in TURNED: a, b = b, a
         if key == 'fskirt':                                                                    # the rising thigh pushes the front skirt up
             a, b = (max(v, skirt_lift(h)) for v, h in zip((a, b), values.get('hip', (0.0, 0.0))))
+        if key == 'bskirt':                                                                    # and the thigh swinging back pushes the back skirt up
+            a, b = (max(v, back_lift(h)) for v, h in zip((a, b), values.get('hip', (0.0, 0.0))))
         if key == 'sskirt':                                                                    # the twisting thigh pushes the side skirt out
             a, b = (max(v, side_lift(t)) for v, t in zip((a, b), values.get('twist', (0.0, 0.0))))
         if not part.endswith('_'):                                                                # a part in the middle (the head): one value

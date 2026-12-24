@@ -74,6 +74,42 @@ Layers from the front to the back, mm (robot, Y grows to the back):
 | Middle of the chest (Z 96) | grille 85–95, headlights 86–110, hood 93–105, windshield from 119, back 176: **91 deep** | windshield halves 106–126, cab from 119, back 176: **70 deep** |
 | Belly (Z 72) | grille 83–92, belly plate 90–92, hood 93–106, torso base 107–123, cab from 116, back 173: **90 deep** | grille 105–112, hood folded in two 113–123, torso base 121–130, cab from 126, back 175: **70 deep** |
 
+### 1.2 The skirt: what it carries
+
+The skirt is the part between the torso and the legs, and every load goes through it:
+
+1. **Torso:** the back of the lower cab stands on a wide web (28 mm). At its foot are a rib and two feet, which stand in sockets in the skirt's waist block.
+2. **Back of the torso:** the torso's balance point lies behind the waist block, so its back needs a support of its own. The two arms of the back skirt reach 11 mm out behind the block and carry the cab's floor. Each arm is a shelf bracket: a pin on the block's rear edge holds it, and its lower edge leans on the block.
+3. **Holding down:** the grille's foot stands in the front of the skirt, with a tab on each side. At the back the waist latch hooks over a bar under the cab's floor.
+4. **Hips:** the block passes the load through lugs on both sides of each hip into the hip pins, over the middle of the thighs, and the hip lock's dogs.
+5. **Legs:** thigh, knee lock, shin, ankle, sole.
+
+| Job of the skirt | Part that does it |
+|---|---|
+| Turning | the post (r 3.6) in its bore; the torso is lifted 29 mm, turns, and drops 5 mm back |
+| Resting | rib and two feet in sockets, two arms behind |
+| Stop | the sockets: the seated torso can't turn. The seated torso also keeps the arms from swinging back up |
+| Lock, robot | the waist latch: the grey plate with the yellow tongue on the skirt's back. Its hook is an arc round its own pin, so pulling on the torso can't open it |
+| Lock, truck | the side skirts' guide pins: pushed in, their ends stand over the torso's feet, so the cab can't lift off |
+| Hip mounts | pins 4.8 mm thick (were 4.0), outer lugs 5.6 mm thick (were 4.0) and r 5.6 (was 4.5), a fifth socket for the hip lock |
+| Cover | the green flaps with yellow bars hang behind the hips and lift when a thigh swings back |
+
+**Estimates** (`waist_check_h.py`, results in `renders/waist_report.txt`). Hand formulas on the modelled shapes, not tests. Assumptions: PLA printed solid (1.24 g/cm³; a real print with 20 to 25 % infill is lighter), strength about 50 MPa along the layers and 25 MPa across them, no allowance for notches. Handling loads: 10 N sideways, forward or back at shoulder height (55 mm above the waist) while the legs are held, and 20 N pressed down on the torso.
+
+| | Before (commit 8121702) | Now |
+|---|---|---|
+| What the torso stands on | one key, 4.0 mm wide and 5.2 mm deep | 28.0 mm wide, 32.5 mm front to back |
+| Torso's balance point | 16 mm **behind** the key; only the post in its bore stopped it tipping | inside the support, 7 mm from its rear edge |
+| How far the torso can lean before it tips, if nothing held it | 7° sideways, none backwards | 35° sideways, 19° back, 52° forward |
+| Neck between the torso's foot and the cab | 7.2 × 12.1 mm, 61 mm² | 28.0 × 5.5 mm, 81 mm² |
+| Stress in it: own weight (5 N) | 0.1 MPa | 0.1 MPa |
+| 10 N sideways | 12 MPa | 2 MPa |
+| 10 N forward or back, if the neck took it alone | 5 MPa | 15 MPa; it does not: pushed back, the two arms take it (28 N, 3 MPa); pushed forward, the latch does (23 N, 18 MPa in its hook) |
+| Hip pin, standing on one leg | 6 MPa; 19 MPa with 20 N pressed down | 3 MPa; 11 MPa |
+| Picked up by the torso | the post's flange | the latch: 5 MPa in its hook |
+| Play at the waist, each way | turning 7.8°, sideways 1.3°, back 0.8°, forward 2.0° | turning 1.3°, sideways 1.5°, back 1.3°, forward 1.3° |
+| Whole robot on its feet, before it tips | 17° forward, 11° back, 20° sideways | 18° forward, 11° back, 20° sideways: the feet decide this, not the skirt |
+
 ---
 
 ## 2. What you need (parts list)
@@ -503,6 +539,7 @@ Renders:
 
 | Date | Change | Checked |
 |---|---|---|
+| 2026-12-24 | The skirt carries the robot (stage 2 of 2, section 1.2):<br>• **wide seat:** the torso stands on a rib and two feet (28 mm wide) in sockets in the skirt, below a wide web across the back of the cab. It stood on a 4 mm key;<br>• **back skirt** (`bshelf_`, `bskirt_`, new): two plates of the deck behind the cab swing 270° up, back and down. The arm on each one carries the torso's back; the green flap hangs over the hip and lifts with the thigh;<br>• **waist latch** (`latch`, new): the grey plate with the yellow tongue on the skirt's back hooks the torso down;<br>• **truck lock:** the side skirts' guide pins stand over the torso's feet until the side skirts slide out. That stroke now comes before the lift;<br>• **hip mounts:** pins 4.8 mm (were 4.0), thicker lugs, one more lock socket;<br>• the front skirts hang on a bar further forward, clear of the torso's feet;<br>• `waist_check_h.py` (new) works out the estimates; `pose_check_h.py` also checks the latch, the truck lock and the back skirt's arms;<br>• on the truck: the deck behind the cab is now the two stowed plates with fine seams round them; the round hatch gave way to the latch's two-fingered bar;<br>• 46 strokes (was 43), 91 parts (was 86), sizes unchanged | full `pose_check_h.py` run: all 46 strokes clear, every part one solid, all 7 presets clear, hips free over their whole range, latch and locks blocked as meant |
 | 2026-12-24 | Slim chest and shoulder stacks (stage 1 of 2; the tables in sections 5 to 9 follow with stage 2):<br>• the windshield splits in half on hinges along the A-pillars; each half turns 28° and is one side of the chest, with a ribbed strip between them;<br>• the hood is cut across its middle: its rear half (`spine`) is a swing arm on a hinge in the windshield's foot, its front half (`hood`) carries the grille. Nose up, chest round, then the arm swings down and the hood closes flat on itself behind the grille. The 21 mm drop, the T it locked on, the belly plate and the chest's side plates are gone;<br>• the headlight units turn 15° up on pivots beside the grille, into a V under the windows (they swept back 24° before);<br>• the silver posts of the bumper centre stay with the bumper ends; the black bay goes with the grille and drops into a socket in the skirt's front;<br>• **the stacks stay attached:** each pair slides 27 mm up on a rail, and its arm swings 90° in behind the cab. No plugs, no plug covers (`scap_` gone);<br>• the torso lifts 29.2 mm, turns, and drops 5.2 mm back so that its foot sinks into a socket in the skirt;<br>• chest 20 mm less deep (table in 1.1), 43 strokes (was 45), 86 parts (was 87), truck size unchanged;<br>• on the truck: a fine seam round each windshield half and across the hood, a black hinge bar across the hood's black panel, and the arms of the stacks behind the cab | full `pose_check_h.py` run: all 43 strokes clear, every part one solid, smallest gap between moving neighbours in the truck 0.17 mm |
 | 2026-12-24 | `Truck_to_Rover.html`, the 3D Builds project and its **Fold it** tab rebuilt for the 45 strokes and the new parts (`acov_`, `lflap_`, `belly`, `fplate_`, `scap_`, `pod_`), with two new poses, `wheels_round` and `forearms_closed` | page: no errors on desktop and phone sizes, 45 strokes; project: all 87 parts within 0.006 mm of the model in 25 poses; tab: all 334 bodies placed right at 10 moments; live files the same as the local ones; the tab was not watched in the page |
 | 2026-12-24 | Head sculpted in depth (`renders/head.jpg`): the old face was nearly flat. Now the face is a prow (its middle 4 to 5 mm ahead of its cheeks), the eyes sit deep under a brow ridge, the mouth plate has a keel, the cheek guards run back to the ears, the crest leans back 24° with a ridged gem, the helmet is a faceted dome with a raised spine and a neck guard, and the fins are broad and swept back. Same outer size (24 × 17 × 26 mm), so it still lies in its well in the cab | full `pose_check_h.py` run on the final model |

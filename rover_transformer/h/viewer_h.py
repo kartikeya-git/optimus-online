@@ -157,7 +157,7 @@ def build(out='Truck_to_Rover.html'):
     F = facts(m, poses, sweep, pairs)
     data = dict(q=Q, parts=parts, base=b64(base), nparts=len(names), strokes=strokes, S=colmajor(np.eye(4)), tips=[],
                 blurb=f_text.BLURB, where=f_text.WHERE, added=f_text.ADDED, joints=f_text.JOINTS, notes=f_text.NOTES,
-                checks=f_text.checks(F), poses=jp, presets=getattr(model_f, 'PRESETS', {}), skirt=dict(fskirt=['hip', *model_f.SKIRT_LIFT], sskirt=['twist', *model_f.TWIST_LIFT]))
+                checks=f_text.checks(F), poses=jp, presets=getattr(model_f, 'PRESETS', {}), skirt=dict(fskirt=['hip', *model_f.SKIRT_LIFT], bskirt=['hip', [-x for x in model_f.BACK_LIFT[0][::-1]], list(model_f.BACK_LIFT[1][::-1])], sskirt=['twist', *model_f.TWIST_LIFT]))
     html = (HERE / 'viewer_h_template.html').read_text().replace('__DATA__', json.dumps(data, separators=(',', ':')))
     p = HERE / out; p.write_text(html)
     return p, F

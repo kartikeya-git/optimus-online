@@ -16,16 +16,16 @@ import model_h as mh, kin
 
 HERE = Path(__file__).resolve().parent
 TOL = 0.3
-PAWL = {('door', 'fplate'): 0.6, ('chest', 'sarm'): 0.6, ('sarm', 'stack'): 0.6, ('hipj', 'hpawl'): 1.2, ('kneeb', 'kpawl'): 1.2, ('kpawl', 'thigh'): 1.2, ('farm', 'fender'): 0.6, ('fender', 'slink'): 0.6, ('fender', 'wing'): 0.6, ('fender', 'bump'): 0.6, ('acov', 'fender'): 0.6, ('grille', 'lamp'): 0.6, ('pod', 'rbody'): 0.6, ('hood', 'spine'): 0.6, ('chest', 'spine'): 0.6, ('chest', 'pec'): 0.6, ('door', 'farm'): 0.6, ('door', 'fist'): 0.6, ('cab', 'chest'): 0.6, ('grille', 'hood'): 0.6, ('cab', 'hood'): 0.6,
+PAWL = {('bshelf', 'waist'): 0.6, ('bskirt', 'waist'): 0.6, ('latch', 'waist'): 0.6, ('chassis', 'waist'): 0.6, ('door', 'fplate'): 0.6, ('chest', 'sarm'): 0.6, ('sarm', 'stack'): 0.6, ('hipj', 'hpawl'): 1.2, ('kneeb', 'kpawl'): 1.2, ('kpawl', 'thigh'): 1.2, ('farm', 'fender'): 0.6, ('fender', 'slink'): 0.6, ('fender', 'wing'): 0.6, ('fender', 'bump'): 0.6, ('acov', 'fender'): 0.6, ('grille', 'lamp'): 0.6, ('pod', 'rbody'): 0.6, ('hood', 'spine'): 0.6, ('chest', 'spine'): 0.6, ('chest', 'pec'): 0.6, ('door', 'farm'): 0.6, ('door', 'fist'): 0.6, ('cab', 'chest'): 0.6, ('grille', 'hood'): 0.6, ('cab', 'hood'): 0.6,
         ('chest', 'roof'): 0.6, ('chest', 'neck'): 0.6, ('head', 'neck'): 0.6}
       # pawl tooth or detent bump riding over: expected, small
-SINGLE = ('chassis', 'waist', 'cab', 'chest', 'spine', 'roof', 'neck', 'head', 'hood', 'grille')
-JOINTS = [('chest', 'pec'), ('hood', 'cab'), ('spine', 'chassis'), ('grille', 'waist'), ('door', 'fplate'), ('chest', 'sarm'), ('sarm', 'stack'), ('cab', 'chest'), ('chest', 'spine'), ('spine', 'hood'), ('grille', 'lamp'), ('hood', 'lamp'), ('hood', 'chassis'), ('hood', 'chest'), ('fender', 'wing'), ('fender', 'bump'), ('fender', 'acov'), ('hood', 'wing'), ('grille', 'bump'), ('chassis', 'chest'), ('chest', 'roof'), ('chest', 'neck'), ('neck', 'head'), ('chest', 'head'), ('roof', 'neck'), ('roof', 'head'), ('cab', 'hood'), ('hood', 'grille'), ('waist', 'chassis'), ('waist', 'fskirt'), ('waist', 'shang'), ('shang', 'sskirt'), ('sskirt', 'sblade'),
+SINGLE = ('latch', 'chassis', 'waist', 'cab', 'chest', 'spine', 'roof', 'neck', 'head', 'hood', 'grille')
+JOINTS = [('bshelf', 'waist'), ('bskirt', 'bshelf'), ('bskirt', 'waist'), ('latch', 'waist'), ('latch', 'cab'), ('bshelf', 'cab'), ('bshelf', 'hipj'), ('bskirt', 'hipj'), ('chassis', 'shang'), ('chest', 'pec'), ('hood', 'cab'), ('spine', 'chassis'), ('grille', 'waist'), ('door', 'fplate'), ('chest', 'sarm'), ('sarm', 'stack'), ('cab', 'chest'), ('chest', 'spine'), ('spine', 'hood'), ('grille', 'lamp'), ('hood', 'lamp'), ('hood', 'chassis'), ('hood', 'chest'), ('fender', 'wing'), ('fender', 'bump'), ('fender', 'acov'), ('hood', 'wing'), ('grille', 'bump'), ('chassis', 'chest'), ('chest', 'roof'), ('chest', 'neck'), ('neck', 'head'), ('chest', 'head'), ('roof', 'neck'), ('roof', 'head'), ('cab', 'hood'), ('hood', 'grille'), ('waist', 'chassis'), ('waist', 'fskirt'), ('waist', 'shang'), ('shang', 'sskirt'), ('sskirt', 'sblade'),
           ('cab', 'slink'), ('slink', 'fender'), ('fender', 'lamp'), ('chest', 'door'), ('fender', 'farm'), ('farm', 'door'), ('door', 'fist'), ('door', 'fing'), ('fist', 'fing'), ('cab', 'door'), ('fender', 'fwh'), ('cab', 'fender'), ('cab', 'sarm'), ('cab', 'grille'), ('chassis', 'waist'), ('chassis', 'grille'), ('cab', 'waist'),
           ('hipj', 'waist'), ('hpawl', 'hipj'), ('tcap', 'hipj'), ('thigh', 'tcap'), ('kneeb', 'thigh'), ('kpawl', 'thigh'), ('klock', 'kneeb'), ('klock', 'thigh'),
           ('rbody', 'kneeb'), ('rbody', 'thigh'), ('tarm', 'thigh'), ('tfront', 'thigh'), ('knee', 'rbody'), ('pod', 'rbody'), ('ankle', 'rbody'),
           ('anklb', 'ankle'), ('tail', 'anklb'), ('tail', 'ankle'), ('toe', 'tail'), ('heel', 'tail'), ('rwh1', 'pod'), ('rwh2', 'pod')]
-SOLID = ('pec', 'fplate', 'sarm', 'waist', 'chassis', 'cab', 'chest', 'spine', 'roof', 'neck', 'head', 'hood', 'grille', 'fskirt', 'shang', 'sskirt', 'sblade', 'slink', 'fender', 'wing', 'bump', 'acov', 'lamp', 'farm', 'door', 'fist', 'fing', 'stack',
+SOLID = ('bshelf', 'bskirt', 'latch', 'pec', 'fplate', 'sarm', 'waist', 'chassis', 'cab', 'chest', 'spine', 'roof', 'neck', 'head', 'hood', 'grille', 'fskirt', 'shang', 'sskirt', 'sblade', 'slink', 'fender', 'wing', 'bump', 'acov', 'lamp', 'farm', 'door', 'fist', 'fing', 'stack',
          'hipj', 'hpawl', 'tcap', 'thigh', 'tarm', 'tfront', 'kneeb', 'kpawl', 'klock', 'rbody', 'pod', 'knee', 'ankle', 'anklb', 'tail', 'toe', 'heel')
 ARMS = ('arm', 'elbow')
 UPPER = ARMS + ('head',)                                    # joints on the torso: the legs' positions don't matter to them
@@ -67,7 +67,7 @@ def posed(values, unlock=()):
 
 def tree(key):
     m, *_, ch = ctx()
-    return set(m.subtree(part(key), ch)) | {'hip': {'fskirt_A'}, 'twist': {'sskirt_A', 'sblade_A'}}.get(key, set())
+    return set(m.subtree(part(key), ch)) | {'hip': {'fskirt_A', 'bskirt_A'}, 'twist': {'sskirt_A', 'sblade_A'}}.get(key, set())
 
 # ------------------------------------------------------------------ jobs: each returns its report lines
 def j_stroke(ks):
@@ -126,13 +126,13 @@ def j_joint(key, quick):
     lo, hi, step = LIM[key]; m = ctx()[0]
     w, pw = sweep_joint(key, {}, 4 if quick else 13)
     out = [f'{key:6s} {lo:+4d}..{hi:+4d} deg: {"clear" if not w else w}{f"  (click ride-over {pw})" if pw else ""}']
-    clicks = list(range(lo, hi + 1, step if key not in ('fskirt', 'sskirt') else 20)); gaps = []
+    clicks = list(range(lo, hi + 1, step if key not in ('fskirt', 'sskirt', 'bskirt') else 20)); gaps = []
     for v in clicks: gaps.append(round(float(gap(posed({key: (v, v)}), part(key), m.parts[part(key)].parent)), 2))
     return out + [f'        gap to its parent at each click {dict(zip(clicks, gaps))}']
 
 def j_neigh(key):
     i = KEYS.index(key); out = []
-    group = [k for k in KEYS if (k in UPPER) == (key in UPPER) and k not in ('fskirt', 'sskirt')]
+    group = [k for k in KEYS if (k in UPPER) == (key in UPPER) and k not in ('fskirt', 'sskirt', 'bskirt')]
     if key not in group: return out
     i = group.index(key)
     for nb in ARMS if key == 'head' else group[max(0, i - 1):i] + group[i + 1:i + 2]:
@@ -195,6 +195,13 @@ def j_body_locks():
         out.append(f'upper cab {lab}, forced 5 deg either way: ' + say([turn(P, 'chest', ('cab', 'chassis', 'waist', 'fender_A', 'fender_B'), (0.0, mh.CHEST_Y, 0.0), (0, 0, 1), s * 5.0) for s in (1, -1)]))
     for lab, P in (('in the truck', poses[0]), ('before the nose swings down', poses[n]), ('on the robot', R)):
         out.append(f'whole torso on the skirt {lab}, forced 5 deg either way: ' + say([turn(P, 'chassis', ('waist',), (0.0, mh.POST_Y, 0.0), (0, 0, 1), s * 5.0) for s in (1, -1)]))
+    open_ = lambda P: kin.apply(m, P, [('rot', 'latch', (0.0, *mh.LATCH), (1, 0, 0), mh.LATCH_OPEN, None, False)], 1.0)
+    v = [push(P, 'chassis', ('latch',), (0.0, 0.0, 1.5)) for P in (R, open_(R))]
+    out.append(f'torso pulled 1.5 mm up on the robot: waist latch shut {v[0]:.1f} mm^3 ({"BLOCKED" if v[0] > 0.3 else "NOT BLOCKED"}), latch open {v[1]:.1f} ({"free" if v[1] < 0.3 else "NOT FREE"})')
+    v = [push(P, 'chassis', ('shang_A', 'shang_B'), (0.0, 0.0, 16.0)) for P in (poses[0], poses[next(i for i, x in enumerate(m.strokes) if x[1].startswith('waist: the torso lifts'))])]
+    out.append(f'torso lifted 16 mm in the truck: side skirts in {v[0]:.1f} mm^3 ({"BLOCKED" if v[0] > 0.3 else "NOT BLOCKED"} by their pins), side skirts out {v[1]:.1f} ({"free" if v[1] < 0.3 else "NOT FREE"})')
+    v = [turn(R, 'bshelf_A', ('cab', 'waist'), (0.0, *mh.BSH), (1, 0, 0), s * 5.0) for s in (1, -1)]
+    out.append(f'back skirt arm under the torso, forced 5 deg up / down: {say(v)}')
     v = [turn(R, 'spine', ('cab', 'chest', 'chassis', 'waist'), (0.0, *mh.NOSE), (1, 0, 0), s * 8.0) for s in (1, -1)]
     out.append(f'nose on the robot, forced 8 deg out / in: {v[0]:.1f} / {v[1]:.1f} mm^3')
     pv = (mh.PEC_AX[0], *(np.array(mh.WS0) + mh.GL_T * 14.0 + np.array([-mh.GL_T[1], mh.GL_T[0]]) * mh.PEC_AX[1]))
