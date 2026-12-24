@@ -8,7 +8,7 @@ BLURB = ('Model H: Rover Mk II rebuilt from scratch. Step 1 is the truck alone, 
          'Step 3 is the skirt and the arms: a separate skirt joins the torso to the legs and lets the torso lift and turn 180 degrees; each whole side of the cab pulls out in two stages and becomes an arm, with a shoulder half that was folded into the empty engine bay. The headlights fold over the front fenders to make the shoulders, the cab side with its door unfolds into the forearm, and the stacks unplug and stand on the robot\'s back. '
          'Step 4 is the chest and the nose: the upper cab turns 180 degrees and slides forward, so the windshield is the chest, and the hood and grille fold up behind it as the robot\'s back. '
          'In robot mode each leg poses on six clicking print-in-place joints (hip, thigh twist, leg out, knee, ankle tilt and roll), and the hips and knees lock so the poses hold; the arms swing and bend: use Pose the robot. '
-         'The head, a belly panel, a back skirt and bigger fists come next. GUIDE.md has the full build, transformation and joint guide.')
+         'The head, a belly panel and a back skirt come next. GUIDE.md has the full build, transformation and joint guide.')
 
 WHERE = [[k.replace('_', ' (each side)'), v] for k, v in model_h.GROUPS.items()]
 
@@ -40,7 +40,8 @@ JOINTS = [['Skirt: torso lift and turn', 'The torso\'s post (r 3.6, 0.3 mm clear
           ['Grille hinge', 'The grille and bumper centre fold 90° on a pin (r 1.2, 0.3 mm) along the front edge of the hood, flat against its underside; clicks at both ends.'],
           ['Arm swing and elbow (each arm)', 'The arm swings 0 to 90° forward on the wheel\'s axle line (clicks every 15°); the elbow bends 0 to 60° (clicks every 30°).'],
           ['Headlight fold (each arm)', 'The headlight, bumper end and brow are one unit on a 45° pin: pull it 10 mm out, turn it 180°, push it back in. Its stepped back locks it at both ends.'],
-          ['Door and fist (each arm)', 'The cab side unfolds 180° on a hinge at the elbow and lies along the forearm. The fist slides 14 mm out of its end.'],
+          ['Door and fist (each arm)', 'The cab side unfolds 180° on a hinge at the elbow and lies along the forearm. '],
+          ['Fist (each arm)', 'Stored in the door folded in two. It slides 24 mm out of the end, the outer half with the ring and little finger swings 180° round beside the inner half, and pushing the fist 4 mm back in locks it open.'],
           ['Stacks (removable)', 'Each pair of stacks stands on a foot plate with two plugs (r 2.5, 0.15 mm clearance). They push into the stack boxes in truck mode and into two plug boxes at the foot of the folded hood, the robot\'s back, in robot mode.'],
           ['Hip ratchet (each leg)', 'Toothed knuckle (r 6, grooves every 15°) on a silver pin (r 2.0, 0.4 mm clearance) in the skirt; a spring pawl finger (5.2 × 1.4 mm) clicks into it. Swings 90° down to robot mode, then ±45° for posing.'],
           ['Thigh twist (each leg)', 'Carrier under the hip plate turns on a captive post (r 3, head r 5.5, 0.35 to 0.4 mm clearance); face detents every 15°, stop peg at ±30°.'],
@@ -58,7 +59,7 @@ JOINTS = [['Skirt: torso lift and turn', 'The torso\'s post (r 3.6, 0.3 mm clear
           ['Wheel axles (all six)', 'Each wheel turns on a silver axle (r 2.0) with an outer retaining collar, printed in place with 0.4 mm clearance.']]
 
 NOTES = ['The skirt is a part of its own between the torso and the legs. Turning the torso on it puts the chest over the legs. The space between the chest and the folded hood is for the head.',
-         'With the arms hanging, raise them (Arm swing 30° or more) before twisting the legs or spreading them more than 15°.',
+         'With the arms hanging, raise them first: Arm swing 15° to spread the legs to 15°, 30° or more to twist them or spread them further.',
          'Hips lock at −45/0/+45 (leg slid out) and knees at 0/30/60/90 (yellow key flush); off those angles only the pawl holds. Posing limits: spread the legs before twisting them (legs together: ±10° both, ±25° one); with the toe down, keep the ankle roll at 0. Return every joint to 0 before folding back to the truck.',
          'Shin armour (knee pad, green shin plate, yellow chevrons) sits on the truck underside, out of sight until the legs swing down.',
          'The D-ring shackles moved under the rear bumper, so the foot sole (the bumper back face) is flat; the toe lights are on the bumper underside.']

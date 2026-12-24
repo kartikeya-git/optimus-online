@@ -60,7 +60,8 @@ ELB = (108.2, 29.6)                        # elbow axis (Y, Z), along X
 DOOR_X, DOOR_Y = 15.6, 74.7                # the cab side that unfolds: everything outside |x| = 15.6, from the door's front edge back
 DOOR_H = (111.0, 44.0)                     # its hinge on the forearm (Y, Z), along X
 LAMP_AX, LAMP_PULL = (33.0, 67.5), 10.0    # the headlight unit folds about the 45 degree line x = 33, y + z = 67.5, pulled out 10 mm along it
-FIST_OUT = 14.0                            # the fist slides out of the end of the door
+FIST_OUT, FIST_BACK = 24.2, 4.2            # the fist slides out of the end of the door; once its outer half has folded over, it pushes back in this far to lock
+FIST_AX = (29.1, 61.3)                     # the fist's fold (X, Z), along Y: its outer half (ring and little finger) lies on top of the inner half in the door
 ROOF_UP, UP_X = 6.0, 1.08                  # the cab above the hood line: this much taller, and this much wider, than first drawn
 SPLIT = (59.9, 60.3)                       # the cab splits here: top of the lower cab and the deck, underside of the upper cab (the chest)
 CHEST_Y, CHEST_SLIDE = 83.4, 23.0          # the chest turns about the vertical axis at this Y, then slides this far over the deck
@@ -891,12 +892,17 @@ def door_zone(c=0.0):
     x, y = DOOR_X - c, DOOR_Y - c
     return union([box(x, 40.0, y, 109.4 + c, 30.0, 73.6 + ROOF_UP + c), box(29.4 - c, 40.0, y, 116.0, 30.0, 74.0 + ROOF_UP + c), box(25.6 - c, 40.0, y, 116.0, 73.0 + ROOF_UP - c, 78.1 + ROOF_UP)])
 
-FIST_X = 17.4                                 # the fist's inner side: 14.6 mm wide
+FIST_X = 17.5                                 # the fist's inner side; open it is 23 mm wide
 
 def fist_room(c=0.0):
-    """The fist's garage in the front of the door, open at the door's front edge, with a wider channel for the wrist's flange."""
-    return union([box(FIST_X - c, 32.0 + c, 70.0, 94.6 + c, 36.4 - c, 49.4 + c), box(FIST_X - c, 27.8 + c, 70.0, 94.6 + c, 49.0, 55.2 + c),
-                  box(FIST_X - c, 27.8 + c, 77.4, 94.6 + c, 50.0, 57.0 + c)])
+    """The fist's garage in the door, open at the door's front edge: the folded fist, the channel of its hinge, the neck and
+    flange behind it, the channel of the flange's ear with its three click dimples, and the socket of the lock peg."""
+    x0, x1 = FIST_X - c, 28.95 + c
+    y = 106.0
+    return union([box(x0, x1, 70.0, 94.5 + c, 43.4 - c, 61.4), box(x0, x1, 70.0, 107.9 + c, 61.2, 77.6 + c), cyl((FIST_AX[0], 81.9, FIST_AX[1]), 'y', 2.4 + c, 23.8, 48),
+                  box(x0, x1, 90.0, 101.1 + c, 49.9 - c, 61.4), box(x0, x1, 90.0, 107.9 + c, 57.7 - c, 61.4), box(28.0, 30.9 + c, 77.7, 107.9 + c, 65.0 - c, 76.0 + c),
+                  box(28.5, 32.2 + c, 70.0, 98.3 - FIST_OUT + FIST_BACK + c, 46.7 - c, 49.7 + c)] +
+                 [M.sphere(1.15, 24).translate([30.55, y - d, 67.0]) for d in (0.0, FIST_OUT - FIST_BACK, FIST_OUT)])
 
 def door_armour(cab_pieces):
     """Side A door armour: the whole cab side with its window and roof edge, 15 mm thick, hinged on the forearm. Unfolded it
@@ -906,7 +912,7 @@ def door_armour(cab_pieces):
     b = union([q for q, _ in P])
     ch = union([hull([(DOOR_X + dx, yy, zz) for yy in (70.0, 114.0) for dx, zz in ((-1.0, z0 - k), (-1.0, z0 + k * 3.4), (4.6, z0 - k))]) for z0, k in ((32.6, 1.0), (74.0 + ROOF_UP, -1.0))])     # bevelled long edges
     cuts = [slot((DOOR_X, 95.2, 30.0), (DOOR_X, 95.2, 82.0), (-1, 0, 0), 0.7, 0.7), slot((DOOR_X, 74.0, 60.0), (DOOR_X, 95.0, 60.0), (-1, 0, 0), 0.7, 0.7),
-            slot((13.0, 86.0, 33.0), (35.0, 86.0, 33.0), (0, 0, -1), 0.7, 0.7), rbox(DOOR_X - 1.8, DOOR_X + 0.8, 77.6, 92.4, 62.2, 69.4, 0.3), rbox(DOOR_X - 1.8, DOOR_X + 0.8, 78.0, 92.0, 40.0, 46.0, 0.3), box(18.6, 31.6, 77.6, 84.4, 32.0, 33.8), box(DOOR_X - 0.2, 33.7, 87.6, 90.0, 32.0, 33.6), box(19.0, 31.2, 91.4, 93.6, 32.0, 33.6)]
+            slot((13.0, 86.0, 33.0), (35.0, 86.0, 33.0), (0, 0, -1), 0.7, 0.7), rbox(DOOR_X - 1.8, DOOR_X + 0.7, 77.6, 92.4, 62.2, 69.4, 0.3), rbox(DOOR_X - 1.8, DOOR_X + 0.7, 78.0, 92.0, 40.0, 46.0, 0.3), box(18.6, 31.6, 77.6, 84.4, 32.0, 33.8), box(DOOR_X - 0.2, 33.7, 87.6, 90.0, 32.0, 33.6), box(19.0, 31.2, 91.4, 93.6, 32.0, 33.6)]
     garage = fist_room(SC)
     cuts = union(cuts) + ch + garage + box(34.05, 40.0, 70.0, 90.5, 30.0, 51.0) + cyl((32.0, 2 * y - ELB[0], 2 * z - ELB[1]), 'x', 3.3, 4.4, 48)      # and room for the elbow's inner knuckle once unfolded
     P = keep([(q - cuts, c) for q, c in P])
@@ -919,17 +925,48 @@ def door_armour(cab_pieces):
     P.append((M.sphere(0.5, 16).translate([35.0, y, z + 3.1]), GREY_D))                              # fold click
     return P
 
+def finger(x0, x1, yb, zf):
+    """One curled finger, x0..x1 wide: its knuckle at the top, the middle joint standing furthest forward (z = zf), the tip
+    rolled in under the fist (bottom at y = yb)."""
+    seg = lambda pts, r: rnd(hull([(x, y, z) for x in (x0, x1) for y, z in pts]), r)
+    return [(seg([(92.3, zf + 3.0), (91.0, zf + 1.6), (85.2, zf + 1.1), (85.2, 53.0), (92.3, 53.0)], 0.6), GREY_L),
+            (seg([(84.7, zf + 0.7), (84.0, zf), (79.0, zf), (yb + 0.8, zf + 2.6), (yb, zf + 5.0), (yb, 54.0), (84.7, 54.0)], 0.7), GREY)]
+
 def fist():
-    """Side A fist: a block fist with finger and knuckle grooves, stored in the door; slides out of its end on the wrist."""
-    f = union([rnd(box(FIST_X, 32.0, 75.0, 89.6, 36.4, 49.4), 1.3), rnd(px(FIST_X, 27.8, [(75.6, 40.0), (75.6, 50.4), (79.8, 55.2), (90.0, 55.2), (90.0, 40.0)], k=0.8), 0.8)])      # its back edge is bevelled: the shin passes it when the leg swings out
-    knuckles = [FIST_X + 14.6 * k / 4 for k in (1, 2, 3)]
-    cuts = [slot((x, 74.6, 36.4), (x, 84.0, 36.4), (0, 0, -1), 0.7, 0.9) for x in knuckles]       # fingers (robot front)
-    cuts += [slot((x, 75.0, 36.0), (x, 75.0, 49.6), (0, -1, 0), 0.7, 0.9) for x in knuckles]
-    cuts += [slot((FIST_X - 0.2, y, 36.4), (32.2, y, 36.4), (0, 0, -1), 0.6, 0.7) for y in (79.2, 84.0)]
-    P = [(grooves(f, cuts), GREY)]
-    P.append((box(FIST_X + 1.4, 30.6, 85.4, 88.2, 36.4, 37.4), GREY_L))                                # knuckle guard
-    P.append((union([box(FIST_X + 0.4, 31.6, 88.0, 94.6, 36.8, 49.0), box(FIST_X + 0.4, 27.4, 88.0, 94.6, 48.0, 54.8), box(FIST_X + 0.4, 27.4, 91.8, 94.6, 50.0, 57.0)]), DARK))    # wrist and its flange
+    """Side A fist, inner half: thumb, index and middle finger, wrist, and the hinge that carries the outer half. It is stored in
+    the door with the outer half folded on top; a neck and a flange with an ear keep it in, and a spring leaf in the ear clicks."""
+    ax, az = FIST_AX; x0, x1 = FIST_X, 28.95
+    P = finger(17.8, 23.0, 75.5, 44.2) + finger(23.5, x1, 75.0, 43.4)
+    P.append((rbox(x0 + 1.0, x1, 76.6, 92.6, 47.2, 60.6, 0.7), DARK))                                   # palm
+    P += [(rbox(x0, 21.0, 84.6, 91.4, 51.6, 57.8, 0.8), GREY_L), (rbox(x0, 21.0, 78.0, 84.1, 49.6, 55.6, 0.8), GREY)]                 # thumb on the body side
+    P.append((rbox(x0 + 2.4, 26.0, 79.2, 90.4, 60.0, 61.1, 0.3), GREY))                                 # palm plate (robot back)
+    P.append((rbox(x0 + 0.9, x1, 91.5, 94.5, 45.6, 60.6, 0.4), DARK)); P.append((box(x0 + 1.4, x1, 92.9, 93.7, 45.2, 46.4), AMB))      # wrist with an amber line
+    P.append((box(x0 + 0.4, 28.6, 92.0, 101.1, 49.9, 61.1), DARK)); P.append((box(x0, x1, 92.0, 107.9, 57.7, 61.1), DARK))        # neck
+    flange = box(x0, x1, 98.7, 107.9, 57.7, 77.6) + box(28.0, 30.9, 102.1, 107.9, 65.0, 76.0)
+    flange -= box(28.95, 29.8, 103.4, 109.0, 64.0, 74.5) + box(28.95, 32.0, 103.4, 103.9, 64.0, 74.5)      # the spring leaf, 1.1 thick and 9.5 long, free at its lower end
+    P.append((flange, DARK)); P.append((M.sphere(0.95, 24).translate([30.55, 106.0, 67.0]) ^ box(30.0, 33.0, 104.0, 107.9, 65.0, 69.0), DARK))       # its click bump
+    room = cyl((ax, 83.9, az), 'y', 2.7, 7.4, 48)                                                      # the outer half's knuckle turns in here
+    P = keep([(q - room, c) for q, c in P])
+    P += [(cyl((ax, y, az), 'y', 2.4, h, 48), GREY_D) for y, h in ((78.4, 3.6), (89.6, 4.0))]
+    P.append((cyl((ax, 84.1, az), 'y', 1.25, 15.0, 40), SILVER))                                        # hinge pin
     return P
+
+def fist_half():
+    """Side A fist, outer half: ring and little finger, drawn beside the inner half as in the robot, then folded 180 degrees
+    back on top of it, as it is stored in the door. Its peg locks into the end of the door; the cuff fills the wrist beside it."""
+    ax, az = FIST_AX; x0, x1 = 29.25, 40.4
+    P = finger(x0, 34.7, 75.4, 45.0) + finger(35.2, x1 - 0.1, 76.4, 46.2)
+    P.append((rbox(x0, x1 - 0.8, 77.0, 92.6, 48.4, 60.6, 0.7), DARK))
+    P.append((rbox(32.2, x1 - 2.4, 79.2, 90.4, 60.0, 61.1, 0.3), GREY)); P.append((rbox(37.0, x1, 79.6, 90.8, 53.4, 59.4, 0.5), GREY_L))    # palm plate and outer guard
+    P.append((rbox(x0, x1 - 0.9, 91.5, 94.5, 46.6, 60.6, 0.4), DARK)); P.append((box(x0, x1 - 1.4, 92.9, 93.7, 46.2, 47.4), AMB))
+    P.append((rbox(34.6, x1 - 0.9, 92.0, 98.3, 47.6, 60.2, 0.6), DARK))                                 # cuff, beside the door's end
+    P.append((box(29.5, 32.2, 93.0, 98.3, 46.7, 49.7), GREY_D))                                  # lock peg
+    room = cyl((ax, 78.4, az), 'y', 2.7, 4.2, 48) + cyl((ax, 89.6, az), 'y', 2.7, 4.6, 48)
+    P = keep([(q - room, c) for q, c in P])
+    P.append((cyl((ax, 83.9, az), 'y', 2.4, 6.8, 48), GREY_D))
+    bore = cyl((ax, 84.1, az), 'y', 1.25 + SC, 15.6, 40)
+    T = kin.about((ax, 0.0, az), (0, 1, 0), 180.0)[:3].tolist()
+    return [((q - bore).transform(T), c) for q, c in P]
 
 def peg(y, c=0.0):
     """A stack's plug (grown by c)."""
@@ -1693,7 +1730,7 @@ GROUPS = dict(          # truck part -> what it is on the sheet (the robot part 
     chassis='torso base: the deck behind the cab, hollow underneath; carries the lift-and-turn post. Its rear end, hidden in the truck, is the lower chest: slanted amber lamps and a silver grille', waist='skirt: a part of its own that joins the torso to the legs. Waist block with the post\'s bore and both hip pins, and the grey, green and yellow centre plate',
     fskirt_='front skirt: green plate with a yellow bar, hinged; lifts with the thigh', shang_='side skirt hanger: slides out on two captive pins', sskirt_='side skirt: green armour plate, black panel, yellow bar; flares out', sblade_='side skirt\'s lower blade, slides down out of it',
     slink_='shoulder link: hidden behind the front wheel; its shaft slides, turns and locks in the cab side', 
-    farm_='forearm core: low side panel (silver block, green panel, yellow slashes), air tank and stack boxes, with the plug sockets for the pipes', fist_='fist: slides out of the end of the door',  cab='lower cab: cab floor and door bases; carries the shoulder shafts, the slots the chest slides in and the two arms of the hood\'s hinge',
+    farm_='forearm core: low side panel (silver block, green panel, yellow slashes), air tank and stack boxes, with the plug sockets for the pipes', fist_='fist, inner half (thumb, index and middle finger): slides out of the end of the door on its neck', fing_='fist, outer half (ring and little finger): stored folded on top of the inner half, swings round beside it',  cab='lower cab: cab floor and door bases; carries the shoulder shafts, the slots the chest slides in and the two arms of the hood\'s hinge',
     hood='hood: black power bulge and scoop between raised orange shoulders. Folds up behind the chest; its sculpted underside is the robot\'s back, with channels and plug boxes for the stacks', grille='chrome grille with five bars and a badge, and the bumper centre: folds flat against the hood\'s underside, the middle of the robot\'s back',
     door_='forearm armour: the cab side with its window and roof edge, unfolds at the elbow; the fist lives in it', lamp_='headlight unit: headlight housing, bumper end with the fog lamp, and brow; folds over to the front of the shoulder',
     fender_='shoulder and upper arm in one: front fender, armour core, light grey upper arm, step box', fwh_='front wheel',  stack_="pair of chrome stacks on a foot plate: removable plugs, moved from the stack boxes to the robot's back",
@@ -1733,6 +1770,7 @@ def build():
     m.side('farm_', 'fender_', keep([(q - rest, c) for q, c in forearm()]), 'arm')
     m.side('door_', 'farm_', door, 'arm')
     m.side('fist_', 'door_', fist(), 'arm')
+    m.side('fing_', 'fist_', fist_half(), 'arm')
     m.side('stack_', 'cab', stacks(), 'stack')
     shin, fblock, tshell = rear_body()
     m.side('hpawl_', 'waist', hip_pawl(), 'leg')
@@ -1808,7 +1846,9 @@ def build():
              kin.rot_move('knee_', (15.0, KNEE_PIN[0], KNEE_PIN[1]), (1, 0, 0), -180.0))
     m.stroke('Arms', 'arms: each side turns 90 degrees down on the shoulder joint: fender on top with the wheel behind it, forearm hanging', kin.rot_move('fender_', (24.0, *SHT), (1, 0, 0), -90.0))
     m.stroke('Arms', 'forearms: each cab side (door, window and roof edge) unfolds 180 degrees at the elbow and lies along the forearm', kin.rot_move('door_', (34.0, *DOOR_H), (1, 0, 0), -180.0))
-    m.stroke('Arms', f'fists: each fist slides {FIST_OUT:.0f} mm out of the end of the door', kin.slide_move('fist_', (0, -FIST_OUT, 0)))
+    m.stroke('Arms', f'fists: each fist slides {FIST_OUT:.1f} mm out of the end of the door, its outer half folded on top', kin.slide_move('fist_', (0, -FIST_OUT, 0)))
+    m.stroke('Arms', 'fists: the outer half, with the ring and little finger, swings 180 degrees round beside the inner half', kin.rot_move('fing_', (FIST_AX[0], 0, FIST_AX[1]), (0, 1, 0), 180.0))
+    m.stroke('Arms', f'fist lock: push each fist back in {FIST_BACK:.1f} mm; its peg drops into the end of the door, so it can\'t fold back', kin.slide_move('fist_', (0, FIST_BACK, 0)))
     m.stroke('Skirt', f'side skirts: flare out {FLARE:.0f} degrees', kin.rot_move('sskirt_', (SSH[0], 0, SSH[1]), (0, 1, 0), -FLARE))
     m.stroke('Skirt', f'side skirts: a blade slides {BLADE:.0f} mm down out of each', kin.slide_move('sblade_', (0, 0, -BLADE)))
     m.poses = POSES
