@@ -96,7 +96,7 @@ Every part was rigid in step 1.
 
 The green rear body splits down the middle into two legs. Each leg then opens up into thigh, knee, shin, ankle, foot and toe, using only pieces the truck already has: the extra joints come from subdividing existing parts, not from new panels. `renders/legs_steps.jpg` shows the strokes and close-ups; `renders/legs_snaps.jpg` shows the snap joints, the shins and the heel.
 
-The full list of 36 strokes (arms, legs, skirt and head, in order) is in GUIDE.md section 5. The leg strokes: the shin slides 59 mm down the thigh; the leg slides 4.4 mm out, swings 90° down on its hip pin and locks with a last 1.6 mm push; the thigh armour and front pop 5 mm; the ankle slides 10 mm, the toe 8 mm, the heel 6 mm; the knee cap flips up.
+The full list of 37 strokes (arms, legs, skirt and head, in order) is in GUIDE.md section 5. The leg strokes: the shin slides 59 mm down the thigh; the leg slides 4.4 mm out, swings 90° down on its hip pin and locks with a last 1.6 mm push; the thigh armour and front pop 5 mm; the ankle slides 10 mm, the toe 8 mm, the heel 6 mm; the knee cap flips up.
 
 **Posable joints (robot mode), all print-in-place, no balls:**
 
@@ -148,19 +148,19 @@ Checks (every pose, 12 samples per stroke, 0.3 mm tolerance):
 - **Looks:** grey and green centre plate with a yellow tongue, two green front skirts with yellow bars that lift with the thighs, and side skirts that slide out, flare and drop a blade.
 
 **Arms** (`renders/arms.jpg`): each whole side of the front of the truck is one arm.
-- **Shoulder:** the front fender with its wheel, on an angular armour block that is folded into the empty engine bay in truck mode. It has a 45° face, four black slots and a light grey chevron.
-- **Shoulder wing:** the hood's outer strip, the brow and the fender's front corner are one plate on a hidden post. It pops 5.4 mm up out of its bed in the fender and swings 28° out, into a pointed wing over the shoulder joint. The recess round the joint is dark. The bumper end folds 180° and lies flat behind the shoulder.
+- **Shoulder:** the front fender with its wheel, on an angular armour block that is folded into the empty engine bay in truck mode. It is stepped in two 45° facets, with a light grey band, an amber line and four black slots.
+- **Shoulder wing:** the hood's outer strip, the brow and the fender's front corner are one plate on a hidden post. It lifts 4.4 mm out of its bed in the fender, turns 74° and presses back in, where a key locks it across the front of the shoulder as a wide wedge with a raised tip (`renders/shoulders.jpg`). The recess round the joint is dark. The bumper end folds 180° and lies flat behind the shoulder.
 - **Upper arm:** a light grey block with the orange step box, fixed to the shoulder.
 - **Forearm:** the low side panel and stack boxes, on the elbow. The cab side (door, window, B-pillar and roof edge) unfolds 180° at the elbow and lies along it as orange armour. The ribbed air tank behind the cab is part of the cab side: when it unfolds, the tank turns up into the gap between the upper arm and the forearm and hides the elbow.
 - **Fist:** 23 mm wide, to the robot sheet's size, which is wider than the door can hold in one piece. So it is stored folded in two: the inner half (thumb, index and middle finger) with the outer half (ring and little finger) on top. It slides 24.2 mm out of the door's end, the outer half swings 180° round beside the inner half, and a 4.2 mm push back in drops a peg into the door's end, which locks the fold (`renders/fists.jpg`).
 - **Shoulder link:** hidden behind the front wheel. The side pulls out in two stages (27.2 mm on the shaft, 12 mm along the shoulder pin), swings up beside the chest and locks. Once the link has swung, the second stage can't slide back in.
-- **Size:** the robot is 185 mm across the shoulder wings, 176 mm across the arms.
+- **Size:** the robot is 191 mm across the shoulder wings, 176 mm across the arms.
 
 **Stacks:** two plug-in pairs, the only loose parts. They stand on the silver boxes in truck mode and on the robot's back in robot mode.
 
 ## Step 4: the chest and the backpack (done)
 
-`renders/chest.jpg` shows the strokes, `renders/robot_step6.jpg` the robot beside the robot sheet.
+`renders/chest.jpg` shows the strokes, `renders/robot_step7.jpg` the robot beside the robot sheet.
 
 **Proportions:** above the hood line the cab is 6 mm taller and 8 % wider. That makes room for the head and gives the arms thicker forearm armour. The sides of the truck are 2 mm wider each, for thicker forearms. 
 

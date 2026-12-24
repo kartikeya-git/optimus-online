@@ -159,7 +159,7 @@ def j_locks(key):
     return out + [f'{key:5s} unlocked, swept {lo:+d}..{hi:+d} every 2.5 deg: {"free" if not bad else bad}']
 
 def j_arm_locks():
-    """The shoulder shaft's wing in its keyway / socket, the wing plate sunk in the fender (truck) and popped up (robot), and the fist."""
+    """The shoulder shaft's wing in its keyway / socket, the wing plate's key in its two slots (truck, robot) and its captive head, and the fist."""
     m, poses, R, _, _ = ctx(); out = []
     def forced(P, part_, other, p, ax, d):
         Q = kin.apply(m, P, [('rot', part_, p, ax, d, None, False)], 1.0)
@@ -168,7 +168,11 @@ def j_arm_locks():
     for lab, P in (('truck', poses[0]), ('robot', R)):
         for part_, other, p, ax, what in (('slink_A', 'cab', (0.0, *mh.SHP), (1, 0, 0), 'shoulder link'), ('wing_A', 'fender_A', (*mh.WPIV, 0.0), (0, 0, 1), 'shoulder wing')):
             v = [forced(P, part_, other, p, ax, s * 8.0) for s in (1, -1)]
-            out.append(f'{what} in {lab} mode, forced 8 deg either way: {"BLOCKED" if min(v) > 0.3 else "held by its click only" if part_ == "wing_A" else "NOT BLOCKED"} ({v[0]:.1f} / {v[1]:.1f} mm^3)')
+            out.append(f'{what} in {lab} mode, forced 8 deg either way: {"BLOCKED" if min(v) > 0.3 else "NOT BLOCKED"} ({v[0]:.1f} / {v[1]:.1f} mm^3)')
+    n = next(i for i, x in enumerate(m.strokes) if x[1].startswith('shoulder wings: turn'))
+    v = [forced(P, 'wing_A', 'fender_A', (*mh.WPIV, 0.0), (0, 0, 1), d) for P, d in ((poses[n], 8.0), (poses[n + 1], -8.0))]
+    pull = lambda P, d: (lambda Q: (kin.placed(m, Q, 'wing_A') ^ kin.placed(m, Q, 'fender_A')).volume())(kin.apply(m, P, [('slide', 'wing_A', (0.0, 0.0, d), None, None, None, False)], 1.0))
+    out.append(f'shoulder wing lifted, turned 8 deg on from either end: {v[0]:.1f} / {v[1]:.1f} mm^3 ({"free to turn" if max(v) <= 0.6 else "NOT FREE"}); lifted wing pulled 1.5 mm further: {pull(poses[n], 1.5):.1f} mm^3 ({"BLOCKED" if pull(poses[n], 1.5) > 0.3 else "NOT BLOCKED"} by its captive head); its click ride-over lifting out in robot mode {max(pull(R, h) for h in (0.8, 1.2, 2.0, 3.0)):.2f} mm^3')
     push = lambda P, d: (lambda Q: (kin.placed(m, Q, 'fender_A') ^ kin.placed(m, Q, 'slink_A')).volume())(kin.apply(m, P, [('slide', 'fender_A', (d, 0.0, 0.0), None, None, None, False)], 1.0))
     n, n2 = (next(i for i, x in enumerate(m.strokes) if x[1].startswith(w)) + 1 for w in ('arms: each side of', 'shoulder lock'))
     out.append(f'side pushed 4 mm back in along the shoulder pin: {push(poses[n], -4.0):.1f} mm^3 before the link swings (free), {push(poses[n2], -4.0):.1f} after, {push(R, -4.0):.1f} with the arm down ({"BLOCKED" if min(push(poses[n2], -4.0), push(R, -4.0)) > 0.3 else "NOT BLOCKED"})')
