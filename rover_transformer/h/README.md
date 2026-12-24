@@ -63,7 +63,7 @@ The truck was built in four passes:
 - Orange B-pillar trims at the cab back.
 - Mirrors; silver side trim plates with bolts.
 - Roof light bar: four big amber lamps in separate black housings, small amber end markers.
-- Black roof fairing with an orange top panel and two dark roof pods.
+- Black roof fairing with an orange top panel and two dark roof pods. Its middle is the roof hatch.
 
 **Behind the cab:**
 - Twin thick chrome stacks each side: ribbed base sleeve, clamp ring with a bolt, perforated heat shield with bolted straps, a two-tier collar at roof height, smooth bent tops with dark bores.
@@ -96,7 +96,7 @@ Every part was rigid in step 1.
 
 The green rear body splits down the middle into two legs. Each leg then opens up into thigh, knee, shin, ankle, foot and toe, using only pieces the truck already has: the extra joints come from subdividing existing parts, not from new panels. `renders/legs_steps.jpg` shows the strokes and close-ups; `renders/legs_snaps.jpg` shows the snap joints, the shins and the heel.
 
-The full list of 36 strokes (arms, legs and skirt, in order) is in GUIDE.md section 5. The leg strokes: the shin slides 59 mm down the thigh; the leg slides 4.4 mm out, swings 90° down on its hip pin and locks with a last 1.6 mm push; the thigh armour and front pop 5 mm; the ankle slides 10 mm, the toe 8 mm, the heel 6 mm; the knee cap flips up.
+The full list of 38 strokes (arms, legs, skirt and head, in order) is in GUIDE.md section 5. The leg strokes: the shin slides 59 mm down the thigh; the leg slides 4.4 mm out, swings 90° down on its hip pin and locks with a last 1.6 mm push; the thigh armour and front pop 5 mm; the ankle slides 10 mm, the toe 8 mm, the heel 6 mm; the knee cap flips up.
 
 **Posable joints (robot mode), all print-in-place, no balls:**
 
@@ -153,7 +153,7 @@ Checks (every pose, 12 samples per stroke, 0.3 mm tolerance):
 - **Forearm:** the low side panel, air tank and stack boxes, on the elbow. The cab side (door, window, B-pillar and roof edge) unfolds 180° at the elbow and lies along it as orange armour.
 - **Fist:** 23 mm wide, to the robot sheet's size, which is wider than the door can hold in one piece. So it is stored folded in two: the inner half (thumb, index and middle finger) with the outer half (ring and little finger) on top. It slides 24.2 mm out of the door's end, the outer half swings 180° round beside the inner half, and a 4.2 mm push back in drops a peg into the door's end, which locks the fold (`renders/fists.jpg`).
 - **Shoulder link:** hidden behind the front wheel. The side pulls out in two stages (27.2 mm on the shaft, 12 mm along the shoulder pin), swings up beside the chest and locks. Once the link has swung, the second stage can't slide back in.
-- **Size:** the robot is 176 mm across the arms and 259 mm to the roof, a ratio of 0.68. The robot sheet is about 0.69.
+- **Size:** the robot is 176 mm across the arms.
 
 **Stacks:** two plug-in pairs, the only loose parts. They stand on the silver boxes in truck mode and on the robot's back in robot mode.
 
@@ -173,6 +173,22 @@ Checks (every pose, 12 samples per stroke, 0.3 mm tolerance):
 - The grille and the bumper centre are one part. It folds down flat against the hood's underside, which is sculpted with a black ribbed panel, orange rails and two plug boxes.
 - The stacks plug into those boxes, either side of the grille.
 
+## Step 5: the head and the roof (done)
+
+`renders/head.jpg` shows the strokes and close-ups, `renders/robot_step5.jpg` the robot beside the robot sheet.
+
+**Head:** modelled after the robot sheet's helmet, at the sheet's size: 21 mm from chin to helmet, 24 mm over the ears, fins 5 mm higher.
+- In truck mode it lies face down in a well inside the cab, under the roof.
+- It hangs on a collar with two arms on pins in the fairing. The collar swings 90° up, stops level across the opening and becomes the robot's collar, with raised lapels and a green throat plate.
+- It turns 60° to each side on a captive neck post, with a click every 30°.
+
+**Roof:** the middle of the cab roof and black fairing is a hatch.
+- Its front edge is hidden behind the light bar and its sides read as panel lines on the fairing.
+- It opens 180° back on pins at the fairing's rear edge and lies over the middle of the gap between the chest and the folded hood.
+- Its inside faces up on the robot, so it is sculpted too: ribs, two amber lights and a slotted orange lip.
+
+**Size:** the robot is 278 mm tall to the tips of the fins, 273 mm to the top of the helmet.
+
 ## Planned breakdown
 
 These parts are already separate. Which truck part becomes which robot part, following the robot sheet:
@@ -186,8 +202,8 @@ These parts are already separate. Which truck part becomes which robot part, fol
 | step boxes | upper arms (done) |
 | low side panels, stack boxes, cab sides with doors and roof edges | forearms (done) |
 | stacks | on the robot's back, plugged in either side of the grille (done) |
-| cab roof, fairing | flips over and brings up the head |
-| inside the cab, under the roof | head |
+| cab roof, fairing | middle: a hatch that lies open behind the head; sides: the collar bones beside it (done) |
+| inside the cab, under the roof | head and its collar (done) |
 | deck behind the cab | torso base, on the skirt's post (done) |
 | the two green rear-body halves | legs (green shins with yellow chevrons) |
 | rear tandem wheels | shin wheels, two per leg |

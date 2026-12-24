@@ -360,11 +360,11 @@ function poseUI(){
  skirtFollow();
  const box=$('sliders');box.innerHTML='';
  JP.forEach(j=>{
-  const v=PV[j.key][side===2?1:0],row=document.createElement('label');row.className='prow';
+  const v=PV[j.key][side===2&&!j.one?1:0],row=document.createElement('label');row.className='prow';
   const tag=x=>x+'°'+(j.lock?(j.lock.at.includes(x)&&!UNLOCK[j.key]?' 🔒':' ·'):'');
   row.innerHTML='<span>'+j.label+(j.lock?' <small>(locks at '+j.lock.at.join(', ')+')</small>':'')+'</span><input type="range" min="'+j.lo+'" max="'+j.hi+'" step="'+j.step+'" value="'+v+'" aria-label="'+j.label+'"><output>'+tag(v)+'</output>';
   const inp=row.querySelector('input'),out=row.querySelector('output');
-  inp.oninput=()=>{const x=+inp.value;if(side!==2)PV[j.key][0]=x;if(side!==1)PV[j.key][1]=x;out.textContent=tag(x);skirtFollow();for(const k in c.skirt||{}){const f=box.querySelector('[data-k='+k+']');if(f){f.value=PV[k][side===2?1:0];f.nextElementSibling.textContent=f.value+'°'}}toRobot()};inp.dataset.k=j.key;
+  inp.oninput=()=>{const x=+inp.value;if(side!==2||j.one)PV[j.key][0]=x;if(side!==1&&!j.one)PV[j.key][1]=x;out.textContent=tag(x);skirtFollow();for(const k in c.skirt||{}){const f=box.querySelector('[data-k='+k+']');if(f){f.value=PV[k][side===2?1:0];f.nextElementSibling.textContent=f.value+'°'}}toRobot()};inp.dataset.k=j.key;
   box.appendChild(row);
  });
 }

@@ -144,6 +144,8 @@ def build(out='Truck_to_Rover.html'):
         for k_, val in (('A', (1.0, 0.0)), ('B', (0.0, 1.0))):
             side[k_] = [dict(k=0, p=idx[pt_], r=idx[ref if ref is not None else m.parts[pt_].parent], a=np.round(a_, 4).tolist(), b=np.round(b_, 6).tolist(), c=float(c_))
                         for kind, pt_, a_, b_, c_, ref in kin.expand(m, model_f.pose_moves({key: val})) if kind == 'rot']
+        one = part in m.parts                                # a part in the middle has one value, kept as side A's
+        if one: side['B'] = []
         lk = {}
         if key in getattr(model_f, 'LOCKS', {}):
             for k_, val in (('A', (1.0, 0.0)), ('B', (0.0, 1.0))):
@@ -151,7 +153,7 @@ def build(out='Truck_to_Rover.html'):
                 lk[k_] = [dict(k=1, p=idx[pt_], r=idx[ref if ref is not None else m.parts[pt_].parent], a=np.round(a_, 4).tolist())
                           for kind, pt_, a_, b_, c_, ref in full if kind == 'slide' and pt_.endswith(k_)]
             lk['at'] = list(model_f.LOCKS[key][2])
-        jp.append(dict(key=key, label=lab, lo=lo, hi=hi, step=clk, A=side['A'], B=side['B'], lock=lk or None))
+        jp.append(dict(key=key, label=lab, lo=lo, hi=hi, step=clk, A=side['A'], B=side['B'], lock=lk or None, one=one))
     F = facts(m, poses, sweep, pairs)
     data = dict(q=Q, parts=parts, base=b64(base), nparts=len(names), strokes=strokes, S=colmajor(np.eye(4)), tips=[],
                 blurb=f_text.BLURB, where=f_text.WHERE, added=f_text.ADDED, joints=f_text.JOINTS, notes=f_text.NOTES,

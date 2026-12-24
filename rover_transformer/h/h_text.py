@@ -7,8 +7,9 @@ BLURB = ('Model H: Rover Mk II rebuilt from scratch. Step 1 is the truck alone, 
          'slide 59 mm down grey thighs hidden inside them and spread apart, then open up: the feet slide out of the shins, the toes slide forward and the knee caps flip up. '
          'Step 3 is the skirt and the arms: a separate skirt joins the torso to the legs and lets the torso lift and turn 180 degrees; each whole side of the cab pulls out in two stages and becomes an arm, with a shoulder half that was folded into the empty engine bay. The headlights fold over the front fenders to make the shoulders, the cab side with its door unfolds into the forearm, and the stacks unplug and stand on the robot\'s back. '
          'Step 4 is the chest and the nose: the upper cab turns 180 degrees and slides forward, so the windshield is the chest, and the hood and grille fold up behind it as the robot\'s back. '
-         'In robot mode each leg poses on six clicking print-in-place joints (hip, thigh twist, leg out, knee, ankle tilt and roll), and the hips and knees lock so the poses hold; the arms swing and bend: use Pose the robot. '
-         'The head, a belly panel and a back skirt come next. GUIDE.md has the full build, transformation and joint guide.')
+         'Step 5 is the head: the middle of the cab roof opens back like a hatch, and the head swings up out of the cab on its collar. '
+         'In robot mode each leg poses on six clicking print-in-place joints (hip, thigh twist, leg out, knee, ankle tilt and roll), and the hips and knees lock so the poses hold; the arms swing and bend and the head turns: use Pose the robot. '
+         'A belly panel and a back skirt come next. GUIDE.md has the full build, transformation and joint guide.')
 
 WHERE = [[k.replace('_', ' (each side)'), v] for k, v in model_h.GROUPS.items()]
 
@@ -38,6 +39,9 @@ JOINTS = [['Skirt: torso lift and turn', 'The torso\'s post (r 3.6, 0.3 mm clear
           ['Chest carriage and turntable', 'The upper cab sits on a flanged boss (r 6.5) on a carriage with two T feet in slots in the lower cab, 0.35 mm clearance. It turns 180° and slides 23 mm forward; two cleats on the deck then stop it turning back. Clicks at every end.'],
           ['Hood hinge and lock', 'The hood folds 90° on a pin (r 1.8, 0.35 mm) between two arms on the lower cab, then drops 3.2 mm: the flat ends of the pin fall into slots, so it can\'t fold back.'],
           ['Grille hinge', 'The grille and bumper centre fold 90° on a pin (r 1.2, 0.3 mm) along the front edge of the hood, flat against its underside; clicks at both ends.'],
+          ['Roof hatch', 'The middle strip of the cab roof and fairing opens 180° back on two pins (r 1.5, 0.3 mm) at the fairing\'s rear edge and lies flat over the gap behind the chest. Click bumps hold it shut and open.'],
+          ['Head lift', 'The head lies face down in a well in the cab. It hangs on a collar with two arms on pins (r 1.6, 0.3 mm) in the fairing and swings 90° up. A tab on each side of the collar stops it level; clicks at both ends.'],
+          ['Head turn', 'The head turns on a post (r 2.6) with a coned flange (r 4.4) held inside it, 0.3 mm clearance; clicks every 30°, 60° to each side.'],
           ['Arm swing and elbow (each arm)', 'The arm swings 0 to 90° forward on the wheel\'s axle line (clicks every 15°); the elbow bends 0 to 60° (clicks every 30°).'],
           ['Headlight fold (each arm)', 'The headlight, bumper end and brow are one unit on a 45° pin: pull it 10 mm out, turn it 180°, push it back in. Its stepped back locks it at both ends.'],
           ['Door and fist (each arm)', 'The cab side unfolds 180° on a hinge at the elbow and lies along the forearm. '],
@@ -58,7 +62,7 @@ JOINTS = [['Skirt: torso lift and turn', 'The torso\'s post (r 3.6, 0.3 mm clear
           ['Leg magnets (truck)', 'Eight 6 × 2 mm disc magnets, four per leg on the inner faces, hold the legs together in truck mode (north out on the left leg, south out on the right).'],
           ['Wheel axles (all six)', 'Each wheel turns on a silver axle (r 2.0) with an outer retaining collar, printed in place with 0.4 mm clearance.']]
 
-NOTES = ['The skirt is a part of its own between the torso and the legs. Turning the torso on it puts the chest over the legs. The space between the chest and the folded hood is for the head.',
+NOTES = ['The skirt is a part of its own between the torso and the legs. Turning the torso on it puts the chest over the legs. The open roof hatch lies over the middle of the space between the chest and the folded hood.',
          'With the arms hanging, raise them first: Arm swing 15° to spread the legs to 15°, 30° or more to twist them or spread them further.',
          'Hips lock at −45/0/+45 (leg slid out) and knees at 0/30/60/90 (yellow key flush); off those angles only the pawl holds. Posing limits: spread the legs before twisting them (legs together: ±10° both, ±25° one); with the toe down, keep the ankle roll at 0. Return every joint to 0 before folding back to the truck.',
          'Shin armour (knee pad, green shin plate, yellow chevrons) sits on the truck underside, out of sight until the legs swing down.',

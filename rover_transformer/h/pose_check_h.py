@@ -16,17 +16,19 @@ import model_h as mh, kin
 
 HERE = Path(__file__).resolve().parent
 TOL = 0.3
-PAWL = {('hipj', 'hpawl'): 1.2, ('kneeb', 'kpawl'): 1.2, ('kpawl', 'thigh'): 1.2, ('farm', 'fender'): 0.6, ('fender', 'slink'): 0.6, ('fender', 'lamp'): 0.6, ('door', 'farm'): 0.6, ('door', 'fist'): 0.6, ('cab', 'turn'): 0.6, ('chest', 'turn'): 0.6, ('cab', 'hood'): 0.6}
+PAWL = {('hipj', 'hpawl'): 1.2, ('kneeb', 'kpawl'): 1.2, ('kpawl', 'thigh'): 1.2, ('farm', 'fender'): 0.6, ('fender', 'slink'): 0.6, ('fender', 'lamp'): 0.6, ('door', 'farm'): 0.6, ('door', 'fist'): 0.6, ('cab', 'turn'): 0.6, ('chest', 'turn'): 0.6, ('cab', 'hood'): 0.6,
+        ('chest', 'roof'): 0.6, ('chest', 'neck'): 0.6, ('head', 'neck'): 0.6}
       # pawl tooth or detent bump riding over: expected, small
-SINGLE = ('chassis', 'waist', 'cab', 'turn', 'chest', 'hood', 'grille')
-JOINTS = [('cab', 'turn'), ('turn', 'chest'), ('cab', 'chest'), ('chassis', 'chest'), ('cab', 'hood'), ('hood', 'grille'), ('waist', 'chassis'), ('waist', 'fskirt'), ('waist', 'shang'), ('shang', 'sskirt'), ('sskirt', 'sblade'),
+SINGLE = ('chassis', 'waist', 'cab', 'turn', 'chest', 'roof', 'neck', 'head', 'hood', 'grille')
+JOINTS = [('cab', 'turn'), ('turn', 'chest'), ('cab', 'chest'), ('chassis', 'chest'), ('chest', 'roof'), ('chest', 'neck'), ('neck', 'head'), ('chest', 'head'), ('roof', 'neck'), ('roof', 'head'), ('turn', 'head'), ('cab', 'hood'), ('hood', 'grille'), ('waist', 'chassis'), ('waist', 'fskirt'), ('waist', 'shang'), ('shang', 'sskirt'), ('sskirt', 'sblade'),
           ('cab', 'slink'), ('slink', 'fender'), ('fender', 'lamp'), ('fender', 'farm'), ('farm', 'door'), ('door', 'fist'), ('door', 'fing'), ('fist', 'fing'), ('cab', 'door'), ('fender', 'fwh'), ('cab', 'fender'), ('farm', 'stack'), ('hood', 'stack'),
           ('hipj', 'waist'), ('hpawl', 'hipj'), ('tcap', 'hipj'), ('thigh', 'tcap'), ('kneeb', 'thigh'), ('kpawl', 'thigh'), ('klock', 'kneeb'), ('klock', 'thigh'),
           ('rbody', 'kneeb'), ('rbody', 'thigh'), ('tarm', 'thigh'), ('tfront', 'thigh'), ('knee', 'rbody'), ('ankle', 'rbody'),
           ('anklb', 'ankle'), ('tail', 'anklb'), ('tail', 'ankle'), ('toe', 'tail'), ('heel', 'tail'), ('rwh1', 'rbody'), ('rwh2', 'rbody')]
-SOLID = ('waist', 'chassis', 'cab', 'turn', 'chest', 'hood', 'grille', 'fskirt', 'shang', 'sskirt', 'sblade', 'slink', 'fender', 'lamp', 'farm', 'door', 'fist', 'fing', 'stack',
+SOLID = ('waist', 'chassis', 'cab', 'turn', 'chest', 'roof', 'neck', 'head', 'hood', 'grille', 'fskirt', 'shang', 'sskirt', 'sblade', 'slink', 'fender', 'lamp', 'farm', 'door', 'fist', 'fing', 'stack',
          'hipj', 'hpawl', 'tcap', 'thigh', 'tarm', 'tfront', 'kneeb', 'kpawl', 'klock', 'rbody', 'knee', 'ankle', 'anklb', 'tail', 'toe', 'heel')
 ARMS = ('arm', 'elbow')
+UPPER = ARMS + ('head',)                                    # joints on the torso: the legs' positions don't matter to them
 FREE_ARMS = {'arm': (60, 60)}
 
 def base(n): return n[:-2] if n[-2] == '_' else n
@@ -34,7 +36,7 @@ def full(n): return n if n in SINGLE else n + '_A'
 
 def allowed(a, b, v):
     k = tuple(sorted((base(a), base(b))))
-    return any(k == tuple(sorted(pq)) and a[-1] == b[-1] and v <= lim for pq, lim in PAWL.items())
+    return any(k == tuple(sorted(pq)) and (a[-1] == b[-1] or a in SINGLE or b in SINGLE) and v <= lim for pq, lim in PAWL.items())
 
 @functools.lru_cache(None)
 def ctx():
@@ -43,7 +45,9 @@ def ctx():
 
 LIM = {p[0]: (p[6], p[7], p[8]) for p in mh.POSES}
 KEYS = [p[0] for p in mh.POSES]
-def part(key): return [p[2] for p in mh.POSES if p[0] == key][0] + ('B' if key in mh.TURNED else 'A')     # the robot's left
+def part(key):                                              # the robot's left
+    n = [p[2] for p in mh.POSES if p[0] == key][0]
+    return n + ('B' if key in mh.TURNED else 'A') if n.endswith('_') else n
 
 def clashes(P, moving):
     m, _, _, names, _ = ctx()
@@ -58,7 +62,7 @@ def gap(P, a, b, cap=3.0):
 def posed(values, unlock=()):
     m, _, R, _, _ = ctx()
     v = dict(values)
-    if not any(k in v for k in ARMS) and any(k not in ARMS for k in v): v.update(FREE_ARMS)
+    if not any(k in v for k in ARMS) and any(k not in UPPER for k in v): v.update(FREE_ARMS)
     return kin.apply(m, R, mh.pose_moves(v, unlock=unlock), 1.0)
 
 def tree(key):
@@ -128,10 +132,10 @@ def j_joint(key, quick):
 
 def j_neigh(key):
     i = KEYS.index(key); out = []
-    group = [k for k in KEYS if (k in ARMS) == (key in ARMS) and k not in ('fskirt', 'sskirt')]
+    group = [k for k in KEYS if (k in UPPER) == (key in UPPER) and k not in ('fskirt', 'sskirt')]
     if key not in group: return out
     i = group.index(key)
-    for nb in group[max(0, i - 1):i] + group[i + 1:i + 2]:
+    for nb in ARMS if key == 'head' else group[max(0, i - 1):i] + group[i + 1:i + 2]:
         for end in (LIM[nb][0], LIM[nb][1]):
             w, _ = sweep_joint(key, {nb: (end, 0)}, 7)
             if w: out.append(f'{key} swept with {nb}={end:+d}: {w}')
@@ -190,6 +194,21 @@ def j_body_locks():
         out.append(f'hood {lab}, forced 8 deg out / in: {v[0]:.1f} / {v[1]:.1f} mm^3 ({"BLOCKED" if v[0] > 0.3 else "free to fold back"})')
     return out
 
+def j_head_locks():
+    """The raised head and the open roof pushed past their stops, the clicks that hold them, and the head pulled off its post."""
+    m, poses, R, _, ch = ctx(); out = []
+    def hit(P, part_, other, mv):
+        Q = kin.apply(m, P, [mv], 1.0)
+        return sum((kin.placed(m, Q, n) ^ kin.placed(m, Q, other)).volume() for n in m.subtree(part_, ch))
+    turn = lambda P, part_, p, d: hit(P, part_, 'chest', ('rot', part_, (0.0, *p), (1, 0, 0), d, None, False))
+    top = lambda P, part_, p, ds: max(turn(P, part_, p, d) for d in ds)
+    say = lambda v: f'{v:.1f} mm^3 ({"BLOCKED" if v > 0.3 else "NOT BLOCKED"})'
+    n = next(i for i, x in enumerate(m.strokes) if x[1].startswith('head: it swings'))
+    out.append(f'raised head pushed 8 deg further up: {say(turn(R, "neck", mh.NECK, -8.0))}; its click ride-over folding back {top(R, "neck", mh.NECK, (3, 4, 5)):.2f} mm^3, leaving the cab {top(poses[n], "neck", mh.NECK, (-3, -4, -5)):.2f}')
+    out.append(f'open roof pushed 8 deg further: {say(turn(R, "roof", mh.HATCH, -8.0))}; its click ride-over closing {top(R, "roof", mh.HATCH, (10, 14, 18)):.2f} mm^3, opening {top(poses[0], "roof", mh.HATCH, (-1, -2, -3, -10, -14, -18)):.2f}; closed roof pushed 4 deg in: {say(turn(poses[0], "roof", mh.HATCH, 4.0))}')
+    out.append(f'head pulled 1.5 mm off its post: {hit(R, "head", "neck", ("slide", "head", (0.0, -1.5, 0.0), None, None, None, False)):.1f} mm^3 (held by the flange)')
+    return out
+
 def j_twist(ab):
     def free(vals_of):
         ok = [t for t in range(-30, 31, 5) if not clashes(posed(vals_of(t)), tree('twist'))[0]]
@@ -213,9 +232,9 @@ def j_arms_down():
     return out
 
 COMBOS = dict(mh.PRESETS)
-_leg = [k for k in KEYS if k not in ARMS]
+_leg = [k for k in KEYS if k not in UPPER]
 COMBOS.update({'legs all max': {k: (LIM[k][1],) * 2 for k in _leg}, 'legs all min': {k: (LIM[k][0],) * 2 for k in _leg},
-               'twist in, leg out': {'twist': (-30, -30), 'abd': (30, 30), 'knee': (45, 45)}, 'arms max': {'arm': (90, 90), 'elbow': (LIM['elbow'][1],) * 2}})
+               'twist in, leg out': {'twist': (-30, -30), 'abd': (30, 30), 'knee': (45, 45)}, 'arms max': {'arm': (90, 90), 'elbow': (LIM['elbow'][1],) * 2, 'head': (60, 60)}})
 
 def j_combo(name):
     m, _, R, names, _ = ctx(); P = posed(COMBOS[name])
@@ -249,7 +268,7 @@ def main(quick=False):
     if not quick:
         S += [('-- each joint swept with its neighbours at their ends (nothing listed = clear)', [('j_neigh', k) for k in KEYS]),
               ('-- limits', [('j_twist', a) for a in (0, 15, 30)] + [('j_ankle',), ('j_arms_down',)])]
-    S += [('== 5. locks (knee key, hip stance dogs, shoulders, headlights, fists, chest, hood)', [('j_locks', 'knee'), ('j_locks', 'hip'), ('j_arm_locks',), ('j_body_locks',)]),
+    S += [('== 5. locks (knee key, hip stance dogs, shoulders, headlights, fists, chest, hood, roof, head)', [('j_locks', 'knee'), ('j_locks', 'hip'), ('j_arm_locks',), ('j_body_locks',), ('j_head_locks',)]),
           ('-- combined poses', [('j_combo', c) for c in COMBOS]), ('== 6. balance', [('j_balance',)])]
     ctx.cache_clear()
     jobs = [j for _, js in S for j in js]; out = []

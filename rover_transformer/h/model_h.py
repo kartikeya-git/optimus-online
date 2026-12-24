@@ -635,8 +635,8 @@ def cab():
             q = lambda y, dt=0.0, h=0.0: (s * (25.0 - 5.9 * (t + dt) + 0.9 * h), y, 77.5 + 9.5 * (t + dt) + 0.3 * h)
             P.append((rhull([q(y, dt, h) for y in (100.5, 109.5) for dt in (0.0, 0.07) for h in (-0.3, 0.55)], 0.2), GREY))
     P.append((rhull([(x, y, z) for x in (-17.6, 17.6) for y, z in ((93.0, 86.4), (CAB_Y1, 86.4), (CAB_Y1, 88.6), (96.0, 88.6))], 0.8), ORANGE))
-    P += [(rbox(x - 4.0, x + 4.0, 82.0, 88.0, 82.6, 85.6, 0.9), DARK) for x in (-13.0, 13.0)]   # roof pods
-    P += [(rbox(x - 3.2, x + 3.2, 81.5, 82.4, 83.2, 85.0, 0.2), GREY_D) for x in (-13.0, 13.0)]
+    P += [(rbox(x - 3.3, x + 3.3, 82.0, 88.0, 82.6, 85.6, 0.9), DARK) for x in (-16.8, 16.8)]   # roof pods, either side of the roof hatch
+    P += [(rbox(x - 2.6, x + 2.6, 81.5, 82.4, 83.2, 85.0, 0.2), GREY_D) for x in (-16.8, 16.8)]
     return P
 
 def cab_grow(P):
@@ -1725,12 +1725,231 @@ def foot_joint_parts():
     return [(cyl((Bx, By, 28.15), 'z', 1.5, 21.5, 24), SILVER)], dims
 
 # ================================================================== assembly
+# ================================================================== the head, its collar and the roof it comes out of
+HATCH = (105.0, 89.5)                      # the roof hatch's hinge (Y, Z), along X, in the two halves of the fairing left beside it
+NECK = (99.5, 89.0)                        # the collar's hinge (Y, Z), along X, just in front of it
+HATCH_X, PIT_X = 13.15, 13.4               # half widths: the hatch, and the well in the cab the head is stored in
+HEAD_AT = (101.0, 70.4)                    # the head's own frame in the truck: chin at this Y, face at this Z (it lies face down, crown forward)
+HEAD_AX = 8.6                              # the post the head turns on: this far behind its face, in the middle
+HEAD_BASE = NECK[1] + NECK[0] - HEAD_AT[0]     # height of the chin once the collar has swung up
+
+def head_stored(P):
+    """From the head's own frame (x, y = depth from the face, z = height from the chin) to where it lies in the truck."""
+    T = [[1.0, 0.0, 0.0, 0.0], [0.0, 0.0, -1.0, HEAD_AT[0]], [0.0, 1.0, 0.0, HEAD_AT[1]]]
+    return [(q.transform(T), c) for q, c in P]
+
+def both_sides(P):
+    return P + [(q.mirror([1, 0, 0]), c) for q, c in P]
+
+def head_shape():
+    """The robot's head (robot sheet: helmet), standing up, face to -Y, chin at Z = 0: a round green helmet with a jaw, a dark
+    face with slanted lit eyes under a feathered brow, a light grey mouth plate with a chin vent, amber cheek strips, a grey crest
+    with a lit gem, round ears with an orange ring, and two swept fins."""
+    P = []
+    dome = M.sphere(1.0, 72).scale([8.5, 8.2, 9.6]).translate([0.0, 9.0, 11.3])                    # helmet
+    dome = dome ^ hull([(s * x, y, z) for s in (1, -1) for x, y, z in ((8.4, 2.0, 8.0), (8.4, 16.4, 8.0), (8.4, 3.0, 15.0), (8.4, 15.0, 15.0), (5.4, 3.0, 22.0), (5.4, 15.0, 22.0), (6.6, 5.0, 2.6), (6.6, 14.6, 2.6))])
+    jaw = rhull([(s * x, y, z) for s in (1, -1) for x, y, z in ((8.1, 4.2, 12.0), (8.1, 14.0, 12.0), (7.6, 3.4, 5.4), (7.4, 13.6, 5.0), (4.6, 3.6, 1.0), (4.6, 11.6, 1.6), (5.2, 13.4, 3.4))], 0.7)
+    face_cut = hull([(s * x, y, z) for s in (1, -1) for x, z in ((7.3, 14.2), (7.2, 9.0), (5.7, 2.2), (2.8, -0.6)) for y in (-3.0, 3.6)] + [(0.0, y, 14.9) for y in (-3.0, 3.6)])
+    shell = (dome + jaw) - face_cut
+    cuts = [slot((s * 3.9, 2.2, 17.2), (s * 4.4, 14.6, 18.4), (s * 0.5, 0.0, 1.0), 0.5, 1.6, 3.0) for s in (1, -1)]                  # panel lines over the helmet
+    cuts += [hull([(s * x, y, z) for x, y, z in ((5.6, -1.0, 17.6), (6.6, -1.0, 16.4), (6.9, -1.0, 17.0), (5.6, 4.2, 17.6), (6.6, 4.2, 16.4), (6.9, 4.2, 17.0))]) for s in (1, -1)]     # small notches in the brow
+    P.append((grooves(shell, cuts), GREEN))
+    P.append((hull([(s * x, y, z) for s in (1, -1) for x, z in ((7.0, 14.0), (7.0, 9.0), (5.5, 2.4), (2.6, 0.2)) for y in (2.6, 5.0)] + [(0.0, 2.0, 14.6), (0.0, 5.0, 14.6)]), BLACK))      # dark face behind it all
+    P.append((rnd(hull([(s * x, y, z) for s in (1, -1) for x, y, z in ((1.2, 0.8, 7.0), (4.9, 2.3, 7.75), (4.5, 2.2, 5.2), (2.0, 1.0, 1.2), (1.2, 3.4, 7.0), (4.9, 3.4, 7.75), (4.5, 3.4, 5.2), (2.0, 3.4, 1.2))] + [(0.0, 0.45, 6.6), (0.0, 0.45, 2.0)]), 0.3), GREY_L))   # mouth plate
+    P.append((rnd(hull([(s * x, y, z) for s in (1, -1) for x, y, z in ((1.7, 0.45, 4.9), (1.9, 0.5, 2.0), (1.7, 2.0, 5.4), (1.9, 2.0, 2.0))] + [(0.0, 0.1, 5.9), (0.0, 0.1, 2.0), (0.0, 2.0, 5.9)]), 0.2), GREY))            # its raised middle
+    P.append((rnd(hull([(s * x, y, z) for s in (1, -1) for x, y, z in ((2.0, 0.35, 1.5), (1.5, 0.35, 2.5), (1.3, 0.35, 0.0), (2.0, 2.6, 1.5), (1.5, 2.6, 2.5), (1.3, 2.6, 0.0))]), 0.2), BLACK))      # chin vent
+    P.append((rnd(hull([(s * x, y, z) for s in (1, -1) for x, y, z in ((1.0, 0.05, 1.5), (0.8, 0.05, 1.95), (0.8, 0.05, 0.5), (1.0, 1.6, 1.5), (0.8, 1.6, 1.95), (0.8, 1.6, 0.5))]), 0.15), GREY))
+    # crest: a grey spear from the brow up over the helmet, an amber strip and a lit gem in it
+    def spear(y0, y1, w, zlo, zmid, ztop, lean=0.0, k=0.62):
+        return hull([(s * x, y0 + dy, z) for s in (1, -1) for x, z, dy in ((0.15, zlo, 0.0), (w, zmid, 0.0), (w, ztop - 1.2, lean), (w * k, ztop, lean + 0.4))] + [(s * x, y1, z) for s in (1, -1) for x, z in ((0.15, zlo), (w, zmid), (w, ztop - 1.2), (w * k, ztop))])
+    P.append((rnd(spear(0.3, 5.0, 2.15, 8.6, 11.8, 22.3, 1.7), 0.25), GREY))
+    P.append((rnd(hull([(s * x, y, z) for s in (1, -1) for x, y, z in ((1.5, 2.6, 22.3), (1.8, 4.6, 22.4), (1.9, 8.6, 21.2), (1.5, 9.4, 20.0), (1.9, 2.4, 20.0))]), 0.3), GREY))      # it runs back over the crown
+    P.append((spear(0.06, 2.6, 1.45, 10.4, 12.4, 20.6, 1.36, 0.95), BLACK))
+    P.append((rnd(hull([(s * x, y, z) for s in (1, -1) for x, y, z in ((0.85, 0.5, 16.2), (0.8, 1.12, 20.0), (0.85, 1.9, 16.2), (0.8, 2.4, 20.0))]), 0.15), AMB))
+    P.append((rnd(hull([(s * x, y, z) for s in (1, -1) for x, y, z in ((0.95, 0.38, 15.7), (1.05, 0.0, 13.0), (0.12, 0.0, 11.0), (0.95, 1.6, 15.7), (1.05, 1.4, 13.0), (0.12, 1.2, 11.0))]), 0.15), LAMP_W))
+    Q = []
+    eye = [(1.35, 0.95, 7.3), (4.6, 2.05, 8.1), (6.2, 2.6, 10.3), (3.6, 1.7, 9.15), (1.35, 0.95, 8.0)]
+    Q.append((rnd(hull([(x, y + d, z) for x, y, z in eye for d in (0.35, 2.0)]), 0.12), LAMP_W))
+    lid = [(0.3, 0.5, 7.9), (3.4, 1.3, 9.35), (6.5, 2.4, 10.7), (6.5, 2.4, 11.5), (3.4, 1.3, 10.5), (0.3, 0.5, 9.1)]                      # brow ridge over the eye
+    Q.append((rnd(hull([(x, y + d, z) for x, y, z in lid[:3] + lid[3:] for d in (0.0, 2.4)]), 0.2), GREEN))
+    for k, (a, w, l) in enumerate(((58.0, 0.95, 4.6), (44.0, 0.9, 5.2), (30.0, 0.8, 5.4))):                                                    # brow feathers
+        e, n = np.array([np.sin(np.radians(a)), np.cos(np.radians(a))]), np.array([np.cos(np.radians(a)), -np.sin(np.radians(a))])
+        o = np.array([0.7, 9.2 + 0.35 * k]); pts = []
+        for t, ww in ((0.0, 0.45), (0.75, 1.0), (1.0, 0.45)):
+            for s in (1, -1):
+                q = o + e * l * t + n * s * w * ww
+                pts += [(q[0], 0.75 + 0.27 * q[0] - 0.12 * k + 0.25, q[1]), (q[0], 3.2, q[1])]
+        Q.append((rnd(hull(pts), 0.15), GREY))
+    Q.append((rnd(hull([(x, y + d, z) for x, y, z in ((2.0, 1.4, 14.0), (2.0, 1.4, 14.9), (7.4, 2.9, 13.5), (7.6, 3.1, 12.4), (6.6, 2.7, 12.5)) for d in (0.0, 1.6)]), 0.2), GREY_D))         # forehead trim
+    Q.append((rnd(hull([(x, y, z) for x, y, z in ((7.2, 2.3, 12.4), (7.9, 2.9, 12.0), (7.6, 2.5, 6.4), (6.2, 2.0, 2.4), (5.6, 1.9, 3.0), (6.6, 2.2, 7.0), (7.2, 4.4, 12.4), (7.9, 4.6, 12.0), (7.6, 4.4, 6.4), (6.2, 4.2, 2.4), (5.6, 4.2, 3.0))]), 0.25), GREY_D))      # cheek guard
+    Q.append((rnd(hull([(x, y, z) for x, y, z in ((5.6, 1.9, 3.0), (6.2, 2.0, 2.4), (3.2, 1.3, 0.1), (2.6, 1.2, 0.9), (5.6, 4.0, 3.0), (6.2, 4.0, 2.4), (3.2, 4.0, 0.1), (2.6, 4.0, 0.9))]), 0.25), GREY_D))
+    Q.append((rnd(hull([(x, y, z) for x, y, z in ((5.0, 1.75, 6.3), (6.1, 2.1, 7.1), (5.0, 1.75, 3.6), (4.1, 1.5, 2.8), (3.9, 1.5, 3.6), (5.0, 3.6, 6.3), (6.1, 3.6, 7.1), (5.0, 3.6, 3.6), (4.1, 3.6, 2.8), (3.9, 3.6, 3.6))]), 0.2), AMB))              # cheek strip
+    # ear: dark drum, orange ring, amber middle
+    ey, ez = HEAD_AX, 8.8
+    Q.append((rnd(cyl((9.0, ey, ez), 'x', 4.55, 2.6, 56), 0.5), BLACK))
+    ring = revolve_x([(2.3, 9.9), (2.3, 11.15), (2.7, 11.4), (3.5, 11.4), (4.15, 10.9), (4.3, 10.2), (4.3, 9.9)], (0.0, ey, ez), 64)
+    Q.append((ring, ORANGE)); Q.append((cyl((10.4, ey, ez), 'x', 2.5, 1.0, 40), BLACK))
+    Q.append((rnd(cyl((11.2, ey, ez), 'x', 1.55, 1.7, 40), 0.35), AMB))
+    # temple fin: a root plate over the ear and a tall swept blade with a cut-off tip
+    Q.append((rnd(hull([(x, y, z) for x, y, z in ((7.4, 3.0, 11.6), (8.2, 3.2, 11.0), (9.3, 4.6, 15.2), (8.6, 3.8, 16.6), (7.2, 3.8, 15.0), (7.4, 10.6, 12.2), (9.3, 10.0, 13.4), (9.2, 9.6, 16.4), (7.4, 10.0, 16.4))]), 0.35), GREEN))
+    blade = hull([(x, y, z) for x, y, z in ((8.0, 4.7, 13.6), (9.5, 5.3, 13.4), (9.5, 9.0, 13.4), (8.0, 9.2, 13.6), (9.6, 8.3, 24.2), (10.9, 8.6, 24.0), (11.1, 11.0, 25.8), (9.75, 11.2, 25.9))])
+    Q.append((rnd(blade, 0.3) - hull([(x, y, z) for x, y, z in ((9.6, 6.9, 15.6), (9.6, 8.3, 15.6), (10.6, 9.0, 22.6), (10.6, 9.9, 22.8), (13.0, 6.9, 15.6), (13.0, 8.3, 15.6), (13.0, 9.0, 22.6), (13.0, 9.9, 22.8))]), GREEN))
+    Q.append((rnd(hull([(x, y, z) for x, y, z in ((7.8, 2.75, 12.2), (8.6, 3.5, 15.4), (9.2, 4.6, 18.6), (9.0, 3.9, 14.6), (7.8, 4.5, 12.2), (8.6, 5.0, 15.4), (9.2, 6.0, 18.6), (9.0, 5.4, 14.6))]), 0.2), AMB))
+    P += both_sides(Q)
+    # the back of the helmet: a dark nape with vents, a rib down the middle
+    P.append((rnd(hull([(s * x, y, z) for s in (1, -1) for x, y, z in ((5.6, 12.0, 6.4), (4.6, 12.6, 2.2), (5.2, 16.9, 6.8), (4.4, 14.9, 2.4), (4.4, 17.25, 9.0), (5.0, 12.0, 9.0))]), 0.4), DARK))
+    P += [(rbox(-3.4, 3.4, 14.0, 16.55 + 0.3 * (z - 5.0), z, z + 0.7, 0.2), GREY_D) for z in (4.2, 5.7, 7.2)]
+    P.append((rnd(hull([(s * x, y, z) for s in (1, -1) for x, y, z in ((1.3, 16.6, 9.6), (1.3, 14.4, 17.4), (1.0, 17.2, 10.2), (1.0, 17.1, 12.4), (1.0, 15.4, 17.0), (1.3, 12.0, 9.6))]), 0.3), GREY))
+    return P
+
+def xsweep(parts, bands, c, step=5.0, a1=-90.0):
+    """The space a part turning about the collar's hinge needs, grown by c: in each band of |x| its side view (convex outline),
+    swept from 0 to a1 degrees."""
+    solid = union([q for q, _ in parts]); out = []
+    for x0, x1 in bands:
+        sl = solid ^ box(x0 - c, x1 + c, 0.0, 200.0, 0.0, 200.0)
+        v = np.asarray(sl.to_mesh().vert_properties)[:, 1:3]
+        ring = [(c * np.cos(t), c * np.sin(t)) for t in np.linspace(0, 2 * np.pi, 13)[:-1]]
+        q = np.unique(np.round(v, 2), axis=0); d = [q[np.argmax(q @ np.array([np.cos(t), np.sin(t)]))] for t in np.linspace(0, 2 * np.pi, 73)[:-1]]
+        pts = np.array([(y + a, z + b) for y, z in np.unique(d, axis=0) for a, b in ring]) - NECK
+        def at(deg):
+            t = np.radians(deg); y, z = pts[:, 0] * np.cos(t) - pts[:, 1] * np.sin(t) + NECK[0], pts[:, 0] * np.sin(t) + pts[:, 1] * np.cos(t) + NECK[1]
+            return np.vstack([np.c_[np.full(len(y), x), y, z] for x in (x0, x1)])
+        ang = np.linspace(0.0, a1, int(round(abs(a1) / step)) + 1); P = [at(a) for a in ang]
+        out += [M.hull_points(np.vstack([p, q])) for p, q in zip(P, P[1:])]
+    s = union(out)
+    return s + s.mirror([1, 0, 0])
+
+def click_path(x, r, c, point, a1, ridge):
+    """The groove a click bump (centre x, radius r, on a side face) runs in, grown to c, round the hinge at point from 0 to a1
+    degrees: a dimple at each end and a ridge just before it."""
+    s = np.sign(a1); y, z = c
+    at = lambda a: M.sphere(r, 20).translate([x, y, z]).transform(kin.about((0.0, *point), (1, 0, 0), a)[:3].tolist())
+    A = [at(a) for a in np.linspace(s * ridge, a1 - s * ridge, int((abs(a1) - 2 * ridge) / 5.0) + 2)]
+    g = union([at(0.0), at(a1)] + [M.batch_hull([p, q]) for p, q in zip(A, A[1:])])
+    return g + g.mirror([1, 0, 0])
+
+COLLAR_CLICK = (104.4, 72.6)               # the collar's click bumps (Y, Z) on its side edges, and the roof hatch's two pairs
+HATCH_CLICK, HATCH_SNAP = (101.6, 92.9), (81.6, 85.9)
+POST_R, FLANGE_R, HEAD_CLICKS = 2.6, 4.4, 30       # neck post, its captive flange inside the head, one click of the head (deg)
+
+def neck_post(c=0.0):
+    """The post the head turns on, from the collar into the head: a coned flange holds the head on. With c: its bore in the head."""
+    prof = [(0.0, -2.8 - 4 * c), (POST_R + c, -2.8 - 4 * c), (POST_R + c, 4.4 - 0.4 * c), (FLANGE_R + c, 6.2 - 0.4 * c), (FLANGE_R + c, 8.0 + c), (0.0, 8.0 + c)]
+    return revolve_x(prof, (0, 0, 0), 64).rotate([0, -90, 0]).translate([0.0, HEAD_AX, 0.0])
+
+def head():
+    P = [(q - neck_post(0.3), c) for q, c in head_shape()]
+    dim = dimple_ring([(3.55 * np.sin(np.radians(a)), HEAD_AX + 3.55 * np.cos(np.radians(a)), 8.3) for a in range(0, 360, HEAD_CLICKS)])
+    return head_stored(keep([(q - dim, c) for q, c in P]))
+
+def collar():
+    """The collar under the head, stored upright behind it: a plate with raised lapels, two arms to its hinge pins in the fairing,
+    a stop tab and a click bump on each edge, a green gorget at the throat, and the post the head turns on."""
+    ny, nz = NECK; P = []
+    plate = hull([(s * x, y, z) for s in (1, -1) for x, z in ((13.1, 72.0), (11.4, 70.0), (13.1, 84.0)) for y in (103.9, 105.5)] + [(s * x, 103.3, z) for s in (1, -1) for x, z in ((12.6, 72.4), (11.1, 70.6), (12.6, 84.0))])
+    P.append((plate, DARK))
+    P.append((rnd(hull([(s * x, y, z) for s in (1, -1) for x, y, z in ((5.6, 104.4, 70.35), (3.4, 104.4, 74.6), (5.0, 102.95, 70.9), (3.1, 102.95, 74.1))]), 0.25), GREEN))          # gorget
+    P.append((rnd(cyl((0.0, 102.7, HEAD_AT[1] + HEAD_AX), 'y', 4.3, 1.8, 56), 0.4), BLACK))                                                      # neck ring
+    P += head_stored([(neck_post(), GREY)])
+    bump = [M.sphere(0.55, 16).translate([s * 3.55, HEAD_AX, 7.85]) for s in (1, -1)]
+    P += head_stored([(union(bump), GREY_D)])
+    P += [(rbox(-9.4 + 0.25 * k, 9.4 - 0.25 * k, 103.0, 104.0, 78.0 + 0.0 * k + z, 78.9 + z, 0.2) - box(-4.8, 4.8, 100.0, 105.0, 60.0, 90.0), GREY_D) for k, z in enumerate((-2.6, -0.6, 1.4, 3.4))]      # ribs either side of the neck
+    Q = []
+    disc = [(x, ny + 2.3 * np.cos(t), nz + 2.3 * np.sin(t)) for x in (11.35, 13.1) for t in np.linspace(0, 2 * np.pi, 49)[:-1]]
+    Q.append((hull(disc) + box(11.35, 13.1, 97.35, 100.6, 81.0, nz), BLACK))                                                                 # arm
+    Q.append((hull([(x, y, z) for x in (11.35, 13.1) for y, z in ((97.35, 82.0), (99.2, 84.0), (105.5, 84.0), (105.5, 79.6), (98.6, 79.6))]), BLACK))
+    Q.append((rnd(hull([(x, y, z) for x, y, z in ((10.95, 97.6, 81.0), (13.1, 97.4, 81.0), (10.95, 98.4, 76.0), (13.1, 97.9, 76.0), (11.2, 103.9, 70.6), (13.1, 103.9, 71.4), (10.95, 101.6, 71.0), (12.7, 101.2, 71.4), (10.95, 104.0, 81.0), (13.1, 104.0, 81.0))]), 0.35), GREY_D))      # lapel
+    Q.append((rnd(hull([(x, y, z) for x in (10.7, 11.6) for y, z in ((99.4, 79.6), (100.0, 76.4), (102.4, 73.2), (102.4, 74.4), (101.0, 77.2), (100.4, 79.6))]), 0.2), AMB))
+    pin = hull([(x, ny + r * np.cos(t), nz + r * np.sin(t)) for x, r in ((12.0, 1.6), (15.9, 1.6), (16.5, 1.0)) for t in np.linspace(0, 2 * np.pi, 49)[:-1]])
+    Q.append((pin, SILVER))
+    Q.append((hull([(x, y, z) for x in (12.0, 14.5) for y, z in ((103.6, 83.8), (105.3, 83.8), (105.3, 81.8), (103.6, 81.8))]), DARK))              # stop tab
+    Q.append((M.sphere(0.9, 24).translate([12.75, *COLLAR_CLICK]), GREY_D))
+    return P + both_sides(Q)
+
+def hatch_zone(c=0.0):
+    """The middle strip of the cab's roof and fairing that opens: from just behind the light bar back to its hinge, with a round
+    rear end. In a band at each side only its skin is left, so the collar's arms fit under it."""
+    hy, hz = HATCH; X = HATCH_X + c
+    def ext(poly, x0, x1): return px(x0, x1, poly)
+    under = [(70.0, 82.2), (78.2, 82.2), (84.5, 87.0), (88.0, 88.0), (105.0, 88.0)]
+    main = union([hull([(s * 11.0, y, z) for s in (1, -1) for y, z in ((a[0], a[1]), (b[0], b[1]), (a[0], 100.0), (b[0], 100.0))]) for a, b in zip(under, under[1:])])
+    reach = cyl((0.0, hy, hz), 'x', 32.4 + c, 60.0, 256) ^ box(-20.0, 20.0, 60.0, hy, 80.0, 100.0)
+    roll = cyl((0.0, hy, hz), 'x', 5.1, 22.0, 128)
+    band = []
+    u2 = under[:4] + [(96.9, 88.0)]
+    for s in (1, -1):
+        xx = sorted((s * 10.8, s * X))
+        band += [hull([(x, y, z) for x in xx for y, z in ((a[0], a[1]), (b[0], b[1]), (a[0], 100.0), (b[0], 100.0))]) for a, b in zip(u2, u2[1:])]
+        band.append(box(*xx, 96.8, hy + 0.01, 91.7, 100.0))
+        band.append((cyl((s * 12.0, hy, hz), 'x', 5.1, 10.0, 128) ^ box(*xx, hy, 107.8, 91.9, 100.0)) + (cyl((s * 12.0, hy, hz), 'x', 5.1, 10.0, 128) ^ box(*xx, hy, 110.0, 92.7, 100.0)))
+        band.append(cyl((s * (10.8 + X) / 2, hy, hz), 'x', 2.8, X - 10.8, 64))
+    return ((main + union(band)) ^ reach) + roll + union(band[-1:] + band[len(band) // 2 - 1:len(band) // 2] + [b for b in band if b.bounding_box()[1] >= hy - 0.01])
+
+def rear_round():
+    """Cut from the whole fairing: the same round rear edge as the hatch, so roof and hatch end flush."""
+    hy, hz = HATCH
+    b = box(-40.0, 40.0, hy, 120.0, 84.1, 100.0)
+    return b - cyl((0.0, hy, hz), 'x', 5.1, 90.0, 160) - box(-41.0, 41.0, 100.0, hy + 5.1, 80.0, hz)
+
+def roof_hatch(full):
+    """The hatch itself: the roof's own pieces inside its outline, hinge pins, two pairs of click bumps, a lip for a fingernail
+    behind the light bar, and a sculpted inside, which faces up behind the robot's head."""
+    z = hatch_zone(); hy, hz = HATCH
+    rec = rnd(hull([(s * x, y, zz) for s in (1, -1) for x, y in ((8.6, 87.6), (9.6, 90.0), (9.6, 97.6), (8.6, 99.0)) for zz in (86.0, 89.2)]), 0.4)
+    side = union([rbox(*sorted((s * 10.0, s * 12.0)), 88.6, 95.6, 87.0, 88.7, 0.3) for s in (1, -1)])
+    slots = union([rbox(x - 1.4, x + 1.4, 74.8, 77.6, 81.0, 82.9, 0.3) for x in (-8.4, -4.2, 0.0, 4.2, 8.4)])
+    P = [(q - rec - side - slots, c) for q, c in keep([(q ^ z, c) for q, c in full])]
+    P += [(rbox(-8.9, 8.9, y, y + 1.3, 88.15, 90.2, 0.3), GREY_D) for y in (88.4, 90.8, 93.2, 95.6)]
+    P += [(rbox(*sorted((s * 10.3, s * 11.7)), 88.9, 95.3, 88.2, 89.6, 0.25), AMB) for s in (1, -1)]
+    P += [(rhull([(x, y, zz) for x in (-6.4, 6.4) for y, zz in ((75.0, 83.6), (77.6, 83.6), (75.3, 85.5), (76.0, 85.7))], 0.3), BLACK)]
+    for s in (1, -1):
+        P.append((hull([(s * x, hy + r * np.cos(t), hz + r * np.sin(t)) for x, r in ((12.0, 1.5), (16.2, 1.5), (16.8, 0.9)) for t in np.linspace(0, 2 * np.pi, 49)[:-1]]), SILVER))
+        P += [(M.sphere(0.9, 24).translate([s * 12.8, *b]), GREY_D) for b in (HATCH_CLICK, HATCH_SNAP)]
+    return P
+
+def well_lining(P):
+    """The cab's orange body is dark around the well (seen under the open roof, round the robot's neck), with a ribbed plate in
+    front of the collar."""
+    L = box(-14.95, 14.95, 72.4, 107.2, 63.5, 83.2) + box(-13.45, 13.45, 100.0, 111.2, 82.0, 84.3); out = []
+    for q, c in P:
+        if c == ORANGE and not (q ^ L).is_empty():
+            out.append((q ^ L, DARK)); q = q - L
+        out.append((q, c))
+    ribs = union([rbox(*sorted((s * 3.3, s * 8.9)), y, y + 0.9, 80.6, 81.88, 0.2) for s in (1, -1) for y in (73.9, 75.6, 77.3)])
+    return [(q - box(-9.6, 9.6, 73.3, 78.8, 81.3, 83.0), c) if c == DARK else (q, c) for q, c in out] + [(ribs, GREY_D)]
+
+def head_well(hd, nk):
+    """Cut from the upper cab: the roof hatch's opening, the well the head lies in (the exact space the head and its collar sweep
+    as they swing up), the sockets of both hinges, the collar's stop recesses and the clicks."""
+    hy, hz = HATCH; ny, nz = NECK; X = HATCH_X + 0.3
+    top = (cyl((0.0, hy, hz), 'x', 32.7, 60.0, 256) ^ box(-X, X, 60.0, hy, 81.9, 110.0)) + box(-X, X, hy - 0.1, 105.9, 81.9, 110.0) + box(-X, X, 105.8, 125.0, 84.1, 110.0)
+    well = xsweep(hd, ((0.0, 2.6), (2.6, 8.0), (8.0, 11.2), (11.2, 12.4)), 0.4) + xsweep(nk, ((0.0, 5.8), (5.8, 10.6), (10.6, PIT_X)), 0.4)
+    well = well ^ box(-PIT_X, PIT_X, 0.0, 200.0, 0.0, 200.0)
+    well = well + cyl((0.0, CHEST_Y, 69.8), 'z', 9.0, 0.8, 96)                                # opens the boss's socket below
+    cuts = [top, well, rear_round()]
+    for s in (1, -1):
+        cuts.append(cyl((s * 15.0, ny, nz), 'x', 1.9, 3.7, 48)); cuts.append(cyl((s * 15.1, hy, hz), 'x', 1.8, 4.1, 48))
+    tab = np.array([(103.3, 84.1), (105.6, 84.1), (105.6, 81.5), (103.3, 81.5)])
+    def tabs(a, d=0.0):
+        pts = [kin.about((0.0, ny, nz), (1, 0, 0), a) @ np.array([x, y, z, 1.0]) for x in (13.0, 14.8) for y, z in tab]
+        return M.hull_points(np.array(pts)[:, :3] + [0.0, 0.0, d])
+    steps = np.linspace(0.0, -90.0, 19); T = [tabs(a) for a in steps]
+    rec = union([M.batch_hull([p, q]) for p, q in zip(T, T[1:])])
+    rec = rec - box(13.0, 16.0, 80.0, ny, 85.03, 90.0)                                       # the ceiling the tab stops against, collar level
+    cuts += [rec, rec.mirror([1, 0, 0])]
+    cuts.append(click_path(12.75, 1.15, COLLAR_CLICK, NECK, -90.0, 8.5))
+    cuts.append(click_path(12.8, 1.15, HATCH_CLICK, HATCH, -180.0, 27.0))
+    cuts += [M.sphere(1.15, 24).translate([s * 12.8, *HATCH_SNAP]) for s in (1, -1)]
+    return union(cuts)
+
 GROUPS = dict(          # truck part -> what it is on the sheet (the robot part each becomes is decided as joints are added)
     chest='upper cab: windshield, roof with light bar and fairing, mirrors, black frame with air tanks on its back; turns 180 degrees and becomes the chest', turn='chest carriage: two T feet in slots along the lower cab, and the flanged boss the chest turns on',
     chassis='torso base: the deck behind the cab, hollow underneath; carries the lift-and-turn post. Its rear end, hidden in the truck, is the lower chest: slanted amber lamps and a silver grille', waist='skirt: a part of its own that joins the torso to the legs. Waist block with the post\'s bore and both hip pins, and the grey, green and yellow centre plate',
     fskirt_='front skirt: green plate with a yellow bar, hinged; lifts with the thigh', shang_='side skirt hanger: slides out on two captive pins', sskirt_='side skirt: green armour plate, black panel, yellow bar; flares out', sblade_='side skirt\'s lower blade, slides down out of it',
     slink_='shoulder link: hidden behind the front wheel; its shaft slides, turns and locks in the cab side', 
     farm_='forearm core: low side panel (silver block, green panel, yellow slashes), air tank and stack boxes, with the plug sockets for the pipes', fist_='fist, inner half (thumb, index and middle finger): slides out of the end of the door on its neck', fing_='fist, outer half (ring and little finger): stored folded on top of the inner half, swings round beside it',  cab='lower cab: cab floor and door bases; carries the shoulder shafts, the slots the chest slides in and the two arms of the hood\'s hinge',
+    roof='roof hatch: the middle of the cab roof and fairing; opens 180 degrees back and lies behind the robot\'s head', neck='collar under the head: swings up out of the cab with it', head='the robot\'s head: stored face down in the cab under the roof hatch; turns on its post',
     hood='hood: black power bulge and scoop between raised orange shoulders. Folds up behind the chest; its sculpted underside is the robot\'s back, with channels and plug boxes for the stacks', grille='chrome grille with five bars and a badge, and the bumper centre: folds flat against the hood\'s underside, the middle of the robot\'s back',
     door_='forearm armour: the cab side with its window and roof edge, unfolds at the elbow; the fist lives in it', lamp_='headlight unit: headlight housing, bumper end with the fog lamp, and brow; folds over to the front of the shoulder',
     fender_='shoulder and upper arm in one: front fender, armour core, light grey upper arm, step box', fwh_='front wheel',  stack_="pair of chrome stacks on a foot plate: removable plugs, moved from the stack boxes to the robot's back",
@@ -1753,7 +1972,12 @@ def build():
     lowcut = sc + dz + nose_cut() + carriage_slots()
     m.add('cab', 'chassis', keep([((q ^ low) - lowcut, c) for q, c in full] + nose_arms()), 'cab')
     m.add('turn', 'cab', carriage(), 'chest')
-    m.add('chest', 'turn', keep([((q ^ high) - dz - chest_room(), c) for q, c in full + cab_core() + chest_trim() + cab_housing()]), 'chest')
+    hd, nk = head(), collar()
+    room = dz + chest_room() + head_well(hd, nk)
+    m.add('chest', 'turn', keep([((q ^ high) - room, c) for q, c in well_lining(full) + cab_core() + chest_trim() + cab_housing()]), 'chest')
+    m.add('roof', 'chest', roof_hatch(full), 'chest')
+    m.add('neck', 'chest', nk, 'chest')
+    m.add('head', 'neck', hd, 'chest')
     m.add('hood', 'cab', keep([(q - hood_cuts(), c) for q, c in soft(hood()) + hood_back()]) + hood_roll() + [(cyl((0.0, *GRL), 'x', 1.2, 22.0, 40), SILVER)], 'hood')
     back = box(-40.0, 40.0, 7.0, 30.0, 0.0, 45.0)
     m.add('grille', 'hood', keep([(q - back, c) for q, c in soft(grille()) + soft(bumper_centre())] + [(grille_lug() + union([M.sphere(0.5, 20).translate([s * 9.15, GRL[0] + 1.55, GRL[1] + 1.55]) for s in (1, -1)]) - cyl((0.0, *GRL), 'x', 1.2 + 0.3, 40.0, 40), GREY_D)]), 'grille')
@@ -1851,6 +2075,9 @@ def build():
     m.stroke('Arms', f'fist lock: push each fist back in {FIST_BACK:.1f} mm; its peg drops into the end of the door, so it can\'t fold back', kin.slide_move('fist_', (0, FIST_BACK, 0)))
     m.stroke('Skirt', f'side skirts: flare out {FLARE:.0f} degrees', kin.rot_move('sskirt_', (SSH[0], 0, SSH[1]), (0, 1, 0), -FLARE))
     m.stroke('Skirt', f'side skirts: a blade slides {BLADE:.0f} mm down out of each', kin.slide_move('sblade_', (0, 0, -BLADE)))
+    m.stroke('Head', 'roof: the middle of the cab roof and fairing opens 180 degrees back on its hinge; it covers the gap in front of the folded hood',
+             kin.rot_move('roof', (0, *HATCH), (1, 0, 0), -180.0, sides=False))
+    m.stroke('Head', 'head: it swings 90 degrees up out of the cab with its collar, until the collar clicks level across the opening', kin.rot_move('neck', (0, *NECK), (1, 0, 0), -90.0, sides=False))
     m.poses = POSES
     return m
 
@@ -1866,7 +2093,8 @@ POSES = [
     ('fskirt', 'Front skirt lifts with the thigh', 'fskirt_', (19.0, *SKH), (1, 0, 0), -1, 0, 80, 5),
     ('sskirt', 'Side skirt swings out with the thigh', 'sskirt_', (SSH[0], 115.6, SSH[1]), (0, 1, 0), -1, 0, 40, 5),
     ('arm', 'Arm swing (forward +)', 'fender_', (24.0, *SHT), (1, 0, 0), 1, 0, 90, 15),
-    ('elbow', 'Elbow bend', 'farm_', (36.0, *ELB), (1, 0, 0), 1, 0, 60, 30)]
+    ('elbow', 'Elbow bend', 'farm_', (36.0, *ELB), (1, 0, 0), 1, 0, 60, 30),
+    ('head', 'Head turns (left +)', 'head', (0.0, 0.0, HEAD_AT[1] + HEAD_AX), (0, 1, 0), -1, -60, 60, HEAD_CLICKS)]
 
 # named poses (values on the clicks): {key: (side A, side B)}; checked by pose_check_h.py, offered in the viewer
 PRESETS = {      # every preset sits on lock positions (hip -45/0/45, knee 0/30/60/90), so the toy holds it; the arms are swung clear of the legs
@@ -1876,7 +2104,7 @@ PRESETS = {      # every preset sits on lock positions (hip -45/0/45, knee 0/30/
     'Deep crouch': {'hip': (45, 45), 'knee': (90, 90), 'ank_x': (15, 15), 'arm': (75, 75)},
     'Kick': {'hip': (45, 0), 'knee': (0, 0), 'ank_x': (-15, 0), 'arm': (60, 45), 'elbow': (0, 30)},
     'Aim': {'arm': (90, 90)},
-    'Guard': {'arm': (30, 60), 'elbow': (60, 30)}}
+    'Guard': {'arm': (30, 60), 'elbow': (60, 30), 'head': (30, 30)}}
 
 SKIRT_LIFT = ((0, 15, 30, 45), (0, 10, 40, 75))      # hip forward (deg) -> front skirt lift (deg)
 
@@ -1914,6 +2142,9 @@ def pose_moves(values, poses=POSES, unlock=()):
             a, b = (max(v, skirt_lift(h)) for v, h in zip((a, b), values.get('hip', (0.0, 0.0))))
         if key == 'sskirt':                                                                    # the twisting thigh pushes the side skirt out
             a, b = (max(v, side_lift(t)) for v, t in zip((a, b), values.get('twist', (0.0, 0.0))))
+        if not part.endswith('_'):                                                                # a part in the middle (the head): one value
+            if abs(a or b) > 1e-9: mv.append(('rot', part, tuple(p), tuple(ax), sg * (a or b), None, False))
+            continue
         for suf, v in (('A', a), ('B', b)):
             if abs(v) > 1e-9:
                 q = np.array(p, float) * ([1, 1, 1] if suf == 'A' else [-1, 1, 1])
