@@ -2,14 +2,14 @@
 import model_h
 
 BLURB = ('Model H: Rover Mk II rebuilt from scratch. Step 1 is the truck alone, modelled from the Rover Mk II truck sheet '
-         '(240 mm long, so the robot comes out about 235 mm tall like the robot sheet). Next, pieces are broken off it one '
+         '(244 mm long; the robot now stands about 279 mm tall, taller than the sheet's because of its longer thighs). Next, pieces are broken off it one '
          'joint at a time until it is the robot. Step 2 is the legs: the green rear body splits into two legs that swing down on ratchet hips, '
-         'slide 59 mm down grey thighs hidden inside them and spread apart, then open up: the feet slide out of the shins, the toes slide forward and the knee caps flip up. '
-         'Step 3 is the skirt and the arms: a separate skirt joins the torso to the legs and lets the torso lift and turn 180 degrees; each whole side of the cab pulls out in two stages and becomes an arm, with a shoulder half that was folded into the empty engine bay. The front fender is a layered shoulder block, the hood\'s outer strip with the front of the fender\'s top lifts, turns and locks across it as a swept shoulder blade with its low point over the arm joint, the cab side with its door unfolds into the forearm, and the air tank behind the cab becomes the drum that hides the elbow. '
-         'Step 4 is the chest: the whole nose folds up in front of the windshield, the upper cab turns 180 degrees with it, and the nose drops and locks. The grille is then the middle of the chest, the headlights sweep back either side of it into a V, and the cab with the windshield is the backpack, with the stacks plugged in behind. '
+         'slide 59 mm down grey thighs hidden inside them and spread apart, then open up: the feet slide out of the shins, the outer part of each shin turns round with its two wheels so the wheels are at the back of the leg, the toes slide forward and the knee caps flip up. '
+         'Step 3 is the skirt and the arms: a separate skirt joins the torso to the legs and lets the torso lift and turn 180 degrees; each whole side of the cab pulls out in two stages and becomes an arm, with a shoulder half that was folded into the empty engine bay. The front fender is a layered shoulder block, the hood\'s outer strip with the crown of the fender lifts, turns and locks across it as a swept shoulder blade with its low point over the arm joint, the cab side with its door unfolds into the forearm, and the air tank behind the cab becomes the drum that hides the elbow. Cover plates then slide or flip over the shoulder joint, the hollow in the forearm and the stack plug holes. '
+         'Step 4 is the chest: the whole nose folds up in front of the windshield, the upper cab turns 180 degrees with it, and the nose drops and locks. The grille is then the middle of the chest, the headlights sweep back either side of it into a V over two grey side plates, a ribbed belly plate covers the gap above the waist, and the cab with the windshield is the backpack, with the stacks plugged in behind. '
          'Step 5 is the head: the middle of the cab roof opens back like a hatch, and the head swings up out of the cab on its collar. '
          'In robot mode each leg poses on six clicking print-in-place joints (hip, thigh twist, leg out, knee, ankle tilt and roll), and the hips and knees lock so the poses hold; the arms swing and bend and the head turns: use Pose the robot. '
-         'A belly panel and a back skirt come next. GUIDE.md has the full build, transformation and joint guide.')
+         'A back skirt comes next. GUIDE.md has the full build, transformation and joint guide.')
 
 WHERE = [[k.replace('_', ' (each side)'), v] for k, v in model_h.GROUPS.items()]
 
@@ -40,13 +40,18 @@ JOINTS = [['Skirt: torso lift and turn', 'The torso\'s post (r 3.6, 0.3 mm clear
           ['Nose hinge and chest lock', 'The nose hangs on a flat tongue hidden inside the hood, hinged at the foot of the windshield (0.3 mm). It folds 90° up, turns with the cab, then slides 21 mm down the tongue over a T on the front of the torso base, 0.3 mm clearance. The T stands inside the hood, so the chest can\'t turn and the nose can\'t fold back.'],
           ['Grille hinge', 'The grille and bumper centre fold 90° on a pin (r 1.2, 0.3 mm) along the front edge of the hood, flat against its underside; clicks at both ends.'],
           ['Headlight sweep (each side)', 'Each headlight shell hangs on a hinge beside the grille, rides up with it, and sweeps 24° back; clicks at both ends.'],
+          ['Chest side plate (each side)', 'A grey plate folded up behind the headlight swings 180° down on a pin (r 1.0, 0.3 mm) and leans in towards the waist; clicks at both ends.'],
+          ['Belly plate', 'A dark ribbed plate slides 11 mm down out of the bumper centre on two tongues (0.3 mm) and covers the gap above the waist; clicks at both ends.'],
           ['Roof hatch', 'The middle strip of the cab roof and fairing opens 180° back on two pins (r 1.5, 0.3 mm) at the fairing\'s rear edge and lies flat over the gap behind the chest. Click bumps hold it shut and open.'],
           ['Head lift', 'The head lies face down in a well in the cab. It hangs on a collar with two arms on pins (r 1.6, 0.3 mm) in the fairing and swings 90° up. A tab on each side of the collar stops it level; clicks at both ends.'],
           ['Head turn', 'The head turns on a post (r 2.6) with a coned flange (r 4.4) held inside it, 0.3 mm clearance; clicks every 30°, 60° to each side.'],
           ['Arm swing and elbow (each arm)', 'The arm swings 0 to 90° forward on the wheel\'s axle line (clicks every 15°); the elbow bends 0 to 60° (clicks every 30°).'],
-          ['Shoulder wing (each arm)', 'The hood\'s outer strip, the brow and the front of the fender\'s top are one plate on a hidden post. It lifts 5.2 mm on the post, turns 135° and presses back in. A key under it drops into one of two slots, so it can\'t turn in truck or robot mode.'],
+          ['Shoulder wing (each arm)', 'The hood\'s outer strip and the crown of the fender are one plate on a hidden post. It lifts 4.2 mm on the post, turns 130° and presses back in. A key under it drops into one of two slots, so it can\'t turn in truck or robot mode.'],
           ['Bumper end (each arm)', 'The bumper end with its fog lamp folds 180° on a pin (0.3 mm) and lies flat behind the shoulder; clicks at both ends.'],
           ['Door and elbow drum (each arm)', 'The cab side unfolds 180° on a hinge at the elbow and lies along the forearm. The ribbed air tank behind the cab is part of it: it turns up into the gap between the upper arm and the forearm and hides the elbow.'],
+          ['Joint cover (each arm)', 'A grey plate in the front of the upper arm flips 180° up over the shoulder joint, 0.3 mm clearance; clicks at both ends.'],
+          ['Forearm plate (each arm)', 'An orange armour plate slides 13 mm up the front of the forearm on a rail (0.3 mm) and covers the hollow behind the door; clicks at both ends.'],
+          ['Plug cover (each arm)', 'The silver cap on the stack boxes slides 5.5 mm sideways and covers the holes for the stacks; clicks at both ends.'],
           ['Fist (each arm)', 'Stored in the door folded in two. It slides 24 mm out of the end, the outer half with the ring and little finger swings 180° round beside the inner half, and pushing the fist 4 mm back in locks it open.'],
           ['Stacks (removable)', 'Each pair of stacks stands on a foot plate with two plugs (r 2.5, 0.15 mm clearance). They push into the stack boxes in truck mode and into two silver plug boxes low on the robot\'s back in robot mode.'],
           ['Hip ratchet (each leg)', 'Toothed knuckle (r 6, grooves every 15°) on a silver pin (r 2.0, 0.4 mm clearance) in the skirt; a spring pawl finger (5.2 × 1.4 mm) clicks into it. Swings 90° down to robot mode, then ±45° for posing.'],
@@ -58,8 +63,9 @@ JOINTS = [['Skirt: torso lift and turn', 'The torso\'s post (r 3.6, 0.3 mm clear
           ['Knee ratchet (each leg)', 'Knee block hangs on a pin (r 2.0, 0.35 mm) through a toothed knuckle on the thigh; a pawl in the block clicks every 15°, 0 to 90°.'],
           ['Knee lock (each leg)', 'A yellow push-push key (2.4 × 2.2 mm bar, 3.6 × 3.4 mm button on the outer side) runs through the knee block along the pin. Its tooth sits in one of four slots in the knee knuckle (0, 30, 60, 90°). Push the inner end to unlock (it pops 7 mm out of the outer side); push it flush to lock. 0.3 mm clearance, detents at both ends.'],
           ['Hip lock (each leg)', 'Dog teeth on the hip knuckle\'s outer end drop into sockets in the skirt\'s outer lug with the last 1.6 mm of the stance slide: locked at −45, 0 and +45°. Slide the leg in to unlock and swing it.'],
-          ['Knee cap hinge (each leg)', 'The grey pad flips 180° up on a pin (r 1.0, 0.35 mm), showing two amber knee lights; clicks down and up.'],
-          ['Ankle gimbal (each foot)', 'The foot slides 10 mm out on a tongue, then tilts on an X pin (r 1.5) in an ankle block and rolls on a Z pin (r 1.5), 0.35 mm clearance, detents at −15, 0 and +15° on both.'],
+          ['Knee cap hinge (each leg)', 'The grey pad flips 180° up on a pin (r 1.0, 0.35 mm), showing its dark ribbed side between two yellow strips; clicks down and up.'],
+          ['Wheel pod (each leg)', 'The outer part of the shin with its two wheels sits on one captive pivot (0.3 mm). It pulls 3 mm out, turns 180° and presses back in, where two pegs drop into the shin and stop it turning. Clicks home and pulled out.'],
+          ['Ankle gimbal (each foot)', 'The foot slides 11 mm out on a tongue, then tilts on an X pin (r 1.5) in an ankle block and rolls on a Z pin (r 1.5), 0.35 mm clearance, detents at −15, 0 and +15° on both.'],
           ['Toe and heel sliders', 'The toe slides 8 mm forward and the heel 6 mm back on tongues, 0.3 mm clearance, detents.'],
           ['Leg magnets (truck)', 'Eight 6 × 2 mm disc magnets, four per leg on the inner faces, hold the legs together in truck mode (north out on the left leg, south out on the right).'],
           ['Wheel axles (all six)', 'Each wheel turns on a silver axle (r 2.0) with an outer retaining collar, printed in place with 0.4 mm clearance.']]
@@ -67,7 +73,7 @@ JOINTS = [['Skirt: torso lift and turn', 'The torso\'s post (r 3.6, 0.3 mm clear
 NOTES = ['The skirt is a part of its own between the torso and the legs. Turning the torso on it puts the chest over the legs. The open roof hatch is the top of the backpack.',
          'With the arms hanging, raise them first: Arm swing 15° to spread the legs to 15°, 30° or more to twist them or spread them further.',
          'Hips lock at −45/0/+45 (leg slid out) and knees at 0/30/60/90 (yellow key flush); off those angles only the pawl holds. Posing limits: spread the legs before twisting them (legs together: ±10° both, ±25° one); with the toe down, keep the ankle roll at 0. Return every joint to 0 before folding back to the truck.',
-         'Shin armour (knee pad, green shin plate, yellow chevrons) sits on the truck underside, out of sight until the legs swing down.',
+         'Shin armour (knee pad, green shin plate, grey V frame) sits on the truck underside, out of sight until the legs swing down. The truck\'s deck ends up on the backs of the legs.',
          'The D-ring shackles moved under the rear bumper, so the foot sole (the bumper back face) is flat; the toe lights are on the bumper underside.']
 
 def checks(f):
