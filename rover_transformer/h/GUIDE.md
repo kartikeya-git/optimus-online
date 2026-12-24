@@ -52,6 +52,28 @@ Robot so far: 195.7 mm wide, 110.6 mm deep and 278.7 mm tall to the tips of the 
 | Fist, across the knuckles | 23 | 23 | about 24 |
 | Fist, height below the forearm | 20 | 20 | about 20 |
 
+### 1.1 The chest: what the references do, and the hybrid chosen
+
+| Reference | Windshield | Grille and lower front | Exhaust stacks |
+|---|---|---|---|
+| Video 1 (flat-nosed truck, 95 s to 115 s) | opens at its middle; the two halves close side by side as the chest, a light strip above each | a block of its own; folds under the truck and round to the back, out of sight. The belly is grey machinery | upright on the outside of the shoulders |
+| Video 2 (truck with a bonnet, the exception) | stays with the cab and ends up on the back | folds out and sits on the middle of the chest, in front of everything | shortened, behind the shoulders |
+| Video 3 (flat-nosed truck, 34 s to 53 s) | the halves open like doors, the head rises between them, and they are the chest with a seam in the middle | swings under and back, out of sight | upright, outside the shoulders |
+| Picture 1 | two angled panes with a ribbed strip between them | no grille; mechanical belly | not shown |
+| Picture 2 | two panes, ribbed strip between them, tapered waist | no grille | thin, rising from the shoulders above the head |
+| Picture 3 | two swept chest halves with vents | no grille | behind the shoulders |
+| Dark robot sheet (photo look) | black chest panel with a ridge down its middle and swept-back sides | short silver grille in the middle, under the chest, nearly flush; headlight strips either side of it, rising outwards in a V | pairs, upright on the back |
+| Rover Mk II sheet | dark ribbed middle | headlight strips in a V, grey struts down to the waist | pylons beside the neck |
+
+**Chosen:** the truck's own face, shortened. The windshield splits in half and each half is one side of the chest, turned 28° so the two make a V with a ribbed strip between them (videos 1 and 3, pictures 1 and 2). The headlights run up and out under them and the grille sits between the headlights as the abs (dark sheet). The hood folds flat behind the grille, where it can't be seen (videos 1 and 3). The stacks stand upright between the head and the shoulders and rise above them (picture 2, dark sheet). This keeps every part of the truck's face on the robot's front, but side by side instead of stacked in front of each other: the grille no longer stands in front of the windshield.
+
+Layers from the front to the back, mm (robot, Y grows to the back):
+
+| Height | Before | Now |
+|---|---|---|
+| Middle of the chest (Z 96) | grille 85–95, headlights 86–110, hood 93–105, windshield from 119, back 176: **91 deep** | windshield halves 106–126, cab from 119, back 176: **70 deep** |
+| Belly (Z 72) | grille 83–92, belly plate 90–92, hood 93–106, torso base 107–123, cab from 116, back 173: **90 deep** | grille 105–112, hood folded in two 113–123, torso base 121–130, cab from 126, back 175: **70 deep** |
+
 ---
 
 ## 2. What you need (parts list)
@@ -481,6 +503,7 @@ Renders:
 
 | Date | Change | Checked |
 |---|---|---|
+| 2026-12-24 | Slim chest and shoulder stacks (stage 1 of 2; the tables in sections 5 to 9 follow with stage 2):<br>• the windshield splits in half on hinges along the A-pillars; each half turns 28° and is one side of the chest, with a ribbed strip between them;<br>• the hood is cut across its middle: its rear half (`spine`) is a swing arm on a hinge in the windshield's foot, its front half (`hood`) carries the grille. Nose up, chest round, then the arm swings down and the hood closes flat on itself behind the grille. The 21 mm drop, the T it locked on, the belly plate and the chest's side plates are gone;<br>• the headlight units turn 15° up on pivots beside the grille, into a V under the windows (they swept back 24° before);<br>• the silver posts of the bumper centre stay with the bumper ends; the black bay goes with the grille and drops into a socket in the skirt's front;<br>• **the stacks stay attached:** each pair slides 27 mm up on a rail, and its arm swings 90° in behind the cab. No plugs, no plug covers (`scap_` gone);<br>• the torso lifts 29.2 mm, turns, and drops 5.2 mm back so that its foot sinks into a socket in the skirt;<br>• chest 20 mm less deep (table in 1.1), 43 strokes (was 45), 86 parts (was 87), truck size unchanged;<br>• on the truck: a fine seam round each windshield half and across the hood, a black hinge bar across the hood's black panel, and the arms of the stacks behind the cab | full `pose_check_h.py` run: all 43 strokes clear, every part one solid, smallest gap between moving neighbours in the truck 0.17 mm |
 | 2026-12-24 | `Truck_to_Rover.html`, the 3D Builds project and its **Fold it** tab rebuilt for the 45 strokes and the new parts (`acov_`, `lflap_`, `belly`, `fplate_`, `scap_`, `pod_`), with two new poses, `wheels_round` and `forearms_closed` | page: no errors on desktop and phone sizes, 45 strokes; project: all 87 parts within 0.006 mm of the model in 25 poses; tab: all 334 bodies placed right at 10 moments; live files the same as the local ones; the tab was not watched in the page |
 | 2026-12-24 | Head sculpted in depth (`renders/head.jpg`): the old face was nearly flat. Now the face is a prow (its middle 4 to 5 mm ahead of its cheeks), the eyes sit deep under a brow ridge, the mouth plate has a keel, the cheek guards run back to the ears, the crest leans back 24° with a ridged gem, the helmet is a faceted dome with a raised spine and a neck guard, and the fins are broad and swept back. Same outer size (24 × 17 × 26 mm), so it still lies in its well in the cab | full `pose_check_h.py` run on the final model |
 | 2026-12-24 | Seamless arms and chest (`renders/covers.jpg`, `chest.jpg`, `arms.jpg`):<br>• **chest side plates** (`lflap_`, new): light grey struts that lie folded up behind the headlights in the truck and swing 180° down, leaning in towards the waist like the sheet's;<br>• **belly plate** (`belly`, new): dark ribbed plate that slides 11 mm down out of the bumper centre over the gap above the waist;<br>• **forearm plates** (`fplate_`, new): orange armour that slides 13 mm up the front of the forearm and covers the hollow behind the door;<br>• **plug covers** (`scap_`, new): the caps on the stack boxes slide 5.5 mm sideways over the plug holes;<br>• what has to stay open is sculpted: ribbed drum and rungs on the shoulder link, ladder ribs in the shoulder hub, louvres on the back of the shoulder;<br>• the first sweep found the shoulder block scraping the folded side plate when the sides pull out (33 mm³). A relief slot across the front of the block clears it; it can't be seen from outside;<br>• 45 strokes (was 41), 87 parts (was 80). Truck and robot sizes unchanged | all 45 strokes clear in the sweep; the rest of the checks ran on the final model, see the head row |

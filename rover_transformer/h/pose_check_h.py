@@ -16,16 +16,16 @@ import model_h as mh, kin
 
 HERE = Path(__file__).resolve().parent
 TOL = 0.3
-PAWL = {('lamp', 'lflap'): 0.6, ('grille', 'belly'): 0.6, ('door', 'fplate'): 0.6, ('farm', 'scap'): 0.6, ('hipj', 'hpawl'): 1.2, ('kneeb', 'kpawl'): 1.2, ('kpawl', 'thigh'): 1.2, ('farm', 'fender'): 0.6, ('fender', 'slink'): 0.6, ('fender', 'wing'): 0.6, ('fender', 'bump'): 0.6, ('acov', 'fender'): 0.6, ('grille', 'lamp'): 0.6, ('pod', 'rbody'): 0.6, ('hood', 'spine'): 0.6, ('door', 'farm'): 0.6, ('door', 'fist'): 0.6, ('cab', 'chest'): 0.6, ('grille', 'hood'): 0.6, ('cab', 'hood'): 0.6,
+PAWL = {('door', 'fplate'): 0.6, ('chest', 'sarm'): 0.6, ('sarm', 'stack'): 0.6, ('hipj', 'hpawl'): 1.2, ('kneeb', 'kpawl'): 1.2, ('kpawl', 'thigh'): 1.2, ('farm', 'fender'): 0.6, ('fender', 'slink'): 0.6, ('fender', 'wing'): 0.6, ('fender', 'bump'): 0.6, ('acov', 'fender'): 0.6, ('grille', 'lamp'): 0.6, ('pod', 'rbody'): 0.6, ('hood', 'spine'): 0.6, ('chest', 'spine'): 0.6, ('chest', 'pec'): 0.6, ('door', 'farm'): 0.6, ('door', 'fist'): 0.6, ('cab', 'chest'): 0.6, ('grille', 'hood'): 0.6, ('cab', 'hood'): 0.6,
         ('chest', 'roof'): 0.6, ('chest', 'neck'): 0.6, ('head', 'neck'): 0.6}
       # pawl tooth or detent bump riding over: expected, small
-SINGLE = ('chassis', 'waist', 'cab', 'chest', 'spine', 'roof', 'neck', 'head', 'hood', 'grille', 'belly')
-JOINTS = [('lamp', 'lflap'), ('hood', 'lflap'), ('grille', 'belly'), ('hood', 'belly'), ('door', 'fplate'), ('farm', 'scap'), ('scap', 'stack'), ('cab', 'chest'), ('chest', 'spine'), ('spine', 'hood'), ('grille', 'lamp'), ('hood', 'lamp'), ('hood', 'chassis'), ('hood', 'chest'), ('fender', 'wing'), ('fender', 'bump'), ('fender', 'acov'), ('hood', 'wing'), ('grille', 'bump'), ('chassis', 'chest'), ('chest', 'roof'), ('chest', 'neck'), ('neck', 'head'), ('chest', 'head'), ('roof', 'neck'), ('roof', 'head'), ('cab', 'hood'), ('hood', 'grille'), ('waist', 'chassis'), ('waist', 'fskirt'), ('waist', 'shang'), ('shang', 'sskirt'), ('sskirt', 'sblade'),
-          ('cab', 'slink'), ('slink', 'fender'), ('fender', 'lamp'), ('chest', 'door'), ('fender', 'farm'), ('farm', 'door'), ('door', 'fist'), ('door', 'fing'), ('fist', 'fing'), ('cab', 'door'), ('fender', 'fwh'), ('cab', 'fender'), ('farm', 'stack'), ('hood', 'stack'),
+SINGLE = ('chassis', 'waist', 'cab', 'chest', 'spine', 'roof', 'neck', 'head', 'hood', 'grille')
+JOINTS = [('chest', 'pec'), ('hood', 'cab'), ('spine', 'chassis'), ('grille', 'waist'), ('door', 'fplate'), ('chest', 'sarm'), ('sarm', 'stack'), ('cab', 'chest'), ('chest', 'spine'), ('spine', 'hood'), ('grille', 'lamp'), ('hood', 'lamp'), ('hood', 'chassis'), ('hood', 'chest'), ('fender', 'wing'), ('fender', 'bump'), ('fender', 'acov'), ('hood', 'wing'), ('grille', 'bump'), ('chassis', 'chest'), ('chest', 'roof'), ('chest', 'neck'), ('neck', 'head'), ('chest', 'head'), ('roof', 'neck'), ('roof', 'head'), ('cab', 'hood'), ('hood', 'grille'), ('waist', 'chassis'), ('waist', 'fskirt'), ('waist', 'shang'), ('shang', 'sskirt'), ('sskirt', 'sblade'),
+          ('cab', 'slink'), ('slink', 'fender'), ('fender', 'lamp'), ('chest', 'door'), ('fender', 'farm'), ('farm', 'door'), ('door', 'fist'), ('door', 'fing'), ('fist', 'fing'), ('cab', 'door'), ('fender', 'fwh'), ('cab', 'fender'), ('cab', 'sarm'), ('cab', 'grille'), ('chassis', 'waist'), ('chassis', 'grille'), ('cab', 'waist'),
           ('hipj', 'waist'), ('hpawl', 'hipj'), ('tcap', 'hipj'), ('thigh', 'tcap'), ('kneeb', 'thigh'), ('kpawl', 'thigh'), ('klock', 'kneeb'), ('klock', 'thigh'),
           ('rbody', 'kneeb'), ('rbody', 'thigh'), ('tarm', 'thigh'), ('tfront', 'thigh'), ('knee', 'rbody'), ('pod', 'rbody'), ('ankle', 'rbody'),
           ('anklb', 'ankle'), ('tail', 'anklb'), ('tail', 'ankle'), ('toe', 'tail'), ('heel', 'tail'), ('rwh1', 'pod'), ('rwh2', 'pod')]
-SOLID = ('lflap', 'belly', 'fplate', 'scap', 'waist', 'chassis', 'cab', 'chest', 'spine', 'roof', 'neck', 'head', 'hood', 'grille', 'fskirt', 'shang', 'sskirt', 'sblade', 'slink', 'fender', 'wing', 'bump', 'acov', 'lamp', 'farm', 'door', 'fist', 'fing', 'stack',
+SOLID = ('pec', 'fplate', 'sarm', 'waist', 'chassis', 'cab', 'chest', 'spine', 'roof', 'neck', 'head', 'hood', 'grille', 'fskirt', 'shang', 'sskirt', 'sblade', 'slink', 'fender', 'wing', 'bump', 'acov', 'lamp', 'farm', 'door', 'fist', 'fing', 'stack',
          'hipj', 'hpawl', 'tcap', 'thigh', 'tarm', 'tfront', 'kneeb', 'kpawl', 'klock', 'rbody', 'pod', 'knee', 'ankle', 'anklb', 'tail', 'toe', 'heel')
 ARMS = ('arm', 'elbow')
 UPPER = ARMS + ('head',)                                    # joints on the torso: the legs' positions don't matter to them
@@ -97,7 +97,7 @@ def j_seams():
     m, poses, _, names, _ = ctx(); out = []
     B = {n: np.array(m.parts[n].solid.bounding_box()) for n in names}
     def rigid(a, b): return all(np.allclose(np.linalg.inv(Q[a]) @ Q[b], np.linalg.inv(poses[0][a]) @ poses[0][b], atol=1e-6) for Q in poses)
-    fused = {('hpawl', 'waist'), ('kneeb', 'kpawl'), ('farm', 'stack')}      # the stacks are plugs: printed on their own
+    fused = {('hpawl', 'waist'), ('kneeb', 'kpawl')}
     tight = []
     for i, a in enumerate(names):
         for b in names[i + 1:]:
@@ -184,18 +184,27 @@ def j_arm_locks():
     return out
 
 def j_body_locks():
-    """The upper cab with the nose on it: turning, before and after the nose drops in front of the deck; the folded nose on its hinge."""
+    """The upper cab with the nose on it, the whole torso on the skirt, the windshield halves and the stacks: each forced past where it should hold."""
     m, poses, R, _, ch = ctx(); out = []
-    def forced(P, part_, others, p, ax, d):
-        Q = kin.apply(m, P, [('rot', part_, p, ax, d, None, False)], 1.0)
-        return sum((kin.placed(m, Q, n) ^ kin.placed(m, Q, o)).volume() for n in m.subtree(part_, ch) for o in others)
-    n = next(i for i, x in enumerate(m.strokes) if x[1].startswith('chest lock'))
-    for lab, P in (('in the truck', poses[0]), ('turned, before the nose drops', poses[n]), ('on the robot', R)):
-        v = [forced(P, 'chest', ('cab', 'chassis', 'fender_A', 'fender_B'), (0.0, mh.CHEST_Y, 0.0), (0, 0, 1), s * 5.0) for s in (1, -1)]
-        out.append(f'upper cab {lab}, forced 5 deg either way: {"BLOCKED" if min(v) > 0.3 else "NOT BLOCKED"} ({v[0]:.1f} / {v[1]:.1f} mm^3)')
-    for lab, P in (('folded, before the drop', poses[n]), ('folded and dropped', R)):
-        v = [forced(P, 'spine', ('cab', 'chest', 'chassis'), (0.0, *mh.NOSE), (1, 0, 0), s * 8.0) for s in (1, -1)]
-        out.append(f'nose {lab}, forced 8 deg out / in: {v[0]:.1f} / {v[1]:.1f} mm^3 ({"BLOCKED" if min(v) > 0.3 else "free to fold back"})')
+    vol = lambda Q, part_, others: sum((kin.placed(m, Q, n) ^ kin.placed(m, Q, o)).volume() for n in m.subtree(part_, ch) for o in others)
+    turn = lambda P, part_, others, p, ax, d: vol(kin.apply(m, P, [('rot', part_, p, ax, d, None, False)], 1.0), part_, others)
+    push = lambda P, part_, others, v: vol(kin.apply(m, P, [('slide', part_, v, None, None, None, False)], 1.0), part_, others)
+    say = lambda v: f'{"BLOCKED" if min(v) > 0.3 else "NOT BLOCKED"} ({v[0]:.1f} / {v[1]:.1f} mm^3)'
+    n = next(i for i, x in enumerate(m.strokes) if x[1].startswith('nose: the rear half'))
+    for lab, P in (('in the truck', poses[0]), ('turned, before the nose swings down', poses[n]), ('on the robot', R)):
+        out.append(f'upper cab {lab}, forced 5 deg either way: ' + say([turn(P, 'chest', ('cab', 'chassis', 'waist', 'fender_A', 'fender_B'), (0.0, mh.CHEST_Y, 0.0), (0, 0, 1), s * 5.0) for s in (1, -1)]))
+    for lab, P in (('in the truck', poses[0]), ('before the nose swings down', poses[n]), ('on the robot', R)):
+        out.append(f'whole torso on the skirt {lab}, forced 5 deg either way: ' + say([turn(P, 'chassis', ('waist',), (0.0, mh.POST_Y, 0.0), (0, 0, 1), s * 5.0) for s in (1, -1)]))
+    v = [turn(R, 'spine', ('cab', 'chest', 'chassis', 'waist'), (0.0, *mh.NOSE), (1, 0, 0), s * 8.0) for s in (1, -1)]
+    out.append(f'nose on the robot, forced 8 deg out / in: {v[0]:.1f} / {v[1]:.1f} mm^3')
+    pv = (mh.PEC_AX[0], *(np.array(mh.WS0) + mh.GL_T * 14.0 + np.array([-mh.GL_T[1], mh.GL_T[0]]) * mh.PEC_AX[1]))
+    for lab, P in (('closed (truck)', poses[0]), ('open (robot)', R)):
+        v = [turn(P, 'pec_A', ('chest',), pv, (0.0, *mh.GL_T), d) for d in (-6.0, 6.0)]
+        out.append(f'windshield half {lab}, forced 6 deg in / out: {v[0]:.1f} / {v[1]:.1f} mm^3')
+    v = [push(P, 'stack_A', ('sarm_A',), (0.0, 0.0, d)) for P, d in ((poses[0], -1.5), (R, 1.5))]
+    out.append(f'stacks pushed 1.5 mm past their stops, down in the truck / up on the robot: {say(v)}')
+    ride = lambda part_, other, p, ax, ds, P: max(turn(P, part_, (other,), p, ax, d) for d in ds)
+    out.append(f'click ride-over: stack arm {ride("sarm_A", "chest", (*mh.SARM, 0.0), (0, 0, 1), (20, 30, 45), R):.2f} mm^3, windshield half {ride("pec_A", "chest", pv, (0.0, *mh.GL_T), (-10, -14, -18), R):.2f}')
     return out
 
 def j_head_locks():
