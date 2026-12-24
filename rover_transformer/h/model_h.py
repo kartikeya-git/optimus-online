@@ -14,6 +14,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / 'f'), str(HERE.parent / 'd')]
 import functools
+import itertools
 import numpy as np
 from manifold3d import CrossSection as CS, JoinType
 from geom import (M, box, hull, bev, arch, px, py, pz, union, cut, offset_in,
@@ -225,7 +226,7 @@ def bumper_centre():
     P.append((box(-5.0, 5.0, 3.9, 4.5, 12.0, 15.4), GREY_D))
     P.append((rod((-4.0, 3.7, 13.7), (4.0, 3.7, 13.7), 0.7, 12), SILVER))                       # tow pin
     P += [(rbox(x - 2.2, x + 2.2, 3.6, 4.6, 18.0, 20.2, 0.35), DARK) for x in (-10.4, 10.4)]    # recesses either side
-    return keep([(q ^ box(0.22, 30.0, -5.0, 10.0, 5.0, 30.0), c) for q, c in P])
+    return keep([(q ^ box(0.15, 30.0, -5.0, 10.0, 5.0, 30.0), c) for q, c in P])
 
 TAB_X, TAB_Z = 16.9, (23.4, 26.0)                           # tabs on the grille's foot: they run into grooves in the skirt, and hold the torso down on it
 
@@ -1605,7 +1606,7 @@ def _zrev(profile, c, n=64):
     """Solid of revolution about a vertical axis through c: profile = [(radius, z offset)]."""
     return revolve_x(profile, (0, 0, 0), n).rotate([0, -90, 0]).translate(list(c))
 
-SHOE_Z, RAIL_Z = (84.6, 91.5), (57.0, 93.2)
+SHOE_Z, RAIL_Z = (84.6, 89.0), (57.0, 90.6)
 
 def stack_arm():
     """Side A: the arm that carries the stacks. One end turns on a pin behind the cab, the other holds the rail between the two pipes."""
@@ -1614,14 +1615,14 @@ def stack_arm():
     q = q + rbox(34.2, 38.6, ym - 4.0, ym + 4.0, z0, z1, 0.4)
     q = q - box(36.0, 37.7, ym - 2.7, ym + 2.7, 80.0, 95.0) - box(37.0, 39.0, ym - 1.3, ym + 1.3, 80.0, 95.0) - cyl((x, y, 88.0), 'z', 1.4 + SC, 12.0, 40)
     q = q - union([M.sphere(0.7, 16).translate([x + 2.0 * np.cos(t), y + 2.0 * np.sin(t), z0]) for t in np.radians((60.0, -30.0))])
-    return [(q, GREY_D), (M.sphere(0.45, 16).translate([36.05, ym, z0 + 3.5]), GREY_D)]
+    return [(q, GREY_D), (M.sphere(0.45, 16).translate([36.05, ym, z0 + 2.2]), GREY_D)]
 
 def stack_bracket():
     """Side A: the bracket behind the upper cab that carries the stack arm's pin: a shelf under the pipes' feet on the robot."""
     x, y = SARM; z0, z1 = 75.2, 83.0
     out = ((x + 3.0, y - 2.0), (x + 3.0, y + 1.6), (x + 1.2, y + 3.0), (x - 1.8, y + 3.0), (x - 2.8, y - 5.6), (x - 1.0, y - 6.4))
     arm = rnd(hull([(a, b, z) for a, b in ((15.6, 111.0), (24.2, 111.0), (24.6, 113.4), (17.2, 115.0)) for z in (z0 + 0.6, z1)] + [(a, b, z) for a, b in out[-2:] for z in (80.4, z1)]) + hull([(a, b, z) for a, b in out for z in (80.0, z1)]), 0.5)      # its outer end is high enough for the doors to pass under it when the upper cab turns
-    post = cyl((x, y, 83.0), 'z', 2.7, 2.6, 56) + cyl((x, y, 86.4), 'z', 1.4, 12.0, 40) + cyl((x, y, 92.6), 'z', 2.7, 1.6, 56)
+    post = cyl((x, y, 83.0), 'z', 2.7, 2.6, 56) + cyl((x, y, 85.4), 'z', 1.4, 10.0, 40) + cyl((x, y, 90.1), 'z', 2.7, 1.6, 56)
     pocket = rbox(20.6, 26.4, 114.6, 121.6, z1 - 0.5, z1 + 2.0, 0.3)
     return [(arm - pocket, SILVER), (post, SILVER), (M.sphere(0.5, 16).translate([x + 2.0 * np.cos(np.radians(-30.0)), y + 2.0 * np.sin(np.radians(-30.0)), 84.3]), SILVER)] + [(rbox(20.8, 26.2, b, b + 1.0, z1 - 0.8, z1 - 0.1, 0.1), GREY_D) for b in (115.2, 117.4, 119.6)]
 
@@ -1631,10 +1632,10 @@ def stacks():
     X, R = STX, 3.0
     ym = sum(STK) / 2
     P = [(rnd(hull([(a, b, z) for z in (56.3, 57.4) for a, b in ((X - 3.6, STK[0] - 2.2), (X - 1.8, STK[0] - 4.2), (X + 1.0, STK[0] - 4.2), (X + 3.0, STK[0] - 1.8), (X + 3.0, STK[1] + 1.8), (X + 1.0, STK[1] + 4.2), (X - 1.8, STK[1] + 4.2), (X - 3.6, STK[1] + 2.2))]), 0.3), GREY_D)]          # foot plate joining the pair
-    rail = box(36.3, 37.4, ym - 2.4, ym + 2.4, 56.6, RAIL_Z[1]) + box(37.2, 42.0, ym - 1.0, ym + 1.0, 56.6, RAIL_Z[1] - 0.4) + box(35.2, 41.0, ym - 2.4, ym + 2.4, 56.3, 57.5) + box(35.2, 38.4, ym - 2.4, ym + 2.4, 91.8, RAIL_Z[1])
-    P.append((rail - union([M.sphere(0.65, 16).translate([36.05, ym, SHOE_Z[0] + 3.5 - d]) for d in (0.0, PIPE_UP)]), SILVER))      # the rail its arm holds, with an end stop at each end and a click for truck and robot
+    rail = box(36.3, 37.4, ym - 2.4, ym + 2.4, 56.6, RAIL_Z[1]) + box(37.2, 42.0, ym - 1.0, ym + 1.0, 56.6, RAIL_Z[1] - 0.4) + box(35.2, 41.0, ym - 2.4, ym + 2.4, 56.3, 57.5) + box(35.2, 38.4, ym - 2.4, ym + 2.4, SHOE_Z[1] + 0.3, RAIL_Z[1])
+    P.append((rail - union([M.sphere(0.65, 16).translate([36.05, ym, SHOE_Z[0] + 2.2 - d]) for d in (0.0, PIPE_UP)]), SILVER))      # the rail its arm holds, with an end stop at each end and a click for truck and robot
     for y in STK:
-        P.append((cyl((X, y, 73.9), 'z', R, 35.2, 64), CHROME))
+        P.append((cyl((X, y, 70.9), 'z', R, 29.2, 64), CHROME))
         rib = [(0, -3.6), (3.9, -3.6), (4.1, -3.3)]                                              # ribbed base sleeve
         for k in range(5):
             z = -2.6 + k * 1.3
@@ -1643,15 +1644,15 @@ def stacks():
         P.append((_zrev(rib, (X, y, 60.0)), SILVER))
         P.append((_zrev([(0, -0.7), (4.3, -0.7), (4.45, -0.4), (4.45, 0.4), (4.3, 0.7), (0, 0.7)], (X, y, 64.3)), CHROME))   # clamp ring
         P.append((cyl((X + 4.2, y, 64.3), 'x', 0.55, 1.4, 6), GREY_D))                         # clamp bolt
-        shield = (cyl((X, y, 70.4), 'z', 3.95, 9.6, 64) - cyl((X, y, 70.4), 'z', 3.35, 12.0, 64)) ^ box(X - 0.6, X + 5.0, y - 5.0, y + 5.0, 60.0, 80.0)
-        holes = [cyl((X + 3.6, y + dy, z), 'x', 0.42, 2.0, 12) for dy in (-2.0, 0.0, 2.0) for z in (67.6, 69.4, 71.2, 73.0)]
+        shield = (cyl((X, y, 69.3), 'z', 3.95, 7.4, 64) - cyl((X, y, 69.3), 'z', 3.35, 12.0, 64)) ^ box(X - 0.6, X + 5.0, y - 5.0, y + 5.0, 60.0, 80.0)
+        holes = [cyl((X + 3.6, y + dy, z), 'x', 0.42, 2.0, 12) for dy in (-2.0, 0.0, 2.0) for z in (67.5, 69.3, 71.1)]
         P.append((shield - union(holes), SILVER))
-        P += [(cyl((X, y, z), 'z', 4.15, 0.8, 64), GREY_D) for z in (65.8, 75.0)]              # straps
-        P += [(cyl((X + 4.1, y + dy, z), 'x', 0.32, 0.6, 6), GREY_D) for z in (65.8, 75.0) for dy in (-1.2, 1.2)]
-        P.append((_zrev([(0, -2.6), (4.0, -2.6), (4.25, -2.2), (4.25, 0.0), (3.7, 0.3), (3.7, 2.0), (3.5, 2.3), (0, 2.3)], (X, y, 78.6)), SILVER))   # two-tier collar
-        P.append((cyl((X, y, 78.75), 'z', 4.3, 0.5, 64), GREY_D))
-        P.append((cyl((X, y, 84.0), 'z', 3.35, 0.9, 64), GREY_L))
-        rb = 4.8; zc = 91.5
+        P += [(cyl((X, y, z), 'z', 4.15, 0.8, 64), GREY_D) for z in (65.8, 72.8)]              # straps
+        P += [(cyl((X + 4.1, y + dy, z), 'x', 0.32, 0.6, 6), GREY_D) for z in (65.8, 72.8) for dy in (-1.2, 1.2)]
+        P.append((_zrev([(0, -2.6), (4.0, -2.6), (4.25, -2.2), (4.25, 0.0), (3.7, 0.3), (3.7, 2.0), (3.5, 2.3), (0, 2.3)], (X, y, 76.0)), SILVER))   # two-tier collar
+        P.append((cyl((X, y, 76.15), 'z', 4.3, 0.5, 64), GREY_D))
+        P.append((cyl((X, y, 81.4), 'z', 3.35, 0.9, 64), GREY_L))
+        rb = 4.8; zc = 85.5
         pts = [(X, y + rb - rb * np.cos(t), zc + rb * np.sin(t)) for t in np.radians(np.linspace(0, 70, 12))]
         d = np.array([0.0, np.sin(np.radians(70)), np.cos(np.radians(70))])
         pts.append(tuple(np.array(pts[-1]) + d * 2.4))
@@ -1789,16 +1790,18 @@ def rear_body():
     P.append((rhull([(x, y, z) for x in (47.5, 48.1) for y, z in ((161.0, 49.4), (176.0, 49.4), (176.0, 51.0), (161.0, 51.0))], 0.2), YEL))
     P.append((bolts('x', 47.2, [(148.0, 41.5), (148.0, 50.0), (157.0, 50.0), (162.0, 47.0), (190.0, 50.0), (190.0, 47.0),
                                 (196.5, 47.0), (196.5, 50.0), (229.5, 50.0), (229.5, 47.0)], r=0.4, h=0.6), GREY_D))
-    P.append((rhull([(x, y, z) for x in (3.0, 36.0) for y, z in ((147.0, 60.5), (152.0, 67.0), (217.0, 67.0), (221.0, 60.5))], 1.2), BLACK))   # raised top rack
-    P += [(rbox(5.0, 29.6, y, y + 1.6, 66.6, 68.2, 0.4), GREY_D) for y in (158.0, 172.0, 186.0, 200.0)]
-    P.append((rbox(8.0, 30.0, 162.0, 210.0, 66.8, 67.6, 0.3), DARK))
-    P.append((rod((34.6, 154.0, 69.2), (34.6, 214.0, 69.2), 0.55, 24), SILVER))                # rack rail on posts
-    P += [(rod((34.6, y, 66.4), (34.6, y, 69.2), 0.45, 24), SILVER) for y in (156.0, 176.0, 196.0, 212.0)]
-    P += [(M.sphere(0.6, 20).translate([34.6, y, 69.2]), SILVER) for y in (154.0, 214.0)]
-    P.append((rbox(3.0, 20.0, 206.0, 218.0, 66.0, 70.6, 0.8), BLACK))                        # rack box at the rear
-    P.append((rbox(4.6, 18.4, 217.4, 218.6, 67.2, 69.6, 0.3), GREY_D))
-    P.append((rbox(17.6, 29.6, 150.0, 158.0, 66.0, 69.4, 0.7), DARK))                        # rack box at the front
-    P.append((rbox(18.6, 28.6, 149.4, 150.4, 66.8, 68.6, 0.25), GREY_L))
+    tray = rnd(hull([(x, y, z) for x, y, z in itertools.product((4.6, 26.4), (151.0, 204.8), (58.4,))] + [(x, y, 66.0) for x, y in itertools.product((3.8, 27.2), (149.4, 205.6))]), 0.6)
+    P = [(q - tray, c) for q, c in P]                                                         # the load bed is sunk between the green sides
+    P.append((rhull([(x, y, z) for x in (3.0, 36.0) for y, z in ((147.0, 60.5), (149.4, 62.3), (218.6, 62.3), (221.0, 60.5))], 0.8) - tray, BLACK))                    # its rim
+    P.append((box(3.0, 28.0, 148.0, 207.0, 57.6, 58.8) ^ tray.translate([0.0, 0.0, 0.05]).translate([0.0, 0.0, -0.8]), DARK))
+    P += [(rbox(4.4, 26.6, y, y + 1.6, 57.8, 60.4, 0.4), GREY_D) for y in (166.0, 177.0, 188.0, 198.6)]
+    P.append((rod((34.0, 154.0, 64.6), (34.0, 214.0, 64.6), 0.55, 24), SILVER))                # rack rail on posts
+    P += [(rod((34.0, y, 61.6), (34.0, y, 64.6), 0.45, 24), SILVER) for y in (156.0, 176.0, 196.0, 212.0)]
+    P += [(M.sphere(0.6, 20).translate([34.0, y, 64.6]), SILVER) for y in (154.0, 214.0)]
+    P.append((rbox(3.0, 20.0, 206.4, 218.0, 60.0, 65.2, 0.8), BLACK))                        # rack box at the rear
+    P.append((rbox(4.6, 18.4, 217.4, 218.6, 62.4, 64.4, 0.3), GREY_D))
+    P.append((rbox(16.0, 26.0, 150.6, 159.0, 57.8, 63.4, 0.7), DARK))                        # rack box at the front
+    P.append((rbox(17.2, 24.8, 150.0, 151.0, 60.6, 62.4, 0.25), GREY_L))
     for y in (166.0, 194.0):                                                                  # tie-down loops
         P.append((arch('y', y - 0.6, y + 0.6, 36.4, 62.6, 1.0, 1.8, deg0=-90, deg1=90, n=8, k=0.2), SILVER))
     P += [(rbox(36.5, 43.0, y0, y0 + 15.0, 60.2, 62.6, 0.6), GREY_L) for y0 in (150.0, 197.0)]   # light grey plates
@@ -2006,7 +2009,16 @@ def thigh_body():
     blk = blk - union([radial_box(kc, KEY_ANG + a, KEY_TOOTH_X[0] - 0.3, 26.0, 4.85, 6.6, 1.7) for a in KNEE_LOCKS])   # knee lock slots
     for xa, xb in ((1.5, 4.8), (25.1, 28.4)):
         blk = blk - cyl(((xa + xb) / 2, ky, kz), 'x', 5.0 + 0.4, xb - xa, 64)                        # room for the lugs
-    P = [(blk, GREY_L),
+    # sculpted lower half (cut only, it slides in the shin): faceted front edges, a sunken panel with a dark slot in front, a sunken panel outside
+    xa, xb = TH_X
+    for xe, s in ((xa, 1), (xb, -1)):
+        blk = blk - hull([(xe - s, 166.0, z0 - 1.0), (xe - s, 166.0, z0 + 0.1), (xe + s * 0.1, 166.0, z0 - 1.0)] + [p for y in (173.5, ky + 2.0) for p in ((xe - s, y, z0 - 1.0), (xe - s, y, z0 + 3.4), (xe + s * 3.4, y, z0 - 1.0))])
+    front = hull([(x + (e_ if x < 15.0 else -e_), y + (e_ if y < 178.0 else -e_), z0 + d) for e_, d in ((-0.4, -0.5), (0.8, 1.1)) for x, y in ((6.4, 173.2), (23.6, 173.2), (21.0, 183.6), (9.0, 183.6))])
+    sl = rbox(12.0, 18.0, 175.4, 181.4, z0 + 0.4, z0 + 2.4, 0.4)
+    side = hull([(xb + d, y, z) for d, e_ in ((0.5, -0.4), (-1.1, 0.8)) for y, z in ((174.4 + e_, 24.6 + e_), (174.4 + e_, 38.0 - e_), (178.6 - e_, 38.0 - e_), (183.4 - e_, 33.0 - e_), (183.4 - e_, 24.6 + e_))])
+    blk = blk - front - sl - side
+    P = [(blk, GREY_L), (rbox(11.6, 18.4, 175.0, 181.8, z0 + 2.2, z0 + 3.0, 0.2), DARK), (union([rbox(12.4, 17.6, y, y + 1.0, z0 + 1.2, z0 + 2.6, 0.2) for y in (176.2, 178.0, 179.8)]), GREY_D),
+         (rbox(xb - 1.6, xb - 0.8, 176.2, 181.6, 26.4, 31.0, 0.2), DARK),
          (cyl((ax, ay, 35.5), 'z', 2.0, 11.0, 32), SILVER),                                            # abduction pin (fused to the slot walls)
          (rbox(7.4, 22.6, 156.4, 164.6, TH_Z[1] - 1.3, TH_Z[1] - 0.9, 0.2), DARK)]
     P += [(rbox(8.2, 21.8, y, y + 1.2, TH_Z[1] - 1.1, TH_Z[1] - 0.35, 0.25), GREY_D) for y in (157.6, 160.5, 163.4)]
@@ -2087,11 +2099,12 @@ def thigh_front():
     z0 = TH_Z[0]
     plate = rhull([(x, y, z) for x in (6.0, 22.4) for y, z in ((157.0, z0 + 1.0), (158.0, z0 + 0.3), (170.0, z0 + 0.3), (171.0, z0 + 1.0))] +
                   [(x, y, z0 + 4.7) for x in (6.0, 22.4) for y in (157.0, 171.0)], 0.5)
-    plate = grooves(plate, [slot((15.0, 157.0, z0 + 0.3), (15.0, 171.0, z0 + 0.3), (0, 0, -1), 0.4, 0.4),
-                            slot((6.0, 164.0, z0 + 0.3), (22.4, 164.0, z0 + 0.3), (0, 0, -1), 0.4, 0.4)])
+    for xe, s in ((6.0, 1), (22.4, -1)):                                                         # it narrows downwards, with facets left and right of a raised middle
+        plate = plate - hull([(xe - s, 156.0, z0 - 1.0), (xe + s * 3.6, 156.0, z0 - 1.0), (xe - s, 156.0, z0 + 2.2), (xe - s, 172.0, z0 - 1.0), (xe + s * 5.4, 172.0, z0 - 1.0), (xe - s, 172.0, z0 + 3.0)])
+    plate = grooves(plate, [slot((6.0, 168.4, z0 + 0.3), (22.4, 168.4, z0 + 0.3), (0, 0, -1), 0.4, 0.5)]) - rbox(11.8, 16.6, 158.8, 166.8, z0 - 0.5, z0 + 1.4, 0.4)
     plate = plate - hull([(x, y, z) for x, y in ((5.0, 156.0), (9.2, 156.0), (5.0, 161.4)) for z in (z0 - 1.0, z0 + 6.0)])   # inner corner: legs out + toes in
     fx0, fx1, fy0, fy1, fz0, fz1 = FRONT_TONGUE
-    return [(plate, GREY), (rbox(fx0, fx1, fy0, fy1, z0 + 4.0, fz1, 0.4), GREY_D),
+    return [(plate, GREY), (rbox(11.6, 16.8, 158.6, 167.0, z0 + 1.2, z0 + 1.8, 0.2), BLACK), (union([rbox(12.2, 16.2, y, y + 0.9, z0 + 0.6, z0 + 1.5, 0.2) for y in (160.2, 162.4, 164.6)]), GREY_D), (rbox(fx0, fx1, fy0, fy1, z0 + 4.0, fz1, 0.4), GREY_D),
             (M.sphere(0.55, 16).translate([fx1 - 0.15, (fy0 + fy1) / 2, z0 + 10.0]), GREY_D)]
 
 def knee_cap():
