@@ -115,10 +115,10 @@ sblade  one solid  258
 slink   one solid  3217
 fender  one solid  64583
 wing    one solid  5006
-bump    one solid  6183
+bump    one solid  6196
 lamp    one solid  3705
 farm    one solid  14290
-door    one solid  15455
+door    one solid  15461
 fist    one solid  6243
 fing    one solid  3025
 stack   one solid  3550
@@ -170,7 +170,7 @@ abd swept with twist=-30: {('tfront_A', 'waist'): 0.6, ('toe_A', 'toe_B'): 0.64}
 abd swept with twist=+30: {('rbody_A', 'rbody_B'): 3.3}
 ank_x swept with ank_z=-15: {('heel_A', 'rbody_A'): 258.29, ('tail_A', 'rbody_A'): 170.21}
 ank_x swept with ank_z=+15: {('tail_A', 'rbody_A'): 41.59}
-ank_z swept with ank_x=-15: {('heel_A', 'rbody_A'): 258.29, ('tail_A', 'rbody_A'): 170.21}
+ank_z swept with ank_x=-15: {('tail_A', 'rbody_A'): 170.21, ('heel_A', 'rbody_A'): 258.29}
 -- limits
 legs out  0: one leg twisting -20..+25, both twisting -10..+10
 legs out 15: one leg twisting -30..+30, both twisting -30..+30
