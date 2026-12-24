@@ -16,17 +16,17 @@ import model_h as mh, kin
 
 HERE = Path(__file__).resolve().parent
 TOL = 0.3
-PAWL = {('hipj', 'hpawl'): 1.2, ('kneeb', 'kpawl'): 1.2, ('kpawl', 'thigh'): 1.2, ('farm', 'fender'): 0.6, ('fender', 'slink'): 0.6, ('fender', 'wing'): 0.6, ('fender', 'bump'): 0.6, ('acov', 'fender'): 0.6, ('grille', 'lamp'): 0.6, ('hood', 'spine'): 0.6, ('door', 'farm'): 0.6, ('door', 'fist'): 0.6, ('cab', 'chest'): 0.6, ('grille', 'hood'): 0.6, ('cab', 'hood'): 0.6,
+PAWL = {('hipj', 'hpawl'): 1.2, ('kneeb', 'kpawl'): 1.2, ('kpawl', 'thigh'): 1.2, ('farm', 'fender'): 0.6, ('fender', 'slink'): 0.6, ('fender', 'wing'): 0.6, ('fender', 'bump'): 0.6, ('acov', 'fender'): 0.6, ('grille', 'lamp'): 0.6, ('pod', 'rbody'): 0.6, ('hood', 'spine'): 0.6, ('door', 'farm'): 0.6, ('door', 'fist'): 0.6, ('cab', 'chest'): 0.6, ('grille', 'hood'): 0.6, ('cab', 'hood'): 0.6,
         ('chest', 'roof'): 0.6, ('chest', 'neck'): 0.6, ('head', 'neck'): 0.6}
       # pawl tooth or detent bump riding over: expected, small
 SINGLE = ('chassis', 'waist', 'cab', 'chest', 'spine', 'roof', 'neck', 'head', 'hood', 'grille')
 JOINTS = [('cab', 'chest'), ('chest', 'spine'), ('spine', 'hood'), ('grille', 'lamp'), ('hood', 'lamp'), ('hood', 'chassis'), ('hood', 'chest'), ('fender', 'wing'), ('fender', 'bump'), ('fender', 'acov'), ('hood', 'wing'), ('grille', 'bump'), ('chassis', 'chest'), ('chest', 'roof'), ('chest', 'neck'), ('neck', 'head'), ('chest', 'head'), ('roof', 'neck'), ('roof', 'head'), ('cab', 'hood'), ('hood', 'grille'), ('waist', 'chassis'), ('waist', 'fskirt'), ('waist', 'shang'), ('shang', 'sskirt'), ('sskirt', 'sblade'),
           ('cab', 'slink'), ('slink', 'fender'), ('fender', 'lamp'), ('chest', 'door'), ('fender', 'farm'), ('farm', 'door'), ('door', 'fist'), ('door', 'fing'), ('fist', 'fing'), ('cab', 'door'), ('fender', 'fwh'), ('cab', 'fender'), ('farm', 'stack'), ('hood', 'stack'),
           ('hipj', 'waist'), ('hpawl', 'hipj'), ('tcap', 'hipj'), ('thigh', 'tcap'), ('kneeb', 'thigh'), ('kpawl', 'thigh'), ('klock', 'kneeb'), ('klock', 'thigh'),
-          ('rbody', 'kneeb'), ('rbody', 'thigh'), ('tarm', 'thigh'), ('tfront', 'thigh'), ('knee', 'rbody'), ('ankle', 'rbody'),
-          ('anklb', 'ankle'), ('tail', 'anklb'), ('tail', 'ankle'), ('toe', 'tail'), ('heel', 'tail'), ('rwh1', 'rbody'), ('rwh2', 'rbody')]
+          ('rbody', 'kneeb'), ('rbody', 'thigh'), ('tarm', 'thigh'), ('tfront', 'thigh'), ('knee', 'rbody'), ('pod', 'rbody'), ('ankle', 'rbody'),
+          ('anklb', 'ankle'), ('tail', 'anklb'), ('tail', 'ankle'), ('toe', 'tail'), ('heel', 'tail'), ('rwh1', 'pod'), ('rwh2', 'pod')]
 SOLID = ('waist', 'chassis', 'cab', 'chest', 'spine', 'roof', 'neck', 'head', 'hood', 'grille', 'fskirt', 'shang', 'sskirt', 'sblade', 'slink', 'fender', 'wing', 'bump', 'acov', 'lamp', 'farm', 'door', 'fist', 'fing', 'stack',
-         'hipj', 'hpawl', 'tcap', 'thigh', 'tarm', 'tfront', 'kneeb', 'kpawl', 'klock', 'rbody', 'knee', 'ankle', 'anklb', 'tail', 'toe', 'heel')
+         'hipj', 'hpawl', 'tcap', 'thigh', 'tarm', 'tfront', 'kneeb', 'kpawl', 'klock', 'rbody', 'pod', 'knee', 'ankle', 'anklb', 'tail', 'toe', 'heel')
 ARMS = ('arm', 'elbow')
 UPPER = ARMS + ('head',)                                    # joints on the torso: the legs' positions don't matter to them
 FREE_ARMS = {'arm': (60, 60)}
