@@ -32,7 +32,7 @@ The truck was built in four passes:
 
 **Scale:**
 - The sheet's side view measures to L = 240 mm. At that size the robot comes out about 235 mm tall, like the robot sheet.
-- Truck size: 244 L × 103 W × 94 H mm; the stacks end 1 mm below the roof (the cab grew 6 mm in height and 8 % in width above the hood line in step 4, and the wheel arches 2 mm a side for the bigger arms).
+- Truck size: 244 L × 103 W × 91 H mm; the stacks end 1 mm below the roof (the cab grew 6 mm in height and 8 % in width above the hood line in step 4, and the wheel arches 2 mm a side for the bigger arms).
 - Wheels: radius 21 mm, 14 mm wide, all six equal; arches radius 23.4 mm.
 - Axles at Y 56 (front), 172 and 215 (rear tandem).
 
@@ -165,13 +165,13 @@ Checks (every pose, 12 samples per stroke, 0.3 mm tolerance):
 
 ## Step 4: the chest and the backpack (done)
 
-`renders/chest.jpg` shows the chest beside the robot sheet, `renders/chest_steps.jpg` how it folds, `renders/robot_step11.jpg` the robot beside the robot sheet. GUIDE.md section 1.1 compares the sheet and the three videos, with measurements, and says why this layout was chosen.
+`renders/chest.jpg` shows the chest beside the robot sheet, `renders/chest_steps.jpg` how it folds, `renders/robot_step11.jpg` the robot beside the robot sheet. GUIDE.md section 1.1 has the measurements and says why this layout was chosen.
 
 **Proportions:** above the hood line the cab is 6 mm taller and 8 % wider. That makes room for the head and gives the arms thicker forearm armour. The sides of the truck are 2 mm wider each, for thicker forearms. The stacks, the bed, the grille and the windshield were then corrected after photos of a real truck (GUIDE.md section 1.3, `renders/truck_proportions.jpg`).
 
-**Chest:** the two windows of the truck, side by side, as in the reference videos, with the chrome grille below and behind them as the abs.
+**Chest:** the two windows of the truck, side by side, slanted into a V after the Rover Mk II sheet, with the chrome grille below and behind them as the abs.
 - The cab splits at the hood line. The upper cab turns 180° on a round boss, so the windshield faces the robot's front.
-- Each half of the windshield is one thick block: dark window, orange frame, light grey visor, deep lower lip. It tilts 38° forward on three lugs at the foot of the glass, so the raked window stands upright and its lip hangs over the grille. A stop and a click hold it at both ends.
+- Each half of the windshield is one thick block: slanted black window, orange frame with four amber lamps, slim light grey visor, and a lower lip that is the cowl in the truck, flush with the hood. It tilts 38° forward on three lugs at the foot of the glass, so the raked window stands upright and its lip hangs over the grille. A stop and a click hold it at both ends.
 - The nose (middle of the hood, grille and headlights) hangs on a hinge at the foot of the windshield. It folds up in front of the windshield while the cab turns, then swings down below it. The hood folds shut across its middle and hides behind the grille.
 - The grille hangs upright below the windows. Its foot stands in a socket in the front of the skirt, so the chest can't turn back.
 - The headlights fold 70° back on upright hinges beside the grille and lie along the sides of the belly, so the waist is narrow. Beside them the lower cab is a dark recess with light grey struts, after the robot sheet.
@@ -192,7 +192,7 @@ Checks (every pose, 12 samples per stroke, 0.3 mm tolerance):
 - It opens 180° back on pins at the fairing's rear edge and is the top of the backpack.
 - Its inside faces up on the robot, so it is sculpted too: ribs, two amber lights and a slotted orange lip.
 
-**Size:** the robot is 279 mm tall to the tips of the fins, 286 mm to the tops of the stacks, 196 mm wide and 99 mm deep.
+**Size:** the robot is 276 mm tall to the tips of the fins, 283 mm to the tops of the stacks, 196 mm wide and 100 mm deep.
 
 ## Planned breakdown
 
