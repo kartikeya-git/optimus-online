@@ -32,7 +32,7 @@ The truck was built in four passes:
 
 **Scale:**
 - The sheet's side view measures to L = 240 mm. At that size the robot comes out about 235 mm tall, like the robot sheet.
-- Truck size: 244 L × 103 W × 94 H mm, 99 mm to the stack tops (the cab grew 6 mm in height and 8 % in width above the hood line in step 4, and the wheel arches 2 mm a side for the bigger arms).
+- Truck size: 244 L × 103 W × 94 H mm; the stacks end 1 mm below the roof (the cab grew 6 mm in height and 8 % in width above the hood line in step 4, and the wheel arches 2 mm a side for the bigger arms).
 - Wheels: radius 21 mm, 14 mm wide, all six equal; arches radius 23.4 mm.
 - Axles at Y 56 (front), 172 and 215 (rear tandem).
 
@@ -44,19 +44,19 @@ The truck was built in four passes:
 - Clearances (print-in-place): every wheel clears its neighbours by at least 0.66 mm; the cab sides, the low side panels, the rear bumper and the rear face are notched round the wheels.
 
 **Front:**
-- Bumper centre: bolted silver posts either side of the grille foot, a black bay with a silver tow frame, a skid plate.
+- Bumper centre: bolted silver posts either side of the grille foot, a black bay with a silver tow frame, split down the middle.
 - Bumper ends: chunky silver corners with an amber fog lamp over two vent slats in a deep black recess, a square opening on the side, bolts.
-- Chrome grille: thick frame with a bevelled inner edge and clipped top corners, five heavy bars, a badge.
+- Chrome grille: thick frame with a bevelled inner edge and clipped top corners, six heavy bars, and a grey louvred crest on its cap. It is a little taller than wide, like a real truck's.
 - Black headlight housings:
   - upper lamp: a wedge strip rising outwards in a dark bezel, with a pale running lamp under it;
   - lower lamp in an orange fascia;
   - both wrap round the corner, and both have glowing white-hot cores.
-- Hood: a wide black power band between raised orange shoulders over the headlights; grooves along the shoulders, three vent slots on each shoulder's nose, creases and side vents.
+- Hood: a raised middle with twin dark scoops between orange shoulders over the headlights; three vent slots on each shoulder, creases and side vents.
 - Orange front fenders with a rolled top edge, a brow over the lamps, a chamfered corner face with a bolted inset under the amber marker, a black liner, a rear vent and bolts.
 
 **Cab:**
-- Orange body with a raked black windshield: black A-pillars, centre post, cowl strip and wipers.
-- An orange peak visor over the windshield, carrying the light bar, with amber corner markers.
+- Orange body with a raked windshield in two thick halves: dark glass in orange frames, a light grey visor above, a deep orange lip below, wipers and a black cowl vent. A small vent window in each cheek beside it.
+- The light bar with amber corner markers stands above the visor.
 - Black belt trim along the door shoulders, black kick panels with grey ribs, rain gutters under the roof edge.
 - Raised grooved panels and slats on the cab back.
 - Black side windows with sills; door lines, a door handle and a vertical door vent.
@@ -80,7 +80,7 @@ The truck was built in four passes:
   - a yellow Z stripe and a yellow front tab;
   - light grey plates;
   - an amber side marker in a bezel and a louvred vent on the rear plate;
-  - a raised black top rack with ribs, rack boxes and a silver rail on posts;
+  - a load bed sunk between the green sides, with ribs, rack boxes and a silver rail on posts;
   - yellow corner caps with a small amber lamp.
 - Rear face:
   - black centre recess with a three-bar yellow light and a slatted vent above it;
@@ -165,22 +165,22 @@ Checks (every pose, 12 samples per stroke, 0.3 mm tolerance):
 
 ## Step 4: the chest and the backpack (done)
 
-`renders/chest.jpg` shows the chest beside the robot sheet, `renders/chest_steps.jpg` how it folds, `renders/robot_step10.jpg` the robot beside the robot sheet. GUIDE.md section 1.1 compares the sheet and the three videos and says why this layout was chosen.
+`renders/chest.jpg` shows the chest beside the robot sheet, `renders/chest_steps.jpg` how it folds, `renders/robot_step11.jpg` the robot beside the robot sheet. GUIDE.md section 1.1 compares the sheet and the three videos, with measurements, and says why this layout was chosen.
 
-**Proportions:** above the hood line the cab is 6 mm taller and 8 % wider. That makes room for the head and gives the arms thicker forearm armour. The sides of the truck are 2 mm wider each, for thicker forearms. 
+**Proportions:** above the hood line the cab is 6 mm taller and 8 % wider. That makes room for the head and gives the arms thicker forearm armour. The sides of the truck are 2 mm wider each, for thicker forearms. The stacks, the bed, the grille and the windshield were then corrected after photos of a real truck (GUIDE.md section 1.3, `renders/truck_proportions.jpg`).
 
-**Chest:** the two halves of the windshield, with the grille below them as the abs. It is 70 mm deep; the older chest, with the grille in front of the windshield, was 91 mm.
+**Chest:** the two windows of the truck, side by side, as in the reference videos, with the chrome grille below and behind them as the abs.
 - The cab splits at the hood line. The upper cab turns 180° on a round boss, so the windshield faces the robot's front.
-- The windshield splits at its centre post. Each half turns 28° on a hinge along its A-pillar; the inner sides that open up between them are ribbed.
-- The nose (middle of the hood, grille, bumper centre and headlights) hangs on a hinge at the foot of the windshield. It folds up in front of the windshield while the cab turns, then swings down below it. The hood folds shut across its middle and hides behind the grille.
+- Each half of the windshield is one thick block: dark window, orange frame, light grey visor, deep lower lip. It tilts 38° forward on three lugs at the foot of the glass, so the raked window stands upright and its lip hangs over the grille. A stop and a click hold it at both ends.
+- The nose (middle of the hood, grille and headlights) hangs on a hinge at the foot of the windshield. It folds up in front of the windshield while the cab turns, then swings down below it. The hood folds shut across its middle and hides behind the grille.
 - The grille hangs upright below the windows. Its foot stands in a socket in the front of the skirt, so the chest can't turn back.
-- The headlights turn 15° on pivots beside the grille, so their light strips make a V under the windows.
+- The headlights fold 70° back on upright hinges beside the grille and lie along the sides of the belly, so the waist is narrow. Beside them the lower cab is a dark recess with light grey struts, after the robot sheet.
 
 **Backpack:** the rest of the upper cab, with the open roof hatch on top. The lower back is orange louvred panels round a light grey spine.
 
 ## Step 5: the head and the roof (done)
 
-`renders/head.jpg` shows the head beside the sheet's helmet, `renders/robot_step10.jpg` the robot beside the robot sheet.
+`renders/head.jpg` shows the head beside the sheet's helmet, `renders/robot_step11.jpg` the robot beside the robot sheet.
 
 **Head:** modelled after the robot sheet's helmet, at the sheet's size: 21 mm from chin to helmet, 24 mm over the ears, fins 5 mm higher. It is sculpted in depth: a prow-shaped face, eyes deep under the brow, a crest leaning back over a faceted helmet, cheek guards that run back to the ears.
 - In truck mode it lies face down in a well inside the cab, under the roof.
@@ -192,7 +192,7 @@ Checks (every pose, 12 samples per stroke, 0.3 mm tolerance):
 - It opens 180° back on pins at the fairing's rear edge and is the top of the backpack.
 - Its inside faces up on the robot, so it is sculpted too: ribs, two amber lights and a slotted orange lip.
 
-**Size:** the robot is 279 mm tall to the tips of the fins, 292 mm to the tops of the stacks, 196 mm wide and 99 mm deep.
+**Size:** the robot is 279 mm tall to the tips of the fins, 286 mm to the tops of the stacks, 196 mm wide and 99 mm deep.
 
 ## Planned breakdown
 
@@ -201,9 +201,9 @@ These parts are already separate. Which truck part becomes which robot part, fol
 | truck (step 1) | robot |
 |---|---|
 | windshield | its two halves are the two sides of the chest (done) |
-| grille, bumper centre | abs, with their foot in the skirt (done) |
+| grille | abs, with its foot in the skirt (done) |
 | middle of the hood | folded in two behind the grille (done) |
-| headlights | light strips in a V under the windows (done) |
+| headlights | folded back along the sides of the belly (done) |
 | rest of the upper cab | backpack (done) |
 | hood's outer strips with the brows | shoulder wings (done) |
 | bumper ends | flat behind the shoulders (done) |

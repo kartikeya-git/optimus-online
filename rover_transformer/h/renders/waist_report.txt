@@ -1,4 +1,4 @@
-torso with arms: 5.0 N, balance point y 142.0 z 71.5; whole robot 10.9 N, y 139.8 z 2.0
+torso with arms: 5.0 N, balance point y 142.0 z 72.6; whole robot 10.5 N, y 139.2 z 5.4
 the torso settles 0.30 mm; then it stands on:
    chassis on waist: x -14.0..-6.2, y 116.5..125.6, z 51.3
    chassis on waist: x -2.2..2.2, y 117.2..126.4, z 51.3
@@ -7,12 +7,12 @@ the torso settles 0.30 mm; then it stands on:
    chassis on waist: x 2.5..5.9, y 123.2..125.6, z 56.0
    cab on bshelf_A: x 6.9..11.3, y 138.0..149.0, z 56.8
    cab on bshelf_B: x -11.3..-6.9, y 138.0..149.0, z 56.8
-bearing 28.0 mm wide, 32.5 mm front to back; the torso, held by nothing else, leans before it tips: 52 deg forward, 19 back, 35 sideways
-whole robot on its feet: 18 deg forward, 11 back, 20 sideways (balance point 144 mm up)
-neck, weakest sideways: z 58.4, 28.0 x 5.5 mm, area 81 mm2, modulus 315 mm3; own weight 0.06 MPa; 10 N at the shoulders 2 MPa
-neck, weakest fore and aft: z 67.4, 28.0 x 5.5 mm, area 81 mm2, modulus 30 mm3; own weight 0.06 MPa; 10 N at the shoulders 15 MPa
-hip pin 4.8 mm: standing on one leg 3.2 MPa, with 20 N pressed down on the torso 10.9 MPa
-back skirt arms: carry 4.5 N of the torso (91 %); 0.50 MPa at their roots, 2.7 MPa with 20 N more
-latch: carries the skirt and legs (5.9 N) when the robot is picked up by its torso: 0.9 MPa in the bar's stem, 4.7 MPa in the hook's two fingers
-10 N at the shoulders, legs held: pushed back, the arms take 28 N (3.1 MPa); pushed forward, the latch takes 23 N (4 MPa in the stem, 18 in the hook)
+bearing 28.0 mm wide, 32.5 mm front to back; the torso, held by nothing else, leans before it tips: 50 deg forward, 18 back, 33 sideways
+whole robot on its feet: 17 deg forward, 11 back, 20 sideways (balance point 147 mm up)
+neck, weakest sideways: z 58.4, 28.0 x 4.5 mm, area 76 mm2, modulus 315 mm3; own weight 0.07 MPa; 10 N at the shoulders 2 MPa
+neck, weakest fore and aft: z 61.4, 28.0 x 4.5 mm, area 76 mm2, modulus 25 mm3; own weight 0.07 MPa; 10 N at the shoulders 20 MPa
+hip pin 4.8 mm: standing on one leg 3.1 MPa, with 20 N pressed down on the torso 10.9 MPa
+back skirt arms: carry 4.6 N of the torso (91 %); 0.50 MPa at their roots, 2.7 MPa with 20 N more
+latch: carries the skirt and legs (5.5 N) when the robot is picked up by its torso: 0.9 MPa in the bar's stem, 4.4 MPa in the hook's two fingers
+10 N at the shoulders, legs held: pushed back, the arms take 29 N (3.1 MPa); pushed forward, the latch takes 23 N (4 MPa in the stem, 18 in the hook)
 play at the waist (chassis and cab on the skirt), each way: turning 1.25 deg, leaning sideways 1.50 deg, leaning back 1.25 deg, forward 1.25 deg

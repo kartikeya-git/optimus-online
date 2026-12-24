@@ -2,22 +2,22 @@
 import model_h
 
 BLURB = ('Model H: Rover Mk II rebuilt from scratch. Step 1 is the truck alone, modelled from the Rover Mk II truck sheet '
-         '(244 mm long; the robot now stands about 279 mm tall to the tips of the head fins, 292 mm to the stack tips, taller than on the sheet because of its longer thighs). Next, pieces are broken off it one '
+         '(244 mm long; the robot now stands about 279 mm tall to the tips of the head fins, 286 mm to the stack tips, taller than on the sheet because of its longer thighs). Next, pieces are broken off it one '
          'joint at a time until it is the robot. Step 2 is the legs: the green rear body splits into two legs that swing down on ratchet hips, '
          'slide 59 mm down grey thighs hidden inside them and spread apart, then open up: the feet slide out of the shins, the outer part of each shin turns round with its two wheels so the wheels are at the back of the leg, the toes slide forward and the knee caps flip up. '
          'Step 3 is the skirt and the arms: a separate skirt joins the torso to the legs and carries the load between them. The torso lifts on it, turns 180 degrees and drops its feet into sockets; two plates of the deck swing back and down as the back skirt, and the arms on them carry the torso\'s back; a latch then holds it down; each whole side of the cab pulls out in two stages and becomes an arm, with a shoulder half that was folded into the empty engine bay. The front fender is a layered shoulder block, the hood\'s outer strip with the crown of the fender lifts, turns and locks across it as a swept shoulder blade with its low point over the arm joint, the cab side with its door unfolds into the forearm, and the air tank behind the cab becomes the drum that hides the elbow. Cover plates then slide or flip over the shoulder joint and the hollow in the forearm. '
-         'Step 4 is the chest: the nose folds up in front of the windshield and the upper cab turns 180 degrees with it. Then the hood folds in two and lowers the grille below the windows, where it is the abs; the headlights swing up into a V under the windows; and the windshield opens down its middle, so each half is one angled side of the chest. The stacks stay attached: each pair slides up and swings in behind the cab, and rises over the shoulders beside the head. '
+         'Step 4 is the chest: the nose folds up in front of the windshield and the upper cab turns 180 degrees with it. Then the hood folds in two and lowers the grille below the windows, where it is the abs; the headlights fold back along the sides of the belly, so the waist is narrow; and the two halves of the windshield tilt forward until they stand upright, so the two windows side by side are the chest and their deep lower lip hangs over the grille. The stacks stay attached: each pair slides up and swings in behind the cab, and rises over the shoulders beside the head. '
          'Step 5 is the head: the middle of the cab roof opens back like a hatch, and the head swings up out of the cab on its collar. '
          'In robot mode each leg poses on six clicking print-in-place joints (hip, thigh twist, leg out, knee, ankle tilt and roll), and the hips and knees lock so the poses hold; the arms swing and bend and the head turns: use Pose the robot. '
          'GUIDE.md has the full build, transformation and joint guide.')
 
 WHERE = [[k.replace('_', ' (each side)'), v] for k, v in model_h.GROUPS.items()]
 
-ADDED = ['<strong>Truck sheet</strong>: orange cab and nose, tall chrome grille between black headlight housings with two slanted amber strips each, silver bumper with fog lamps and shackles, black windshield, roof light bar and black fairing, mirrors, twin chrome stacks with bent tops on silver boxes behind the cab, orange step boxes, green armoured rear body with yellow chevrons and corner caps, six equal wheels, rear face with a yellow light bar, red tail lamps and a black bumper.',
+ADDED = ['<strong>Truck sheet</strong>: orange cab and nose, tall chrome grille between black headlight housings with two slanted amber strips each, silver bumper with fog lamps and shackles, split windshield in thick orange frames, roof light bar and black fairing, mirrors, twin chrome stacks with bent tops on silver boxes behind the cab, orange step boxes, green armoured rear body with yellow chevrons and corner caps, six equal wheels, rear face with a yellow light bar, red tail lamps and a black bumper.',
          '<strong>Detail pass</strong> (from the sheet\'s close-ups): off-road wheels with big staggered tread blocks running onto the shoulders, '
-         'gunmetal eight-spoke rims, silver hubs and lug nuts; thick faceted arch flares; bevelled chrome grille with five heavy bars and a badge; '
+         'gunmetal eight-spoke rims, silver hubs and lug nuts; thick faceted arch flares; bevelled chrome grille with six heavy bars and a louvred crest; '
          'wedge upper headlights in dark bezels with a running lamp, lower lamps in orange fascias; bolted silver bumper posts, tow frame, skid plate, '
-         'fog lamps over vent slats; black power bulge and scoop between raised orange hood shoulders; black A-pillars, cowl and wipers; '
+         'fog lamps over vent slats; raised hood middle with twin scoops between orange hood shoulders; black cowl vent and wipers; '
          'four-lamp light bar in separate housings with end markers; roof pods; door vents and B-pillar trims; ringed stacks with collars; '
          'L brackets on the stack boxes; layered rear armour plates with bolts, a vent and a bracket between the wheels; rack boxes; '
          'rear face with a three-bar light, upper vent, lamp blocks in yellow C-brackets, red tail lamps standing out in black bezels, '
@@ -28,9 +28,9 @@ ADDED = ['<strong>Truck sheet</strong>: orange cab and nose, tall chrome grille 
          'The viewer shades smoothly (hard edges stay crisp) and has ambient occlusion baked in, so crevices and grooves read dark.',
          '<strong>Refinement pass</strong>: denser tessellation everywhere (finer fillets and round parts); new wheels from the sheet\'s close-up '
          '(tall bulged sidewalls, 24 big lugs running down the sidewalls, ten-spoke deep-dish rims with a bright lip and an eight-nut hub); '
-         'crisp mitred arch flares; glowing white-hot cores in every lit lamp; an orange peak visor with amber markers over the windshield; '
-         'a wider black hood band and vent slots on the shoulders; belt trim, kick panels, rain gutters and cab-back panels; thicker ribbed stacks; '
-         'a big octagon-framed deck hatch with a grab bar; rear side markers, a louvred vent and a rack rail; chamfered rear blocks and clevis D-ring shackles. '
+         'crisp mitred arch flares; glowing white-hot cores in every lit lamp; a light grey visor over the windshield; '
+         'vent slots on the hood shoulders; belt trim, kick panels, rain gutters and cab-back panels; thicker ribbed stacks; '
+         'rear side markers, a louvred vent and a rack rail; chamfered rear blocks and clevis D-ring shackles. '
          'Bigger wheels (radius 21 mm) in deeper arches with thick angular arch bands like the sheet: the orange front band drops straight down behind the wheel as its mudguard, green bands over the rear wheels; mud flaps on silver hangers behind the last wheels; every wheel clears its neighbours by at least 0.66 mm.']
 
 JOINTS = [['Skirt: torso lift, turn and seat', "The torso's post (r 3.6, 0.3 mm clearance, captive flange) lifts 29 mm in the skirt, turns 180° and drops 5 mm back. A rib and two feet, 28 mm wide together, then stand in sockets in the skirt, so it can't turn."],
@@ -40,16 +40,16 @@ JOINTS = [['Skirt: torso lift, turn and seat', "The torso's post (r 3.6, 0.3 mm 
           ['Shoulder link (each arm)', 'A link hidden behind the front wheel, on a 10 mm shaft in the cab side. The whole side slides 39 mm out in two stages (27.2 mm on the shaft, 12 mm along the shoulder pin), swings 148° up beside the chest and pushes back in 2.5 mm to lock: a wing on the shaft drops into a socket. Once the link has swung, it is out of line with its channel, so the shoulder can\'t slide back in.'],
           ['Chest turntable', 'The upper cab turns 180° on a flanged boss (r 6.5, 0.35 mm clearance) on the lower cab, taking the folded nose with it. Clicks at both ends.'],
           ['Nose hinge', "The rear half of the hood is a swing arm on a hinge in the foot of the windshield (knuckle r 2.3, 0.3 mm). It folds 90° up, turns with the cab, then swings 180° down. A rib on the torso base stands in a groove in it, so the chest can't turn."],
-          ['Hood fold', "The front half of the hood folds 180° on a hinge across the hood's middle (r 2.1) while the arm swings down, and lies flat behind the grille."],
-          ['Grille hinge', "The grille and the black bay of the bumper centre fold 94° on a pin (r 0.8, 0.3 mm) under the hood's front lip. On the robot the grille's foot stands in a socket in the front of the skirt, with a tab each side that holds it down."],
-          ['Headlight pivot (each side)', 'Each headlight unit hangs on a pivot beside the grille and swings 15° up at its outer end; clicks at both ends.'],
-          ['Windshield halves (each side)', 'Each half of the windshield opens 28° on three knuckles along its A-pillar (pin r 0.75) and is one side of the chest; light clicks at both ends.'],
+          ['Hood fold', "The front half of the hood folds 180° on a hinge across the hood's middle (r 1.9), behind its twin scoops, while the arm swings down, and lies flat behind the grille."],
+          ['Grille hinge', "The grille folds 90° on a pin (r 0.8, 0.3 mm) at the front of the hood, under the cap of its chrome shell. On the robot the grille's foot stands in a socket in the front of the skirt, with a tab each side that holds it down."],
+          ['Headlight hinge (each side)', 'Each headlight unit folds 70° back on an upright hinge beside the grille and lies along the side of the belly; clicks at both ends.'],
+          ['Windshield halves (each side)', 'Each half of the windshield is one thick block: window, frame, visor and lower lip. It tilts 38° forward on three lugs (pin r 1.05, 0.3 mm) at the foot of the glass, so the raked window stands upright on the robot. A nib on the inner lug stops it there, the cab stops it in the truck; clicks at both ends.'],
           ['Roof hatch', 'The middle strip of the cab roof and fairing opens 180° back on two pins (r 1.5, 0.3 mm) at the fairing\'s rear edge and lies flat over the gap behind the chest. Click bumps hold it shut and open.'],
           ['Head lift', 'The head lies face down in a well in the cab. It hangs on a collar with two arms on pins (r 1.6, 0.3 mm) in the fairing and swings 90° up. A tab on each side of the collar stops it level; clicks at both ends.'],
           ['Head turn', 'The head turns on a post (r 2.6) with a coned flange (r 4.4) held inside it, 0.3 mm clearance; clicks every 30°, 60° to each side.'],
           ['Arm swing and elbow (each arm)', 'The arm swings 0 to 90° forward on the wheel\'s axle line (clicks every 15°); the elbow bends 0 to 60° (clicks every 30°).'],
           ['Shoulder wing (each arm)', 'The hood\'s outer strip and the crown of the fender are one plate on a hidden post. It lifts 4.2 mm on the post, turns 130° and presses back in. A key under it drops into one of two slots, so it can\'t turn in truck or robot mode.'],
-          ['Bumper end (each arm)', 'The bumper end with its fog lamp folds 180° on a pin (0.3 mm) and lies flat behind the shoulder; clicks at both ends.'],
+          ['Bumper end (each arm)', 'The bumper end, with its fog lamp and half of the bumper\'s middle, folds 180° on a pin (0.3 mm) and lies flat behind the shoulder; clicks at both ends.'],
           ['Door and elbow drum (each arm)', 'The cab side unfolds 180° on a hinge at the elbow and lies along the forearm. The ribbed air tank behind the cab is part of it: it turns up into the gap between the upper arm and the forearm and hides the elbow.'],
           ['Joint cover (each arm)', 'A grey plate in the front of the upper arm flips 180° up over the shoulder joint, 0.3 mm clearance; clicks at both ends.'],
           ['Forearm plate (each arm)', 'An orange armour plate slides 13 mm up the front of the forearm on a rail (0.3 mm) and covers the hollow behind the door; clicks at both ends.'],
@@ -80,6 +80,6 @@ NOTES = ['The skirt is a part of its own between the torso and the legs, and car
 def checks(f):
     t, tb = f['truck'], f['truck_body']
     r = f['robot']
-    return [f'Truck L × W × H: {t[1]:.0f} × {t[0]:.0f} × {tb[2]:.0f} mm ({t[2]:.0f} to the stack tops).',
+    return [f'Truck L × W × H: {t[1]:.0f} × {t[0]:.0f} × {t[2]:.0f} mm, the stacks included.',
             f'Robot so far: {r[0]:.0f} mm wide, {r[2]:.0f} mm from the foot soles to the top.',
             f'Collision sweep: {sum(len(w) for _, _, w in f["sweep"])} clashing pairs over {len(f["sweep"])} strokes.']
