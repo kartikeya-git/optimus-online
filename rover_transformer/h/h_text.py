@@ -2,7 +2,7 @@
 import model_h
 
 BLURB = ('Model H: Rover Mk II rebuilt from scratch. Step 1 is the truck alone, modelled from the Rover Mk II truck sheet '
-         '(244 mm long; the robot now stands about 279 mm tall, taller than the sheet's because of its longer thighs). Next, pieces are broken off it one '
+         '(244 mm long; the robot now stands about 279 mm tall, taller than on the sheet because of its longer thighs). Next, pieces are broken off it one '
          'joint at a time until it is the robot. Step 2 is the legs: the green rear body splits into two legs that swing down on ratchet hips, '
          'slide 59 mm down grey thighs hidden inside them and spread apart, then open up: the feet slide out of the shins, the outer part of each shin turns round with its two wheels so the wheels are at the back of the leg, the toes slide forward and the knee caps flip up. '
          'Step 3 is the skirt and the arms: a separate skirt joins the torso to the legs and lets the torso lift and turn 180 degrees; each whole side of the cab pulls out in two stages and becomes an arm, with a shoulder half that was folded into the empty engine bay. The front fender is a layered shoulder block, the hood\'s outer strip with the crown of the fender lifts, turns and locks across it as a swept shoulder blade with its low point over the arm joint, the cab side with its door unfolds into the forearm, and the air tank behind the cab becomes the drum that hides the elbow. Cover plates then slide or flip over the shoulder joint, the hollow in the forearm and the stack plug holes. '
