@@ -282,8 +282,8 @@ function syncUI(){
 function legend(){
  const L=$('legend');L.innerHTML='';
  const add=(rgb,t)=>{const s_=document.createElement('span');s_.innerHTML='<i style="background:rgb('+rgb.join(',')+')"></i>'+t;L.appendChild(s_)};
- if(mode===1){const nm={frame:'Skirt and torso base',cab:'Lower cab',chest:'Upper cab / chest',hood:'Hood / back',grille:'Grille / back',fender:'Fenders / shoulders',lamp:'Headlights / shoulder fronts',arm:'Cab sides / arms',stack:'Stacks',leg:'Hips, thighs, knees, ankles',rear:'Rear body / shins and feet',wheel:'Wheels'};for(const k in nm)add(GROUP[k].map(x=>Math.round(x*255)),nm[k])}
- else L.innerHTML='<small>Red and blue Optimus paint with silver, gold and amber trim, as on the reference truck and the Rover.</small>';
+ if(mode===1){const nm={frame:'Skirt and torso base',cab:'Lower cab',chest:'Upper cab / backpack',hood:'Hood / chest plate',grille:'Grille / middle of the chest',fender:'Fenders, hood strips / shoulders',lamp:'Headlights / sides of the chest',arm:'Cab sides / arms',stack:'Stacks',leg:'Hips, thighs, knees, ankles',rear:'Rear body / shins and feet',wheel:'Wheels'};for(const k in nm)add(GROUP[k].map(x=>Math.round(x*255)),nm[k])}
+ else L.innerHTML='<small>Rover Mk II paint: orange, dark green, light grey, black and chrome, with yellow and amber trim, as on the Rover sheets.</small>';
  if(showHL){const s_=document.createElement('span');s_.innerHTML='<i style="background:var(--hl)"></i>Moving now';L.appendChild(s_)}
 }
 function tables(){

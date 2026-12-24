@@ -96,7 +96,7 @@ Every part was rigid in step 1.
 
 The green rear body splits down the middle into two legs. Each leg then opens up into thigh, knee, shin, ankle, foot and toe, using only pieces the truck already has: the extra joints come from subdividing existing parts, not from new panels. `renders/legs_steps.jpg` shows the strokes and close-ups; `renders/legs_snaps.jpg` shows the snap joints, the shins and the heel.
 
-The full list of 38 strokes (arms, legs, skirt and head, in order) is in GUIDE.md section 5. The leg strokes: the shin slides 59 mm down the thigh; the leg slides 4.4 mm out, swings 90° down on its hip pin and locks with a last 1.6 mm push; the thigh armour and front pop 5 mm; the ankle slides 10 mm, the toe 8 mm, the heel 6 mm; the knee cap flips up.
+The full list of 36 strokes (arms, legs, skirt and head, in order) is in GUIDE.md section 5. The leg strokes: the shin slides 59 mm down the thigh; the leg slides 4.4 mm out, swings 90° down on its hip pin and locks with a last 1.6 mm push; the thigh armour and front pop 5 mm; the ankle slides 10 mm, the toe 8 mm, the heel 6 mm; the knee cap flips up.
 
 **Posable joints (robot mode), all print-in-place, no balls:**
 
@@ -148,30 +148,30 @@ Checks (every pose, 12 samples per stroke, 0.3 mm tolerance):
 - **Looks:** grey and green centre plate with a yellow tongue, two green front skirts with yellow bars that lift with the thighs, and side skirts that slide out, flare and drop a blade.
 
 **Arms** (`renders/arms.jpg`): each whole side of the front of the truck is one arm.
-- **Shoulder:** the front fender with its wheel, on an armour core that fills the space behind the headlight. Its inner half, a wedge-shaped pad with four black slots, is folded into the empty engine bay in truck mode and comes out beside the chest. The headlight, bumper end and brow are one unit that folds over a 45° pin onto the front of the shoulder, lamps forward.
+- **Shoulder:** the front fender with its wheel, on an angular armour block that is folded into the empty engine bay in truck mode. It has a 45° face, four black slots and a light grey chevron.
+- **Shoulder wing:** the hood's outer strip, the brow and the fender's front corner are one plate on a hidden post. It pops 5.4 mm up out of its bed in the fender and swings 28° out, into a pointed wing over the shoulder joint. The recess round the joint is dark. The bumper end folds 180° and lies flat behind the shoulder.
 - **Upper arm:** a light grey block with the orange step box, fixed to the shoulder.
-- **Forearm:** the low side panel, air tank and stack boxes, on the elbow. The cab side (door, window, B-pillar and roof edge) unfolds 180° at the elbow and lies along it as orange armour.
+- **Forearm:** the low side panel and stack boxes, on the elbow. The cab side (door, window, B-pillar and roof edge) unfolds 180° at the elbow and lies along it as orange armour. The ribbed air tank behind the cab is part of the cab side: when it unfolds, the tank turns up into the gap between the upper arm and the forearm and hides the elbow.
 - **Fist:** 23 mm wide, to the robot sheet's size, which is wider than the door can hold in one piece. So it is stored folded in two: the inner half (thumb, index and middle finger) with the outer half (ring and little finger) on top. It slides 24.2 mm out of the door's end, the outer half swings 180° round beside the inner half, and a 4.2 mm push back in drops a peg into the door's end, which locks the fold (`renders/fists.jpg`).
 - **Shoulder link:** hidden behind the front wheel. The side pulls out in two stages (27.2 mm on the shaft, 12 mm along the shoulder pin), swings up beside the chest and locks. Once the link has swung, the second stage can't slide back in.
-- **Size:** the robot is 176 mm across the arms.
+- **Size:** the robot is 185 mm across the shoulder wings, 176 mm across the arms.
 
 **Stacks:** two plug-in pairs, the only loose parts. They stand on the silver boxes in truck mode and on the robot's back in robot mode.
 
-## Step 4: the chest and the nose (done)
+## Step 4: the chest and the backpack (done)
 
-`renders/chest.jpg` shows the strokes, `renders/robot_step4.jpg` the robot beside the robot sheet.
+`renders/chest.jpg` shows the strokes, `renders/robot_step6.jpg` the robot beside the robot sheet.
 
-**Proportions:** above the hood line the cab is 6 mm taller and 8 % wider. That makes a bigger windshield chest and gives the arms thicker forearm armour. The sides of the truck are 2 mm wider each, for thicker forearms. The shoulder pads stand 10 mm above the roof.
+**Proportions:** above the hood line the cab is 6 mm taller and 8 % wider. That makes room for the head and gives the arms thicker forearm armour. The sides of the truck are 2 mm wider each, for thicker forearms. 
 
-**Chest:** the cab splits at the hood line.
-- The upper cab turns 180° on a carriage hidden in the lower cab, then slides 23 mm forward over the deck. The windshield stays in one piece and becomes the chest.
-- Two cleats on the deck run into notches in the chest and stop it turning back.
-- Under the windshield, the end of the deck is the lower chest: slanted amber lamps, a silver grille and grey ribs. In truck mode it is hidden between the deck and the rear body.
+**Chest:** the nose of the truck is the chest.
+- The nose (middle of the hood, grille, bumper centre and headlights) hangs on a flat tongue hidden inside the hood, hinged at the foot of the windshield. It folds 90° up in front of the windshield.
+- The cab splits at the hood line. The upper cab turns 180° on a round boss and brings the nose to the robot's front.
+- The grille and bumper centre fold down flat on the hood's dark underside: the grille is the middle of the chest, the bumper centre the belly plate.
+- The nose then slides 21 mm down its tongue. The slot it slides on runs down over a T on the front of the torso base, so the chest can't turn back and the nose can't fold back. In the truck the T lies across the round hatch behind the cab, like its locking bar.
+- The headlights hang on hinges beside the grille and sweep 24° back, so the chest is a V.
 
-**Nose:** the hood and grille become the robot's back.
-- The hood folds 90° up behind the chest on arms from the lower cab, then drops 3.2 mm. The flat ends of its hinge pin fall into slots, which locks it.
-- The grille and the bumper centre are one part. It folds down flat against the hood's underside, which is sculpted with a black ribbed panel, orange rails and two plug boxes.
-- The stacks plug into those boxes, either side of the grille.
+**Backpack:** the upper cab stands upright behind the chest, with the windshield hidden between them and the open roof hatch on top. The stacks plug into two silver boxes low on its back.
 
 ## Step 5: the head and the roof (done)
 
@@ -184,7 +184,7 @@ Checks (every pose, 12 samples per stroke, 0.3 mm tolerance):
 
 **Roof:** the middle of the cab roof and black fairing is a hatch.
 - Its front edge is hidden behind the light bar and its sides read as panel lines on the fairing.
-- It opens 180° back on pins at the fairing's rear edge and lies over the middle of the gap between the chest and the folded hood.
+- It opens 180° back on pins at the fairing's rear edge and is the top of the backpack.
 - Its inside faces up on the robot, so it is sculpted too: ribs, two amber lights and a slotted orange lip.
 
 **Size:** the robot is 278 mm tall to the tips of the fins, 273 mm to the top of the helmet.
@@ -195,13 +195,17 @@ These parts are already separate. Which truck part becomes which robot part, fol
 
 | truck (step 1) | robot |
 |---|---|
-| upper cab with the windshield | chest (done) |
-| rear end of the deck | lower chest: slanted amber lamps and grille (done) |
-| hood, grille, bumper centre | the robot's back (done) |
-| front fenders with the front wheels, headlights, bumper ends | shoulders (done) |
+| grille, bumper centre | middle of the chest and belly plate (done) |
+| middle of the hood | chest plate behind the grille (done) |
+| headlights | the angled sides of the chest (done) |
+| upper cab with the windshield | backpack (done) |
+| hood's outer strips with the brows | shoulder wings (done) |
+| bumper ends | flat behind the shoulders (done) |
+| air tanks behind the cab | ribbed drums round the elbows (done) |
+| front fenders with the front wheels | shoulders (done) |
 | step boxes | upper arms (done) |
 | low side panels, stack boxes, cab sides with doors and roof edges | forearms (done) |
-| stacks | on the robot's back, plugged in either side of the grille (done) |
+| stacks | on the robot's back, plugged into two silver boxes (done) |
 | cab roof, fairing | middle: a hatch that lies open behind the head; sides: the collar bones beside it (done) |
 | inside the cab, under the roof | head and its collar (done) |
 | deck behind the cab | torso base, on the skirt's post (done) |
