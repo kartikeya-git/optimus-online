@@ -247,7 +247,7 @@ def grille():
     mouth = hull([(s * w, yy, z) for s in (1, -1) for w, z in ((5.5, 56.7), (4.7, 59.4)) for yy in (y - 1.0, y + 1.4)])
     lou = union([box(-6.0, 6.0, y + 0.0, y + 1.6, z, z + 0.55) for z in (57.4, 58.4)]) ^ mouth
     tabs = both_solid(rnd(hull([(x, yy, z) for x, e_ in ((12.0, 0.0), (TAB_X, 0.5)) for yy in (1.5 + e_, 3.6 - e_) for z in (TAB_Z[0] + e_, TAB_Z[1] - e_)]), 0.2))      # tabs of its foot
-    crown_ = (slab(o, 1.0, 5.9) - slab(grille_outline(3.3), 0.0, 9.0)) ^ box(-30.0, 30.0, 0.0, 9.0, 53.3, 70.0) - cyl((0.0, *GRL), 'x', 4.45, 60.0, 96)      # its top is deeper: it closes the front of the hood
+    crown_ = (slab(o, 1.0, 5.9) - slab(grille_outline(3.3), 0.0, 9.0)) ^ box(-30.0, 30.0, 0.0, 4.7, 53.3, 70.0)      # its top is deeper: it closes the front of the hood
     grey = union([frame, crown_, cap, sc - mouth] + slats)
     return keep([(grey, SILVER), (((core + mid) - grey) + ((mouth ^ box(-9.0, 9.0, y + 1.2, 1.0, 50.0, 62.0)) - lou), BLACK), (lou, GREY_D), (foot - grey, BLACK), (tabs, GREY_D)])
 
@@ -317,7 +317,7 @@ def headlight_zone(c=0.0):
 HOOD_T, HOOD_B = 58.15, 55.0                               # its top (just under the fold's plane) and underside
 LIP_Y, TNG = 45.0, (15.3, 50.0)                            # the front edge of the windows' lower lips; between them the centre piece runs on to the windshield as a tongue (half width, rear end)
 HOOD_F = 1.7                                               # its front end is this much lower: the hood rises to the windshield
-RAMP = (2.9, 10.4, 24.2, 27.2)                              # the ramp in front of the fold's barrel: X, X, Y, Y
+RAMP = (2.9, 10.4, 16.5, 27.2)                              # the ramp in front of the fold's barrel: X, X, Y, Y
 def hood_mid(rear, c=0.0):
     """One half of the hood's centre piece, front or rear of the fold: plain orange with one broad bevel along each side, rising from the grille to the windshield. A black vent field lies in the rear half; the
     fold's barrel, with a ramp up to it, is its front lip."""
@@ -325,18 +325,18 @@ def hood_mid(rear, c=0.0):
     if rear:
         a, b = fy + 0.25, HOOD_END
         body = hull([(s * w, y, z) for s in (1, -1) for y in (a, b) for w, z in ((W, B), (W, T - e), (W - v, T))])
-        body = body + hull([(s * w, y, z) for s in (1, -1) for w, y, z in ((TNG[0], b - 1.5, B), (TNG[0], TNG[1], B), (TNG[0], b - 1.5, T - e + 0.6), (TNG[0], TNG[1], T - e + 0.6), (W - v, b - 1.5, T), (W - v, TNG[1] - 0.4, T), (W - v, TNG[1], T - 0.4))])
+        body = body + hull([(s * w, y, z) for s in (1, -1) for w, y, z in ((TNG[0], b - 1.5, B), (TNG[0], TNG[1], B), (TNG[0], b - 1.5, T - e + 0.6), (TNG[0], TNG[1], T - e + 0.6), (W - v, b - 1.5, T), (W - v, TNG[1], T))])
         fld = [(10.7, a - 1.0), (11.8, 49.0), (-11.8, 49.0), (-10.7, a - 1.0)]
         pit = pz(T - 0.9, T + 1.0, fld); base = pz(T - 2.5, T - 0.9, fld)
-        bed = both_solid(hull([(x, y, z) for x in (r0 - 0.3, r1 + 0.3) for y, z in ((2 * fy - rb - 0.5, 2 * fz - zt - 0.25), (2 * fy - rb + 0.3, 2 * fz - zt - 0.25), (2 * fy - ra + 0.3, 2 * fz - T - 0.35), (2 * fy - ra + 0.3, T + 1.0), (2 * fy - rb - 0.5, T + 1.0))]))      # the ramp lies in here once the hood is folded
+        bed = both_solid(hull([(x, y, z) for x in (r0 - 0.3, r1 + 0.3) for y, z in ((2 * fy - rb - 0.5, 2 * fz - zt - 0.25), (2 * fy - rb + 0.2, 2 * fz - zt - 0.25), (2 * fy - ra + 0.6, 2 * fz - T - 0.25), (2 * fy - ra + 0.6, T + 1.0), (2 * fy - rb - 0.5, T + 1.0))]))      # the ramp lies in here once the hood is folded
         fins = union([rnd(hull([(s * 11.0, y + d, z) for s in (1, -1) for d, z in ((0.0, T - 1.2), (0.0, T - 0.75), (1.3, T - 0.1), (1.9, T - 0.1), (1.9, T - 1.2))]), 0.1) for y in np.arange(35.0, 48.0, 3.0)]) ^ pz(T - 1.4, T, offset_in(fld, 0.5))
         bar = box(-0.6, 0.6, 34.6, 48.6, T - 1.2, T - 0.05)
         P += [(body - pit - base, ORANGE), ((base ^ body) - fins - bed, BLACK), (fins + bar, GREY_D)]
     else:
         a, b, f = 6.5, fy - 0.25, HOOD_F
         body = hull([(s * w, y, z) for s in (1, -1) for w, y, z in ((W - 1.0, a, B - 0.6), (W - 1.0, a, T - f - e - 0.3), (W - v - 1.0, a + 0.5, T - f - 0.3), (W, a + 3.0, B - 0.4), (W, a + 3.4, T - f * 0.86 - e), (W - v, a + 3.8, T - f * 0.86), (W, b, B), (W, b, T - e), (W - v, b, T), (W - v, b - 1.5, T))])
-        ramp = both_solid(hull([(x, y, z) for x in (r0, r1) for y, z in ((ra, T - 0.4), (ra, T - 0.02), (rb, zt), (rb + 0.2, zt), (rb + 0.2, T - 0.4))]))
-        P += [(body - ramp, ORANGE), (ramp, BLACK)]
+        ramp = both_solid(hull([(x, y, z) for x in (r0, r1) for y, z in ((ra, T - 1.8), (ra, T - 0.95), (rb, zt), (rb + 0.2, zt), (rb + 0.2, T - 0.4))]))
+        P += [(body + ramp, ORANGE)]
     lowp = box(-40.0, 40.0, 0.0, 60.0, 40.0, (T - e - (0.0 if rear else HOOD_F)) - 0.4); P = keep([(q - lowp, c_) for q, c_ in P] + [(union([q for q, _ in P]) ^ lowp, DARK)])                     # dark below its bevel: on the robot these sides show beside the grille
     return P
 
@@ -730,7 +730,7 @@ def pec_lugs(c=0.0, nibs=True):
     nib = lambda a, b: hull([(x, *(np.array(PEC_H) + u * p + v * q)) for x in (a - c, b + c) for p, q in ((0.8, 1.2 + c), (0.8, -1.2 - c), (4.3 + c, 0.8 + c), (4.3 + c, -0.8 - c))])
     return union([hull([(x, y + r * np.cos(t), z + r * np.sin(t)) for x in (a - c, b + c) for t in np.linspace(0, 2 * np.pi, 41)[:-1]] + [(x, yy, zz) for x in (a - c, b + c) for yy, zz in ((57.0, 60.3 - c), (63.0, 60.3 - c), (63.0, 61.3 + c))]) for a, b in PEC_LUG] + [nib(*PEC_LUG[NIB]) for _ in (0,) if nibs])
 
-PEC_LIP, PEC_F = -12.8, 5.4                                 # the lower end of the windows' frames beside the grille (mm down the glass), and how far the frames stand out of it
+PEC_LIP, PEC_F = -12.8, 5.9                                 # the lower end of the windows' frames beside the grille (mm down the glass), and how far the frames stand out of it
 PROW = 0.04                                                # each window turns back towards its outer end by this much per mm (2.3 deg): a soft prow in the middle, a classic split windshield in the truck
 def th(y, z):
     """The inverse of gl(): a point (Y, Z) of the truck in the windshield's own frame (t, h)."""
@@ -777,7 +777,7 @@ def stacked(P):
 
 PEC_TOP, PEC_SL, PEC_ST = 25.4, 0.1, 0.13                   # the top of the window block (mm up the glass); how much its outer edge leans in per mm of height, and its side per mm of depth
 
-BROW = ((19.8, 5.7), (25.5, -0.3), 2.6)                     # the brow's face: its lower and upper edge (t, h), its thickness
+BROW = ((20.3, 6.2), (25.5, -0.3), 2.6)                     # the brow's face: its lower and upper edge (t, h), its thickness
 def pec_x(t):
     """The block's outer edge (X) at height t."""
     return PEC_W - PEC_SL * max(t, 0.0)
@@ -793,14 +793,14 @@ def pec():
     (ta, ha), (tb, hb), th_ = BROW; u = np.array([tb - ta, hb - ha]); sl = float(np.hypot(*u)); u = u / sl; n = np.array([-u[1], u[0]]); at = lambda x, s, k: (x, ta + u[0] * s + n[0] * k, ha + u[1] * s + n[1] * k)
     core = ex(X0, PEC_IN, [(59.8, 62.95), (PEC_BACK, 62.95), (PEC_BACK, 79.0)] + pec_arc(PEC_R, 44.0, 60.0, 6) + [gl(24.8, -1.6), gl(4.0, -1.6)]) - flat(0.0, 45.0, [(-30.0, -0.6), (40.0, -0.6), (40.0, 20.0), (-30.0, 20.0)])
     back = flat(X0, PEC_W, [(-7.6, 0.6), (T1, -2.4), (T1, 2.0), (-7.6, 2.0)])                                                                                       # the plate all the layers stand on
-    fr = [(X0, -0.6), (18.2, -0.6), (19.6, -2.0), (19.6, -7.0), (20.4, -7.8), (33.6, -7.8), (37.4, -5.0), (PEC_W, -2.2), (PEC_W, 0.0), (W(20.4), 20.4), (X0, 20.4)]; PN = [(3.0, 1.2), (W(1) - 4.6, 1.2), (W(2) - 2.9, 3.0), (W(18) - 2.9, 17.4), (W(18) - 4.4, 18.9), (3.0, 18.9)]
-    frame = plate(fr, 1.0, F, 0.8) - plate(mitre(PN, -0.6), F - 0.55, 9.0) - plate(PN, -1.0, 9.0)                                                                                  # one orange frame, with a step round the pane
-    bz = plate(mitre(PN, -0.1), 1.0, F - 0.9) - plate(mitre(PN, 0.6), 3.0, 9.0); glass = plate(mitre(PN, 0.55), 1.5, F - 1.7)
+    fr = [(X0, -0.6), (18.2, -0.6), (19.6, -2.0), (19.6, -7.0), (20.4, -7.8), (33.6, -7.8), (37.4, -5.0), (PEC_W, -2.2), (PEC_W, 0.0), (W(20.4), 20.4), (X0, 20.4)]; PN = [(3.0, 1.2), (W(1) - 4.6, 1.2), (W(2) - 2.9, 3.0), (W(18) - 2.9, 17.1), (W(18) - 4.4, 18.6), (3.0, 18.6)]
+    frame = plate(fr, 1.0, F, 0.8) - plate(mitre(PN, -0.6), F - 0.45, 9.0) - plate(PN, -1.0, 9.0)                                                                                  # one orange frame, with a step round the pane
+    bz = plate(mitre(PN, -0.1), 1.0, F - 0.7) - plate(mitre(PN, 0.6), 3.0, 9.0); glass = plate(mitre(PN, 0.55), 1.5, F - 1.2)
     chin = ex(18.7, PEC_W, [gl(t, h) for t, h in ((-7.0, 3.9), (PEC_LIP + 1.0, 3.9), (PEC_LIP, 3.3), (PEC_LIP, 2.0), (-7.0, 0.4))]) + flat(X0, PEC_W, [(-7.7, 0.4), (-9.6, 1.0), (-9.6, -4.0), (-4.0, -6.0), (2.4, -6.0), (2.4, 2.0), (-7.6, 2.0)])       # the dark housing under the window
     xm = (3.0 + W(4) - 2.9) / 2; arm = lambda a, b, w, h: along([a, b], w, 2.6, h, 0.2)
-    wipe = arm((xm - 6.6, 4.2), (xm + 7.0, 4.6), 0.9, F - 0.75) + arm((xm - 0.6, 4.4), (xm + 6.0, 0.4), 0.9, F - 0.5) + bent(M.cylinder(1.6, 1.0, 1.0, 24).translate([xm + 6.0, 0.4, F - 1.2]))              # the wiper: a long blade, low on the pane, on a slanted arm
-    bx = lambda x0, x1, k0, k1, s0, s1, e: hull([at(x, s, k) for k, d in ((k0, 0.0), (k1 - e, 0.0), (k1, e)) for x in (x0 + d, x1 - d) for s in (s0 + d, s1 - d)])
-    brow = bent(bx(1.5, W(20) - 1.3, -BROW[2], 0.0, 0.0, sl, 0.55))
+    wipe = arm((xm - 6.6, 4.2), (xm + 7.0, 4.6), 0.9, F - 0.3) + arm((xm - 0.6, 4.4), (xm + 6.0, 0.4), 0.9, F - 0.1) + bent(M.cylinder(1.8, 1.0, 1.0, 24).translate([xm + 6.0, 0.4, F - 1.2]))              # the wiper: a long blade, low on the pane, on a slanted arm
+    fc = lambda x0, x1, s0, s1, k: [at(x, s, k) for x in (x0, x1) for s in (s0, s1)]; bx1 = W(20) - 1.3
+    brow = bent(hull(fc(2.0, bx1 - 0.5, 0.5, sl - 0.5, 0.0) + fc(1.5, bx1, 0.0, sl, -0.55) + [(x, t, h) for x in (1.5, bx1) for t, h in ((ta - 0.25, 1.5), (tb - 2.4, -2.0))]))
     ax = np.array(at(0, 0, 1)) - np.array(at(0, 0, 0)); bolt = lambda x, r, k0, k1: bent(hull([tuple(np.array(at(x + r * np.cos(a), sl * 0.5 + r * np.sin(a), k))) for a in np.linspace(0, 2 * np.pi, 33)[:-1] for k in (k0, k1)]))
     bolts_ = union([bolt(x, 1.45, -1.0, 0.45) - bolt(x, 0.95, 0.15, 2.0) for x in (6.2, W(20) - 6.4)]); caps = union([bolt(x, 0.97, -0.5, 0.3) for x in (6.2, W(20) - 6.4)])
     edge = ex(PEC_IN + 1.85, 45.0, [(45.0, 54.0), (75.0, 54.0), (75.0, 90.0), (45.0, 90.0)]) - flat(0.0, 45.0, [(-30.0, 1.0), (40.0, 1.0), (40.0, 20.0), (-30.0, 20.0)]); low = flat(0.0, 45.0, [(-14.0, 9.0), (-4.9, 9.0), (-4.9, -26.0), (-14.0, -26.0)]) + flat(0.0, 45.0, [(-5.0, 0.3), (2.6, 0.3), (2.6, -26.0), (-5.0, -26.0)]) + flat(0.0, 45.0, [(2.5, 0.3), (8.2, -11.6), (15.0, -26.0), (2.5, -26.0)])
@@ -2903,8 +2903,8 @@ def build():
     m.add('neck', 'chest', nk, 'chest')
     m.add('head', 'neck', hd, 'chest')
     m.add('spine', 'chest', spine(), 'hood')
-    nc = nose_cuts(); m.add('hood', 'spine', keep([(q - nc, c) for q, c in nose_centre()]) + [(both_solid(cyl((9.2, *GRL), 'x', 0.8, 7.8, 40)), SILVER)], 'hood')
-    m.add('grille', 'hood', keep([(q - knuckle_room() - cyl((0.0, *GRL), 'x', 1.1, 27.0, 40), c) for q, c in soft(grille())]) + [((grille_lug() + both_solid(M.sphere(0.4, 16).translate([H3_G[0] + 0.1, GRL[0], GRL[1] + 1.0]))) - cyl((0.0, *GRL), 'x', 0.8 + 0.3, 40.0, 40), GREY_D)] + grille_wings(), 'grille')
+    nc = nose_cuts(); m.add('hood', 'spine', keep([(q - nc, c) for q, c in nose_centre()]) + [(both_solid(cyl((8.65, *GRL), 'x', 0.8, 6.7, 40)), SILVER)], 'hood')
+    m.add('grille', 'hood', keep([(q - knuckle_room() - cyl((0.0, *GRL), 'x', 1.1, 24.5, 40), c) for q, c in soft(grille())]) + [((grille_lug() + both_solid(M.sphere(0.4, 16).translate([H3_G[0] + 0.1, GRL[0], GRL[1] + 1.0]))) - cyl((0.0, *GRL), 'x', 0.8 + 0.3, 40.0, 40), GREY_D)] + grille_wings(), 'grille')
     m.side('slink_', 'cab', shoulder_link(), 'arm')
     door = door_armour(full)
     near = seam([q for q, _ in keep(cabp) + chest_boss() + keep(chestp) + door]) + box(30.0, 34.6, 73.0, 75.6, 33.9, 37.4) + box(29.9, 33.0, 74.9, 77.2, 32.6, 34.2) + box(33.0, 34.3, 73.0, 91.0, 33.2, 51.5) + \
