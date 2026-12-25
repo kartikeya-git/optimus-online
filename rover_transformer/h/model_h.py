@@ -278,7 +278,7 @@ def grille():
     cutter = hull([(u, -1.8, v) for u, v in big] + [(u, 0.2, v) for u, v in hole] + [(u, 6.0, v) for u, v in hole])
     cap = rhull([(s * (w + e_), y, z) for s in (1, -1) for y, z, w in ((-0.9, 53.0, 13.2), (-0.9, 55.3, 13.2), (0.6, 56.8, 12.9), (3.6, 58.8, 12.6), (5.6, 59.6, 12.4), (5.9, 53.0, 13.2)) for e_ in (0.0,)], 0.4)
     roof_ = rnd(hull([(s * w, y, z) for s in (1, -1) for y, z, w in ((3.0, 58.3, 12.6), (5.6, 59.8, 12.4), (10.4, 59.9, 12.0), (11.3, 59.4, 11.8), (3.0, 57.4, 12.6), (5.0, 59.3, 12.4), (11.3, 59.25, 11.8))]), 0.1) - box(-5.0, 5.0, 10.2, 12.0, 50.0, 70.0)
-    lid = union([rbox(s * 7.4 - 2.4, s * 7.4 + 2.4, y, y + 1.0, 50.0, 70.0, 0.2) for s in (1, -1) for y in (1.3, 3.2)])                      # two slots each side in the cap
+    lid = union([rbox(s * 7.4 - 2.4, s * 7.4 + 2.4, y, y + 1.0, 50.0, 70.0, 0.2) for s in (1, -1) for y in (1.3,)])                      # a slot each side in the cap (one further back would be a sealed void under the roof plate)
     chrome = cut(rnd(py(-0.9, 4.0, rim, k=0.7), 0.4), cutter)
     P.append((chrome - foot, CHROME))
     P.append((cut(rnd(py(0.7, 5.7, outer, k=0.8), 0.5), cutter) + (cap - cutter - lid) + roof_ - chrome - foot, BLACK))

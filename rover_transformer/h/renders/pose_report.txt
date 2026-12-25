@@ -144,7 +144,7 @@ roof    one solid  4874
 neck    one solid  1597
 head    one solid  3807
 hood    one solid  2481
-grille  one solid  4428
+grille  one solid  4444
 fskirt  one solid  1475
 shang   one solid  2376
 sskirt  one solid  1132
@@ -180,7 +180,7 @@ heel    one solid  2269
 == 4. posing (robot left moves, right stands straight; right is the mirror)
 hip     -45.. +45 deg: clear  (click ride-over 0.33)
         gap to its parent at each click {-45: 0.32, -30: 0.32, -15: 0.32, 0: 0.32, 15: 0.32, 30: 0.32, 45: 0.32}
-twist   -30.. +30 deg: {('toe_A', 'toe_B'): 0.64, ('tfront_A', 'waist'): 0.32}
+twist   -30.. +30 deg: {('tfront_A', 'waist'): 0.32, ('toe_A', 'toe_B'): 0.64}
         gap to its parent at each click {-30: 0.3, -15: 0.3, 0: 0.3, 15: 0.3, 30: 0.3}
 abd      +0.. +30 deg: clear
         gap to its parent at each click {0: 0.25, 15: 0.3, 30: 0.25}
@@ -203,14 +203,14 @@ elbow    +0.. +60 deg: clear
 head    -60.. +60 deg: clear
         gap to its parent at each click {-60: 0.29, -30: 0.29, 0: 0.29, 30: 0.29, 60: 0.29}
 -- each joint swept with its neighbours at their ends (nothing listed = clear)
-hip swept with twist=-30: {('rbody_A', 'rbody_B'): 6.75, ('toe_A', 'heel_B'): 43.86, ('toe_A', 'toe_B'): 0.64, ('tfront_A', 'waist'): 205.85, ('tcap_A', 'waist'): 189.14, ('thigh_A', 'waist'): 327.38, ('tcap_A', 'sskirt_A'): 0.39, ('thigh_A', 'sblade_A'): 0.34}
-hip swept with twist=+30: {('heel_A', 'toe_B'): 24.43, ('tcap_A', 'shang_A'): 0.45, ('tcap_A', 'sskirt_A'): 49.95, ('thigh_A', 'waist'): 16.52}
-twist swept with hip=+45: {('tcap_A', 'waist'): 189.14, ('thigh_A', 'waist'): 327.38, ('tfront_A', 'waist'): 160.99, ('tcap_A', 'shang_A'): 5.16}
-twist swept with abd=+0: {('toe_A', 'toe_B'): 0.64, ('tfront_A', 'waist'): 0.32}
-abd swept with twist=-30: {('toe_A', 'toe_B'): 0.64, ('tfront_A', 'waist'): 0.36}
-ank_x swept with ank_z=-15: {('tail_A', 'rbody_A'): 0.33, ('tail_A', 'pod_A'): 257.54, ('heel_A', 'pod_A'): 0.61}
+hip swept with twist=-30: {('rbody_A', 'rbody_B'): 6.75, ('toe_A', 'heel_B'): 43.86, ('tfront_A', 'waist'): 205.85, ('toe_A', 'toe_B'): 0.64, ('thigh_A', 'waist'): 327.38, ('tcap_A', 'waist'): 189.14, ('thigh_A', 'sblade_A'): 0.34, ('tcap_A', 'sskirt_A'): 0.39}
+hip swept with twist=+30: {('heel_A', 'toe_B'): 24.43, ('thigh_A', 'waist'): 16.52, ('tcap_A', 'shang_A'): 0.45, ('tcap_A', 'sskirt_A'): 49.95}
+twist swept with hip=+45: {('tfront_A', 'waist'): 160.99, ('thigh_A', 'waist'): 327.38, ('tcap_A', 'waist'): 189.14, ('tcap_A', 'shang_A'): 5.16}
+twist swept with abd=+0: {('tfront_A', 'waist'): 0.32, ('toe_A', 'toe_B'): 0.64}
+abd swept with twist=-30: {('tfront_A', 'waist'): 0.36, ('toe_A', 'toe_B'): 0.64}
+ank_x swept with ank_z=-15: {('heel_A', 'pod_A'): 0.61, ('tail_A', 'rbody_A'): 0.33, ('tail_A', 'pod_A'): 257.54}
 ank_x swept with ank_z=+15: {('tail_A', 'rbody_A'): 0.46}
-ank_z swept with ank_x=-15: {('tail_A', 'rbody_A'): 0.46, ('tail_A', 'pod_A'): 257.54, ('heel_A', 'pod_A'): 0.61}
+ank_z swept with ank_x=-15: {('heel_A', 'pod_A'): 0.61, ('tail_A', 'rbody_A'): 0.46, ('tail_A', 'pod_A'): 257.54}
 -- limits
 legs out  0: one leg twisting -25..+30, both twisting -10..+10
 legs out 15: one leg twisting -30..+30, both twisting -30..+30
