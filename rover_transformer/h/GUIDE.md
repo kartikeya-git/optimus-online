@@ -2,7 +2,9 @@
 
 This is the living reference for model H, the print-in-place Rover Mk II truck that transforms into the robot. Update it every time a joint, part or step changes; section 11 is the change log.
 
-Known open spots, for the next job: the gaps beside the chest under the shoulders (the shoulder shaft shows there), the elbows, a 2.5 mm strip of light at the sides of the waist, and the hairline seam down the middle of the front bumper.
+**The target is the new robot sheet** (the top row of `renders/robot_step13.jpg`), since 2026-12-25. It replaces the older Rover Mk II robot sheet everywhere below. The robot is brought to it in stages: the chest, the windshield, the abs, the chest top and the truck's front are done; section 1.4 lists what still differs.
+
+Known open spots, for a later job: the gaps beside the chest under the shoulders (the shoulder shaft shows there), the elbows, a 2.5 mm strip of light at the sides of the waist, and the hairline seam down the middle of the front bumper.
 
 **Contents**
 1. Overview and status
@@ -32,8 +34,8 @@ The toy prints as **one closed truck** (244 × 103 × 91 mm; the stacks end 1 mm
 | Skirt | done | The structural core of the robot, between the torso and the legs (section 1.2): the torso stands and locks on it, it carries both hips, and the front, side and back skirts hang on it (`renders/skirt.jpg`) |
 | Arms | done | Angular shoulders and bulky forearms, after the robot sheet. Each whole side of the front of the truck is one arm: front fender with its hidden armour block = shoulder, the hood's outer strip and the crown of the fender = a swept shoulder blade that locks across the front of the block, step box = upper arm, side panel + stack boxes + cab side with its door = forearm. The joints are covered: the blade and a grey cover plate over the shoulder pin, a ribbed drum round the elbow, an orange plate that slides up over the hollow in the forearm. What still shows of the link is ribbed like machinery (`renders/arms.jpg`, `renders/joints_hidden.jpg`) |
 | Fists | done | To the robot sheet's size. Each fist is folded in two inside the door: it slides out, its outer half swings round beside the inner half, and a push back in locks it (`renders/fists.jpg`) |
-| Stacks | done | Upright exhaust pipes that stay attached: each pair slides 27 mm up on a rail, and its arm swings 90° in behind the cab. On the robot they rise behind the shoulders, either side of the head, with their bends turned outwards (`renders/stacks.jpg`) |
-| Chest | done | The two halves of the windshield are the chest, built up in layers after the Rover Mk II sheet: a light grey collar that dips in a V to a keystone with one small amber stone, black windows and dark fanning ribs in the recess under it, an orange lapel with five amber lamps on each side. The outer ends step back and the lower outer corners are cut in, so the block narrows towards the belly. In the truck it is the wrapped windshield with a V-shaped visor. The halves tilt 38° forward at the foot of the glass, so the raked windshield stands upright. The chrome grille hangs below as the abs, with a light grey strut on each side, and the headlights fold back beside it, so the waist is narrow (`renders/chest.jpg`, `renders/chest_steps.jpg`; the choice is explained in 1.1) |
+| Stacks | done | Upright exhaust pipes that stay attached: each pair slides 27 mm up on a rail, and its arm swings 90° in behind the cab. On the robot they rise behind the shoulders, either side of the head, with their bends turned outwards (`renders/stacks.jpg`). The new sheet has no chimneys; **they stay up all the same, that is decided** (section 1.4) |
+| Chest | done | After the new robot sheet: the two halves of the windshield are two broad, plain windows side by side, with a thin orange seam between them. Each has a light grey visor band with a grab handle and rivets, an upright black pane in a dark bevel with crossed wipers, a light grey lower frame with amber rivets, and an orange frame and side; under it a wide amber lamp in a dark housing. The halves tilt 38° forward at the foot of the glass, so the raked windshield stands upright. The grille hangs below as the abs: four broad silver plates that narrow to the waist, between two pairs of light grey flank plates. Two dark roof pods stand on the chest's top (`renders/chest.jpg`, `renders/chest_steps.jpg`; section 1.1) |
 | Backpack | done | The rest of the upper cab, with the open roof hatch on top. The lower back is sculpted: orange louvred panels and a light grey spine |
 | Head and roof | done | The robot's own head, after the robot sheet's helmet, sculpted in depth: the face is a prow with its middle 4 to 5 mm ahead of its cheeks, the eyes sit deep under the brow, the crest leans back over a faceted helmet. It lies face down inside the cab. The middle of the cab roof opens back like a hatch, the head swings up on a collar, and it turns left and right (`renders/head.jpg`) |
 | Back skirt | done | Two green flaps with yellow bars behind the hips. Their brackets carry the back of the torso |
@@ -54,72 +56,58 @@ Robot: 195.6 mm wide, 99.8 mm deep, 275.7 mm tall to the tips of the head's fins
 | Fist, across the knuckles | 23 | 23 | about 24 |
 | Fist, height below the forearm | 20 | 20 | about 20 |
 
-### 1.1 The chest: what the references do, and the hybrid chosen
+### 1.1 The chest, after the new robot sheet
 
-| Reference | Windshield | Grille and lower front | Exhaust stacks |
+The sheet's chest is a plain truck front, and ours is now the same, part for part (`renders/chest.jpg`: sheet, before, now):
+
+| On the sheet | On the model |
+|---|---|
+| Two big rectangular windows side by side, a thin dark-orange seam between them | the two halves of the windshield (`pec_`), each one thick block; the orange plate behind the layers shows as the seam, between two fine black grooves |
+| Light grey visor band across the top, rivets, a grab handle | a band 5.1 mm tall whose face leans back upwards; two rivets and a handle with a ring on each half |
+| Near-black upright glass with small chamfers in a thin dark bevel | a pane 1.1 mm deep in a black bezel, corners cut by 0.9 mm |
+| Crossed wipers, low in the middle of each pane | raised bars, 0.8 and 0.95 mm wide, 1 to 1.2 mm proud, fused to the glass |
+| Light grey lower frame with small amber rivets | higher at its outer corner, two rivets on each half |
+| Orange outer frame, orange side with a dark slot window | the frame runs round the outside; the side tilts with the block |
+| Each half turns back a little to its outer end | 4.6° each: a soft prow in the middle |
+| A wide amber lamp under each window's outer half, in a dark housing that rounds in to the belly | the same; the housing's outer corner is cut in from 38.6 to 31.5 mm. In the truck these are two marker lamps in the cowl |
+| Abs: broad light plates with turned-back ends, small rivets, dark gaps | the grille: four silver plates and a short one at the top, 5.4 mm tall, one every 7 mm, each stepped back a little from the one above |
+| Black belly sides with two pairs of light grey flank plates and amber slashes | upper pair on the grille, lower pair on the front of the skirt's waist block (in the truck they lie inside the cab's floor) |
+| Orange deck edge, two dark pods with a framed inset, a dark collar under the head | the front edge of the roof with two pods, amber lamps in orange frames; a black ribbed middle; the throat plate is dark grey. They are the truck's roof lamps |
+
+There is no emblem, no V collar, no keystone, no lapels, no light bar and no green plate any more.
+
+**Measured, front view**, in mm and in % of the robot's height to the fins (275.7 mm):
+
+| | Before | Now | New sheet |
 |---|---|---|---|
-| Video 1 (flat-nosed truck, 95 s to 115 s) | opens at its middle; the two halves close side by side as the chest, a light strip above each | a block of its own; folds under the truck and round to the back, out of sight. The belly is grey machinery | upright on the outside of the shoulders |
-| Video 2 (truck with a bonnet, the exception) | stays with the cab and ends up on the back | folds out and sits on the middle of the chest, in front of everything | shortened, behind the shoulders |
-| Video 3 (flat-nosed truck, 34 s to 53 s) | the halves open like doors, the head rises between them, and they are the chest with a seam in the middle | swings under and back, out of sight | upright, outside the shoulders |
-| Picture 1 | two angled panes with a ribbed strip between them | no grille; mechanical belly | not shown |
-| Picture 2 | two panes, ribbed strip between them, tapered waist | no grille | thin, rising from the shoulders above the head |
-| Picture 3 | two swept chest halves with vents | no grille | behind the shoulders |
-| Dark robot sheet (photo look) | black chest panel with a ridge down its middle and swept-back sides | short silver grille in the middle, under the chest, nearly flush; headlight strips either side of it, rising outwards in a V | pairs, upright on the back |
-| Rover Mk II sheet | dark ribbed middle | headlight strips in a V, grey struts down to the waist | pylons beside the neck |
+| Chest, wide | 71 mm, 25.8 % | 77.6 mm, 28.1 % | 31 % |
+| Windows with their frame, tall | 33.6 mm with the lapels | 27.6 mm, 10.0 %; 33.9 mm, 12.3 % with the lamps | about 12 % |
+| Width / height of the windows | 2.1 | 2.8 | 2.5 to 2.65 |
+| Visor band, share of that height | – | 18 % | 18 to 23 % |
+| Glass with its bevel | 43 % | 62 %; the pane alone 56 % | 54 to 58 % |
+| One pane, width / height | – | 2.0 | 1.9 |
+| Lower frame | – | 17 % | 14 % |
+| Abs, top plate to bottom plate, share of the chest's width | 46 % to 34 % with the rim | 46 % to 35 % (35.8 to 26.8 mm) | 46 % to 34 % |
+| Belly, wide | 52 mm | 52 mm | – |
 
-**Chosen:** the windows are the chest. The videos were used for the layout only: where the windshield, the grille and the stacks can go. The shapes are our own and follow the Rover Mk II sheet, layer by layer:
-
-- **collar:** a light grey band that dips in a V to a keystone in the middle, with one small amber stone and no emblem. The seam between the halves runs through it and is dark;
-- **recess:** black, with the two windows under the collar, light grey bars in the middle that carry the grille's bars on upwards, and dark ribs that fan up and out beside them;
-- **lapels:** orange, with a strip of five amber lamps, two gills and a panel line. Their lower outer corners are cut in, so the block narrows towards the belly;
-- **in plan** the outer ends step 4.75 mm back, like a wrapped windshield.
-
-The version before this one looked like a face: two slanted windows as eyes, wipers as pupils, the orange middle as a nose. So the middle is grey now, the wipers are gone, and the windows are one dark band behind the collar. The first split windshield (28° on the A-pillars) made two small slanted panes, and the headlights in a V made the belly wider than the chest.
-
-Two ways to get there were blocked out and rendered next to the video frames:
-
-| | A: tilt forward at the foot of the glass (chosen) | B: swing on the A-pillars, like doors (before) |
-|---|---|---|
-| Panels on the robot | upright, in one plane, a clean seam in the middle | lean back with the windshield's rake and splay apart |
-| Visor | one level strip | two strips at an angle |
-| Lower edge | comes forward over the grille and closes the gap above it | lifts away from the belly and leaves a gap |
-| Hinge | three wide lugs below the glass, out of sight | thin knuckles along the pillar |
-
-A hinge along the top edge was ruled out: it pushes the foot of the glass back into the cab.
-
-**Measured, front view**, in mm and in % of the robot's height to the fins:
-
-| | Small split windshield (first try) | First window chest | Second (the face) | Now |
-|---|---|---|---|---|
-| Chest block, wide | 62 mm, 22 % | 71 mm, 25.5 % | 71 mm, 26 % | 71 mm, 26 %; 49 mm at its lower edge |
-| Chest block, tall | 19 mm, 7 % | 29 mm, 10.5 % | 33 mm, 12 % | 33.6 mm, 12 % |
-| Glass, tall, share of the block | – | under half, dull grey | 15.4 mm at its tallest, 46 %; 34 % of the block's front area; near black | 14.4 mm, 43 %; 26 % of the front area, because the collar crosses it; near black |
-| Belly, wide | 95 mm (headlights) | 52 mm | 52 mm | 52 mm |
-| Shoulders, wide | 196 mm with the wings | 196 mm | 196 mm | 196 mm |
-| Stack tips above the head | 13.5 mm | 7.6 mm | 7.6 mm | 7.6 mm |
-
-The glass can't get taller than this: above it the collar has to clear the roof edge when the block tilts, and below it the foot holds the three hinge lugs. The block can't be wider than the cab.
+**Why the chest isn't wider:** when the shoulder wings turn in beside it (stroke 35), their inner front corner came to within 36 to 37 mm of the middle. That corner is now cut off by about 4 × 3 mm, which made room for the 78 mm. The upper cab behind the windows stays 65 mm wide, because the forearms with the doors lie beside it in the truck; the windows stand out past it like a real cab's front corners.
 
 **Layers from the front to the back**, mm (robot, Y grows to the back):
 
 | Layer | Now |
 |---|---|
-| Lapels | **107.0**, the front of the robot; the collar's keystone 108.0 |
-| Grille | 107.5, 0.5 mm behind the lapels |
-| Glass | 113.3 in the middle, 117.2 at its outer end, sunk 1 mm in its rim |
+| Lower frame of the windows | **107.4**, the front of the robot; its rivets 107.2 |
+| Abs | 107.8 at the widest plate |
+| Glass | 109.2 in the middle, 112 at its outer end |
+| Lamps under the windows | 110.1 |
 | Headlights | 111.7, turned back along the sides of the belly |
 | Hood, folded in two behind the grille | 111 to 123 |
-| Cab from | 110.5 (cheeks beside the windows), room behind from 119 |
 
-**No open sides:** a fixed cheek on the cab stands beside each window block, with a small black vent window in the truck. The block's own side is an orange quarter panel with a black window; it tilts with the block and covers most of the wedge between the block and the cab. Under the lower cab's front wall hangs a dark apron, and the walls behind the block are dark. With rays from the front, two slits of 3 to 4 mm² beside the lapels let light through, where the corners are cut in; the arm sockets and the gaps under the shoulders stay open too (the arms cover the sockets).
+**How it folds:** as before. The halves tilt forward at the foot of the glass on three lugs behind the lower frame, out of sight. Two other ways were tried in an earlier version: a hinge on the pillars leaves the panels leaning and splayed; a hinge along the top edge pushes the foot of the glass back into the cab.
 
-**What stays open:** seen exactly from the side with the arm away, there is a V of about 106 mm² between the top of the block and the light bar (it was 120). The block sweeps through that space when it tilts, and the door, the mirror and the well of the head leave no room for a filler that moves with it.
+**No open sides:** a fixed dark cheek on the cab stands behind each window block. A narrow rib under the roof's front edge fills the seam above the windows. With rays from the front the truck's front lets through 15 mm² (it was 33), all of it beside the ends of the roof's edge; the robot's torso 84 mm² (it was 89), at the arm sockets and under the shoulders. Seen exactly from the side with the arm away, the wedge between the block and the roof stays open: the block sweeps through it.
 
-**Abs and flanks:** the grille has a slim chrome rim that tapers down to the waist, six ridged chrome bars in a black shell, and a black crest with two light grey slats over the seam between the halves. On each side of it a light grey strut with an amber tab runs from the lapel's corner down and in to the waist, with dark ribs fanning between strut and rim. All of it is one part with the grille: in the truck the struts lie in front of the inner ends of the headlights. The lower cab beside the belly is a dark recess, and the edges of the folded hood are dark.
-
-**Collar plate:** the middle of the light bar is a small green plate in a light grey frame, right under the head. The bar has two amber lamps on each side of it.
-
-**Stacks:** they can't stand on the outer shoulders: when an arm swings from 0 to 90° forward, its wheel, bumper end and shoulder block sweep the space from 38 to 98 mm beside the middle, back to y 195 and up to z 132, and on the shoulder itself the pipes would tip forward with the arm. So they stay on the back of the upper cab, with their outer edge at 38.5 mm, right beside that space, and always upright. They are 6 mm shorter.
+**Stacks:** they can't stand on the outer shoulders: when an arm swings from 0 to 90° forward, its wheel, bumper end and shoulder block sweep the space from 38 to 98 mm beside the middle, back to y 195 and up to z 132, and on the shoulder itself the pipes would tip forward with the arm. So they stay on the back of the upper cab, with their outer edge at 38.5 mm, and always upright. The windows and the roof pods stay at least 4 mm clear of them through the whole fold.
 
 ### 1.2 The skirt: what it carries
 
@@ -166,15 +154,31 @@ Measured on two photos of a real conventional truck. The photos are perspective 
 | Roof height / wheel diameter | 2.27 | 2.25 | 2.17 |
 | Tips of the stacks against the roof | level | 5 mm above | 1 mm below |
 | Top of the bed / wheel diameter | 1.5 to 1.65 | 1.60 at the rim, 1.68 at the boxes | 1.48 at the rim, 1.55 at the boxes |
-| Windshield width / width over the fenders | 0.65 to 0.68 | 0.61 | 0.69 |
-| Chrome grille, height / width | 1.1 to 1.2 | 0.89 | 1.16 |
+| Windshield width / width over the fenders | 0.65 to 0.68 | 0.61 | 0.75, wider for the robot's chest |
+| Chrome grille, height / width | 1.1 to 1.2 | 0.89 | 0.85: the plates are the abs of the new sheet |
 | Cab above the hood / height of the hood | about 0.5 | 0.62 | 0.58 |
 
-The truck is 244 × 103 × 91 mm; the roof, the fairing, the light bar and the stacks came down 3 mm. The load bed is a tray sunk between the green sides.
+The truck is 244 × 103 × 91 mm; the roof, the fairing and the stacks came down 3 mm. The load bed is a tray sunk between the green sides.
 
 **What stops a lower cab:** the head and its collar lie in the cab, directly on the round boss that the upper cab turns on, with 0.4 to 0.8 mm between them. So the roof can only come down as far as that boss gets shorter. It lost 3 mm; 2.6 mm are left to hold the shaft. Under it is the torso block. A higher hood line isn't possible either: the hood folds in two at 58.4 mm, and a thicker hood pushes the grille out in front of the chest.
 
-**Front:** the feet of the two windshield halves are the cowl: their front edge meets the hood along one fine seam at the hood's own height. The collar of the chest is the truck's visor; its outer ends tuck under the light bar. The cut lower corners of the halves are filled by a ramp on the hood's outer strips, so there is no gap beside the cowl. The fenders have a long ridge beside the cab. A tongue in the front bumper's middle seam closes the line of light there; the bottom 2.6 mm of the seam, the low notch between the two halves, stays open, because a longer tongue would touch a stack when the arms swing down.
+**Front:** a classic split windshield: two plain panes with crossed wipers under a light grey visor band, an orange frame, two amber marker lamps in a dark cowl. The cowl meets the hood at the hood's own height; the hood's outer strips rise to it as a ramp. The roof ends in an orange edge over the windows with the two roof lamps on it. The grille is four broad silver plates with turned-back ends, proud of a black core, with the two light grey flank plates beside it. The fenders have a long ridge beside the cab. A tongue in the front bumper's middle seam closes the line of light there; the bottom 2.6 mm of the seam, the low notch between the two halves, stays open, because a longer tongue would touch a stack when the arms swing down.
+
+### 1.4 What still differs from the new robot sheet
+
+For the later stages, from the top down:
+
+- **Head:** the sheet's helmet is taller and narrower, with longer fins and blue eyes; ours has yellow ones.
+- **Shoulders:** on the sheet a swept orange blade over a light grey band with an amber lamp, and a dark intake box with an orange frame on top; the wheel hangs behind and below it. Ours is one long diagonal wing across the block.
+- **Arms:** slim light grey upper arms, black elbow joints, an orange forearm shell with a pointed elbow over light grey blocks, dark fists. Ours are boxy: orange step box, green and silver boxes on the outside, a flat forearm, light grey fists.
+- **Back:** two orange-framed louvred panels with amber lamps under them, a light grey spine between them down to the waist. Ours shows the dark back of the cab with the open hatch.
+- **Belly from the side:** more grey plates between the abs and the back; ours has the folded headlights and a dark recess there.
+- **Waist and skirt:** sharp green flaps that hang in a V, with amber lights, a light grey middle plate with an amber light at the top, long side skirts. Ours are shorter and blunter, and the middle plate is yellow at the bottom.
+- **Thighs:** slim, rounded, light grey with panel lines. Ours are square blocks with vents.
+- **Shins:** they widen towards the knee, with a V frame, an orange knee piece, a long ribbed middle and amber lights on the sides. Ours have the V frame and the ribs, but straight sides, yellow corner caps and an open tray at the back.
+- **Feet:** big wedge-shaped boots with an orange middle stripe. Ours are flat plates.
+
+**Decided difference: the chimneys stay up.** The sheet has none, but ours keep standing upright beside the head, with the same folding and place as before (the user's decision, 2026-12-25). This is not an open item.
 
 ---
 
@@ -253,8 +257,8 @@ If your printer fuses 0.3 mm gaps, the scale-up fix is not to enlarge the whole 
    5. stacks: slide each pair up and down its rail. Swing the arms only once the sides are out;
    6. arms: slide each side all the way out (both stages, 39.2 mm) before trying to swing it, then work the elbow, the door, the bumper end and the wing plate (lift, turn, press in). Slide the fist right out before you open its outer half: inside the door it can't turn;
    7. skirt: slide the side skirts out **before** you lift the torso: their pins hold it down. Work the back skirt's two plates up out of the deck, then their flaps, then the waist latch with a fingertip in its two slots;
-   8. chest: with both sides pulled out, lift the nose on its hinge at the foot of the windshield, a little at a time, then work the second hinge across the hood. Turn the upper cab a little each way, then all the way round. Free the grille's hinge and the two headlight hinges beside it. Last the two windshield halves: push each one's visor forward, a few degrees at a time;
-   9. roof and head: lift the hatch with a fingernail in the slot behind the light bar, a little at a time, until it lies flat back. Take out the supports round the head, then swing the head up by its collar and turn it a few clicks each way;
+   8. chest: with both sides pulled out, lift the nose on its hinge at the foot of the windshield, a little at a time, then work the second hinge across the hood. Turn the upper cab a little each way, then all the way round. Free the grille's hinge and the two headlight hinges beside it. Last the two windshield halves: push each one's visor band forward, a few degrees at a time;
+   9. roof and head: lift the hatch with a fingernail in the slot behind the dark middle of the roof's front edge, a little at a time, until it lies flat back. Take out the supports round the head, then swing the head up by its collar and turn it a few clicks each way;
    10. wheel pods: pull each one 3 mm out before you turn it, a little each way first, then all the way round;
    11. cover plates: with the doors open, slide the two forearm plates, then flip the joint covers in the upper arms;
    12. knee lock keys: push each in and out a few times (inner end to unlock, outer stud to lock) until it clicks cleanly at both ends.
@@ -291,7 +295,7 @@ Start in truck mode on a table. Do both sides (A and B) at each step. Each strok
 | 19 | Grille | grille with the headlights | fold it 90° on its hinge at the front of the hood | click; it hangs in front of the raised hood |
 | 20 | Nose down | the rear half of the hood swings down, the hood folds shut across its middle | lower the grille below the windshield | its foot slides into the skirt's front, with a tab in a groove each side: **the chest can't turn** |
 | 21 | Headlights | both headlight units | fold each one 70° back on its upright hinge beside the grille | click; they lie along the sides of the belly: the narrow waist |
-| 22 | Windshield | its two halves | tilt each one 38° forward by its collar, on its hinge at the foot of the glass | click, against a stop; the windows stand upright and the lapels hang over the grille: the chest |
+| 22 | Windshield | its two halves | tilt each one 38° forward by its visor band, on its hinge at the foot of the glass | click, against a stop; the windows stand upright and their lamps hang over the grille: the chest |
 | 23 | Thigh armour | grey side plate | slide 5 mm outwards | lands flush, detent |
 | 24 | Thigh front | grey front plate | slide 5 mm forward | lands flush, detent |
 | 25 | Ankles | foot on its tongue | pull the foot 11 mm out of the shin | detent at the end |
@@ -314,7 +318,7 @@ Start in truck mode on a table. Do both sides (A and B) at each step. Each strok
 | 42 | Joint covers | the grey plate in the front of the upper arm | flip it 180° up | click; it covers the shoulder joint |
 | 43 | Side skirts flare | green side plates | swing 12° out | friction |
 | 44 | Side skirt blades | lower blade | slide 12 mm down out of the plate | friction |
-| 45 | Roof open | the middle strip of the cab roof and fairing | lift its front edge, just behind the light bar, and open it 180° back | click; it is the top of the backpack |
+| 45 | Roof open | the middle strip of the cab roof and fairing | lift its front edge, between the two roof lamps, and open it 180° back | click; it is the top of the backpack |
 | 46 | Head up | the head with its collar | swing it 90° up out of the cab | click; a tab on each side of the collar stops it level across the opening |
 
 Robot mode. All joints are at zero; hips and knees are locked (knee keys stay flush through the whole transformation). Now pose (section 8).
@@ -390,7 +394,7 @@ Strength figures are estimates for PLA (E ≈ 3.5 GPa) from the modelled sizes; 
 | **Head turn** | `head` (collar) | revolute, captive | Y through (x 0, z 79) in the truck; vertical once the head is up | post r 2.6 with a coned flange r 4.4, 0.3 | two bumps in twelve dimples, every 30° | ±60; no hard stop | facing forward, in its well |
 | **Grille** | `grille` (front half of the hood) | hinge | X through (y 9.2, z 57.6), 90° | pin r 0.8, 0.3 | bumps and dimples at both ends | two positions | hangs down, click |
 | **Headlight fold** | `lamp_` (grille) | hinge | Z through (x 19.8, y 4.6), 70° | captive pin, knuckle r 2.4, 0.23 at the click | bump, dimples at 0 and 70° | two positions | out, against the fender |
-| **Windshield half** | `pec_` (upper cab) | hinge | X through (y 55.5, z 62.6), 38° | three lugs r 1.95 on a pin r 1.05, 0.3 (0.13 at the click) | bump and dimples at both ends, stops at both ends | two positions | leaning back on the cab, as the windshield |
+| **Windshield half** | `pec_` (upper cab) | hinge | X through (y 55.5, z 62.6), 38° | three lugs r 1.6 on a pin r 1.05, 0.3 (0.13 at the click) | bump and dimples at both ends, stops at both ends | two positions | leaning back on the cab, as the windshield |
 | **Shoulder link** | `slink_` (cab) and `fender_` (link) | slide and swing on the shaft; the arm turns on the link's eye, which keeps the side level | X through (y 63.7, z 42.8) and (y 56, z 21) | shaft r 5.2, pin r 3.0 held at both ends, 0.3 | locks by pushing back in 2.5 mm | up and locked, or down | wing in its keyway |
 | Arm swing and **shoulder slide** | `fender_` (link) | revolute, and a 12 mm slide along the same pin | X through the wheel's axle line (y 56, z 21) | pin r 3.0 held at both ends, 0.3 | a bump on the link in dimples in the shoulder every 15°; two small bumps on the pin hold the slide in | 0 to 90 forward; in or out | level, slid in |
 | **Shoulder wing** | `wing_` (fender) | slide and turn on one post | Z through (x 33.2, y 35.2); 4.2 mm, 130° inwards | captive post with a head inside the shoulder, 0.3 | two opposed bumps, dimples at all four stops | pressed in, in line or turned | key in one of two slots |
@@ -514,11 +518,11 @@ waist        skirt: waist block, both hip pins, post bore, sockets for the torso
 │       └── sblade_      lower blade (slide)
 ├── chassis      torso frame: the web, rib and two feet, with the lift-and-turn post
 │   └── cab          lower cab: floor, door bases, lower back, bar for the waist latch (fixed to the torso frame)
-│       ├── chest        upper cab = backpack: windshield frame, roof edges, light bar, mirrors (turns 180°)
+│       ├── chest        upper cab = backpack: roof edges with the two roof lamps, mirrors (turns 180°)
 │       │   ├── roof         roof hatch: middle of the roof and fairing (hinge)
 │       │   ├── neck         collar with the neck post (hinge)
 │       │   │   └── head         head (turns on the post)
-│       │   ├── pec_         windshield half = one side of the chest: collar, window, ribs and lapel in one block (hinge, 38°)
+│       │   ├── pec_         windshield half = one side of the chest: visor band, window, frame and lamp in one block (hinge, 38°)
 │       │   ├── sarm_        arm of a pair of stacks (hinge, 90°)
 │       │   │   └── stack_       pair of exhaust stacks (slides 27 mm on the arm's rail)
 │       │   └── spine        rear half of the hood, the swing arm (hinge at the foot of the windshield)
@@ -568,7 +572,7 @@ Run `python pose_check_h.py` (about 1.5 min with `NP=4` on 4 cores; `--quick` le
 |---|---|
 | Transformation sweep (46 strokes, 12 samples each, 0.3 mm³ tolerance) | all clear |
 | Static overlaps in every stroke pose | none |
-| Joint gaps, truck | torso to skirt 0.21 at the feet; skirt hinges 0.30; back skirt bracket 0.14 at its click, flap 0.17 at its click, 0.30 elsewhere; waist latch 0.12 at its click, 0.25 to the bar; windshield halves 0.13 at their click (0.10 on the robot), 0.3 elsewhere; hood hinges 0.30; grille hinge 0.27, headlight units 0.23 at their click; stack arm 0.25, rail 0.19 at the click; shoulder link 0.30 on its shaft and 0.30 to the shoulder; shoulder wing 0.18 at its click bumps, 0.30 to its bed; bumper end 0.17 at its click bump; elbow 0.30; door 0.28; fist 0.20 round its click bump, its fold 0.30; fender to cab 0.18; wheel pod 0.18 at its clicks; forearm plate 0.24, joint cover 0.22 at their click bumps; roof hatch and collar 0.21 at their click bumps; head on its post 0.29; chest turntable 0.30; hip 0.40; all others 0.25 to 0.40 |
+| Joint gaps, truck | torso to skirt 0.21 at the feet; skirt hinges 0.30; back skirt bracket 0.14 at its click, flap 0.17 at its click, 0.30 elsewhere; waist latch 0.12 at its click, 0.25 to the bar; windshield halves 0.13 at their click (0.10 on the robot), 0.3 elsewhere; hood hinges 0.30; grille hinge 0.27, its foot in the skirt 0.27; folded hood to lower cab 0.34; headlight units 0.23 at their click; stack arm 0.25, rail 0.19 at the click; shoulder link 0.30 on its shaft and 0.30 to the shoulder; shoulder wing 0.18 at its click bumps, 0.30 to its bed; bumper end 0.17 at its click bump; elbow 0.30; door 0.28; fist 0.20 round its click bump, its fold 0.30; fender to cab 0.18; wheel pod 0.18 at its clicks; forearm plate 0.24, joint cover 0.22 at their click bumps; roof hatch and collar 0.21 at their click bumps; head on its post 0.29; chest turntable 0.30; hip 0.40; all others 0.25 to 0.40 |
 | Seams | the tightest gaps between moving neighbours in truck mode are four click bumps: waist latch 0.12 mm, windshield halves 0.13, back skirt bracket 0.14, bumper end to fender 0.17. Then the seam between fender and cab, 0.18. They don't touch, but look there first if a print fuses |
 | Connectivity | all 46 checked parts (one of each left and right pair) are single solids |
 | Each joint swept over its range (one side) | hip, leg out, knee, ankle, front, side and back skirts, arm, elbow and head clear; twist: see limit 2 |
@@ -584,15 +588,15 @@ Run `python pose_check_h.py` (about 1.5 min with `NP=4` on 4 cores; `--quick` le
 | Back skirt | its arm under the torso, forced 5° up or down: blocked |
 | Chest | an upper cab forced 5° round is blocked both ways in the truck and on the robot |
 | Nose | down on the robot, an 8° forced swing outwards is blocked by the skirt; inwards it rests against the cab. Only its clicks and the grille's own weight keep it from being lifted out |
-| Windshield halves | leaning back they lie on the cab: a 6° push further in is blocked. Upright, a 6° push further forward meets the stop nib (0.9 mm³ of contact, a small stop); a click holds them against falling back |
+| Windshield halves | leaning back they lie on the cab: a 6° push further in is blocked. Upright, a 6° push further forward meets the stop nib and the cab's floor (19 mm³ of contact); a click holds them against falling back |
 | Stacks | pushed 1.5 mm past either stop on the rail: blocked. A click holds the arm in and out |
 | Estimates for the waist and hips | section 1.2, `renders/waist_report.txt` |
 | Head | raised, pushed 8° further up: blocked; pulled 1.5 mm off its post: held by the flange. Only the click holds it against folding back down |
 | Roof hatch | open, pushed 8° further back: blocked; shut, pushed 4° in: blocked. Clicks hold it open and shut |
 | Hip lock | locked at −45/0/+45: 0.32 mm gap, just under 5° free play (2° forward at +45), an 8° forced turn is blocked; unlocked (leg slid in), the hip sweeps ±45 freely |
 | Presets | all seven clear |
-| Balance (robot) | centre of mass y 139.0, over the feet (y 95 to 166) |
-| Truck exterior | 244 × 103 mm as before, 91 mm high (was 94). Marks of the transformation: a seam down the middle of the windshield; the nose's hinge as a dark knuckle with grey stripes in the cowl; two narrow slots beside it; the fold across the hood with a black roller cover; a black crest standing on the grille; the middle of the front bumper is split down its centre. The deck behind the cab is two ribbed plates with a two-fingered grey bar between them. Older seams: along the two creases of the hood, diagonally over each fender top, and round the headlights (`renders/truck_proportions.jpg`: before and now) |
+| Balance (robot) | centre of mass y 138.8, over the feet (y 95 to 166) |
+| Truck exterior | 244 × 103 mm as before, 91 mm high (was 94). Marks of the transformation: a seam down the middle of the windshield; the nose's hinge as a dark knuckle with an orange stripe, in line with that seam; two narrow slots beside it; the fold across the hood with a black roller cover; a black cap over the grille; the middle of the front bumper is split down its centre. The deck behind the cab is two ribbed plates with a two-fingered grey bar between them. Older seams: along the two creases of the hood, diagonally over each fender top, and round the headlights (`renders/truck_proportions.jpg`: before and now) |
 
 Renders:
 - `renders/legs_steps.jpg`: the strokes;
@@ -602,10 +606,11 @@ Renders:
 - `renders/skirt.jpg`: the skirt beside the robot sheet, before and now, and step by step; `renders/arms.jpg`: the arms beside the robot sheet;
 - `renders/joints_hidden.jpg`: how the shoulder and elbow joints are covered;
 - `renders/fists.jpg`: the fists, step by step and close up;
-- `renders/chest.jpg`: the chest beside the robot sheet, before and now, from both sides, above and below, with its depth from the side; `renders/chest_steps.jpg`: the chest folding, step by step;
+- `renders/chest.jpg`: the chest beside the new robot sheet, before and now, at the same scale and angles, and from the other side, above and below; `renders/chest_steps.jpg`: the chest folding, step by step;
 - `renders/stacks.jpg`: the stacks from truck to robot;
 - `renders/head.jpg`: the head beside the sheet's helmet, from six sides;
-- `renders/robot_step12.jpg`: the robot beside the robot sheet, before and now;
+- `renders/robot_step13.jpg`: the robot beside the new robot sheet, before and now;
+- `renders/robot_step12.jpg`: the robot with the V collar and orange lapels, beside the older sheet;
 - `renders/robot_step11.jpg`: the robot with the chest that looked like a face;
 - `renders/robot_step10.jpg`: the robot with the small split windshield and the headlights in a V;
 - `renders/robot_step9.jpg`: the robot before the split windshield, the working skirt and the shoulder stacks;
@@ -629,6 +634,7 @@ Renders:
 
 | Date | Change | Checked |
 |---|---|---|
+| 2026-12-25 | **New robot sheet, stage 1:** chest, windshield, abs, chest top and truck front rebuilt to match it (sections 1.1, 1.3 and 1.4; `chest.jpg`, `chest_steps.jpg`, `robot_step13.jpg`, `truck_proportions.jpg`, `stacks.jpg`). Folding unchanged:<br>• **windows** (`pec_`): two broad plain panes, 77.6 mm over both (was 71), with visor band, handle, bezel, crossed wipers, lower frame, orange frame and side, and an amber lamp in a dark housing under each. V collar, keystone, ribs and lapels gone;<br>• **grille:** four broad silver plates and a short one instead of rim, bars, crest and struts; light grey flank plates with amber slashes beside it, a second pair on the skirt's waist block;<br>• **roof:** two dark pods with amber lamps on an orange edge instead of the light bar; green plate gone, throat plate dark grey;<br>• **made to fit:** hinge lugs of the windows thinner and closer to the middle (r 1.6, x 8.8 to 22.0; same pin and clicks), the inner front corner of the shoulder wings cut off, the hood's cowl ramp wider, the ridge beside the cab lower and further out, the inner wall of each cab side cut back 1.3 mm in front of the new flank plates;<br>• the chimneys stay up although the sheet has none: decided | 46 strokes clear (12 samples each); 91 parts, all single solids; presets clear, locks hold; the four tightest gaps are the same click bumps as before (0.12 to 0.17); grille foot to skirt 0.27 (was 0.35), hood to lower cab 0.34 (was 1.01); truck 102.9 × 244.1 × 91.3 mm and robot sizes unchanged; robot stands (centre of mass y 138.8). The full check found one clash the quick one skips, doors against the new flank plates while the sides slide out; cleared |
 | 2026-12-25 | `Truck_to_Rover.html` and the 3D Builds project rebuilt for the refined chest; the **Fold it** tab is unchanged, because the folding is. Two sealed voids of 7.4 mm³ in the grille's cap filled. In the project the green collar plate and the glass of the windows are bodies of their own (near-identical shades of one part are merged there otherwise) | page: no errors on desktop and phone sizes, 46 strokes; project: all 349 bodies placed as in the model in 27 poses and at 12 moments of the fold (within 0.0002 mm), no overlaps found in the truck or on the robot; side B compared with the mirrored side A: only `bump_B` differs, and it keeps its own files; the tab was not watched in the page |
 | 2026-12-25 | Chest refined after the Rover Mk II sheet, folding unchanged (section 1.1; `chest.jpg`, `chest_steps.jpg`, `robot_step12.jpg`, `truck_proportions.jpg`, `stacks.jpg`):<br>• **no more face:** light grey V collar with a keystone and a small amber stone instead of the orange middle; wipers gone; hinge knuckle dark, with two grey stripes in line with the bars;<br>• **shape:** the outer ends of the halves step 4.75 mm back, their lower outer corners are cut in (the ramp on the hood's outer strips follows the cut), collar, recess, glass and lapel lie in layers;<br>• **grille:** slimmer tapered rim, black shell and crest, struts with amber tabs and fanning ribs on both sides;<br>• **sides:** an orange quarter panel with a black window on each half, dark walls behind it;<br>• **light bar:** green collar plate in the middle, two lamps on each side;<br>• **hinge lugs** of the halves moved (x 11.3 to 26.3), same pin and clicks | 46 strokes clear; 91 parts, all single solids; presets clear, locks hold; no gap tighter than before (cab to waist 0.60, was 0.43); sizes the same to 0.02 mm; robot stands (centre of mass y 139.0). Still open: the V beside the light bar seen from the side, 106 mm² (was 120), and two new slits of 3 to 4 mm² beside the lapels |
 | 2026-12-24 | 3D Builds project: the two halves of the front bumper's middle overlapped by 0.44 mm. The project draws side B as the mirror image of side A, but the seam's tongue exists only on side A (`bump_A`). Side B now has its own files without the tongue (`bump_b.asm`, `bump_black_b`, `bump_dark_grey_b`) | the project's overlap warning is gone; the model and `Truck_to_Rover.html` were right all along (0.30 mm gap). All other pairs are true mirror images. **Rule:** after a rebuild of the project, compare every `_A` part with the mirrored `_B` part, and give a pair that differs its own files |
@@ -694,6 +700,8 @@ Renders:
 - [x] Back skirt, working skirt, split-windshield chest and shoulder stacks (2026-12-24).
 - [x] Window chest and narrow waist after videos 1 and 3, truck proportions (2026-12-24).
 - [x] Chest in layers after the Rover Mk II sheet, V grille with struts (2026-12-25).
-- [ ] Test print: the thin parts of the new chest: the grey bead round the windows (0.7 mm), the edge of the quarter panel (0.95 mm) and the ribs beside the bars (1.15 mm wide).
+- [x] New robot sheet, stage 1: chest, windshield, abs, chest top, truck front (2026-12-25).
+- [ ] New robot sheet, later stages: the list in section 1.4 (shoulders, arms, back, waist and skirt, thighs, shins, feet, head).
+- [ ] Test print: the thin parts of the new chest: the wipers (0.8 mm wide), the grab handles (0.7 mm), the upright bars beside the panes (1.2 mm) and the lugs of the window hinges (r 1.6).
 - [ ] Close the open spots: beside the chest under the shoulders (the shoulder shaft shows), the elbows, 2.5 mm of light at the sides of the waist, the 0.4 mm slit between the upper and lower cab, and the see-through hairline in the middle of the front bumper.
 - Each joint added gets a row in sections 5, 7 and 9, and a check in section 10.

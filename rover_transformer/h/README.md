@@ -25,7 +25,7 @@ The truck was built in four passes:
    - denser tessellation everywhere: fillets use 12 to 28 sphere segments by radius, and every cylinder, rod and revolved part gets enough segments for edges of about 0.45 mm (`shape_h.segs`);
    - new wheels to the sheet's close-up (see below);
    - arch flares are mitred where their facets meet, so the creases are crisp with no knuckles;
-   - lit lamps have white-hot cores that glow in the viewer (headlights, fog lamps, roof lamps, rear light bar, tail lamps);
+   - lit lamps have white-hot cores that glow in the viewer (headlights, fog lamps, rear light bar, tail lamps);
    - more detail: an orange peak visor with amber corner markers over the windshield, a wider black hood band, vent slots on the hood shoulders, belt trim, kick panels and rain gutters on the cab, raised panels on the cab back, thicker ribbed stacks, a big octagon-framed deck hatch with a grab bar, amber side markers, a louvred vent and a rack rail on the rear body, chamfered rear blocks and clevis D-ring shackles;
    - bigger wheels (radius 19.5 to 21 mm) in deeper arches, with mudguards and mud flaps (see below);
    - the viewer stores its meshes gzip-compressed (32-bit indices where a part needs them), so the denser model still loads quickly.
@@ -46,7 +46,7 @@ The truck was built in four passes:
 **Front:**
 - Bumper centre: bolted silver posts either side of the grille foot, a black bay with a silver tow frame, split down the middle.
 - Bumper ends: chunky silver corners with an amber fog lamp over two vent slats in a deep black recess, a square opening on the side, bolts.
-- Chrome grille: a slim rim that tapers downwards, six heavy ridged bars in a black shell, a black crest with two light grey slats, and a light grey strut with an amber tab on each side. It is a little taller than wide, like a real truck's.
+- Chrome grille: four broad silver plates with turned-back ends and amber rivets, a short one over them, dark gaps, a black cap; a light grey flank plate with an amber slash on each side.
 - Black headlight housings:
   - upper lamp: a wedge strip rising outwards in a dark bezel, with a pale running lamp under it;
   - lower lamp in an orange fascia;
@@ -55,15 +55,14 @@ The truck was built in four passes:
 - Orange front fenders with a rolled top edge, a brow over the lamps, a chamfered corner face with a bolted inset under the amber marker, a black liner, a rear vent and bolts.
 
 **Cab:**
-- Orange body with a raked, wrapped windshield in two thick halves: dark glass, a light grey visor that dips in a V to the middle, orange corners with amber lamps, and a black cowl with grey bars and fanning ribs. A small vent window in the panel beside it.
-- The light bar with amber corner markers stands above the visor, with a small green plate in its middle: the robot's collar.
+- Orange body with a raked, split windshield in two thick halves: two plain dark panes with crossed wipers, a light grey visor band with grab handles, a light grey lower frame, an orange frame, and a dark cowl with two amber marker lamps. A narrow slot window in the panel beside it.
 - Black belt trim along the door shoulders, black kick panels with grey ribs, rain gutters under the roof edge.
 - Raised grooved panels and slats on the cab back.
 - Black side windows with sills; door lines, a door handle and a vertical door vent.
 - Orange B-pillar trims at the cab back.
 - Mirrors; silver side trim plates with bolts.
-- Roof light bar: four big amber lamps in separate black housings, small amber end markers.
-- Black roof fairing with an orange top panel and two dark roof pods. Its middle is the roof hatch.
+- Two dark roof pods with amber lamps in orange frames, on an orange edge over the windshield, with a black ribbed middle between them.
+- Black roof fairing with an orange top panel. Its middle is the roof hatch.
 
 **Behind the cab:**
 - Twin thick chrome stacks each side: ribbed base sleeve, clamp ring with a bolt, perforated heat shield with bolted straps, a two-tier collar at roof height, smooth bent tops with dark bores.
@@ -165,30 +164,30 @@ Checks (every pose, 12 samples per stroke, 0.3 mm tolerance):
 
 ## Step 4: the chest and the backpack (done)
 
-`renders/chest.jpg` shows the chest beside the robot sheet, `renders/chest_steps.jpg` how it folds, `renders/robot_step12.jpg` the robot beside the robot sheet. GUIDE.md section 1.1 has the measurements and says why this layout was chosen.
+`renders/chest.jpg` shows the chest beside the new robot sheet, `renders/chest_steps.jpg` how it folds, `renders/robot_step13.jpg` the robot beside the new robot sheet. GUIDE.md section 1.1 has the measurements, section 1.4 what still differs from the sheet.
 
 **Proportions:** above the hood line the cab is 6 mm taller and 8 % wider. That makes room for the head and gives the arms thicker forearm armour. The sides of the truck are 2 mm wider each, for thicker forearms. The stacks, the bed, the grille and the windshield were then corrected after photos of a real truck (GUIDE.md section 1.3, `renders/truck_proportions.jpg`).
 
-**Chest:** the two halves of the truck's windshield, side by side, in layers after the Rover Mk II sheet: a light grey V collar, dark windows and ribs, orange lapels. The chrome grille hangs below them as the abs.
+**Chest:** the two halves of the truck's windshield, side by side: two broad plain windows with a thin orange seam, as on the new robot sheet. The grille hangs below them as the abs.
 - The cab splits at the hood line. The upper cab turns 180° on a round boss, so the windshield faces the robot's front.
-- Each half of the windshield is one thick block: a light grey collar with half of the keystone, a black window, dark ribs with grey bars, and an orange lapel with five amber lamps. Its outer end steps back and its lower corner is cut in. Its foot is the cowl in the truck, flush with the hood. It tilts 38° forward on three lugs at the foot of the glass, so the raked window stands upright and its lapel hangs over the grille. A stop and a click hold it at both ends.
+- Each half of the windshield is one thick block: a light grey visor band with a grab handle, a black pane in a dark bevel with crossed wipers, a light grey lower frame with amber rivets, an orange frame and side, and an amber lamp in a dark housing under it. The housing is the cowl in the truck, flush with the hood. It tilts 38° forward on three lugs at the foot of the glass, so the raked window stands upright and its lamp hangs over the grille. A stop and a click hold it at both ends.
 - The nose (middle of the hood, grille and headlights) hangs on a hinge at the foot of the windshield. It folds up in front of the windshield while the cab turns, then swings down below it. The hood folds shut across its middle and hides behind the grille.
 - The grille hangs upright below the windows. Its foot stands in a socket in the front of the skirt, so the chest can't turn back.
-- The headlights fold 70° back on upright hinges beside the grille and lie along the sides of the belly, so the waist is narrow. Light grey struts with amber tabs run down both sides of the grille, after the robot sheet; the lower cab behind them is a dark recess.
+- The headlights fold 70° back on upright hinges beside the grille and lie along the sides of the belly, so the waist is narrow. The abs are four broad silver plates that narrow to the waist. Light grey flank plates with amber slashes stand beside them, a second pair on the front of the skirt; the lower cab behind them is a dark recess.
 
 **Backpack:** the rest of the upper cab, with the open roof hatch on top. The lower back is orange louvred panels round a light grey spine.
 
 ## Step 5: the head and the roof (done)
 
-`renders/head.jpg` shows the head beside the sheet's helmet, `renders/robot_step12.jpg` the robot beside the robot sheet.
+`renders/head.jpg` shows the head beside the sheet's helmet, `renders/robot_step13.jpg` the robot beside the new robot sheet.
 
 **Head:** modelled after the robot sheet's helmet, at the sheet's size: 21 mm from chin to helmet, 24 mm over the ears, fins 5 mm higher. It is sculpted in depth: a prow-shaped face, eyes deep under the brow, a crest leaning back over a faceted helmet, cheek guards that run back to the ears.
 - In truck mode it lies face down in a well inside the cab, under the roof.
-- It hangs on a collar with two arms on pins in the fairing. The collar swings 90° up, stops level across the opening and becomes the robot's collar, with raised lapels and a green throat plate.
+- It hangs on a collar with two arms on pins in the fairing. The collar swings 90° up, stops level across the opening and becomes the robot's collar, with raised lapels and a dark throat plate.
 - It turns 60° to each side on a captive neck post, with a click every 30°.
 
 **Roof:** the middle of the cab roof and black fairing is a hatch.
-- Its front edge is hidden behind the light bar and its sides read as panel lines on the fairing.
+- Its front edge lies behind the dark middle between the roof lamps and its sides read as panel lines on the fairing.
 - It opens 180° back on pins at the fairing's rear edge and is the top of the backpack.
 - Its inside faces up on the robot, so it is sculpted too: ribs, two amber lights and a slotted orange lip.
 
