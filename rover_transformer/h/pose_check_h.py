@@ -178,6 +178,9 @@ def j_arm_locks():
     n = next(i for i, x in enumerate(m.strokes) if x[1].startswith('fender crowns'))
     v = [max((kin.placed(m, Q, 'crown_A') ^ kin.placed(m, Q, 'fender_A')).volume() for Q in (kin.apply(m, P, [('rot', 'crown_A', (mh.CRH[0], 0.0, mh.CRH[1]), (0, 1, 0), a, None, False)], 1.0) for a in s)) for P, s in ((poses[n], (-8.0, -14.0, -20.0)), (poses[n + 1], (8.0, 14.0, 20.0)))]
     out.append(f'fender crown opened up to 20 deg from the truck / from the arm: its click ride-over {v[0]:.2f} / {v[1]:.2f} mm^3 ({"free to flip" if max(v) <= 0.6 else "NOT FREE"})')
+    n = next(i for i, x in enumerate(m.strokes) if x[1].startswith('forearm shells'))
+    v = [max((kin.placed(m, Q, 'shell_A') ^ kin.placed(m, Q, 'farm_A')).volume() for Q in (kin.apply(m, P, [('rot', 'shell_A', (mh.SHX, 0.0, mh.SHZ), (0, 1, 0), a, None, False)], 1.0) for a in s)) for P, s in ((poses[n], (-8.0, -14.0, -20.0)), (poses[n + 1], (8.0, 14.0, 20.0)))]
+    out.append(f'forearm shell opened up to 20 deg from the truck / from the robot: its click ride-over {v[0]:.2f} / {v[1]:.2f} mm^3 ({"free to flip" if max(v) <= 0.6 else "NOT FREE"})')
     push = lambda P, d: (lambda Q: (kin.placed(m, Q, 'fender_A') ^ kin.placed(m, Q, 'slink_A')).volume())(kin.apply(m, P, [('slide', 'fender_A', (d, 0.0, 0.0), None, None, None, False)], 1.0))
     n, n2 = (next(i for i, x in enumerate(m.strokes) if x[1].startswith(w)) + 1 for w in ('arms: each side of', 'shoulder lock'))
     out.append(f'side pushed 4 mm back in along the shoulder pin: {push(poses[n], -4.0):.1f} mm^3 before the link swings (free), {push(poses[n2], -4.0):.1f} after, {push(R, -4.0):.1f} with the arm down ({"BLOCKED" if min(push(poses[n2], -4.0), push(R, -4.0)) > 0.3 else "NOT BLOCKED"})')

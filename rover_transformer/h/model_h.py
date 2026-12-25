@@ -903,18 +903,59 @@ def inner_dark(pieces):
     return keep([(q - skin, c) for q, c in pieces] + [(q ^ skin, DARK) for q, c in pieces])
 
 def cab_front():
-    """The lower cab's front wall, under the hood in the truck and the robot's lower back: a light grey spine between two orange vented panels, on a dark plate."""
+    """The lower cab's front wall, under the hood in the truck and the robot's lower back: light grey vertebra plates that step down to the waist, light grey
+    flank plates with an amber slit beside them, as on the robot's front, and over them an amber lamp in an orange housing under each back panel."""
     wh = lambda s: cyl((s * 40.0, *SHT), 'x', WR + 1.0, 18.6, 96)                                         # clear of the front wheel
-    P = [(rbox(-32.4, 32.4, 53.0, 56.2, 34.4, 47.6, 0.6) - wh(1) - wh(-1), DARK)]
-    P += [(rhull([(s * x, y, zz) for s in (1, -1) for x, y, zz in ((w, 53.6, z), (w, 53.6, z + 3.3), (w - 1.4, 50.2, z + 0.5), (w - 1.4, 50.2, z + 2.8))], 0.4), GREY_L) for z, w in ((34.8, 5.2), (38.7, 5.8), (42.6, 6.4))]
-    P += [(rbox(-3.4, 3.4, 51.0, 54.0, 34.6, 46.4, 0.4), GREY_D)]
+    P = [(rhull([(s * x, y, z) for s in (1, -1) for x, z in ((32.0, 47.6), (32.0, 43.0), (24.0, 34.4)) for y in (52.6, 56.2)] + [(s * x, 51.4, z) for s in (1, -1) for x, z in ((29.0, 46.6), (22.0, 35.6))], 0.5) - wh(1) - wh(-1), DARK)]
+    P += [(rhull([(s * x, y, zz) for s in (1, -1) for x, y, zz in ((w, 52.0, z), (w + 0.7, 52.0, z + 3.7), (w - 1.5, 47.8 + d, z + 0.7), (w - 1.1, 47.8 + d, z + 3.0), (w - 1.6, 48.6 + d, z + 3.9))], 0.35), GREY_L) for z, w, d in ((33.9, 4.2, 1.5), (38.3, 4.9, 1.0), (42.7, 5.7, 0.5), (47.1, 6.6, 0.0))]
+    P += [(rbox(-3.4, 3.4, 50.0, 54.0, 34.2, 52.4, 0.4), GREY_D)]
     for s in (1, -1):
-        X = lambda t, z: s * (8.0 + (46.8 - z) * 0.16 + t * 21.6)
-        ch = [(0.0, 46.6), (0.0, 38.4), (0.14, 35.0), (0.82, 35.0), (1.0, 37.6), (1.0, 46.6)]
-        b = rnd(hull([(X(t, z), y, z) for t, z in ch for y in (54.4, 51.2)] + [(X(0.5 + (t - 0.5) * 0.92, z), 49.9 + 0.9 * t, 40.8 + (z - 40.8) * 0.84) for t, z in ch]), 0.5)
-        v = lambda z, d, h: hull([(X(t, zz + dz), y, zz + dz) for t, zz in ((0.2, z), (0.82, z + 1.2)) for dz in (-h, h) for y in (48.0, 51.6 + d)])
-        slots = union([v(z, 0.0, 0.75) for z in (37.6, 40.4, 43.2)])
-        P.append((b - slots - wh(s), ORANGE)); P.append((b ^ union([v(z, 1.2, 1.3) for z in (37.6, 40.4, 43.2)]) ^ box(-40.0, 40.0, 51.5, 60.0, 30.0, 50.0) - wh(s), BLACK))
+        for a, t, col in (([(15.6, 47.0), (25.4, 47.0), (26.4, 44.4), (15.4, 36.4), (9.2, 38.6), (9.6, 41.6)], 5.4, GREY_L), ([(8.2, 37.0), (14.0, 34.6), (13.0, 33.6), (7.0, 33.7)], 0.0, GREY_L), ([(27.4, 43.2), (26.0, 40.0), (18.4, 34.4), (16.2, 34.6), (17.0, 36.2)], 0.0, GREY)):
+            c = np.mean(a, axis=0); q = [(c[0] + (x - c[0]) * 0.84, c[1] + (z - c[1]) * 0.76) for x, z in a]; h = 0.8 if col == GREY else 0.0
+            b = rnd(hull([(s * x, y, z) for x, z in a for y in (53.0, 50.6 + h)] + [(s * x, 48.9 + h, z) for x, z in q]), 0.35)
+            if t:                                                                                    # an amber slit along the plate
+                cut = rnd(hull([(s * (c[0] - 0.4 + k * 0.80 - e * 0.45), y, c[1] + k * 0.60 + e * 0.6) for k in (-t, t) for e in (-1, 1) for y in (40.0, 50.0)]), 0.1)
+                P.append((b ^ cut.translate([0.0, 1.0, 0.0]) ^ box(-40.0, 40.0, 49.7, 60.0, 30.0, 50.0) - wh(s), AMB)); b = b - cut
+            P.append((b - wh(s), col))
+    return P
+
+def back_lamps():
+    """On the lower cab's front wall, in the truck under the hood and the cowl: the amber lamps under the robot's back panels, each in an orange housing."""
+    P = []
+    for s in (1, -1):
+        o = ((12.9, 53.7), (30.2, 53.7), (30.2, 51.4), (27.6, 48.2), (15.0, 48.2), (12.9, 50.4)); c = (21.6, 51.2)
+        k = lambda f, g: [(c[0] + (x - c[0]) * f, c[1] + (z - c[1]) * g) for x, z in o]
+        b = rnd(hull([(s * x, y, z) for x, z in o for y in (57.0, 49.0)] + [(s * x, 48.0, z) for x, z in k(0.94, 0.8)]), 0.3)
+        cut = hull([(s * x, y, z) for x, z in k(0.86, 0.70) for y in (40.0, 49.6)]); lens = rnd(hull([(s * x, y, z) for x, z in k(0.80, 0.56) for y in (50.6, 48.6)] + [(s * x, 48.0, z) for x, z in k(0.76, 0.36)]), 0.2)
+        P += [(b - cut, ORANGE), (hull([(s * x, y, z) for x, z in k(0.90, 0.76) for y in (49.6, 51.0)]) ^ box(-40.0, 40.0, 49.55, 60.0, 40.0, 60.0), BLACK), (lens, AMB)]
+    return P
+
+RACK, RACK_A = (9.8, 134.2), 15.9                            # the back panels' rack: where the panels' inner edge stands (X, Y), and how far each is turned forward (deg)
+def back_rack():
+    """The louvred rack behind the cab, between the stacks: fixed on their two brackets and on the cab's back. It turns with the upper cab and is the robot's
+    back: two orange frames with light grey bezels and dark louvres, a light grey spine plate between them on a closed dark box. In front the panels
+    are hollowed for the elbow drums, that slide past them with the doors."""
+    P = []; dr = cyl((40.0, DRUM[0], DRUM[1]), 'x', DRUM[2] + 0.4, 50.4, 96) ^ box(0.0, 90.0, 100.0, DRUM_FLAT + 0.35, 50.0, 90.0)
+    put = lambda q: q.rotate([0.0, 0.0, -RACK_A]).translate([*RACK, 0.0])
+    ring = lambda pts, d, w: [(x, w, z) for x, z in pts.offset(-d, JoinType.Miter, 2.0).to_polygons()[0]]
+    out = ccw([(0.0, 57.2), (0.0, 80.9), (25.4, 80.9), (25.4, 61.6), (21.6, 57.2)])
+    bz = ccw([(3.0, 61.4), (3.0, 78.2), (4.4, 79.6), (21.2, 79.6), (22.6, 78.2), (22.6, 61.4), (21.2, 60.0), (4.4, 60.0)])
+    frame = rnd(hull(ring(out, 0.0, -5.0) + ring(out, 0.0, -1.1) + ring(out, 1.0, 0.0)), 0.3)
+    bezel = rnd(hull(ring(bz, 0.0, -2.0) + ring(bz, 0.0, 0.0) + ring(bz, 0.7, 0.6)), 0.15); hole = hull(ring(bz, 1.9, -1.7) + ring(bz, 1.5, 2.0))
+    Q = [(frame - hull(ring(bz, -0.35, -0.5) + ring(bz, -0.35, 2.0)) - hole, ORANGE), (bezel - hole, GREY_L), (hull(ring(bz, 1.0, -2.6) + ring(bz, 1.0, -1.65)), BLACK)]
+    Q += [(hull([(x, w, z + dz) for x in (4.6, 21.0) for w, dz in ((-1.8, 1.1), (-1.8, 1.9), (0.2, 0.0), (0.2, 0.7))]), DARK) for z in np.arange(61.9, 76.9, 2.45)]
+    Q.append((bolts('y', -0.1, [(1.5, 59.0), (1.5, 79.0), (24.0, 79.0), (21.0, 58.4)], s=1, r=0.5, h=0.6), GREY))
+    P += [(put(q) - dr, c) for q, c in Q]
+    brow = rnd(hull([(x, y, z) for x, y in ((9.2, 126.0), (9.2, 134.6), (30.0, 134.6), (34.7, 132.4), (34.7, 126.0)) for z in (80.6, 82.2)] + [(x, y, 82.8) for x, y in ((9.9, 126.0), (9.9, 133.8), (29.7, 133.8), (34.0, 131.8), (34.0, 126.0))]), 0.25)
+    P.append((brow, ORANGE))                                                                       # a ledge over the panel, that hides the stacks' bracket from behind
+    P = both_sides(keep(P))
+    P.append((rnd(hull([(s * x, y, z) for s in (1, -1) for x, y, z in ((13.6, 116.0, 60.6), (13.6, 116.0, 78.6), (12.2, 116.0, 80.6), (13.6, 127.6, 60.6), (13.6, 127.6, 78.6), (12.2, 127.6, 80.6), (10.4, 133.6, 60.6), (10.4, 133.6, 80.6))]) + hull([(s * x, y, z) for s in (1, -1) for x, y in ((13.6, 120.4), (13.6, 127.6), (10.4, 133.6)) for z in (57.2, 61.8)]), 0.4), DARK))       # the closed box between the cab and the rack
+    P += both_sides([(rbox(13.2, 14.2, y, y + 1.6, 60.4, 77.0, 0.3), GREY_D) for y in (118.8, 121.8, 124.8)])
+    sp = ccw([(-8.6, 62.0), (-8.6, 82.6), (-6.8, 85.8), (6.8, 85.8), (8.6, 82.6), (8.6, 62.0), (6.4, 57.4), (-6.4, 57.4)])
+    pan = ccw([(-3.6, 64.2), (-3.6, 80.4), (3.6, 80.4), (3.6, 64.2)])
+    lift = lambda pts, d, y: [(x, 134.0 + y, z) for x, _, z in ring(pts, d, 0.0)]
+    dent = hull(lift(pan, 0.0, 1.8) + lift(pan, -0.7, 4.0))
+    P += [(rnd(hull(lift(sp, 0.0, -2.0) + lift(sp, 0.0, 0.8) + lift(sp, 2.0, 2.6)), 0.3) - dent, GREY_L), (rnd(hull(lift(pan, 0.6, 1.0) + lift(pan, 0.6, 2.1) + lift(pan, 1.1, 2.5)), 0.2), GREY_L), (hull(lift(pan, -0.4, 1.0) + lift(pan, -0.4, 1.85)), BLACK)]
     return P
 
 def belly_struts():
@@ -930,8 +971,8 @@ def cab_front_cut():
     return union(c + [M.sphere(0.9, 20).translate([s * 11.3, 55.0, 49.6]) for s in (1, -1)])
 
 def cab_front_slats():
-    P = [(rbox(x0 + 0.4, x1 - 0.4, 55.4, 57.0, z, z + 1.0, 0.25), GREY_D) for x0, x1 in ((-31.0, -13.0), (13.0, 31.0)) for z in (49.6, 51.8, 54.0, 56.0)]
-    P.append((rbox(-8.4, 8.4, 55.0, 57.0, 48.9, 52.7, 0.4), GREY_L)); P.append((rbox(-6.0, 6.0, 54.8, 55.4, 50.1, 51.5, 0.2), AMB))
+    P = back_lamps()
+    P.append((rbox(-8.4, 8.4, 55.0, 57.0, 48.9, 52.7, 0.4), GREY_D))
     P.append((rbox(-24.0, 24.0, 50.6, 55.2, 52.8, 54.4, 0.4) + rbox(-14.8, 14.8, 54.4, 55.6, 53.0, 56.4, 0.3), BLACK))                          # a black tray under the seam between hood and windshield
     return P + [(box(-31.5, 31.5, 56.2, 57.5, 48.0, 58.0), BLACK)]
 
@@ -1408,6 +1449,7 @@ def elbow_upper(P):
     dim = union([M.sphere(0.85, 20).translate([33.7, ey - 2.4 * np.sin(np.radians(t)), ez - 2.4 * np.cos(np.radians(t))]) for t in (0, -30, -60)])
     return [(q - pin - room - dim, c) for q, c in P]
 
+DRUM_FLAT = 125.4                            # the drum's rear side is flat here: the back panels stand right behind it
 DRUM, DRUM_X = (119.7, 67.45, 6.75), (15.4, 29.2)           # the elbow drum (Y, Z, radius), along X: in the truck the air tank behind the cab, on the door; on the robot it fills the gap between upper arm and forearm
 
 def elbow_drum(P=()):
@@ -1420,7 +1462,7 @@ def elbow_drum(P=()):
     while x + 2.7 < x1:
         prof += [(r, x + 0.4), (r, x + 1.7), (r - 0.9, x + 1.9), (r - 0.9, x + 2.5)]; x += 2.7
     prof += [(r, x + 0.4), (r, x1 - 0.4), (r - 0.4, x1), (0.0, x1)]
-    d = revolve_x([(rr, h) for rr, h in prof], (0, 0, 0), 96).translate([0.0, y, z])
+    d = revolve_x([(rr, h) for rr, h in prof], (0, 0, 0), 96).translate([0.0, y, z]) ^ box(0.0, 60.0, 100.0, DRUM_FLAT, 40.0, 90.0)
     foot = rbox(20.2, 29.2, 108.4, y, 61.6, 73.2, 0.5)
     cap = cyl((x0 - 0.1, y, z), 'x', 3.6, 1.0, 64) - cyl((x0 - 0.6, y, z), 'x', 2.2, 1.0, 48)
     fill = box(33.2, 33.6, 100.6, 104.8, 40.8, 46.6) + box(33.2, 33.6, 91.8, 96.6, 45.2, 47.2)          # fills two sealed slits in the door
@@ -1577,6 +1619,10 @@ def shell_pads(c=0.0):
     gr = [pl(q, xg, 0.8) for q in ([(118.4, 3.4), (124.6, 8.7), (128.6, 9.4), (128.6, 3.4)], [(129.3, 3.4), (129.3, 9.5), (135.2, 10.2), (135.2, 3.4)], [(135.9, 3.4), (135.9, 10.2), (140.6, 10.2), (140.6, 3.4)])]
     return og, gr
 
+def ring_y(y, r):
+    """A shallow groove round the shell's hinge barrel, so that it reads as a hinge."""
+    return cyl((SHX, y, SHZ), 'y', r + 1.0, 0.6, 48) - cyl((SHX, y, SHZ), 'y', r - 0.4, 2.0, 48)
+
 def forearm_shell():
     """Side A forearm shell: in the truck the outer face of the green tank and of the silver block beside it. On the robot it flips 180 degrees over the
     silver boxes; what was inside the tank is an orange shell with light grey armour plates."""
@@ -1586,7 +1632,7 @@ def forearm_shell():
     P = [(q - skin, c) for q, c in P] + [(skin, BLACK)] + [(grooves(q, [slot((SH_IN[0], 110.0, SHZ - 15.4), (SH_IN[0], 133.0, SHZ - 16.6), (-1, 0, 0), 0.6, 0.7)]) if i < 2 else q, ORANGE) for i, q in enumerate(og)]
     P += [(q - box(0.0, SH_IN[1] + 0.35, a + 1.6, b - 1.6, SHZ - 7.4, SHZ - 5.0), GREY_L) for q, a, b in zip(gr, (120.0, 129.3, 135.9), (128.6, 135.2, 140.6))]
     P.append((box(SH_IN[0] - 0.58, SH_IN[0], 136.2, 139.3, SHZ - 14.2, SHZ - 12.8), AMB))
-    P.append((cyl((x0, (y[1] + y[2]) / 2, SHZ), 'y', r, y[2] - y[1] - 0.6, 48) + box(SH_X, 48.0, y[1] + 0.3, y[2] - 0.3, SHZ - 3.0, SHZ), GREY_L))
+    P.append((cyl((x0, (y[1] + y[2]) / 2, SHZ), 'y', r, y[2] - y[1] - 0.6, 48) + box(SH_X, 48.0, y[1] + 0.3, y[2] - 0.3, SHZ - 3.0, SHZ) - union([ring_y(yy, r) for yy in np.arange(y[1] + 4.0, y[2] - 2.0, 4.6)]), DARK))
     knuckles = union([cyl((x0, (a + b) / 2, SHZ), 'y', r + 0.3, b - a + 0.6, 48) for a, b in ((y[0] - 1.0, y[1]), (y[2], y[3] + 1.0))] + [box(40.0, SHX, a, b, SHZ - SH_R - 0.3, 40.0) for a, b in ((y[0] - 1.0, y[1] + 0.3), (y[2] - 0.3, y[3] + 1.0))])
     bore = cyl((x0, 125.0, SHZ), 'y', 0.9 + SC, 40.0, 40); dim = union([M.sphere(0.7, 16).translate([x0, yy, SHZ + d]) for yy in (y[1] + 0.3,) for d in (1.4, -1.4)])
     return keep([(q - knuckles - bore - dim, c) for q, c in P])
@@ -1604,7 +1650,7 @@ def shell_bed():
         q = rnd(hull([(x, yy, zz) for x, e in ((41.0, 0.0), (45.0, 0.0), (45.9, 0.9)) for yy in (a + e, b - e) for zz in (12.4 + e, 29.2 - e)]), 0.3)
         P.append((q - room, GREY_L))
     kn = union([cyl((SHX, (a + b) / 2, SHZ), 'y', SH_R, b - a, 48) + box(42.0, SHX, a, b, SHZ - SH_R, SHZ + 0.4) for a, b in ((y[0], y[1]), (y[2], y[3]))])
-    return P + [(kn, GREY_L), (cyl((SHX, 125.0, SHZ), 'y', 0.9, 30.0, 40), SILVER), (M.sphere(0.5, 16).translate([SHX, y[1], SHZ - 1.4]), GREY_D)]
+    return P + [(kn, DARK), (cyl((SHX, 125.0, SHZ), 'y', 0.9, 30.0, 40), SILVER), (M.sphere(0.5, 16).translate([SHX, y[1], SHZ - 1.4]), GREY_D)]
 
 def forearm():
     """Side A forearm core: the low side panel, the air tank and the silver stack boxes in one piece on the elbow pin, with
@@ -2752,6 +2798,8 @@ def roof_hatch(full):
     side = union([rbox(*sorted((s * 10.0, s * 12.0)), 88.6, 95.6, 87.0, 88.7, 0.3) for s in (1, -1)])
     slots = union([rbox(x - 1.4, x + 1.4, 74.8, 77.6, 81.0, 82.9, 0.3) for x in (-8.4, -4.2, 0.0, 4.2, 8.4)])
     P = [(q - rec - side - slots, c) for q, c in keep([(q ^ z, c) for q, c in full])]
+    end = box(-20.0, 20.0, 70.0, 74.0, 70.0, 86.3)                                                # its front end, hidden against the light bar, is green: on the robot it stands over the spine plate, below the head
+    P = keep([(q - end, c) for q, c in P] + [(union([q for q, _ in P]) ^ end, GREEN)])
     P += [(rbox(-8.9, 8.9, y, y + 1.3, 88.15, 90.2, 0.3), GREY_D) for y in (88.4, 90.8, 93.2, 95.6)]
     P += [(rbox(*sorted((s * 10.3, s * 11.7)), 88.9, 95.3, 88.2, 89.6, 0.25), AMB) for s in (1, -1)]
     P += [(rhull([(x, y, zz) for x in (-6.4, 6.4) for y, zz in ((75.0, 83.6 + SINK), (77.6, 83.6 + SINK), (75.3, 85.5 + SINK), (76.0, 85.7 + SINK))], 0.3), BLACK)]
@@ -2848,7 +2896,7 @@ def build():
     low, high = box(-60.0, 60.0, 0.0, 200.0, 0.0, SPLIT[0]), box(-60.0, 60.0, 0.0, 200.0, SPLIT[1], 150.0) + ring_step(True) - ring_ribs(0.3)
     fins = rnd(box(CRH[0] - 2.55, 40.0, 46.0, 73.2, CRH[1] - 2.95, CRH[1] + 2.45), 0.3); fins = fins + fins.mirror([1, 0, 0])      # room for the hinges of the fenders' crowns
     lowcut = sc + dz + fins + box(-40.0, 40.0, 40.0, 55.05, 30.0, 66.0) + cab_front_cut()
-    back = box(-33.2, 33.2, 94.8, 120.0, 0.0, 70.0)                                             # its back wall, inside the deck, is dark: on the robot it shows above the waist
+    back = box(-33.2, 33.2, 94.8, 120.0, 0.0, 70.0) + box(-40.0, 40.0, 40.0, 56.7, 30.0, 48.6)                                             # its back wall, inside the deck, is dark: on the robot it shows above the waist
     dk = box(-30.6, 30.6, 97.0, 114.0, 33.0, 62.0)                                                 # round the hollow for the folded nose the lower cab is dark
     cabp = [((q ^ low) - lowcut - back, c) for q, c in inner_dark(full)] + [((q ^ low ^ back) - lowcut, DARK) for q, c in full] + [(q - sc - fins, c) for q, c in cab_front() + cab_front_slats()]
     side = box(-36.0, 36.0, 56.6, 75.5, 30.0, 48.6) + box(-31.4, 31.4, 57.0, 75.5, 48.0, 60.4) + box(-31.4, 31.4, 75.0, 115.0, 30.0, 60.2) + box(-36.0, 36.0, 72.6, 75.5, 30.0, 60.0) + box(-31.6, 31.6, 54.0, 57.2, 52.8, 60.4); cabp = [(q - side, c) for q, c in cabp] + [(q ^ side, DARK if c != SILVER else c) for q, c in cabp]           # behind the shoulders it is dark: on the robot it is the recess beside the narrow belly
@@ -2861,9 +2909,9 @@ def build():
     dr = cyl(((DRUM_X[0] + DRUM_X[1]) / 2, DRUM[0], DRUM[1]), 'x', DRUM[2] + 0.35, DRUM_X[1] - DRUM_X[0] + 0.8, 72); dr = dr + dr.mirror([1, 0, 0])      # clear of the elbow drums
     room = dr + dz + chest_room() + cyl((0.0, *NOSE), 'x', KN_R + 0.35, 2 * ARM_X + 0.6, 48) + well; front = pec_room()
     full = inner_dark(full)
-    hol = box(-31.0, 31.0, 50.0, 74.4, SPLIT[1], 81.4) + box(-40.0, 40.0, 50.0, 75.0, 50.0, SPLIT[1] + 0.1)                                              # behind the windows, and along their foot, the upper cab is black
+    hol = box(-31.0, 31.0, 50.0, 74.4, SPLIT[1], 81.4) + box(-40.0, 40.0, 50.0, 75.0, 50.0, SPLIT[1] + 0.1) + both_solid(box(15.2, 35.0, 73.4, 110.9, SPLIT[1], 81.9))                                              # behind the windows, and along their foot, the upper cab is black
     hz_ = sunk(hatch_zone(0.3)); chestp = [((q ^ high) - room - front, c) for q, c in well_lining(full) + cab_core() + chest_trim() + cab_housing() + [(q - hz_, c) for q, c in roof_lamps()]] + [((q ^ high) - room, c) for q, c in nose_lugs() + [(pec_rib(), BLACK)]]
-    m.add('chest', 'cab', _dark_in(hol, chestp) + both_sides([(q - dz, c) for q, c in pec_mount()]) + both_sides(stack_bracket()), 'chest')
+    m.add('chest', 'cab', _dark_in(hol, chestp) + both_sides([(q - dz, c) for q, c in pec_mount()]) + both_sides(stack_bracket()) + back_rack(), 'chest')
     m.side('pec_', 'chest', pec(), 'chest')
     m.add('roof', 'chest', hatch, 'chest')
     m.add('neck', 'chest', nk, 'chest')
