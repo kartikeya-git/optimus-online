@@ -16,7 +16,7 @@ sys.path[:0] = [str(HERE), str(HERE.parent / 'f'), str(HERE.parent / 'd')]
 import functools
 import itertools
 import numpy as np
-from manifold3d import CrossSection as CS, JoinType, Mesh, triangulate
+from manifold3d import CrossSection as CS, JoinType, OpType, Mesh, triangulate
 from geom import (M, box, hull, bev, arch, px, py, pz, union, cut, offset_in,
                   CHROME, SILVER, GREY_L, GREY, GREY_D, DARK, BLACK, LAMP_R)
 from sculpt import loft
@@ -356,7 +356,7 @@ HOOD_VENTS = (24.6, 29.0, 33.4)                            # its three real vent
 HX = (0.0, 6.0, 12.0, 18.0, 22.0, 25.0, 28.0, 31.0, 33.0, 34.0)
 
 def hood():
-    """The hood's outer strips: crowned orange panels either side of the raised middle, with a raised rib along the crease and three real vent slots each side."""
+    """The hood's outer strips: crowned orange panels either side of the raised middle, and the cowl ramp up to the windshield. Their trim is on wing_plate()."""
     P = []
     pts = []
     for y in (4.0, 5.0, 6.5, 8.5, 11.0, 14.0, 22.0, 34.0, 46.0, 55.0):
@@ -366,26 +366,8 @@ def hood():
             for s in (1, -1):
                 pts += [(s * x, y, hood_z(s * x, y)), (s * x, y, 47.0)]
     body = rnd(hull(pts), 1.0)
-    cuts = []
-    for s in (1, -1):
-        for y0 in HOOD_VENTS:                                                        # vent slots
-            v = []
-            for y in (y0, y0 + 2.4):
-                for x in (26.2, 30.8):
-                    v += [(s * x, y, hood_z(x, y) + 1.0), (s * x, y, hood_z(x, y) - 1.1)]
-            cuts.append(rhull(v, 0.4))
-    P.append((grooves(body, cuts), ORANGE))
+    P.append((body, ORANGE))
     P.append((rnd(hull([(s * x, y, z) for s in (1, -1) for x, d in ((20.0, 0.0), (26.0, 0.3), (34.0, 1.1), (39.2, 2.3)) for y, z in ((37.2, min(hood_z(min(x, 33.0), 37.2) - 0.2, HOOD_T - d)), (LIP_Y - 0.9, HOOD_T - d), (54.0, HOOD_T - d), (54.0, 53.0), (37.2, 52.0))]), 0.35), ORANGE))      # the cowl ramp, as wide as the windshield, up to its foot
-    for s in (1, -1):
-        for y0 in HOOD_VENTS:
-            P.append((hull([(s * x, y, hood_z(x, y) - 0.95) for x in (26.4, 30.6) for y in (y0 + 0.2, y0 + 2.2)] +
-                           [(s * x, y, hood_z(x, y) - 1.4) for x in (26.4, 30.6) for y in (y0 + 0.2, y0 + 2.2)]), BLACK))
-        sh = []                                                                              # raised rib along the crease, over the headlight and back
-        for y, w, dz in ((5.0, 3.0, 1.3), (6.6, 3.2, 1.5), (10.0, 3.4, 1.2), (14.0, 3.4, 1.05), (22.0, 2.8, 0.95), (34.0, 1.9, 0.85), (52.0, 1.4, 0.55)):
-            for x, d in ((24.8 - w, -0.9), (24.8 - w + 0.8, 0.0), (24.8 + w - 0.8, 0.0), (24.8 + w, -0.9)):
-                sh += [(s * x, y, hood_z(x, y) + dz + d), (s * x, y, hood_z(x, max(y, 6.0)) - 1.6)]
-        rib_ = rhull(sh, 0.5)
-        P.append((grooves(rib_, [slot((s * 22.6, y, hood_z(22.6, y) + d), (s * 27.0, y, hood_z(27.0, y) + d), (0, -0.25, 1), 0.45, 0.5) for y, d in ((10.4, 1.25), (12.2, 1.15), (14.0, 1.1))]), ORANGE))
     return P
 
 SCOOP = ((3.4, 9.8), (15.0, 26.6), 1.75)                   # the two scoops on its front half: X, Y, height; the rear half has the matching dark mouths
@@ -523,10 +505,10 @@ def fender():
                           slot((46.5, 79.4, 10.0), (46.5, 79.4, 39.4), XA), slot((40.0, 66.0, 51.4), (40.0, 82.0, 50.4), (0.3, 0, 1))])
     P.append((body, ORANGE))
     P.append((rnd(pz(26.0, 47.0, [(44.0, 14.0), (45.4, 14.6), (46.5, 16.4), (46.5, 24.5), (44.0, 24.5)], k=0.9), 0.7), ORANGE))   # corner face
-    P.append((rbox(46.0, 46.8, 15.8, 23.4, 27.4, 39.6, 0.3), ORANGE_D))                      # inset under the marker
-    P.append((bolts('x', 46.7, [(17.0, 28.4), (22.4, 28.4), (17.0, 38.6), (22.4, 38.6)], r=0.32, h=0.5), GREY_D))
-    P.append((rbox(45.9, 46.9, 16.0, 22.6, 41.0, 44.6, 0.35), BLACK))                       # side marker
-    P.append((rbox(46.3, 47.1, 16.6, 22.0, 41.6, 44.0, 0.3), AMB))
+    P.append((rbox(46.0, 46.8, 15.8, 23.4, 27.4, 37.6, 0.3), ORANGE_D))                      # inset under the marker
+    P.append((bolts('x', 46.7, [(17.0, 28.4), (22.4, 28.4), (17.0, 36.6), (22.4, 36.6)], r=0.32, h=0.5), GREY_D))
+    P.append((rbox(45.9, 46.9, 16.0, 22.6, 38.8, 42.4, 0.35), BLACK))                       # side marker
+    P.append((rbox(46.3, 47.1, 16.6, 22.0, 39.4, 41.8, 0.3), AMB))
     FB = [(27.6, 21.0), (33.2, 41.8), (43.6, 49.0), (68.4, 49.0), (78.6, 41.8), (82.8, 30.0), (82.8, 6.0)]
     clear = cyl((40.0, wy, WR), 'x', WR + 1.2, 30.0, 128)
     P.append((band(43.8, 48.8 + FLARE_W, FB, 5.6, (wy, WR)) - clear, ORANGE))                          # thick angular arch band (sheet)
@@ -1042,19 +1024,30 @@ def grille_wings():
     P = [(lamp_arm() - cyl((x, y, 42.0), 'z', 0.9 + SC, 12.0, 40), GREY_D), (M.sphere(0.42, 16).translate([x, y + 1.55, 43.45]), GREY_D)]
     return both_sides(P)
 
+LAMP_CUT = 39.2                                            # the lower lamp's band goes with the bumper end up to this X; the corner beyond it stays on the shoulder
+
+def lower_zone(c=0.0):
+    """Side A: the room of the lower lamp's band in front of the shoulder (grown by c)."""
+    return union([hull([(x, y + c, z) for x, y in (p, q) for z in (27.25 - c, LAMP_Z[0] - 0.3 + c)] + [(x, -8.0, z) for x in (p[0], q[0]) for z in (27.25 - c, LAMP_Z[0] - 0.3 + c)]) for p, q in zip(LOWB, LOWB[1:])])
+
 def lower_lamps():
-    """Side A: the orange band with the lower lamp under the headlight unit. It stays on the shoulder."""
-    zone = union([hull([(x, y, z) for x, y in (p, q, (p[0], -8.0), (q[0], -8.0)) for z in (27.25, LAMP_Z[0] - 0.3)]) for p, q in zip(LOWB, LOWB[1:])])
-    P = keep([(q ^ zone, c) for q, c in soft(lamp_housing(), 0.5)]) + [(rbox(15.9, 19.0, 3.0, 7.4, 27.3, 37.4, 0.2), BLACK)]
-    P.append((rhull([(x, y, z) for x, y0 in ((17.8, 7.0), (31.0, 8.6), (38.0, 15.0)) for y in (y0, 19.0) for z in (26.7, LAMP_Z[0] - 1.6)], 0.4) - union([rbox(x - 1.6, x + 1.6, 9.0 + max(0.0, x - 28.0) * 0.6, 15.6, 35.2, 40.0, 0.3) for x in (21.4, 26.4, 31.4, 36.4)]), ORANGE))                                 # joins it to the shoulder block: a boxy collar with four dark slots
-    return P
+    """Side A: the orange band with the lower lamp under the headlight unit."""
+    return keep([(q ^ lower_zone(), c) for q, c in soft(lamp_housing(), 0.5)]) + [(rbox(15.9, 19.0, 3.0, 7.4, 27.3, 37.4, 0.2), BLACK)]
+
+def lower_back():
+    """The band's hidden top, that shows on the back of the robot's shoulder: a light grey trim plate with two rivets and an amber lamp in an orange frame."""
+    q = CS([[(16.4, 7.2), (16.4, 2.4), (24.0, 3.2), (32.0, 4.3), (39.0, 10.0), (39.0, 17.0), (36.0, 11.4), (31.0, 8.8), (25.0, 7.4)]]); z = LAMP_Z[0] - 0.3
+    slab = lambda d, a, b: q.offset(d, JoinType.Miter, 2.0).extrude(b - a).translate([0.0, 0.0, a])
+    lamp = box(17.4, 22.6, 0.0, 20.0, z - 1.0, z); grey = box(24.4, 60.0, 0.0, 20.0, z - 1.0, z)
+    P = [(slab(0.0, z - 1.0, z - 0.15) - lamp - grey, ORANGE), (slab(-0.7, z - 1.0, z) ^ lamp, AMB), (slab(0.0, z - 1.0, z - 0.4) ^ lamp - slab(-0.7, z - 1.0, z), BLACK), (slab(-0.3, z - 1.2, z - 0.5) ^ grey, GREY_L)]
+    return P + [(bolts('z', z - 1.05, [(26.6, 5.7), (36.2, 9.6)], r=0.8, h=0.6), GREY)]
 LOWB = [(15.9, 7.4), (25.0, 7.6), (31.0, 9.0), (36.0, 11.6), (39.5, 18.0), (46.0, 24.0)]
 
 CORE_X, UPPER_X, WALL_X = 0.9, 14.4, 15.4                   # inner faces of the shoulder (in truck mode the two sides nearly meet in the engine bay), of the upper arm, and of the solid outer half of the shoulder
 PIN_S = 3.0                                                # shoulder pin radius
 HUB_X = 8.9                                                # outer face of the hub at the pin's inner end: the link's eye runs along the pin between it and the wall
-WPIV, WPOP, WSWING = (33.2, 35.2), 4.2, -130.0               # the wing plate's pivot on the shoulder (X, Y), along Z; it lifts this far, turns this far outwards (deg) and drops back
-WZ = 47.2                                                  # underside of the wing plate
+WPIV, WPOP, WSWING = (33.2, 31.8), 4.2, -106.0               # the shoulder blade's pivot on the shoulder (X, Y), along Z; it lifts this far, turns this far outwards (deg) and drops back
+WZ = 47.2                                                  # underside of the blade
 
 def shoulder_turn():
     """What the shoulder link needs cut from the shoulder. In truck mode it lies in a channel; pulled out along the pin, it
@@ -1067,132 +1060,231 @@ def shoulder_turn():
                   cyl((27.2, wy + n[0], wz + n[1]), 'x', 0.95, 1.4, 24)] +
                  [M.sphere(0.95, 20).translate([WALL_X, wy + CLICK_R * np.cos(np.radians(t)), wz + CLICK_R * np.sin(np.radians(t))]) for t in a0 + SH_SWING + np.arange(0, 91, 15)])   # arm clicks
 
-# ---- the wing plate
+# ---- the shoulder blade: the hood's outer strip
 def wing_turned(q, a=WSWING):
-    """A solid of the wing plate in the truck, turned a degrees on its post."""
+    """A solid of the blade in the truck, turned a degrees on its post."""
     return q.transform(kin.about((*WPIV, 0.0), (0, 0, 1), a)[:3].tolist())
 
-WEND, WLIP = 72.0, (43.5, 44.0, 64.0, 43.2)                  # the plate's rear end on the fender's top (Y); the arch lip that goes with it over the wheel: inner X, front Y, rear Y, underside
+def as_robot(pts):
+    """Points (x, y) as they lie on the shoulder of the robot -> where they are on the blade in the truck. The robot's front view of side A is
+    this plane: robot x = -(x + 36.7), robot z = 137.2 - y."""
+    t = np.radians(-WSWING); px0, py0 = WPIV
+    return [(px0 + (x - px0) * np.cos(t) - (y - py0) * np.sin(t), py0 + (x - px0) * np.sin(t) + (y - py0) * np.cos(t)) for x, y in pts]
+
+WLIP = (49.2, 39.4, 43.4)                                   # the outer skin of the arch lip goes with it: inner X, front Y, underside; what is behind the skin is left empty over the wheel
 WNOSE = 5.3                                                # its inner strip beside the hood's raised middle starts here (Y)
+WSEAM = ((33.7, 46.9), (51.5, 50.6))                       # the seam between the blade and the crown of the fender, at the back end of the hood
+STEP = (39.6, 51.6)                                        # inside this X and behind the line CUT_ both are only this high (Z): the windows' lapels lie over them
 
-def wing_zone(c=0.0, fin=True):
-    """Side A: the part of the truck's top that is the robot's shoulder wing (grown by c): the hood's outer strip beside its raised middle, the brow over the
-    headlight and the whole crown of the fender over the wheel, down to WZ, with the arch's lip; so on the robot the tyre is bare.
-    A thin fin runs on inside the cab's side."""
-    x0, x1 = HOOD_X + 0.3 - c, HOOD_W + 0.3 - c; xl, yl0, yl1, zl = WLIP; k = HOOD_END - 0.1
-    q = [((x0, -8.0), (47.4 + c, -8.0), (47.4 + c, 30.0), (x0, 30.0)), ((x1, WNOSE - c), (x0 + 6.0, WNOSE - c), (x0 + 6.0, 38.0), (x1, 38.0)), ((x1, 37.9), (x0 + 6.0, 37.9), (x0 + 6.0, k), (x0, k)),
-         ((x0, 30.0), (52.0 + c, 30.0), (52.0 + c, 54.4 + c), (x0, 54.4 + c)), ((33.7 - c, 54.0), (52.0 + c, 54.0), (52.0 + c, yl1 - 1.2 + c), (43.4 + c, WEND + c), (33.7 - c, WEND + c))]
-    z = union([hull([(x, y, zz) for x, y in pts for zz in (WZ - 1.2 * c, 75.0)]) for pts in q])
-    z = z + box(xl - c, 52.0 + c, yl0 - c, yl1 + c, zl - 1.2 * c, WZ + 1.0)
+def seam_y(x):
+    (xa, ya), (xb, yb) = WSEAM
+    return ya + max(x - xa, 0.0) * (yb - ya) / (xb - xa)
+
+def under_lapels(c=0.0):
+    """The room under the windows' lapels, taken off the blade and the fender's crown (shrunk by 1.3 c)."""
     (xa, ya), (xb, yb) = CUT_; e = lambda x: ya + (x - xa) * (yb - ya) / (xb - xa) - 0.4 + 1.3 * c
-    z = z - pz(STEP[1] + c, 80.0, [(0.0, e(xa)), (xa, e(xa)), (STEP[0] - c, e(STEP[0] - c)), (STEP[0] - c, 62.0), (0.0, 62.0)])
-    return z + wing_fin(c) if fin else z
+    return pz(STEP[1] + c, 80.0, [(0.0, e(xa)), (xa, e(xa)), (STEP[0] - c, e(STEP[0] - c)), (STEP[0] - c, 62.0), (0.0, 62.0)])
 
-STEP = (39.6, 51.6)                                        # inside this X and behind the line CUT_ the plate is only this high (Z): the windows' lapels lie over it
-FIN = (48.5, 51.2)                                         # the fin's underside and face
+def wing_zone(c=0.0):
+    """Side A: the part of the truck's top that is the robot's shoulder blade (grown by c): the hood's outer strip beside its raised middle and the brow over
+    the headlight, back to the seam at the end of the hood, down to WZ."""
+    x0, x1 = HOOD_X + 0.3 - c, HOOD_W + 0.3 - c; k = HOOD_END - 0.1
+    q = [((x0, -8.0), (47.4 + c, -8.0), (47.4 + c, 30.0), (x0, 30.0)), ((x1, WNOSE - c), (x0 + 6.0, WNOSE - c), (x0 + 6.0, 38.0), (x1, 38.0)), ((x1, 37.9), (x0 + 6.0, 37.9), (x0 + 6.0, k), (x0, k)),
+         ((x0, 30.0), (WSEAM[0][0], 30.0), (WSEAM[0][0], WSEAM[0][1] + c), (x0, WSEAM[0][1] + c)), ((WSEAM[0][0] - 0.1, 30.0), (52.0 + c, 30.0), (52.0 + c, seam_y(52.0) + c), (WSEAM[0][0] - 0.1, WSEAM[0][1] + c))]
+    return union([hull([(x, y, zz) for x, y in pts for zz in (WZ - 1.2 * c, 75.0)]) for pts in q]) + wing_lip(c) - under_lapels(c)
 
-def wing_fin(c=0.0):
-    """The plate's thin fin (grown by c): in the truck it lies in a slot in the cab's side; on the robot it carries the wing's straight lower
-    edge on to its tip."""
-    x0 = HOOD_X + 0.3
-    return hull([(x, y, z) for x, y in ((x0 - c, 53.0), (x0 - c, 54.6 + c), (33.6 - 0.9 * c, WEND + c), (35.0, WEND + c), (35.0, 53.0)) for z in (FIN[0] - c, FIN[1] + c)])
+def wing_lip(c=0.0):
+    """The piece of the arch lip on the blade (grown by c): on the robot it is the blade's raised outer tip."""
+    x, y, z = WLIP; o = seam_y(52.0) + c
+    return hull([(xx, yy, zz) for xx, yy in ((x - c, y - c), (52.0 + c, y - c), (52.0 + c, o), (x - c, seam_y(x) + c)) for zz in (z - 1.2 * c, WZ + 1.0)]) + \
+        hull([(xx, yy, zz) for xx, yy in ((43.5 - c, 21.0 - c), (45.4 + c, 21.0 - c), (52.0 + c, 38.0 - 1.3 * c), (52.0 + c, o), (43.5 - c, seam_y(43.5) + c)) for zz in (WZ - 1.2 * c, 60.0)])
 
 def wing_top():
-    """All of side A's top panels that the wing plate is cut from; its inner edge is chamfered, a dark line beside the hood's raised middle."""
+    """All of side A's top panels that the blade is cut from; its inner edge is chamfered, a dark line beside the hood's raised middle."""
     side = box(HOOD_W + 0.3, 60.0, -10.0, 54.4, 30.0, 75.0) - hull([(x, y, z) for y in (0.0, 38.6) for x, z in ((HOOD_W - 1.0, 53.0), (HOOD_W - 1.0, 60.0), (HOOD_W + 4.6, 60.0))])
     return keep([(q ^ side, c) for q, c in soft(hood()) + soft(brow_piece())])
 
-WKEY = (2.0, 7.2, 44.9)                                    # the key under the wing plate: half width, length from the pivot to its front end, underside
+WKEY = (2.0, 7.2, 44.9)                                    # the key under the blade: half width, length from the pivot to its rear end, underside
 
 def wing_key(c=0.0, a=0.0):
-    """The bar under the wing plate (grown by c), turned a degrees: it drops into one of two slots in the shoulder. It points one way
+    """The bar under the blade (grown by c), turned a degrees: it drops into one of two slots in the shoulder. It points one way
     only, so the slots lie well apart and each keeps its full walls."""
     px0, py0 = WPIV; w, l, z = WKEY
-    return wing_turned(box(px0 - w - c, px0 + w + c, py0 - l - c, py0 + w + c, z - c, WZ + 0.6), a)
+    return wing_turned(box(px0 - w - c, px0 + w + c, py0 - w - c, py0 + l + c, z - c, WZ + 0.6), a)
+
+def crown_ridge():
+    """The ridge along the foot of the cab, beside the windows' lips."""
+    rg = lambda y, h: [(38.6, y, 49.5), (43.6, y, 49.5), (38.6, y, h - 0.4), (40.0, y, h - 0.6), (43.2, y, 50.6 + (h - 52.0) * 0.12)]
+    return union([rnd(hull(rg(y0, h0) + rg(y1, h1)), 0.3) for (y0, h0), (y1, h1) in (((44.0, 55.0), (58.4, 55.6)), ((58.0, 55.6), (70.4, 52.2)))])
+
+def fender_flare():
+    """The fender's top edge flares out in one straight line from the brow over the lamps to the arch's lip, and runs back flush with it."""
+    return rnd(hull([(x, y, z) for x, y, h in ((42.0, 21.0, 50.2), (44.8, 21.0, 49.6), (50.8, 38.0, 48.9), (50.8, 66.4, 48.9), (42.0, 66.4, 50.3)) for z in (h, 46.4)]), 0.3)
+
+def blade_facet():
+    """One smooth facet from the cowl ramp down to the fender's outer edge, over the seams between the panels."""
+    return rnd(hull([(31.0, 27.0, 48.0), (44.6, 27.0, 48.0), (31.0, 47.2, 48.0), (44.6, 47.2, 48.0), (32.0, 27.0, 53.1), (43.6, 25.0, 50.4), (44.6, 47.2, 50.4), (39.4, 47.2, 56.0), (33.0, 47.2, 57.0), (33.0, 38.0, 55.0)]), 0.3)
 
 @functools.lru_cache(None)
-def wing_faces():
-    """The truck's top panels inside the wing plate's zone."""
-    zone = wing_zone(0.0, False)
-    rg = lambda y, h: [(38.6, y, 49.5), (43.6, y, 49.5), (38.6, y, h - 0.4), (40.0, y, h - 0.6), (43.2, y, 50.6 + (h - 52.0) * 0.12)]
-    ridge = union([rnd(hull(rg(y0, h0) + rg(y1, h1)), 0.3) for (y0, h0), (y1, h1) in (((27.0, 51.8), (46.8, 55.6)), ((46.4, 55.6), (58.4, 55.6)), ((58.0, 55.6), (70.4, 52.2)))])
-    return tuple(keep([(q ^ zone, c) for q, c in wing_top() + soft(fender()) + [(ridge, ORANGE)]]))      # the ridge runs along the foot of the cab, beside the windows' lips
+def truck_top():
+    """The truck's top panels on side A, that the blade and the fender's crown are cut from."""
+    return tuple(keep(wing_top() + soft(fender()) + [(fender_flare(), ORANGE), (hull([(x, y, z) for x, y, h in ((33.0, 21.5, 50.6), (42.6, 21.5, 50.6), (44.6, 21.5, 49.4), (33.0, 28.4, 50.7), (43.4, 28.4, 50.7), (45.0, 28.4, 49.9)) for z in (46.6, h)]), ORANGE), (crown_ridge() - box(0.0, 60.0, 0.0, 46.9, 0.0, 80.0), ORANGE), (blade_facet() - box(0.0, 60.0, 46.9, 90.0, 0.0, 80.0), ORANGE)]))
 
 WPOST = (37.0, 0.8, 1.6)                                   # the post's captive head: underside, height of its rim, height of its cone
+# the blade's pattern, as it lies on the robot's shoulder (X, Y as in the truck): the panel step, the light grey band, the lamp and its bezel, the dark edge under the band
+B_STEP = [(70.0, 17.0), (45.0, 20.5), (37.0, 21.6), (23.0, 26.6), (17.4, 37.0), (4.0, 41.4), (4.0, 70.0), (70.0, 70.0)]
+B_BAND = [(47.4, 26.2), (49.6, 32.6), (48.4, 34.4), (27.6, 40.8), (25.0, 39.2), (25.4, 34.2)]
+B_LAMP = [(22.4, 37.2), (13.4, 40.8), (11.6, 46.0), (20.6, 43.0)]
+B_DARK = [(60.0, 33.6), (48.6, 36.2), (27.2, 42.8), (24.4, 45.0), (20.0, 60.0), (60.0, 60.0)]
+
+def ccw(pts):
+    """The outline pts as a 2D section, whichever way round it is drawn."""
+    a = sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(pts, pts[1:] + pts[:1]))
+    return CS([pts if a > 0 else pts[::-1]])
+
+def grown2(pts, d):
+    """A 2D section: the outline pts, grown by d."""
+    return ccw(pts).offset(d, JoinType.Miter, 2.5)
 
 def wing_plate():
-    """Side A shoulder wing: a solid plate on a post with a captive head, with a key under it. In the truck it is the hood's outer strip and the
-    crown of the fender; lifted, turned and dropped back in, it is the robot's swept shoulder armour, locked by the key."""
-    px0, py0 = WPIV; P = list(wing_faces())
-    lines = [(pz(48.0, 52.0, [(33.4, 9.0), (34.9, 9.0), (34.9, 54.6), (33.4, 54.6)]), GREY_L)]                  # a light grey trim line between hood and fender: the robot's shoulder stripe
-    edge = lambda y0, y1, z0, z1, d: hull([(HOOD_W + 0.3 + dd, y, z) for dd, i in ((-1.0, 0.0), (d, 0.0)) for y in (y0, y1) for z in (z0, z1)])
-    lamp, bezel = edge(12.4, 34.0, 49.7, 52.4, 0.9), edge(10.8, 35.6, 48.9, 53.4, 1.2)                              # hidden beside the hood's middle in the truck: the amber light along the wing's outer lower edge
-    lines += [(lamp - edge(11.0, 35.0, 48.0, 54.0, 0.25), AMB), (bezel - lamp, BLACK), (box(HOOD_W, 45.6, -5.0, 53.0, WZ - 0.1, 48.6), BLACK)]
-    P = [(q - union([b for b, _ in lines]), c) for q, c in P] + [(union([q for q, _ in P]) ^ b, c) for b, c in lines]
-    P.append((wing_fin(), ORANGE)); under = box(34.0, 43.2, 50.0, WEND, 47.0, 47.6); layer = under ^ union([q for q, _ in P]); P = [(q - under, c) for q, c in P] + [(layer, BLACK)]
-    P = [(q - box(30.0, 34.3, 54.4, 75.0, 40.0, FIN[0]), c) for q, c in P]
+    """Side A shoulder blade: a solid plate on a post with a captive head, with a key under it. In the truck it is the hood's outer strip with its trim: a light
+    grey stripe with two rivets beside the hood's raised middle, and an amber marker lamp above the headlight. Lifted, turned and dropped back in, it is the
+    robot's swept shoulder: an orange blade in two layers, the light grey band under it and the lamp at its lower end, locked by the key."""
+    px0, py0 = WPIV; zone = wing_zone(); P = keep([(q ^ zone, c) for q, c in truck_top()])
+    body = union([q for q, _ in P])
+    col = lambda pts, d=0.0: grown2(as_robot(pts), d).extrude(40.0).translate([0.0, 0.0, 40.0])                    # an upright column over an outline of the pattern
+    lower = lambda q, d: q.translate([0.0, 0.0, -d]) + (q ^ box(0.0, 60.0, -20.0, 80.0, 0.0, WZ + 0.4))
+    even = [hull([tuple(v) for v in (body ^ c_).to_mesh().vert_properties[:, :3]]) for c_ in (col(B_BAND, 0.7), ccw([(33.2, 22.0), (41.0, 22.0), (42.0, 38.3), (41.6, 46.9), (34.9, 46.9)]).extrude(40.0).translate([0.0, 0.0, 40.0]))]
+    even += [hull([tuple(v) for v in (body ^ box(xa, xb, 44.6, 52.0, WZ, 90.0)).to_mesh().vert_properties[:, :3]]) for xa, xb in ((26.0, 38.0), (37.0, 45.0), (44.0, 60.0))]      # and its end, the robot's outer edge, is one plain face
+    body = body + ((union(even) ^ zone) - under_lapels())                                                       # the band and the strip above it each lie on one even surface
+    step, band_, bz, lamp, dark = col(B_STEP), col(B_BAND), col(B_LAMP, 0.9), col(B_LAMP), col(B_DARK)
+    up = body - step; dn = lower(body ^ step, 0.9) ^ body                                                       # the panel step: the lower layer lies 0.9 mm deeper
+    dn = dn - (col(B_BAND, 0.7) - band_).translate([0.0, 0.0, 0.0])
+    line = (col(B_STEP, 0.8) - step) ^ lower(body, 0.9) ^ body                                                  # and a dark line along it
+    P = [(up - col(B_STEP, 0.8), ORANGE), (line, BLACK)]
+    P += [(dn - band_ - bz - dark, ORANGE), (((lower(body, 1.7) ^ body) ^ (col(B_BAND, 0.7) - band_)) - dark, BLACK), ((dn ^ dark) - band_ ^ lower(body, 2.0), BLACK)]
+    P += [(body ^ band_ ^ lower(body, 0.35), GREY_L), ((bz - lamp) ^ dn, BLACK), (lamp ^ lower(body, 0.25) ^ body, AMB)]
+    top = lambda x, y: max((body ^ box(x - 0.2, x + 0.2, y - 0.2, y + 0.2, 0.0, 90.0)).bounding_box()[5], WZ)
+    for x, y in as_robot([(45.6, 30.4), (28.4, 37.2)]):                                                       # two rivets
+        z = top(x, y); P.append((cyl((x, y, z - 0.7), 'z', 1.15, 1.5, 32), BLACK)); P.append((cyl((x, y, z - 0.4), 'z', 0.8, 1.7, 32), GREY))
     z0, h, k_ = WPOST
     P.append((union([hull([(px0 + r * np.cos(t), py0 + r * np.sin(t), z) for r, z in ((4.2, z0), (4.2, z0 + h), (2.6, z0 + h + k_)) for t in np.linspace(0, 2 * np.pi, 49)[:-1]]), cyl((px0, py0, 43.0), 'z', 2.6, 11.0, 48)]), GREY))
-    P.append((wing_key(), DARK)); P = [(q - pz(40.0, 80.0, [(17.0, 5.0), (22.0, 5.0), (17.0, 8.4)]), c) for q, c in P]      # its inner front corner is cut off, to pass the chest
+    P.append((wing_key(), DARK))
     P += [(M.sphere(0.65, 16).translate([px0 + s * 4.0, py0, z0 + 0.5]), GREY_D) for s in (1, -1)]          # click: two opposed bumps, so the post can't slip sideways past them
     return keep(P)
 
-def wing_bed():
-    """The room the plate needs once it has turned: its arch lip comes to lie in the black gap of the shoulder block."""
-    xl, yl0, yl1, zl = WLIP
-    return wing_turned(box(xl - 0.5, 52.0, yl0 - 0.5, yl1 + 0.5, zl - 0.4, WZ + 3.0)) + wing_turned(wing_fin(0.4))
-
 def wing_socket():
-    """Cut from the shoulder for the wing plate: its bed, the void over the wheel, the two slots of its key, and the socket of its post with
+    """Cut from the shoulder for the blade: its place in the truck, the two slots of its key, and the socket of its post with
     the clicks (truck; lifted; turned; dropped in)."""
     px0, py0 = WPIV; t = np.linspace(0, 2 * np.pi, 49)[:-1]; z0, h, k_ = WPOST; top = z0 + h + 0.3 + WPOP
-    s = [hull([(px0 + r * np.cos(a), py0 + r * np.sin(a), z) for r, z in ((4.5, z0 - 0.3), (4.5, top), (2.9, top + k_)) for a in t]), cyl((px0, py0, 46.0), 'z', 2.9, 8.0, 48), wing_zone(0.3), wing_key(0.3), wing_key(0.3, WSWING), wing_bed(),
-         box(30.4, 44.0, 41.5, WEND + 0.3, 40.0, 48.0), box(43.0, 52.0, 46.5, WLIP[2] + 0.3, 40.0, 48.0)]
+    s = [hull([(px0 + r * np.cos(a), py0 + r * np.sin(a), z) for r, z in ((4.5, z0 - 0.3), (4.5, top), (2.9, top + k_)) for a in t]), cyl((px0, py0, 46.0), 'z', 2.9, 8.0, 48), wing_zone(0.3), wing_key(0.3), wing_key(0.3, WSWING), wing_turned(wing_lip(0.35)), box(43.2, WLIP[0] + 0.1, WLIP[1] - 0.3, 52.0, WLIP[2] - 0.4, WZ)]
     s += [M.sphere(0.85, 20).translate([px0 + 4.0 * np.cos(np.radians(a + b)), py0 + 4.0 * np.sin(np.radians(a + b)), z0 + 0.5 + h2]) for a, h2 in ((0.0, 0.0), (0.0, WPOP), (WSWING, WPOP), (WSWING, 0.0)) for b in (0.0, 180.0)]
     return union(s)
 
+# ---- the fender's crown: it flips over and is the front of the robot's upper arm
+CRH, CR_R = (35.0, 46.0), 1.0                              # its hinge (X, Z), along Y, at the foot of the cab, and the pin's radius
+CR_Y = (48.4, 71.6)                                        # its barrel (Y)
+CR_END = 72.0                                              # its rear end on the fender's top (Y)
+CR_LIP = (43.5, 43.2)                                      # the arch lip that goes with it over the wheel: inner X, underside
+
+def crown_zone(c=0.0):
+    """Side A: the crown of the fender over the wheel, with the arch's lip (grown by c), from the end of the hood back."""
+    xi = 34.3 - c; y = lambda x: seam_y(x) + 0.3 - c; (xl, zl), yl = CR_LIP, CR_END + c
+    z = hull([(x, yy, zz) for x, yy in ((xi, y(xi)), (52.0 + c, y(52.0)), (52.0 + c, yl), (xi, yl)) for zz in (WZ - 1.2 * c, 75.0)])
+    z = z + hull([(x, yy, zz) for x, yy in ((xl - c, y(xl)), (52.0 + c, y(52.0)), (52.0 + c, yl), (xl - c, yl)) for zz in (zl - 1.2 * c, WZ + 1.0)])
+    return z - under_lapels(c)
+
+def crown():
+    """Side A: the crown of the front fender. In the truck it closes the fender over the wheel; on the robot it flips 180 degrees in on its hinge, so the
+    wheel is bare, and its hidden side, a light grey faceted plate, is the front of the upper arm. It covers the shoulder link's channel."""
+    x, z = CRH; y0, y1 = CR_Y; zone = crown_zone()
+    P = keep([(q ^ zone, c) for q, c in truck_top()])
+    edge = hull([(xx, yy, zz) for xx, zz in ((33.0, 48.8), (35.1, 48.8), (37.8, 52.0), (33.0, 52.0)) for yy in (40.0, 80.0)])                    # its inner top edge is chamfered: it turns past the tyre
+    P = [(q - edge, c) for q, c in P]
+    tyre = cyl((40.0, *SHT), 'x', 22.2, 40.0, 128); y = lambda xx: seam_y(xx) + 0.3
+    pan = rnd(hull([(xx, yy, zz) for xx, zz, d in ((36.0, 47.6, 0.0), (36.4, 45.0, 0.4), (40.6, 43.4, 1.4), (47.0, 43.4, 1.4), (49.9, 44.6, 0.4), (49.9, 47.6, 0.0)) for yy in (y(50.6) + d, CR_END - 0.6 - d)]), 0.5)      # the hidden side: the upper arm's front, in three facets
+    pan = pan ^ box(30.0, 60.0, 40.0, 80.0, 40.0, 48.4)
+    P = [(q - hull([(xx, yy, zz) for xx in (30.0, 60.0) for yy, zz in ((40.0, 40.0), (40.0, 45.2), (53.0, 45.2), (56.0, 43.0), (56.0, 40.0))]), c) for q, c in P]      # its upper end passes under the blade
+    skin = box(20.0, 49.9, 40.0, CR_END - 0.7, 40.0, 47.7) ^ union([q for q, _ in P]).translate([0.0, 0.0, -1.3]); P = keep([(q - skin, c) for q, c in P] + [(q ^ skin, GREY_L) for q, c in P])
+    gv = [slot((36.0, yy, 42.4), (51.0, yy, 42.4), (0, 0, -1), 0.6, 3.6) for yy in (54.6, 66.2)]
+    pan = pan - union(gv) - hull([(xx, yy, zz) for xx in (30.0, 60.0) for yy, zz in ((40.0, 40.0), (40.0, 45.2), (53.0, 45.2), (56.0, 43.0), (56.0, 40.0))])
+    pan = pan - hull([(xx, yy, zz) for xx in (43.0, 60.0) for yy, zz in ((65.0, 49.0), (65.0, 47.4), (73.0, 44.0), (73.0, 49.0))])
+    P = [(q - box(20.0, 49.6, 40.0, 80.0, 40.0, 43.6), c) for q, c in P]
+    P.append((pan - tyre, GREY_L))
+    P.append((rnd(hull([(xx, yy, zz) for xx, zz in ((x - 2.2, z - 1.4), (x - 1.0, z - 2.6), (x + 5.0, z - 2.6), (x + 5.0, z + 2.1), (x - 1.4, z + 2.1), (x - 2.2, z + 1.3)) for yy in (y0, y1)]), 0.25) - tyre, GREY_L))                          # its barrel, shaped as the inner facet of the plate
+    bore = cyl((x, (y0 + y1) / 2, z), 'y', CR_R + SC, 40.0, 40)
+    dim = union([M.sphere(0.8, 16).translate([x, y0 - 0.3, z + d]) for d in (1.9, -1.9)])
+    blade = wing_zone(0.3) + wing_turned(wing_zone(0.35)).transform(kin.about((x, 0.0, z), (0, 1, 0), 180.0)[:3].tolist())       # clear of the blade, in the truck and on the robot
+    blade = blade + box(33.0, 40.2, 40.0, 48.45, 40.0, 60.0)                                                  # its inner corner turns past the end of the hood
+    return keep([(q - bore - dim - blade, c) for q, c in P])
+
+def crown_room():
+    """Cut from the fender and the cab's side for the crown: its place in the truck, its barrel, and the void over the wheel."""
+    x, z = CRH; y0, y1 = CR_Y
+    return union([crown_zone(0.3), cyl((x, (y0 + y1) / 2, z), 'y', 3.7, y1 - y0 + 0.6, 56), box(18.0, 44.0, y0 - 0.3, CR_END + 0.3, 35.4, 48.0)])
+
+def crown_pin():
+    """The crown's hinge pin, fixed in the fender at both ends, the lug that carries its front end, and the rest it lies on."""
+    x, z = CRH; y0, y1 = CR_Y
+    lug = box(x - 1.7, x + 3.4, 40.6, y0 - 0.3, z - 3.6, WZ - 0.3) - cyl((40.0, *SHT), 'x', 21.7, 40.0, 96)
+    return [(cyl((x, (y0 + y1) / 2, z), 'y', CR_R, y1 - y0 + 4.0, 40) ^ box(0.0, 60.0, 0.0, 90.0, 0.0, WZ - 0.3), SILVER), (lug, DARK), (M.sphere(0.6, 16).translate([x, y0 - 0.3, z - 1.9]), DARK)]
+
+# ---- the top of the shoulder: a dark cap with the vent box on it
+VUP = 16.4                                                 # it slides this far up out of the shoulder (in the truck: forwards)
+V_OUT = [(31.6, 10.4), (22.4, 0.6), (7.0, 1.6), (3.6, 5.6), (5.6, 17.6), (27.0, 17.6), (27.0, 11.8), (30.4, 11.8)]      # the box's outline on the robot (X, Y as in the truck; robot up is -Y)
+V_IN = [(26.2, 11.4), (20.4, 5.0), (9.4, 5.6), (8.4, 7.2), (10.4, 16.6), (24.0, 16.6)]             # its opening
+V_CAP = [(30.3, 10.2), (24.2, 8.6), (11.4, 12.6), (3.4, 16.4), (1.4, 21.0), (1.4, 24.4), (20.0, 24.4), (27.0, 18.0), (29.7, 13.4)]       # the cap in front of its foot
+VZ = (28.4, 43.3)                                          # back and front of the box (Z)
+CAP_Z, BRIDGE = 45.2, (17.6, 40.0)                         # underside of the cap; X range where cap and box are joined (elsewhere a fixed plate slides in between)
+VTAIL = ((15.8, 23.0), (17.4, 21.4), (13.0, 24.0), (20.6, 26.4))       # its T rail behind it: X of the head and the neck, Y range on the robot, Z of the head
+
+def vent():
+    """Side A, drawn as on the robot: the shoulder's dark cap with a thin amber line, and on it a closed vent box: a chunky bevelled orange frame round dark
+    louvres, front and back. In the truck it is sunk in the shoulder, under the hood; on the robot it slides 16 mm up on a T rail."""
+    z0, z1 = VZ; H = lambda pts, a, b: ccw(pts).extrude(b - a).translate([0.0, 0.0, a]); mit = lambda pts, d: ccw(pts).offset(d, JoinType.Miter, 2.0).to_polygons()[0]
+    lay = lambda pts, L: union([hull([(x, y, z) for d, z in L for x, y in mit(q, d)]) for q in pts])
+    shell = lay([V_OUT[:6]], ((-1.0, z0), (0.0, z0 + 1.0), (0.0, z1 - 1.3), (-1.3, z1))) - box(27.0, 40.0, 11.8, 30.0, 0.0, 60.0)
+    mouth = lay([V_IN], ((0.9, z1 + 0.05), (0.0, z1 - 1.0), (0.0, z1 - 3.8))); rear = H(V_IN, z0 - 0.1, z0 + 1.0)
+    side = hull([(x, y, z) for x, y in ((3.0, 6.6), (3.0, 15.0), (4.5, 6.6), (5.3, 15.0)) for z in (32.0, 40.0)])                                       # a dark slot in its inner side
+    P = [(shell - mouth - rear - side, ORANGE), (H(V_IN, z1 - 4.8, z1 - 3.6), BLACK), (H(V_IN, z0 + 0.8, z0 + 1.8), BLACK),
+         (shell ^ hull([(x, y, z) for x, y in ((4.5, 6.6), (5.3, 15.0), (7.0, 6.6), (7.0, 15.0)) for z in (32.0, 40.0)]), BLACK)]
+    fin = lambda y: hull([(x, yy, z) for x in (0.0, 40.0) for yy, z in ((y, z1 - 3.8), (y + 1.5, z1 - 3.8), (y + 0.9, z1 - 1.2), (y + 0.1, z1 - 1.2))])
+    P += [(fin(y) ^ mouth, DARK) for y in np.arange(6.4, 17.0, 2.3)]
+    P += [(rbox(8.0, 27.0, yy, yy + 1.0, z0 + 0.2, z0 + 1.2, 0.2) ^ H(V_IN, z0, z0 + 2.0), GREY_D) for yy in (6.6, 8.7, 10.8, 12.9, 15.0)]            # louvres in its back, too
+    cap = lay([V_CAP], ((0.0, CAP_Z), (0.0, 45.6), (-1.1, 46.8)))
+    am = hull([(x, y, z) for x, y in ((27.0, 12.4), (26.0, 11.0), (15.0, 14.6), (12.6, 17.0)) for z in (45.0, 48.0)])
+    cap = grooves(cap, [slot((10.6, 14.2, 46.8), (7.6, 23.4, 46.8), (0, 0, 1), 0.7, 0.8)])
+    P += [(cap - am, DARK), (cap ^ am ^ box(0.0, 60.0, 0.0, 60.0, 40.0, 46.4), AMB), (H(V_CAP, z1 - 0.3, CAP_Z + 0.1) ^ box(*BRIDGE, 0.0, 17.6, 0.0, 60.0), DARK)]
+    (h0, h1), (n0, n1), (y0, y1), (zh0, zh1) = VTAIL
+    P += [(box(h0, h1, y0, y1, zh0, zh1), DARK), (box(n0, n1, y0, y1, zh0, z0 + 1.4), DARK), (box(n0, n1, 17.0, y1, z0, z1), DARK)]                      # the T rail
+    P.append((M.sphere(0.6, 16).translate([(h0 + h1) / 2, y1 - 2.0, zh0]), DARK))
+    return keep([(q.translate([0.0, VUP, 0.0]) - shoulder_turn(), c) for q, c in P])
+
+def vent_room(c=0.3):
+    """Cut from the shoulder for its cap and vent box: their path from the truck to the robot, the T rail's groove and its two clicks."""
+    z0, z1 = VZ; (h0, h1), (n0, n1), (y0, y1), (zh0, zh1) = VTAIL; path = []
+    for pts, a, b in ((V_OUT[:6], z0 - c, z1 + c), ([(BRIDGE[0], 17.6), (BRIDGE[0], 10.4), (24.2, 8.6), (30.3, 10.2), (29.7, 17.6)], z1 - 0.6, CAP_Z), (V_CAP, CAP_Z - c, WZ + 0.4)):
+        q = ccw(pts).offset(c, JoinType.Miter, 2.0); q = q - CS([[(27.0 + c, 11.8 + c), (60.0, 11.8 + c), (60.0, 60.0), (27.0 + c, 60.0)]]) if a < z0 else q
+        sweep_ = CS.batch_boolean([q.translate((0.0, d)) for d in np.linspace(-1.0, VUP, 30)], OpType.Add)
+        path.append(sweep_.extrude(b - a).translate([0.0, 0.0, a]))
+    path += [box(h0 - c, h1 + c, y0 - 0.5, y1 + VUP + c, zh0 - c, zh1 + c), box(n0 - c, n1 + c, y0 - 0.5, y1 + VUP + c, zh1, z0), box(n0 - c, n1 + c, y0, y1 + VUP + c, z0 - 0.1, z1 + c)]
+    return union(path) + union([M.sphere(0.85, 16).translate([(h0 + h1) / 2, y1 - 2.0 + d, zh0]) for d in (0.0, VUP)])
+
 # ---- the shoulder block
-def bent_bar(pts, w, z0, z1, ch=0.6):
-    """A bar w wide (in Y) along the bent line pts (x, y), from z0 to z1, with its front edges chamfered by ch."""
-    return union([hull([(x, y + d, z) for x, y in (p, q) for d, z in ((0.0, z0), (w, z0), (0.0, z1 - ch), (w, z1 - ch), (ch, z1), (w - ch, z1))]) for p, q in zip(pts, pts[1:])])
-
-RIM = ((1.3, 21.4), (7.0, 17.6), (26.0, 17.6), (41.0, 24.4))                # the shoulder's bent line (X, Y): flat in the middle, falling away at both ends
-
-def wing_shadow(c):
-    """The outline of the turned wing plate on the shoulder's front, grown by c: a 2D section."""
-    q = union([q for q, _ in wing_faces()]) + wing_fin()
-    return wing_turned(q).project().offset(c, JoinType.Miter, 2.0)
-
 def shoulder_armour():
-    """The shoulder block, hidden under the hood in the truck. On the robot it stands beside the chest in layers, each further forward
-    than the one above: a cap with four black slots, a ribbed black gap, a rim and a light grey band that follow the same bent line,
-    and a raised centre plate. A black gap runs round the wing plate's edge."""
+    """The shoulder block, hidden under the hood in the truck. On the robot it is dark: it fills what is behind the blade and guides the shoulder's cap."""
     P = []; tilt = lambda pts, z0, z1, r: rhull([(x, y, z) for x, y in pts for z in (z0, z1)], r)
-    P.append((tilt(((1.4, 13.6), (1.4, 11.2), (2.6, 10.0), (19.8, 10.0), (24.6, 13.6)), 12.6, 26.5, 0.5), ORANGE))              # cap
+    P.append((tilt(((1.4, 13.6), (1.4, 11.2), (2.6, 10.0), (19.8, 10.0), (24.6, 13.6)), 12.6, 26.0, 0.5), DARK))              # the top
     bars = [3.6 + 4.2 * k for k in range(4)]
-    P[0] = (P[0][0] - union([rbox(x - 0.2, x + 2.5, 9.0, 11.2, 14.6, 28.0, 0.2) for x in bars]), ORANGE)
+    P[0] = (P[0][0] - union([rbox(x - 0.2, x + 2.5, 9.0, 11.2, 14.6, 28.0, 0.2) for x in bars]), DARK)
     P += [(rbox(x, x + 2.3, 9.75, 11.6, 14.8, 26.3, 0.3), BLACK) for x in bars]
-    P.append((box(1.8, 40.0, 13.2, 19.2, 12.8, 22.6), BLACK))                                                                    # the gap under it
-    P += [(rbox(3.0, 23.0 + 1.6 * k, 14.1 + 1.15 * k, 14.7 + 1.15 * k, 22.0, 23.6, 0.2), GREY_D) for k in range(3)]
-    P.append((px(CORE_X, 41.0, [(18.6, 12.4), (18.6, 30.0), (26.0, 42.4), (41.2, 42.4), (41.2, 12.4)], k=0.5), BLACK))
-    back = [(CORE_X, 18.6), (7.4, 17.5), (25.6, 17.5), (41.0, 23.4)]                                                              # a sloped deck in three facets, from the gap down to the rim
-    P += [(hull([(x, y, z) for (x, y), (_, yb) in (pq0, pq1) for y, z in ((yb, 29.8), (yb + 0.5, 29.0), (y + 0.4, 43.0), (y + 5.0, 43.0), (yb + 5.0, 29.0))]), ORANGE) for pq0, pq1 in zip(zip(RIM, back), list(zip(RIM, back))[1:])]
-    P += [(rbox(3.0, 26.6, 17.6, 19.2, z, z + 0.9, 0.25), GREY_D) for z in (23.9, 26.1)]
-    P = [(q - hull([(x, y, z) for x, z in ((9.2, 33.0), (23.8, 33.0), (21.2, 39.6), (11.8, 39.6)) for y in (10.0, 18.3 + (z - 33.0) * 0.012)]), c) if c == ORANGE and i > 5 else (q, c) for i, (q, c) in enumerate(P)]
-    P.append((box(CORE_X + 0.5, 41.0, 19.8, 41.0, 42.0, 44.4), BLACK))
-    P.append((box(2.8, 27.4, 22.3, 26.1, 36.3, 42.2), BLACK))                                                                     # fills the hollow behind the band
-    P.append((bent_bar(RIM, 2.7, 40.0, 46.1), ORANGE))
-    P.append((bent_bar([(x, y + 3.0) for x, y in RIM], 2.8, 41.0, 45.2, 0.4), GREY_L))
-    top = [(x, y + 6.6) for x, y in RIM]
-    big = union([hull([(x, y, z) for z, e in ((42.0, 0.0), (45.6, 0.0), (46.4, 0.8)) for x, y in ((max(p[0], 1.3 + e), p[1] + e), (max(q[0], 1.3 + e), q[1] + e), (q[0], 41.0 - e), (max(p[0], 1.3 + e), 41.0 - e))]) for p, q in zip(top, top[1:])])
-    gap = wing_shadow(1.5).extrude(1.6).translate([0.0, 0.0, 44.2]) + wing_shadow(2.2).extrude(1.6).translate([0.0, 0.0, 45.5])
-    tri = lambda e, z: hull([(x, y, zz) for x, y in ((2.7 + e, 34.6 + 1.6 * e), (2.7 + e, 39.6 - e), (6.4 - 1.6 * e, 39.6 - e)) for zz in (44.0, z)])
-    big = big - gap - tri(0.0, 48.0)
-    big = grooves(big, [slot(a, b, (0, 0, 1), 0.8, 0.7) for a, b in (((4.4, 29.8, 46.4), (8.0, 27.4, 46.4)), ((8.0, 27.4, 46.4), (15.4, 27.4, 46.4)))])
-    rear = box(1.3, 41.0, 38.3, 41.2, 43.0, 45.7)                                                    # the roof of the link's channel is black
-    P.append((big - rear - box(0.0, 60.0, 0.0, 60.0, 40.0, 44.2), ORANGE)); P.append((big ^ rear, BLACK)); P.append((tri(0.25, 45.4), BLACK))
+    P.append((box(1.8, 40.0, 13.2, 19.2, 12.8, 22.6), BLACK))
+    P.append((px(CORE_X, 41.0, [(18.6, 12.4), (18.6, 30.0), (22.0, 46.0), (41.2, 46.0), (41.2, 12.4)], k=0.5), BLACK))
+    P.append((box(1.8, 27.9, 13.2, 19.2, 12.8, 27.9), BLACK))                                                                    # round the vent's rail
+    P.append((box(1.4, 24.0, 24.2, 39.4, VZ[1] + 0.3, CAP_Z - 0.3) - shoulder_turn(), BLACK))                                       # a plate behind the cap's lower edge
     lou = [hull([(x, y, z) for x in (2.2, 14.8) for y, z in ((yy, 12.0), (yy + 2.2, 12.0), (yy + 2.2, 13.0), (yy, 14.6))]) for yy in np.arange(20.6, 38.0, 3.2)]      # its back: louvres
     P = [(q - union(lou), c) if c == BLACK else (q, c) for q, c in P]
+    P = [(q - vent_room(), c) for q, c in P]
     return P + [(rbox(1.4, 15.6, 18.9, 19.5, 12.2, 13.0, 0.2), GREY_D), (rbox(1.4, 15.6, 40.0, 40.6, 12.2, 13.0, 0.2), GREY_D)]
 
 # ---- the bumper end
@@ -1212,6 +1304,11 @@ def bumper_fold():
     P.append((pz(25.4, 26.0, [(23.0, 2.6), (37.0, 2.6), (41.6, 8.4), (41.6, 15.4), (32.0, 15.4), (23.0, 9.0)]), BLACK))
     for a, b in ((x0 - 4.3, x0 - 0.3), (x1 + 0.3, x1 + 4.3)):
         P.append((cyl(((a + b) / 2, y, z), 'x', 2.2, b - a, 48) + box(a, b, y - 6.0, y, z - 0.5, z + 2.1), BLACK))
+    low = box(0.0, LAMP_CUT, -10.0, 40.0, 0.0, 60.0); lb = lower_back(); top = union([q for q, _ in lb]) + box(10.0, 60.0, -10.0, 40.0, LAMP_Z[0] - 1.3, 60.0)
+    band_ = [((q ^ low) - (top if c not in (AMB, LAMP_W) else M()), c) for q, c in lower_lamps()]; rim = lower_zone().translate([0.0, -2.0, 0.0])
+    band_ = keep([(q ^ rim if c == BLACK else q, c) for q, c in band_] + [(q - rim, ORANGE) for q, c in band_ if c == BLACK])                                 # its hidden rear side is orange
+    P += band_ + [(q ^ low, c) for q, c in lb]                            # the lower lamp's band stands on it
+    P.append((pz(25.6, 28.2, [(21.6, 3.6), (31.6, 5.2), (37.6, 9.8), (37.6, 13.0), (31.0, 8.4), (21.6, 7.0)]), BLACK))
     dim = union([M.sphere(0.65, 16).translate([x0, y, z + d]) for d in (1.8, -1.8)])
     P = [(q - dim, c) for q, c in P]
     P.append((cyl((31.0, y, z), 'x', 1.1, 13.4, 40), SILVER))
@@ -1221,7 +1318,7 @@ def bumper_fold():
 def bumper_room():
     """Cut from the shoulder and fender: the bumper end in the truck, its hinge, and the bed it lies in on the robot."""
     y, z = BUMP_H; x0, x1 = BUMP_KN
-    return union([bumper_zone(0.3), cyl((x0 - 2.0, y, z), 'x', 2.6, 5.2, 48), cyl((x1 + 2.0, y, z), 'x', 2.6, 5.2, 48), box(x0 - 4.6, x1 + 4.6, 11.0, y + 1.0, 8.0, 13.1), box(20.0, 44.4, 10.0, 36.4, 4.0, 11.7) - box(x0 - 0.1, x1 + 0.1, 0.0, 40.0, z - 3.0, 12.0)])
+    return union([bumper_zone(0.3), lower_zone(0.36) ^ box(0.0, LAMP_CUT + 0.3, -10.0, 40.0, 0.0, 60.0), cyl((x0 - 2.0, y, z), 'x', 2.6, 5.2, 48), cyl((x1 + 2.0, y, z), 'x', 2.6, 5.2, 48), box(x0 - 4.6, x1 + 4.6, 11.0, y + 1.0, 8.0, 13.1), box(20.0, 44.4, 10.0, 36.4, 4.0, 11.7) - box(x0 - 0.1, x1 + 0.1, 0.0, 40.0, z - 3.0, 12.0)])
 
 def shoulder():
     """Side A shoulder and upper arm in one: the front fender with the bumper end, the armour block that fills the engine bay,
@@ -1231,30 +1328,30 @@ def shoulder():
     wheel = cyl((40.0, wy, wz), 'x', ARCH_R - 0.6, 19.0, 128)
     plug = box(0.0, 34.7, 41.2, 60.0, 34.9, 46.8) + box(0.0, 34.7, 54.6, 60.0, 32.6, 60.0) + box(0.0, 24.75, 41.2, 60.0, 34.9, 60.0)      # the plug boxes on the cab's front wall
     front = headlight_zone(0.35) + lamp_arm(0.6) + box(0.0, HOOD_X + 0.3, -5.0, 60.0, WZ - 0.5, 60.0) + box(0.0, 20.85, -8.0, 9.4, 0.0, 27.0) + box(0.0, 15.85, -8.0, 6.8, 20.0, 60.0) + box(0.0, 17.5, -8.0, 6.8, 37.6, 60.0)                 # headlight unit, hood, centre bumper and grille
-    room = turn + wheel + plug + front + wing_socket() + bumper_room()
+    room = turn + wheel + plug + front + wing_socket() + crown_room() + vent_room() + bumper_room()
     core = rnd(px(WALL_X, 36.0, [(38.8, 12.6), (38.8, 41.8), (40.8, 41.8), (41.2, 34.6), (54.4, 34.6), (54.4, 31.0), (71.0, 31.0), (71.0, 12.6)], k=1.0), 0.7)
     louvre = rbox(17.4, 28.2, 21.6, 45.4, 11.0, 13.7, 0.5)                                            # vent panel in its back face (the truck's underside)
     core = grooves(core, [slot((WALL_X, yy, 12.6), (36.0, yy, 12.6), (0, 0, -1), 0.7, 0.6) for yy in (19.6, 47.4)] + [slot((WALL_X, yy, 12.6), (30.0, yy, 12.6), (0, 0, -1), 0.6, 0.6) for yy in (57.6, 66.0)]) - louvre
     recess = box(15.0, 31.5, 41.3, 80.0, 14.2, 28.6); arm = box(15.0, 31.5, 41.3, 80.0, 28.6, 40.0)          # beside the link the core is dark, so the joint sits in shadow; its front is the top of the light grey upper arm
     P = [(core - room - recess - arm, ORANGE), ((core - room) ^ recess, BLACK), ((core - room) ^ arm, GREY_L)] + [(q - room, c) for q, c in shoulder_armour()]
-    boss = rnd(hull([(x, y, z) for x0, x1, y0, y1, zz in ((22.4, 41.0, 20.6, 41.0, 28.0), (22.4, 41.0, 23.4, 41.0, 42.6), (22.4, 41.0, 25.2, 41.0, 46.9)) for x in (x0, x1) for y in (y0, y1) for z in (zz,)]), 0.6)
-    P.append((boss - room, BLACK))                                                                       # the raised outer half of the block carries the wing plate's post
+    boss = rnd(hull([(x, y, z) for x0, x1, y0, y1, zz in ((22.4, 41.0, 20.6, 41.0, 28.0), (22.4, 41.0, 20.6, 41.0, 46.9)) for x in (x0, x1) for y in (y0, y1) for z in (zz,)]), 0.6)
+    P.append((boss - room, BLACK))                                                                       # the raised outer half of the block carries the blade's post
     P.append((rbox(17.0, 28.6, 21.2, 45.8, 13.4, 14.6, 0.3) - room, BLACK))
     P += [(hull([(x, y, z) for x in (17.2, 28.4) for y, z in ((v, 13.5), (v + 2.2, 13.5), (v + 2.2, 12.9), (v + 1.2, 12.7))]), GREY_D) for v in np.arange(22.4, 43.0, 3.3)]
     P.append((bolts('z', 12.6, [(18.0, 19.6), (28.0, 19.6), (18.0, 49.6), (28.0, 49.6)], s=-1, r=0.42, h=0.6), GREY_D))
     x0, x1 = BUMP_KN; y, z = BUMP_H
     P.append(((cyl(((x0 + x1) / 2, y, z), 'x', 2.2, x1 - x0, 48) + box(x0, x1, y - 1.9, y + 2.2, z, 14.0)) - cyl((31.0, y, z), 'x', 1.1 + SC, 30.0, 40), DARK))      # the bumper end's hinge
     P.append((M.sphere(0.45, 16).translate([x0, y, z + 1.8]), DARK))                                    # its click
-    bed = front + wing_socket() + bumper_room() + plug
+    bed = front + wing_socket() + crown_room() + vent_room() + bumper_room() + plug
     # spine: past the inner side of the wheel to the upper arm
     sp = px(27.4, 30.9, [(24.0, 12.8), (62.5, 12.8), (88.0, 13.4), (88.0, 29.0), (62.5, 29.0), (52.0, 31.8), (24.0, 34.0)], k=0.5)
-    P.append((sp - plug - wing_socket() - turn, DARK))
-    cov = cover_room(); P = [(q - cov, c) for q, c in P]
+    P.append((sp - plug - wing_socket() - crown_room() - vent_room() - turn, DARK))
     P += upper_arm(turn, plug)
     P += [(q - bed - box(43.0, 47.2, 13.0, 17.35, 25.0, 27.3), c) for q, c in soft(fender())] + soft(step_box())      # without the thin tab under the headlight's corner
     P.append((box(33.0, 38.0, 84.0, 92.0, 12.6, 31.0), DARK))                                          # joins fender, step box and arm block
     P += [((q ^ box(36.0, 50.0, 17.3, 40.0, 26.6, 50.0)) - bed, c) for q, c in soft(lamp_housing(), 0.5)]           # the side of the headlight housing stays on the shoulder
     P += [(q - bed, c) for q, c in lower_lamps()]
+    P += crown_pin()
     return elbow_upper(keep(P))
 
 def upper_arm(turn, plug):
@@ -1263,7 +1360,7 @@ def upper_arm(turn, plug):
     up = union([rnd(px(UPPER_X, 30.4, [(54.8, 24.0), (54.8, 30.2), (56.0, 31.4), (95.2, 31.4), (95.2, 11.4), (72.0, 11.4), (68.0, 15.0)], k=0.8), 0.6), rnd(px(28.0, 34.8, [(85.2, 13.6), (85.2, 28.6), (87.6, 31.0), (95.2, 31.0), (95.2, 11.4), (87.4, 11.4)], k=1.2), 0.8),
                 rnd(px(29.8, 35.4, [(88.0, 11.4), (88.0, 32.6), (104.0, 32.6), (106.6, 30.0), (106.6, 13.0), (105.0, 11.4)], k=0.5), 0.4)])
     up = grooves(up, [slot((UPPER_X, yy, zz), (30.0, yy, zz), (0, 0, n), 0.6, 0.6) for yy in (78.0, 91.0) for zz, n in ((31.4, 1), (11.4, -1))] + [slot((UPPER_X, yy, 11.0), (UPPER_X, yy, 31.6), (-1, 0, 0), 0.6, 0.6) for yy in (78.0, 91.0)])
-    P.append((up - turn - cover_room(), GREY_L)); P += cover_pin()
+    P.append((up - turn, GREY_L))
     P.append((rbox(UPPER_X - 0.4, UPPER_X + 0.4, 80.0, 89.4, 15.0, 27.0, 0.25), GREY))
     hub = cyl(((CORE_X + HUB_X) / 2, wy, wz), 'x', 17.0, HUB_X - CORE_X, 128) ^ box(0.0, 30.0, 30.0, 80.0, 11.6, 32.2)      # round shoulder hub on the pin's inner end
     pocket = union([box(1.9, 7.9, 41.6, 71.0, a, b) for a, b in ((30.8, 40.0), (0.0, 13.0))])                    # its front and back: dark pockets with a ladder of ribs
@@ -1272,35 +1369,6 @@ def upper_arm(turn, plug):
     P += [(rbox(1.7, 8.1, yy, yy + 1.5, a, b, 0.2) ^ hub - plug, GREY) for yy in np.arange(42.6, 70.0, 3.1) for a, b in ((30.6, 31.8), (12.0, 13.2))]
     P.append((cyl((CORE_X + 0.3, wy, wz), 'x', 5.0, 1.6, 64), GREY))
     return P
-
-COVER_H, COVER_L = (70.2, 30.2), 17.0                       # the joint cover's hinge (Y, Z), along X, in the front of the upper arm, and its length
-
-def arm_cover():
-    """Side A joint cover: a grey armour plate sunk in the front of the upper arm. In the truck it lies folded down; on the robot it flips
-    180 degrees up over the channel the shoulder link has left, so the joint is out of sight. Drawn as in the truck: its face is underneath."""
-    y, z = COVER_H; L = COVER_L
-    body = rnd(hull([(x, yy, zz) for x, yy in ((15.0, y + 2.6), (29.6, y + 2.6), (29.6, y + L - 3.0), (26.8, y + L), (17.8, y + L), (15.0, y + L - 3.0)) for zz in (28.8, 30.8)]), 0.35)
-    face = rnd(hull([(x, yy, zz) for e, zz in ((0.0, 29.0), (0.7, 28.0)) for x, yy in ((16.6 + e, y + 4.2 + e), (28.0 - e, y + 4.2 + e), (28.0 - e, y + L - 4.0 - e), (25.9 - e, y + L - 1.8 - e), (18.7 + e, y + L - 1.8 - e), (16.6 + e, y + L - 4.0 - e))]), 0.25)
-    inset = box(18.8, 25.8, y + 6.4, y + L - 4.2, 27.0, 28.7)
-    kn = cyl((22.3, y, z), 'x', 1.9, 9.8, 40) + box(17.4, 27.2, y, y + 3.4, 28.9, 30.7)
-    bore = cyl((22.3, y, z), 'x', 1.0 + SC, 16.0, 40)
-    P = [(body - bore, GREY_L), (face - inset, GREY_L), (inset ^ box(0.0, 40.0, 0.0, 100.0, 28.45, 29.0), BLACK), (kn - bore, GREY)]
-    P += [(rbox(19.3, 25.3, yy, yy + 1.3, 27.95, 28.8, 0.2), GREY_D) for yy in np.arange(y + 7.0, y + L - 5.4, 2.0)]
-    P.append((M.sphere(0.4, 16).translate([27.2, y + 1.62, z]), GREY_D)); return P
-
-def cover_room():
-    """Cut from the upper arm: the cover's two beds (folded, up over the joint) and the slot its knuckle turns in."""
-    y, z = COVER_H; L = COVER_L
-    bed = hull([(x, yy, zz) for x, yy in ((14.0, y + 2.3), (29.9, y + 2.3), (29.9, y + L - 2.9), (26.9, y + L + 0.3), (14.0, y + L + 0.3)) for zz in (27.0, 40.0)])
-    up = hull([(x, yy, zz) for x, yy in ((14.0, y - 2.3), (29.9, y - 2.3), (29.9, y - L - 2.0), (14.0, y - L - 2.0)) for zz in (29.2, 40.0)])
-    return bed + up + cyl((22.3, y, z), 'x', 2.2, 10.4, 48) + box(17.1, 27.5, y - 2.4, y + 2.4, 28.5, 40.0) + cyl((22.3, y, z), 'x', 1.0, 11.0, 24) + \
-        union([M.sphere(0.6, 16).translate([27.5, y + d, z]) for d in (1.62, -1.62)])
-
-def cover_pin():
-    """The cover's pin, fixed in the arm, and what shows in the empty bed once the cover is up: a dark ribbed panel."""
-    y, z = COVER_H; L = COVER_L
-    P = [(cyl((22.3, y, z), 'x', 1.0, 13.6, 40), SILVER), (box(15.4, 29.4, y + 2.6, y + L, 26.0, 26.9), BLACK)]
-    return P + [(rbox(17.0, 27.8, yy, yy + 1.4, 26.4, 27.5, 0.25), GREY_D) for yy in np.arange(y + 4.4, y + L - 2.0, 2.6)]
 
 def elbow_upper(P):
     """The upper arm's half of the elbow: two knuckles with the pin's bore."""
@@ -2698,7 +2766,7 @@ def build():
     dz = door_zone(0.25); dz = dz + dz.mirror([1, 0, 0])
     m.parts['chassis'] = kin.Part('chassis', 'waist', keep([(q - dz, c) for q, c in m.parts['chassis'].pieces]), 'frame')
     low, high = box(-60.0, 60.0, 0.0, 200.0, 0.0, SPLIT[0]), box(-60.0, 60.0, 0.0, 200.0, SPLIT[1], 150.0) + ring_step(True) - ring_ribs(0.3)
-    fins = wing_fin(0.3) + box(24.0, 35.0, 60.0, 67.4, 47.0, 49.0); fins = fins + fins.mirror([1, 0, 0])      # slots for the wing plates' fins
+    fins = rnd(box(CRH[0] - 2.55, 40.0, 46.0, 73.2, CRH[1] - 2.95, CRH[1] + 2.45), 0.3); fins = fins + fins.mirror([1, 0, 0])      # room for the hinges of the fenders' crowns
     lowcut = sc + dz + fins + box(-40.0, 40.0, 40.0, 55.05, 30.0, 66.0) + cab_front_cut()
     back = box(-33.2, 33.2, 94.8, 120.0, 0.0, 70.0)                                             # its back wall, inside the deck, is dark: on the robot it shows above the waist
     dk = box(-30.6, 30.6, 97.0, 114.0, 33.0, 62.0)                                                 # round the hollow for the folded nose the lower cab is dark
@@ -2729,13 +2797,14 @@ def build():
         box(30.0, 34.3, 55.6, 58.5, 44.05, 46.0)       # 0.25 mm seam all round: the fender is a moving part
     m.side('fender_', 'slink_', keep([(q - near, c) for q, c in shoulder()]) + arm_pins(), 'fender')
     m.side('wing_', 'fender_', keep([(q - near, c) for q, c in wing_plate()]), 'fender')
+    m.side('crown_', 'fender_', keep([(q - near, c) for q, c in crown()]), 'fender')
+    m.side('vent_', 'fender_', vent(), 'fender')
     m.side('bump_', 'fender_', bumper_fold(), 'fender')
     m.side('lamp_', 'grille', headlight(), 'lamp')
     ton = lambda c: union([box(x - c, 0.5, 4.75 - c, 5.9 + 2 * c, z0 - c, z1 + c) for x, z0, z1 in ((-0.22, 10.8, 20.7),)])                 # side A's half of the centre bumper has a tongue that runs into side B's: no light through the seam
     for n, f in (('bump_A', lambda P: P + [(ton(0.0), BLACK)]), ('bump_B', lambda P: [(q - ton(0.3), c) for q, c in P])):
         p = m.parts[n]; m.parts[n] = kin.Part(p.name, p.parent, keep(f(p.pieces)), p.role)
     m.side('fwh_', 'fender_', front_wheel(), 'wheel')
-    m.side('acov_', 'fender_', arm_cover(), 'arm')
     rest = seam([q.transform(kin.about((34.0, *DOOR_H), (1, 0, 0), -180.0)[:3].tolist()) for q, _ in door], (28.0, 33.5, 100.0, 111.0, 26.0, 33.0), (0.2, 0.2, 0.2))      # the unfolded door's roof edge clears the stack boxes
     m.side('farm_', 'fender_', keep([(q - rest, c) for q, c in forearm()]), 'arm')
     m.side('door_', 'farm_', door, 'arm')
@@ -2817,15 +2886,16 @@ def build():
              kin.rot_move('knee_', (15.0, KNEE_PIN[0], KNEE_PIN[1]), (1, 0, 0), -180.0))
     m.stroke('Arms', 'arms: each side turns 90 degrees down on the shoulder joint: fender on top with the wheel behind it, forearm hanging', kin.rot_move('fender_', (24.0, *SHT), (1, 0, 0), -90.0))
     m.stroke('Arms', 'bumper ends: each folds 180 degrees round and lies flat behind its shoulder', kin.rot_move('bump_', (31.0, *BUMP_H), (1, 0, 0), 180.0))
-    m.stroke('Arms', f'shoulder wings: lift each wing plate {WPOP:.1f} mm forward on its post, up out of its bed in the fender', kin.slide_move('wing_', (0, 0, WPOP)))
-    m.stroke('Arms', f'shoulder wings: turn each plate {-WSWING:.0f} degrees: its wide end swings in past the chest and down, and its point comes out at the top, beyond the shoulder', kin.rot_move('wing_', (*WPIV, 0), (0, 0, 1), WSWING))
-    m.stroke('Arms', f'wing lock: press each plate {WPOP:.1f} mm back in; the key under it drops into the second of its two slots, so it can\'t turn', kin.slide_move('wing_', (0, 0, -WPOP)))
+    m.stroke('Arms', f'shoulder tops: slide the dark cap with the vent box {VUP:.0f} mm up out of the top of each shoulder', kin.slide_move('vent_', (0, -VUP, 0)))
+    m.stroke('Arms', 'fender crowns: flip the crown of each fender 180 degrees in on its hinge; the wheel is bare, and its light grey side is the front of the upper arm', kin.rot_move('crown_', (CRH[0], 0, CRH[1]), (0, 1, 0), -180.0))
+    m.stroke('Arms', f'shoulder blades: lift each blade (the hood\'s outer strip) {WPOP:.1f} mm forward on its post, up out of its bed', kin.slide_move('wing_', (0, 0, WPOP)))
+    m.stroke('Arms', f'shoulder blades: turn each one {-WSWING:.0f} degrees: its back end swings up and out, beyond the wheel, and its front end with the amber lamp comes down beside the chest', kin.rot_move('wing_', (*WPIV, 0), (0, 0, 1), WSWING))
+    m.stroke('Arms', f'blade lock: press each blade {WPOP:.1f} mm back in; the key under it drops into the second of its two slots, so it can\'t turn', kin.slide_move('wing_', (0, 0, -WPOP)))
     m.stroke('Arms', 'forearms: each cab side (door, window and roof edge) unfolds 180 degrees at the elbow and lies along the forearm', kin.rot_move('door_', (34.0, *DOOR_H), (1, 0, 0), -180.0))
     m.stroke('Arms', f'forearm plates: slide the orange plate on the front of each forearm {FP_OUT:.0f} mm up over the hollow at the elbow', kin.slide_move('fplate_', (0, FP_OUT, 0)))
     m.stroke('Arms', f'fists: each fist slides {FIST_OUT:.1f} mm out of the end of the door, its outer half folded on top', kin.slide_move('fist_', (0, -FIST_OUT, 0)))
     m.stroke('Arms', 'fists: the outer half, with the ring and little finger, swings 180 degrees round beside the inner half', kin.rot_move('fing_', (FIST_AX[0], 0, FIST_AX[1]), (0, 1, 0), 180.0))
     m.stroke('Arms', f'fist lock: push each fist back in {FIST_BACK:.1f} mm; its peg drops into the end of the door, so it can\'t fold back', kin.slide_move('fist_', (0, FIST_BACK, 0)))
-    m.stroke('Arms', 'joint covers: flip the grey plate in the front of each upper arm 180 degrees up over the joint, until it clicks flush', kin.rot_move('acov_', (22.3, *COVER_H), (1, 0, 0), 180.0))
     m.stroke('Skirt', f'side skirts: flare out {FLARE:.0f} degrees', kin.rot_move('sskirt_', (SSH[0], 0, SSH[1]), (0, 1, 0), -FLARE))
     m.stroke('Skirt', f'side skirts: a blade slides {BLADE:.0f} mm down out of each', kin.slide_move('sblade_', (0, 0, -BLADE)))
     m.stroke('Head', 'roof: the middle of the cab roof and fairing opens 180 degrees back on its hinge; it is the top of the backpack',
