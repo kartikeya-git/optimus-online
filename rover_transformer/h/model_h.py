@@ -501,29 +501,28 @@ def fender():
                                                       for t in np.radians((22, 45, 68, 90))] + [(34.0, 51.6)]
     body = rnd(px(34.0, 46.5, prof, k=1.4) ^ py(0.0, 100.0, roll), 1.1)
     body = cut(body, cyl((40.0, wy, WR), 'x', ARCH_R, 20.0, 96))
-    body = grooves(body, [slot((46.5, 24.6, 39.6), (46.5, 31.0, 39.6), XA), slot((46.5, 79.2, 39.4), (46.5, 88.6, 39.4), XA),
-                          slot((46.5, 79.4, 10.0), (46.5, 79.4, 39.4), XA), slot((40.0, 66.0, 51.4), (40.0, 82.0, 50.4), (0.3, 0, 1))])
+    body = grooves(body, [slot((46.5, 24.6, 39.6), (46.5, 31.0, 39.6), XA), slot((46.5, 84.8, 40.4), (46.5, 88.6, 40.4), XA), slot((40.0, 66.0, 51.4), (40.0, 82.0, 50.4), (0.3, 0, 1))])
     P.append((body, ORANGE))
     P.append((rnd(pz(26.0, 47.0, [(44.0, 14.0), (45.4, 14.6), (46.5, 16.4), (46.5, 24.5), (44.0, 24.5)], k=0.9), 0.7), ORANGE))   # corner face
     P.append((rbox(46.0, 46.8, 15.8, 23.4, 27.4, 37.6, 0.3), ORANGE_D))                      # inset under the marker
     P.append((bolts('x', 46.7, [(17.0, 28.4), (22.4, 28.4), (17.0, 36.6), (22.4, 36.6)], r=0.32, h=0.5), GREY_D))
     P.append((rbox(45.9, 46.9, 16.0, 22.6, 38.8, 42.4, 0.35), BLACK))                       # side marker
     P.append((rbox(46.3, 47.1, 16.6, 22.0, 39.4, 41.8, 0.3), AMB))
-    FB = [(27.6, 21.0), (33.2, 41.8), (43.6, 49.0), (68.4, 49.0), (78.6, 41.8), (82.8, 30.0), (82.8, 6.0)]
+    FB = [(27.6, 21.0), (33.2, 41.8), (43.6, 49.0), (68.4, 49.0), (77.0, 42.6), (80.3, 33.5), (80.3, 6.0)]
     clear = cyl((40.0, wy, WR), 'x', WR + 1.2, 30.0, 128)
     P.append((band(43.8, 48.8 + FLARE_W, FB, 5.6, (wy, WR)) - clear, ORANGE))                          # thick angular arch band (sheet)
-    P.append((bolts('x', 48.8 + FLARE_W, [(31.8, 27.0), (36.4, 41.8), (48.0, 46.6), (64.0, 46.6), (76.0, 41.6), (80.5, 30.0), (80.5, 12.0)],
+    P.append((bolts('x', 48.8 + FLARE_W, [(31.8, 27.0), (36.4, 41.8), (48.0, 46.6), (64.0, 46.6), (74.8, 41.6), (78.6, 32.0), (77.6, 9.6)],
                     r=0.42, h=0.6), GREY_D))
-    P.append((rbox(46.8, 47.6, 79.2, 82.0, 6.4, 9.0, 0.3), BLACK))                           # rubber foot of the guard
+    P.append((rbox(46.8, 47.6, 76.6, 79.4, 6.4, 9.0, 0.3), BLACK))                           # rubber foot of the guard
     P.append((arch('x', 30.6, 44.5, wy, WR, ARCH_R - 1.2, ARCH_R + 0.05, deg0=-26, deg1=206, n=48, k=0.3), BLACK))   # liner
     P += axle(wy)
-    plate = rnd(px(46.0, 47.3, [(80.2, 11.0), (80.2, 38.6), (88.6, 38.6), (88.6, 11.0)], k=0.5), 0.5)
-    P.append((cut(plate, rbox(46.5, 48.5, 83.4, 86.0, 13.0, 35.6, 0.5)), ORANGE))             # rear plate
-    P.append((box(46.4, 46.7, 83.4, 86.0, 13.0, 35.6), BLACK))                               # rear vent
-    guard = rnd(px(34.6, 44.4, [(76.0, 6.0), (82.8, 6.0), (82.8, 32.0), (76.0, 32.0)], k=0.6), 0.6)
+    plate = rnd(px(46.0, 47.3, [(81.6, 11.0), (81.6, 30.0), (84.8, 38.6), (88.6, 38.6), (88.6, 11.0)], k=0.5), 0.5)
+    P.append((cut(plate, rbox(46.5, 48.5, 84.0, 86.6, 13.0, 34.6, 0.5)), ORANGE))             # rear plate
+    P.append((box(46.4, 46.7, 84.0, 86.6, 13.0, 34.6), BLACK))                               # rear vent
+    guard = rnd(px(34.6, 44.4, [(75.0, 6.0), (80.3, 6.0), (80.3, 33.0), (75.0, 33.0)], k=0.6), 0.6)
     P.append((guard - clear, ORANGE))                                                          # mudguard behind the wheel, inside the band
-    P += [(rbox(46.5, 47.3, 83.5, 85.9, z, z + 0.6, 0.15), GREY_D) for z in np.arange(14.0, 35.0, 2.2)]
-    P.append((bolts('x', 47.3, [(81.4, 12.4), (87.4, 12.4), (81.4, 37.2), (87.4, 37.2)], r=0.38, h=0.55), GREY_D))
+    P += [(rbox(46.5, 47.3, 84.1, 86.5, z, z + 0.6, 0.15), GREY_D) for z in np.arange(14.0, 34.0, 2.2)]
+    P.append((bolts('x', 47.3, [(82.7, 12.4), (87.7, 12.4), (85.6, 37.0), (87.7, 37.0)], r=0.38, h=0.55), GREY_D))
     P.append((bolts('x', 46.5, [(27.5, 36.0), (27.5, 30.0), (27.5, 12.0), (76.0, 43.6)]), GREY_D))
     return P
 
@@ -1205,7 +1204,7 @@ def crown():
     pan = rnd(hull([(xx, yy, zz) for xx, zz, d in ((36.0, 47.6, 0.0), (36.4, 45.0, 0.4), (40.6, 43.4, 1.4), (47.0, 43.4, 1.4), (49.9, 44.6, 0.4), (49.9, 47.6, 0.0)) for yy in (y(50.6) + d, CR_END - 0.6 - d)]), 0.5)      # the hidden side: the upper arm's front, in three facets
     pan = pan ^ box(30.0, 60.0, 40.0, 80.0, 40.0, 48.4)
     P = [(q - hull([(xx, yy, zz) for xx in (30.0, 60.0) for yy, zz in ((40.0, 40.0), (40.0, 45.2), (53.0, 45.2), (56.0, 43.0), (56.0, 40.0))]), c) for q, c in P]      # its upper end passes under the blade
-    skin = box(20.0, 49.9, 40.0, CR_END - 0.7, 40.0, 47.7) ^ union([q for q, _ in P]).translate([0.0, 0.0, -1.3]); P = keep([(q - skin, c) for q, c in P] + [(q ^ skin, GREY_L) for q, c in P])
+    skin = box(20.0, 50.5, 40.0, CR_END - 0.7, 40.0, 47.7) ^ union([q for q, _ in P]).translate([0.0, 0.0, -1.3]); P = keep([(q - skin, c) for q, c in P] + [(q ^ skin, GREY_L) for q, c in P])
     gv = [slot((36.0, yy, 42.4), (51.0, yy, 42.4), (0, 0, -1), 0.6, 3.6) for yy in (54.6, 66.2)]
     pan = pan - union(gv) - hull([(xx, yy, zz) for xx in (30.0, 60.0) for yy, zz in ((40.0, 40.0), (40.0, 45.2), (53.0, 45.2), (56.0, 43.0), (56.0, 40.0))])
     pan = pan - hull([(xx, yy, zz) for xx in (43.0, 60.0) for yy, zz in ((65.0, 49.0), (65.0, 47.4), (73.0, 44.0), (73.0, 49.0))])
@@ -1333,7 +1332,7 @@ def shoulder():
     louvre = rbox(17.4, 28.2, 21.6, 45.4, 11.0, 13.7, 0.5)                                            # vent panel in its back face (the truck's underside)
     core = grooves(core, [slot((WALL_X, yy, 12.6), (36.0, yy, 12.6), (0, 0, -1), 0.7, 0.6) for yy in (19.6, 47.4)] + [slot((WALL_X, yy, 12.6), (30.0, yy, 12.6), (0, 0, -1), 0.6, 0.6) for yy in (57.6, 66.0)]) - louvre
     recess = box(15.0, 31.5, 41.3, 80.0, 14.2, 28.6); arm = box(15.0, 31.5, 41.3, 80.0, 28.6, 40.0)          # beside the link the core is dark, so the joint sits in shadow; its front is the top of the light grey upper arm
-    P = [(core - room - recess - arm, ORANGE), ((core - room) ^ recess, BLACK), ((core - room) ^ arm, GREY_L)] + [(q - room, c) for q, c in shoulder_armour()]
+    top_ = box(0.0, 60.0, 0.0, 47.0, 0.0, 60.0); P = [((core - room - recess - arm) ^ top_, DARK), (core - room - recess - arm - top_, GREY_L), ((core - room) ^ recess, BLACK), ((core - room) ^ arm, GREY_L)] + [(q - room, c) for q, c in shoulder_armour()]
     boss = rnd(hull([(x, y, z) for x0, x1, y0, y1, zz in ((22.4, 41.0, 20.6, 41.0, 28.0), (22.4, 41.0, 20.6, 41.0, 46.9)) for x in (x0, x1) for y in (y0, y1) for z in (zz,)]), 0.6)
     P.append((boss - room, BLACK))                                                                       # the raised outer half of the block carries the blade's post
     P.append((rbox(17.0, 28.6, 21.2, 45.8, 13.4, 14.6, 0.3) - room, BLACK))
@@ -1347,34 +1346,63 @@ def shoulder():
     sp = px(27.4, 30.9, [(24.0, 12.8), (62.5, 12.8), (88.0, 13.4), (88.0, 29.0), (62.5, 29.0), (52.0, 31.8), (24.0, 34.0)], k=0.5)
     P.append((sp - plug - wing_socket() - crown_room() - vent_room() - turn, DARK))
     P += upper_arm(turn, plug)
-    P += [(q - bed - box(43.0, 47.2, 13.0, 17.35, 25.0, 27.3), c) for q, c in soft(fender())] + soft(step_box())      # without the thin tab under the headlight's corner
-    P.append((box(33.0, 38.0, 84.0, 92.0, 12.6, 31.0), DARK))                                          # joins fender, step box and arm block
+    P += [(q - bed - box(43.0, 47.2, 13.0, 17.35, 25.0, 27.3) - guard_zone(0.35), c) for q, c in soft(fender())]      # without the thin tab under the headlight's corner, and without its rear end: that is the elbow guard
+    P.append((box(29.0, 36.0, 74.0, 80.2, 13.0, 28.4) - cyl((40.0, *SHT), 'x', WR + 1.2, 30.0, 128), DARK))      # joins the rear end of the arch to the spine
     P += [((q ^ box(36.0, 50.0, 17.3, 40.0, 26.6, 50.0)) - bed, c) for q, c in soft(lamp_housing(), 0.5)]           # the side of the headlight housing stays on the shoulder
     P += [(q - bed, c) for q, c in lower_lamps()]
     P += crown_pin()
     return elbow_upper(keep(P))
 
+def octo(y, x0, x1, z0, z1, k):
+    """An octagon round the arm at Y = y: corners cut by k."""
+    return [(x, y, z) for x, z in ((x0 + k, z0), (x1 - k, z0), (x1, z0 + k), (x1, z1 - k), (x1 - k, z1), (x0 + k, z1), (x0, z1 - k), (x0, z0 + k))]
+
 def upper_arm(turn, plug):
-    """Light grey upper arm between the spine and the step box, and the dark hub on the shoulder pin."""
+    """The upper arm: slim, light grey and faceted, it tapers to a black elbow with round joint covers. And the dark hub on the shoulder pin."""
     wy, wz = SHT; P = []
-    up = union([rnd(px(UPPER_X, 30.4, [(54.8, 24.0), (54.8, 30.2), (56.0, 31.4), (95.2, 31.4), (95.2, 11.4), (72.0, 11.4), (68.0, 15.0)], k=0.8), 0.6), rnd(px(28.0, 34.8, [(85.2, 13.6), (85.2, 28.6), (87.6, 31.0), (95.2, 31.0), (95.2, 11.4), (87.4, 11.4)], k=1.2), 0.8),
-                rnd(px(29.8, 35.4, [(88.0, 11.4), (88.0, 32.6), (104.0, 32.6), (106.6, 30.0), (106.6, 13.0), (105.0, 11.4)], k=0.5), 0.4)])
-    up = grooves(up, [slot((UPPER_X, yy, zz), (30.0, yy, zz), (0, 0, n), 0.6, 0.6) for yy in (78.0, 91.0) for zz, n in ((31.4, 1), (11.4, -1))] + [slot((UPPER_X, yy, 11.0), (UPPER_X, yy, 31.6), (-1, 0, 0), 0.6, 0.6) for yy in (78.0, 91.0)])
+    up = rnd(hull(octo(54.8, UPPER_X, 30.4, 18.0, 31.4, 1.8) + octo(68.0, UPPER_X, 30.4, 11.4, 31.4, 2.4) + octo(75.4, UPPER_X, 30.4, 11.4, 31.4, 2.4) + octo(81.4, 17.4, 30.4, 14.4, 29.6, 2.2)), 0.5)
+    up = grooves(up, [slot((19.2, 56.0, zz), (19.2, 76.0, zz), (0, 0, n), 0.6, 0.6) for zz, n in ((31.4, 1), (11.4, -1))] + [slot((14.0, 75.4, zz), (30.0, 75.4, zz), (0, 0, n), 0.6, 0.6) for zz, n in ((31.4, 1), (11.4, -1))] + [slot((UPPER_X, 75.4, 13.0), (UPPER_X, 75.4, 30.0), (-1, 0, 0), 0.6, 0.6)])
     P.append((up - turn, GREY_L))
-    P.append((rbox(UPPER_X - 0.4, UPPER_X + 0.4, 80.0, 89.4, 15.0, 27.0, 0.25), GREY))
-    hub = cyl(((CORE_X + HUB_X) / 2, wy, wz), 'x', 17.0, HUB_X - CORE_X, 128) ^ box(0.0, 30.0, 30.0, 80.0, 11.6, 32.2)      # round shoulder hub on the pin's inner end
-    pocket = union([box(1.9, 7.9, 41.6, 71.0, a, b) for a, b in ((30.8, 40.0), (0.0, 13.0))])                    # its front and back: dark pockets with a ladder of ribs
-    P.append((hub - pocket - plug - (cyl((CORE_X, wy, wz), 'x', 9.6, 1.6, 96) - cyl((CORE_X, wy, wz), 'x', 7.4, 3.0, 96)), DARK))
-    P += [(box(1.7, 8.1, 41.4, 71.2, a, b) ^ hub - plug, BLACK) for a, b in ((30.4, 30.8), (13.0, 13.4))]
-    P += [(rbox(1.7, 8.1, yy, yy + 1.5, a, b, 0.2) ^ hub - plug, GREY) for yy in np.arange(42.6, 70.0, 3.1) for a, b in ((30.6, 31.8), (12.0, 13.2))]
+    P.append((rbox(UPPER_X - 0.4, UPPER_X + 0.4, 62.0, 73.0, 15.6, 27.0, 0.25) - turn, GREY))
+    core = rnd(hull(octo(79.0, 18.6, 30.6, 15.0, 28.6, 2.0) + octo(94.8, 18.6, 30.6, 14.4, 28.6, 2.0)), 0.4)                                                # the elbow: black, ribbed, with a round cover on each side
+    core = core - union([box(10.0, 40.0, yy, yy + 1.0, a, b) for yy in (82.6, 84.8, 91.8) for a, b in ((0.0, 15.4), (28.0, 40.0))])
+    P.append((core, BLACK))
+    P.append((cyl((23.9, 88.0, 21.6), 'x', 6.6, 14.4, 72), DARK))
+    P += [(cyl((x, 88.0, 21.6), 'x', 4.6, 1.2, 64) - cyl((x + d, 88.0, 21.6), 'x', 2.6, 1.0, 48), GREY) for x, d in ((16.6, -0.7),)]
+    link = rnd(px(29.8, 34.2, [(79.0, 13.6), (79.0, 28.6), (84.0, 31.6), (103.6, 32.5), (106.6, 30.0), (106.6, 13.4), (104.4, 11.6), (84.0, 11.6)], k=0.6), 0.4)
+    P.append((grooves(link, [slot((34.2, 84.0, zz), (34.2, 104.0, zz), XA, 0.5, 0.4) for zz in (15.6, 26.0)]), BLACK))
+    hub = cyl(((CORE_X + HUB_X) / 2, wy, wz), 'x', 17.0, HUB_X - CORE_X, 128) ^ box(0.0, 30.0, 30.0, 80.0, 11.6, 32.2)      # round shoulder hub on the pin's inner end: smooth and dark, the shadow between chest and arm
+    hub = grooves(hub, [slot((x, 41.0, zz), (x, 71.0, zz), (0, 0, n), 0.6, 0.6) for x in (3.4, 6.4) for zz, n in ((32.2, 1), (11.6, -1))])
+    P.append((hub - plug - (cyl((CORE_X, wy, wz), 'x', 9.6, 1.6, 96) - cyl((CORE_X, wy, wz), 'x', 7.4, 3.0, 96)), DARK))
     P.append((cyl((CORE_X + 0.3, wy, wz), 'x', 5.0, 1.6, 64), GREY))
     return P
+
+GUARD_R, GUARD_Y = 27.4, 80.75                             # the forearm's elbow guard: how far it reaches past the elbow's axis, and its front edge below that (truck: Y)
+
+def guard_zone(c=0.0):
+    """Side A: the part of the fender behind the wheel arch that belongs to the forearm (grown by c). Round the elbow's axis its edge is an arc, so it passes
+    under the wheel when the elbow bends."""
+    ey, ez = ELB
+    return cyl((50.0, ey, ez), 'x', GUARD_R + c, 30.8 + 2 * c, 160) + box(34.6 - c, 65.4, GUARD_Y - c, ey, -5.0, ez)
+
+def elbow_guard():
+    """The forearm's pointed elbow guard: in the truck the panel behind the front wheel with its vent, and the step box under the door, in one piece. Its
+    hidden inner side slopes, so on the robot it runs out to a point beyond the elbow."""
+    ey, ez = ELB; z = guard_zone()
+    P = [(q ^ z, c) for q, c in soft(fender())] + soft(step_box())
+    slope = pz(-5.0, 60.0, [(33.0, 79.0), (43.6, 79.0), (43.0, 82.6), (35.2, 97.0), (33.0, 97.0)])                # hidden in the truck: its inner upper corner
+    turn = sector_x((0.0, ey, ez), 0.0, 9.2, 84.0, 246.0, 34.0, 41.3, 18) + box(34.0, 41.3, ey - 6.0, ey, ez - 3.25, ez) + cyl((37.7, ey, ez), 'x', 3.3, 7.4, 48) + box(20.0, 35.4, 99.0, 150.0, 0.0, 60.0)      # the elbow turns in here
+    fill = rnd(px(40.0, 44.6, [(82.0, 12.0), (82.0, 31.0), (92.0, 32.6), (109.6, 32.6), (109.6, 12.0)], k=0.8), 0.4)
+    P = [(q - slope - turn, c) for q, c in P + [(fill, ORANGE)]]
+    P.append(((pz(12.6, 19.6, [(34.8, 81.6), (46.0, 81.6), (46.0, 98.0), (34.8, 98.0)]) ^ (slope + box(40.0, 46.0, 81.6, 98.0, 12.6, 19.6))) - turn, BLACK))      # a dark wall closes the gap behind the slope
+    return keep([(grooves(q, [slot((44.6, 83.4, 33.0), (37.4, 97.6, 33.0), (0, 0, 1), 0.7, 0.9), slot((37.4, 97.6, 33.0), (43.4, 104.0, 33.0), (0, 0, 1), 0.7, 0.9)]) if c == ORANGE else q, c) for q, c in P])
 
 def elbow_upper(P):
     """The upper arm's half of the elbow: two knuckles with the pin's bore."""
     ey, ez = ELB
     P.append((cyl((39.4, ey, ez), 'x', 2.9, 3.0, 48) + box(37.9, 40.9, ey - 7.5, ey, ez - 2.9, ez + 2.4), DARK))     # elbow knuckles
     P.append((cyl((32.0, ey, ez), 'x', 2.9, 3.4, 48) + box(30.3, 33.7, ey - 7.0, ey, ez - 2.9, ez + 2.6), DARK))
+    P.append((box(33.0, 40.9, ey - 7.7, ey - 4.3, ez - 2.9, ez + 2.6), DARK))                                  # the bridge from the arm to its outer knuckle, over the forearm's
     pin = cyl((37.0, ey, ez), 'x', 1.7 + SC, 20.0, 40)
     room = union([cyl(((x0 + x1) / 2, ey, ez), 'x', 3.4, x1 - x0, 48) for x0, x1 in ((34.0, 37.6), (41.2, 45.4))])
     dim = union([M.sphere(0.85, 20).translate([33.7, ey - 2.4 * np.sin(np.radians(t)), ez - 2.4 * np.cos(np.radians(t))]) for t in (0, -30, -60)])
@@ -1480,14 +1508,15 @@ def door_armour(cab_pieces):
     P.append((M.sphere(0.5, 16).translate([35.0, y, z + 3.1]), GREY_D))                              # fold click
     step = box(10.0, 30.2, 94.7, 113.0, 30.0, 45.3) + box(10.0, 30.2, 101.5, 113.0, 30.0, 57.2)              # the hollow over the waist (truck): dark, like a recess in the forearm's top
     P = keep([(q - step, c) for q, c in P] + [(q ^ step, DARK) for q, c in P])
-    return P + elbow_drum()
+    side = box(0.0, DOOR_X + 1.9, 60.0, 130.0, 30.0, 73.4)                                              # its inner side, hidden in the truck, is dark green
+    return keep([(q - side if c == ORANGE else q, c) for q, c in P] + [(q ^ side, GREEN) for q, c in P if c == ORANGE]) + elbow_drum()
 
 def finger(x0, x1, yb, zf):
     """One curled finger, x0..x1 wide: its knuckle at the top, the middle joint standing furthest forward (z = zf), the tip
     rolled in under the fist (bottom at y = yb)."""
     seg = lambda pts, r: rnd(hull([(x, y, z) for x in (x0, x1) for y, z in pts]), r)
-    return [(seg([(92.3, zf + 3.0), (91.0, zf + 1.6), (85.2, zf + 1.1), (85.2, 53.0), (92.3, 53.0)], 0.6), GREY_L),
-            (seg([(84.7, zf + 0.7), (84.0, zf), (79.0, zf), (yb + 0.8, zf + 2.6), (yb, zf + 5.0), (yb, 54.0), (84.7, 54.0)], 0.7), GREY)]
+    return [(seg([(92.3, zf + 3.0), (91.0, zf + 1.6), (85.2, zf + 1.1), (85.2, 53.0), (92.3, 53.0)], 0.6), GREY_D),
+            (seg([(84.7, zf + 0.7), (84.0, zf), (79.0, zf), (yb + 0.8, zf + 2.6), (yb, zf + 5.0), (yb, 54.0), (84.7, 54.0)], 0.7), DARK)]
 
 def fist():
     """Side A fist, inner half: thumb, index and middle finger, wrist, and the hinge that carries the outer half. It is stored in
@@ -1497,7 +1526,8 @@ def fist():
     P.append((rbox(x0 + 1.0, x1, 76.6, 92.6, 47.2, 60.6, 0.7), DARK))                                   # palm
     P += [(rbox(x0, 21.0, 84.6, 91.4, 51.6, 57.8, 0.8), GREY_L), (rbox(x0, 21.0, 78.0, 84.1, 49.6, 55.6, 0.8), GREY)]                 # thumb on the body side
     P.append((rbox(x0 + 2.4, 26.0, 79.2, 90.4, 60.0, 61.1, 0.3), GREY))                                 # palm plate (robot back)
-    P.append((rbox(x0 + 0.9, x1, 91.5, 94.5, 45.6, 60.6, 0.4), DARK)); P.append((box(x0 + 1.4, x1, 92.9, 93.7, 45.2, 46.4), AMB))      # wrist with an amber line
+    P.append((rbox(x0 + 0.9, x1, 91.5, 94.5, 45.6, 60.6, 0.4), ORANGE)); P.append((box(x0 + 1.4, x1, 92.9, 93.7, 45.2, 46.4), AMB))      # the orange cuff at the wrist, with an amber line
+    P.append((rhull([(x, y, z) for x in (18.3, 28.7) for y, z in ((92.1, 45.4), (90.6, 43.8), (86.6, 43.6), (85.3, 44.6), (85.3, 47.0), (92.1, 47.0))], 0.4), GREY_L))          # light grey plate on the back of the hand
     P.append((box(x0 + 0.4, 28.6, 92.0, 101.1, 49.9, 61.1), DARK)); P.append((box(x0, x1, 92.0, 107.9, 57.7, 61.1), DARK))        # neck
     flange = box(x0, x1, 98.7, 107.9, 57.7, 77.6) + box(28.0, 30.9, 102.1, 107.9, 65.0, 76.0)
     flange -= box(28.95, 29.8, 103.4, 109.0, 64.0, 74.5) + box(28.95, 32.0, 103.4, 103.9, 64.0, 74.5)      # the spring leaf, 1.1 thick and 9.5 long, free at its lower end
@@ -1515,8 +1545,9 @@ def fist_half():
     P = finger(x0, 34.7, 75.4, 45.0) + finger(35.2, x1 - 0.1, 76.4, 46.2)
     P.append((rbox(x0, x1 - 0.8, 77.0, 92.6, 48.4, 60.6, 0.7), DARK))
     P.append((rbox(32.2, x1 - 2.4, 79.2, 90.4, 60.0, 61.1, 0.3), GREY)); P.append((rbox(37.0, x1, 79.6, 90.8, 53.4, 59.4, 0.5), GREY_L))    # palm plate and outer guard
-    P.append((rbox(x0, x1 - 0.9, 91.5, 94.5, 46.6, 60.6, 0.4), DARK)); P.append((box(x0, x1 - 1.4, 92.9, 93.7, 46.2, 47.4), AMB))
-    P.append((rbox(34.6, x1 - 0.9, 92.0, 98.3, 47.6, 60.2, 0.6), DARK))                                 # cuff, beside the door's end
+    P.append((rhull([(x, y, z) for x in (29.7, 39.9) for y, z in ((92.1, 47.0), (90.6, 45.4), (86.6, 45.2), (85.3, 46.2), (85.3, 48.6), (92.1, 48.6))], 0.4), GREY_L))
+    P.append((rbox(x0, x1 - 0.9, 91.5, 94.5, 46.6, 60.6, 0.4), ORANGE)); P.append((box(x0, x1 - 1.4, 92.9, 93.7, 46.2, 47.4), AMB))
+    P.append((rbox(34.6, x1 - 0.9, 92.0, 98.3, 47.6, 60.2, 0.6), ORANGE))                                 # cuff, beside the door's end
     P.append((box(29.5, 32.2, 93.0, 98.3, 46.7, 49.7), GREY_D))                                  # lock peg
     room = cyl((ax, 78.4, az), 'y', 2.7, 4.2, 48) + cyl((ax, 89.6, az), 'y', 2.7, 4.6, 48)
     P = keep([(q - room, c) for q, c in P])
@@ -1528,21 +1559,69 @@ def fist_half():
 
 STX = 39.2 + SIDE_W                                   # stack centre X in truck mode
 
+BOX_IN = 0.6                                               # the stack boxes stand this much further out than the tank was first drawn
+SHX, SHZ, SH_R = 47.6, 31.9, 1.9                           # hinge of the forearm shell (X, Z), along Y, on the tank's top edge; radius of its barrel
+SH_Y = (109.0, 113.0, 136.8, 141.0)                        # its barrel: the forearm's two knuckles at the ends, the shell's between them
+SH_X, SH_IN = 46.3, (44.4, 43.5)                           # the shell's plate: inner face, and how far its orange part and its grey plates reach into the tank
+
+def shell_zone(c=0.0):
+    """Side A: the outer side of the tank and of the silver block before it, that is the forearm's shell on the robot (grown by c)."""
+    return box(SH_X - c, 60.0, 108.6 - c, 141.6, 5.0, SHZ - SH_R + 0.7 + c)
+
+def shell_pads(c=0.0):
+    """The hidden side of the shell (grown by c): the orange armour, flowing from the elbow guard down to the wrist, and three closed light grey plates beside
+    it. Points are (Y in the truck, distance from the hinge line)."""
+    pl = lambda pts, x, e: rnd(hull([(xx, y, SHZ - d) for xx, k in ((SH_X + 0.3, 0.0), (x + e, 0.0), (x, e)) for y, d in ccw(pts).offset(c - k, JoinType.Miter, 2.0).to_polygons()[0]]), 0.2)
+    xo, xg = SH_IN[0] - c, SH_IN[1] - c
+    og = [pl([(109.4, 2.6), (109.4, 19.4), (124.0, 19.4), (124.0, 9.6), (116.0, 2.6)], xo, 1.0), pl([(123.6, 9.4), (123.6, 19.4), (134.2, 19.4), (134.2, 11.0)], xo, 1.0), pl([(134.9, 11.0), (134.9, 19.4), (140.6, 19.4), (140.6, 11.0)], xo - 0.5, 0.7)]
+    gr = [pl(q, xg, 0.8) for q in ([(118.4, 3.4), (124.6, 8.7), (128.6, 9.4), (128.6, 3.4)], [(129.3, 3.4), (129.3, 9.5), (135.2, 10.2), (135.2, 3.4)], [(135.9, 3.4), (135.9, 10.2), (140.6, 10.2), (140.6, 3.4)])]
+    return og, gr
+
+def forearm_shell():
+    """Side A forearm shell: in the truck the outer face of the green tank and of the silver block beside it. On the robot it flips 180 degrees over the
+    silver boxes; what was inside the tank is an orange shell with light grey armour plates."""
+    z = shell_zone(); x0, y, r = SHX, SH_Y, SH_R
+    P = [((q.translate([SIDE_W, 0, 0]) ^ z), c) for q, c in soft(thigh_panel())]; full = union([q for q, _ in P])
+    og, gr = shell_pads(); skin = full ^ box(SH_X, SH_X + 0.5, 100.0, 150.0, 0.0, 60.0)
+    P = [(q - skin, c) for q, c in P] + [(skin, BLACK)] + [(grooves(q, [slot((SH_IN[0], 110.0, SHZ - 15.4), (SH_IN[0], 133.0, SHZ - 16.6), (-1, 0, 0), 0.6, 0.7)]) if i < 2 else q, ORANGE) for i, q in enumerate(og)]
+    P += [(q - box(0.0, SH_IN[1] + 0.35, a + 1.6, b - 1.6, SHZ - 7.4, SHZ - 5.0), GREY_L) for q, a, b in zip(gr, (120.0, 129.3, 135.9), (128.6, 135.2, 140.6))]
+    P.append((box(SH_IN[0] - 0.58, SH_IN[0], 136.2, 139.3, SHZ - 14.2, SHZ - 12.8), AMB))
+    P.append((cyl((x0, (y[1] + y[2]) / 2, SHZ), 'y', r, y[2] - y[1] - 0.6, 48) + box(SH_X, 48.0, y[1] + 0.3, y[2] - 0.3, SHZ - 3.0, SHZ), GREY_L))
+    knuckles = union([cyl((x0, (a + b) / 2, SHZ), 'y', r + 0.3, b - a + 0.6, 48) for a, b in ((y[0] - 1.0, y[1]), (y[2], y[3] + 1.0))] + [box(40.0, SHX, a, b, SHZ - SH_R - 0.3, 40.0) for a, b in ((y[0] - 1.0, y[1] + 0.3), (y[2] - 0.3, y[3] + 1.0))])
+    bore = cyl((x0, 125.0, SHZ), 'y', 0.9 + SC, 40.0, 40); dim = union([M.sphere(0.7, 16).translate([x0, yy, SHZ + d]) for yy in (y[1] + 0.3,) for d in (1.4, -1.4)])
+    return keep([(q - knuckles - bore - dim, c) for q, c in P])
+
+def shell_room():
+    """Cut from the forearm for the shell: its barrel, and its armour inside the tank."""
+    og, gr = shell_pads(0.35); y = SH_Y
+    return cyl((SHX, (y[1] + y[2]) / 2, SHZ), 'y', SH_R + 0.3, y[2] - y[1], 48) + union(og + gr)
+
+def shell_bed():
+    """What the shell leaves behind on the forearm: light grey plates in a dark bed, and the two outer knuckles with the hinge pin."""
+    y = SH_Y; room = union(sum(shell_pads(0.35), []))
+    P = [(box(40.0, SH_IN[1] - 0.6, 109.4, 140.4, 11.9, 30.0) - room, BLACK)]
+    for a, b in ((110.0, 119.0), (120.2, 129.6), (130.8, 139.8)):
+        q = rnd(hull([(x, yy, zz) for x, e in ((41.0, 0.0), (45.0, 0.0), (45.9, 0.9)) for yy in (a + e, b - e) for zz in (12.4 + e, 29.2 - e)]), 0.3)
+        P.append((q - room, GREY_L))
+    kn = union([cyl((SHX, (a + b) / 2, SHZ), 'y', SH_R, b - a, 48) + box(42.0, SHX, a, b, SHZ - SH_R, SHZ + 0.4) for a, b in ((y[0], y[1]), (y[2], y[3]))])
+    return P + [(kn, GREY_L), (cyl((SHX, 125.0, SHZ), 'y', 0.9, 30.0, 40), SILVER), (M.sphere(0.5, 16).translate([SHX, y[1], SHZ - 1.4]), GREY_D)]
+
 def forearm():
     """Side A forearm core: the low side panel, the air tank and the silver stack boxes in one piece on the elbow pin, with
     the plug sockets for the pipes and the lug that carries the door."""
     ey, ez = ELB; y, z = DOOR_H
-    P = [(q.translate([SIDE_W, 0, 0]), c) for q, c in soft(thigh_panel()) + [(q.translate([2.2, 0, 0]), c) for q, c in soft(stack_boxes())]]
-    P.append((union([box(35.6, 40.4, 114.6, 137.0, 28.0, 43.0), box(35.6, 39.6, 121.0, 128.0, 42.0, 55.0), box(35.6, 45.0, 116.0, 121.0, 13.0, 30.0), box(35.6, 41.0, 109.6, 121.0, 14.0, 28.0), box(38.0, 44.1 + SIDE_W, 120.4, 140.0, 30.4, 31.7), box(35.6, 41.0, 114.6, 137.0, 41.6, 54.6)]), DARK))
+    lid = shell_zone(0.3) + shell_room() + box(40.6, 60.0, 109.3, 140.5, 11.8, 30.1)
+    P = [(q.translate([SIDE_W, 0, 0]) - lid, c) for q, c in soft(thigh_panel()) + [(q.translate([BOX_IN, 0, 0]), c) for q, c in soft(stack_boxes())]] + shell_bed()
+    P.append((union([box(35.6, 40.4, 114.6, 137.0, 28.0, 43.0), box(35.6, 39.6, 121.0, 128.0, 42.0, 55.0), box(35.6, 45.0, 116.0, 121.0, 13.0, 30.0), box(35.6, 41.0, 109.6, 121.0, 14.0, 28.0), box(38.0, 44.1 + SIDE_W, 120.4, 140.0, 30.4, 31.7), box(35.6, 41.0, 114.6, 137.0, 41.6, 54.6)]) - lid, DARK))
     P.append((rbox(35.4, 37.0, 114.0, 137.0, 13.0, 55.0, 0.3), GREY_D))
-    lug = rnd(px(35.4, 46.4, [(y - 4.6, z - 2.4), (y - 2.6, z - 4.4), (y + 4.8, z - 4.4), (y + 4.8, z + 4.4), (y - 2.6, z + 4.4), (y - 4.6, z + 2.4)], k=0.8), 0.6)
-    P.append((lug, DARK)); P.append((cyl((46.3, y, z), 'x', 2.4, 1.0, 48), GREY))                    # a closed housing: it hides the door's hinge pin
+    lug = rnd(px(35.4, 45.3, [(y - 4.6, z - 2.4), (y - 2.6, z - 4.4), (y + 4.8, z - 4.4), (y + 4.8, z + 4.4), (y - 2.6, z + 4.4), (y - 4.6, z + 2.4)], k=0.8), 0.6)
+    P.append((lug, DARK)); P.append((cyl((45.2, y, z), 'x', 2.4, 1.0, 48), GREY))                    # a closed housing: it hides the door's hinge pin
     room = union([cyl(((x0 + x1) / 2, ey, ez), 'x', 3.3, x1 - x0, 48) for x0, x1 in ((28.0, 34.0), (37.6, 41.5))])
-    corner = box(33.0, 47.2, ey - 1.0, ey + 2.9, ez, 34.0) - cyl((38.55, ey, ez), 'x', 2.9, 13.1, 48)      # the step box's back edge turns past here when the elbow bends
+    web = sector_x((0.0, ey, ez), 0.0, 9.2, 84.0, 246.0, 34.0, 41.3, 18) + box(34.0, 41.3, ey - 6.0, ey, ez - 3.25, ez)                              # the bridge of the upper arm's outer knuckle turns in here
     hole = cyl((38.8, y, z), 'x', 2.0 + SC, 12.0, 48) + cyl((43.15, y, z), 'x', 2.9 + SC, 2.1, 48)
     dim = union([M.sphere(0.8, 20).translate([35.0, y, z + d]) for d in (3.1, -3.1)])
     inner = box(20.0, 35.4, 100.0, 150.0, 0.0, 60.0)
-    P = keep([(q - room - corner - inner - hole - dim , c) for q, c in P])
+    P = keep([(q - room - web - inner - hole - dim , c) for q, c in P])
     kn = [cyl(((x0 + x1) / 2, ey, ez), 'x', 2.9, x1 - x0, 48) + box(max(x0, 35.4), x1, ey, ey + 6.0, ez - 2.9, ez + 0.6) for x0, x1 in ((34.3, 37.3), (41.5, 43.8))]
     P.append((union(kn), GREY_D)); P.append((M.sphere(0.55, 16).translate([34.2, ey, ez - 2.4]), GREY_D))
     P.append((cyl((36.6, ey, ez), 'x', 1.7, 14.2, 40), SILVER))                                      # elbow pin
@@ -1819,7 +1898,9 @@ def stack_boxes():
     P = []
     for y0, y1 in ((113.5, 123.5), (125.5, 137.5)):
         body = cut(rbox(30.2, 41.0, y0, y1, 41.0, 56.0, 0.9), rbox(40.3, 43.0, y0 + 1.8, y1 - 1.8, 43.0, 54.0, 0.6))
-        P.append((body, SILVER))
+        top = rbox(32.4, 39.0, y0 + 1.4, y1 - 1.4, 54.9, 57.0, 0.4)                               # their tops are the front of the robot's forearm: a sunk panel with a raised plate
+        P.append((body - top, SILVER)); P.append((box(32.4, 39.0, y0 + 1.4, y1 - 1.4, 54.5, 54.95), BLACK))
+        P.append((rhull([(x, y, z) for z, e in ((54.6, 0.0), (55.5, 0.0), (56.0, 0.6)) for x, y in ((33.2 + e, y0 + 2.2 + e), (38.2 - e, y0 + 2.2 + e), (38.2 - e, y1 - 3.6 - e), (36.8 - e, y1 - 2.2 - e), (33.2 + e, y1 - 2.2 - e))], 0.15), GREY_L))
         P.append((box(40.3, 40.7, y0 + 1.8, y1 - 1.8, 43.0, 54.0), DARK))
         P.append((rbox(40.5, 41.6, y0 + 2.8, y0 + 4.4, 44.2, 52.6, 0.35), SILVER))             # L bracket
         P.append((rbox(40.5, 41.6, y0 + 2.8, y1 - 2.8, 44.2, 45.8, 0.35), SILVER))
@@ -1894,14 +1975,13 @@ def thigh_panel():
     P = []
     P.append((rhull([(x, y, z) for x in (34.6, 44.0) for y, z in ((108.4, 13.0), (108.4, 31.0), (114.0, 32.0), (119.0, 32.0),
                                                                      (119.0, 12.0), (112.0, 11.5))], 0.9), SILVER))
-    P.append((rhull([(x, y, z) for x in (43.6, 44.6) for y, z in ((110.0, 20.0), (110.0, 30.0), (114.6, 30.6), (117.8, 30.6),
+    P.append((rhull([(x, y, z) for x in (43.4, 44.3) for y, z in ((110.0, 20.0), (110.0, 30.0), (114.6, 30.6), (117.8, 30.6),
                                                                      (117.8, 20.0))], 0.3), GREY_L))   # raised face on the block
     pan = grooves(rbox(30.0, 44.0, 119.4, 141.0, 11.0, 31.0, 1.0), [slot((44.0, 119.6, 15.4), (44.0, 140.8, 15.4), XA, 0.45, 0.5),
                                                                     slot((44.0, 137.0, 15.4), (44.0, 137.0, 30.8), XA, 0.45, 0.5)])
     P.append((pan, GREEN))
     for y in (126.0, 131.5):                                                                  # yellow //
         P.append((rhull([(x, yy, z) for x in (43.7, 44.5) for yy, z in ((y, 16.4), (y + 3.0, 16.4), (y + 8.0, 29.6), (y + 5.0, 29.6))], 0.25), YEL))
-    P.append((rbox(43.6, 44.4, 119.8, 140.6, 31.0, 32.0, 0.3), GREY_L))
     P.append((bolts('x', 44.0, [(121.2, 29.2), (139.2, 29.2), (121.2, 13.2), (139.2, 13.2), (134.6, 29.2)], r=0.4, h=0.6), GREY_D))
     P.append((rbox(30.0, 34.0, 119.4, 141.0, 31.0, 40.0, 0.7), DARK))                        # up to the stack boxes
     tank = [(0.0, -9.6), (3.2, -9.6), (3.9, -9.0), (4.0, -8.0), (4.0, 8.0), (3.9, 9.0), (3.2, 9.6), (0.0, 9.6)]
@@ -2806,7 +2886,8 @@ def build():
         p = m.parts[n]; m.parts[n] = kin.Part(p.name, p.parent, keep(f(p.pieces)), p.role)
     m.side('fwh_', 'fender_', front_wheel(), 'wheel')
     rest = seam([q.transform(kin.about((34.0, *DOOR_H), (1, 0, 0), -180.0)[:3].tolist()) for q, _ in door], (28.0, 33.5, 100.0, 111.0, 26.0, 33.0), (0.2, 0.2, 0.2))      # the unfolded door's roof edge clears the stack boxes
-    m.side('farm_', 'fender_', keep([(q - rest, c) for q, c in forearm()]), 'arm')
+    m.side('farm_', 'fender_', keep([(q - rest, c) for q, c in forearm()] + [(q - near, c) for q, c in elbow_guard()]), 'arm')
+    m.side('shell_', 'farm_', forearm_shell(), 'arm')
     m.side('door_', 'farm_', door, 'arm')
     m.side('fplate_', 'door_', forearm_plate(), 'arm')
     m.side('fist_', 'door_', fist(), 'arm')
@@ -2892,6 +2973,7 @@ def build():
     m.stroke('Arms', f'shoulder blades: turn each one {-WSWING:.0f} degrees: its back end swings up and out, beyond the wheel, and its front end with the amber lamp comes down beside the chest', kin.rot_move('wing_', (*WPIV, 0), (0, 0, 1), WSWING))
     m.stroke('Arms', f'blade lock: press each blade {WPOP:.1f} mm back in; the key under it drops into the second of its two slots, so it can\'t turn', kin.slide_move('wing_', (0, 0, -WPOP)))
     m.stroke('Arms', 'forearms: each cab side (door, window and roof edge) unfolds 180 degrees at the elbow and lies along the forearm', kin.rot_move('door_', (34.0, *DOOR_H), (1, 0, 0), -180.0))
+    m.stroke('Arms', 'forearm shells: flip the outer face of each side tank 180 degrees over the silver boxes; its hidden side is the forearm\'s orange shell with the light grey plates', kin.rot_move('shell_', (SHX, 0, SHZ), (0, 1, 0), -180.0))
     m.stroke('Arms', f'forearm plates: slide the orange plate on the front of each forearm {FP_OUT:.0f} mm up over the hollow at the elbow', kin.slide_move('fplate_', (0, FP_OUT, 0)))
     m.stroke('Arms', f'fists: each fist slides {FIST_OUT:.1f} mm out of the end of the door, its outer half folded on top', kin.slide_move('fist_', (0, -FIST_OUT, 0)))
     m.stroke('Arms', 'fists: the outer half, with the ring and little finger, swings 180 degrees round beside the inner half', kin.rot_move('fing_', (FIST_AX[0], 0, FIST_AX[1]), (0, 1, 0), 180.0))
