@@ -32,40 +32,35 @@ The truck was built in four passes:
 
 **Scale:**
 - The sheet's side view measures to L = 240 mm. At that size the robot comes out about 235 mm tall, like the robot sheet.
-- Truck size: 244 L × 103 W × 91 H mm; the stacks end 1 mm below the roof (the cab grew 6 mm in height and 8 % in width above the hood line in step 4, and the wheel arches 2 mm a side for the bigger arms).
+- Truck size: 248 L × 102 W mm, 92 mm high to the roof and 107 mm to the exhaust tops (the cab grew 6 mm in height and 8 % in width above the hood line in step 4, and the wheel arches 2 mm a side for the bigger arms).
 - Wheels: radius 21 mm, 14 mm wide, all six equal; arches radius 23.4 mm.
-- Axles at Y 56 (front), 172 and 215 (rear tandem).
+- Axles at Y 48 (front), 172 and 215 (rear tandem); the bumper's face is at Y −6.
 
 **Wheels and arches:**
 - Off-road tyres like the sheet's close-up: a tall bulged sidewall with a bead ring, and 24 big lug blocks in two staggered rows; each lug runs over the shoulder and down the sidewall, with a sipe cut across it.
 - Rims about half the tyre radius: a bright rolled silver lip, a deep gunmetal dish with ten spokes over a dark well, a stepped silver hub with eight lug nuts and a dark centre cap.
-- Arch bands like the sheet (`model_h.band`): thick angular strips, mitred where their straight runs meet, bolted, standing out from the body. In front, an orange band rises from the bumper over the wheel and drops straight down behind it to a rubber foot, as the mudguard; at the rear, a green band over each tandem wheel. Black liners in every arch, over the full tyre width.
-- Mudguards: behind each front wheel an orange mudguard fills the band's rear leg; behind the last rear wheels, ribbed mud flaps hang on bolted silver hangers.
+- Arch bands like the sheet (`model_h.band`): thick angular strips, mitred where their straight runs meet, bolted, standing out from the body. In front, the mudguard is one angular orange arch close round the tyre; at the rear, a green band over each tandem wheel. Black liners in every arch, over the full tyre width.
+- Behind the last rear wheels, ribbed mud flaps hang on bolted silver hangers.
 - Clearances (print-in-place): every wheel clears its neighbours by at least 0.66 mm; the cab sides, the low side panels, the rear bumper and the rear face are notched round the wheels.
 
-**Front:**
-- Bumper centre: bolted silver posts either side of the grille foot, a black bay with a silver tow frame, split down the middle.
-- Bumper ends: chunky silver corners with an amber fog lamp over two vent slats in a deep black recess, a square opening on the side, bolts.
-- Chrome grille: four broad silver plates with turned-back ends and amber rivets, a short one over them, dark gaps, a black cap; a light grey flank plate with an amber slash on each side.
-- Black headlight housings:
-  - upper lamp: a wedge strip rising outwards in a dark bezel, with a pale running lamp under it;
-  - lower lamp in an orange fascia;
-  - both wrap round the corner, and both have glowing white-hot cores.
-- Hood: a raised middle with twin dark scoops between orange shoulders over the headlights; three vent slots on each shoulder, creases and side vents.
-- Orange front fenders with a rolled top edge, a brow over the lamps, a chamfered corner face with a bolted inset under the amber marker, a black liner, a rear vent and bolts.
+**Front** (after the newest truck sheet; `renders/truck_front.jpg`; GUIDE.md section 1.3): few large pieces, and every line on it is one the sheet draws.
+- Grille in one piece: heavy light grey frame with bevelled corners, seven broad slats, a small vent scoop in the cap, narrower at the bottom.
+- Headlights: one solid block a side with a grey cap, a tall and a narrow amber lamp in black, and a slanting outer end; the fender's corner closes flush round it.
+- Bumper: two halves with large bevelled corners, dark fog-lamp fields, a dark number field, two tow hooks and a thin amber line.
+- Hood: a middle that rises smoothly to the windshield with a black vent field, and one side piece a side with a long crease and a small intake, which runs into the mudguard.
 
 **Cab:**
-- Orange body with a raked, split windshield in two thick halves: two plain dark panes with crossed wipers, a light grey visor band with grab handles, a light grey lower frame, an orange frame, and a dark cowl with two amber marker lamps. A narrow slot window in the panel beside it.
+- Orange body with a raked, split windshield in two thick halves: two large dark panes, each in one thick orange frame with bevelled corners and with a wiper; a narrow upright bar between them.
 - Black belt trim along the door shoulders, black kick panels with grey ribs, rain gutters under the roof edge.
 - Raised grooved panels and slats on the cab back.
 - Black side windows with sills; door lines, a door handle and a vertical door vent.
 - Orange B-pillar trims at the cab back.
-- Mirrors; silver side trim plates with bolts.
-- Two dark roof pods with amber lamps in orange frames, on an orange edge over the windshield, with a black ribbed middle between them.
+- Silver side trim plates with bolts.
+- A black bar with four amber lamps over the windshield.
 - Black roof fairing with an orange top panel. Its middle is the roof hatch.
 
 **Behind the cab:**
-- Twin thick chrome stacks each side: ribbed base sleeve, clamp ring with a bolt, perforated heat shield with bolted straps, a two-tier collar at roof height, smooth bent tops with dark bores.
+- One plain polished exhaust pipe a side with a slanted top, in an upright perforated heat shield. Its top is 1.17 times as high as the roof fairing, as on the sheet.
 - Silver stack boxes, each with a recessed panel holding a raised L bracket, bolted.
 - Orange step boxes with black recesses and bolts.
 - Low side panels: an angled silver block with a raised face, then a dark-green panel with a lower step, yellow slashes and bolts.
@@ -88,7 +83,7 @@ Every part was rigid in step 1.
 
 The green rear body splits down the middle into two legs. Each leg then opens up into thigh, knee, shin, ankle, foot and toe, using only pieces the truck already has. Since 2026-12-25 the legs follow the new robot sheet: `renders/legs.jpg` and `renders/feet.jpg` show them beside it, `renders/leg_steps.jpg` shows the strokes.
 
-The full list of 49 strokes (stacks, arms, legs, skirt, chest and head, in order) is in GUIDE.md section 5. The leg strokes: the shin slides 52 mm down the thigh; the leg slides 4.4 mm out, swings 90° down on its hip pin and locks with a last 1.6 mm push; the ankle slides 15 mm; the outer part of the shin with its two wheels pulls 3 mm out, turns 180° and presses back in, so the wheels are at the back of the leg; the toe slides 12 mm, the heel 6 mm; the outer side of the boot folds 90° up; the knee piece slides 22 mm up. At the end each leg turns 15° toes out and swings 15° to the side: the robot's stance.
+The full list of 50 strokes (exhausts, arms, legs, skirt, chest and head, in order) is in GUIDE.md section 5. The leg strokes: the shin slides 52 mm down the thigh; the leg slides 4.4 mm out, swings 90° down on its hip pin and locks with a last 1.6 mm push; the ankle slides 15 mm; the outer part of the shin with its two wheels pulls 3 mm out, turns 180° and presses back in, so the wheels are at the back of the leg; the toe slides 12 mm, the heel 6 mm; the outer side of the boot folds 90° up; the knee piece slides 22 mm up. At the end each leg turns 15° toes out and swings 15° to the side: the robot's stance.
 
 **Posable joints (robot mode), all print-in-place, no balls:**
 
@@ -146,34 +141,34 @@ Checks (every pose, 12 samples per stroke, 0.3 mm tolerance):
 - **Looks** (`renders/waist.jpg`): dark waist; two sharp green flaps in a V with amber lamps in light grey frames, which lift with the thighs; a light grey centre plate with a large amber lamp, which tapers to a green tip that slides 11 mm down; side skirts that slide out, flare and drop a 17 mm blade.
 
 **Arms** (`renders/arms.jpg`): each whole side of the front of the truck is one arm.
-- **Shoulder** (`renders/shoulders.jpg`): the front fender with its wheel, on an armour block that is folded into the empty engine bay in truck mode. On top, a dark cap with a closed louvred air intake in an orange frame slides 16.4 mm up. The fender's crown flips 180° in, so the wheel is bare.
-- **Shoulder blade:** the hood's outer strip, on a hidden post. It lifts 4.2 mm out of its bed, turns 106° outwards and presses back in, where a key locks it: a swept orange blade with its tip high beyond the wheel, a light grey band with two rivets, and an amber lamp at its low end beside the chest. The bumper end folds 180° and lies flat behind the shoulder.
-- **Upper arm:** slim and light grey, tapering to a black elbow with round covers. Its front is the inside of the fender's crown.
+- **Shoulder** (`renders/shoulders.jpg`): the mudguard with its wheel, on an orange body that is folded into the empty engine bay in truck mode. On top, a vent housing with closed black louvres slides 14 mm up. The mudguard's top slides 17 mm in, so the wheel is bare. The bumper half folds 180° and closes the shoulder's back.
+- **Shoulder plate:** the hood's side piece, on a hidden post. It lifts 2 mm out of its bed, turns 112° outwards and presses back in, where a key locks it. It covers the whole front of the shoulder; its light grey band with two round bolts falls towards the chest and is hidden in the truck.
+- **Upper arm:** slim and light grey under the orange shoulder, tapering to a black elbow with round covers.
 - **Forearm:** the panel behind the front wheel and the step box are its pointed orange elbow guard. The cab side (door, window, B-pillar and roof edge) unfolds 180° at the elbow and lies along the low side panel and the stack boxes. The ribbed air tank behind the cab is part of the cab side: when it unfolds, the tank turns up behind the elbow. The outer face of the green side tank then flips 180° over the silver boxes: its hidden side is an orange shell with a cuff and three closed light grey plates. An orange and dark green plate slides 13 mm up over the hollow in the forearm.
 - **Fist:** 23 mm wide, to the robot sheet's size, which is wider than the door can hold in one piece. So it is stored folded in two: the inner half (thumb, index and middle finger) with the outer half (ring and little finger) on top. It slides 24.2 mm out of the door's end, the outer half swings 180° round beside the inner half, and a 4.2 mm push back in drops a peg into the door's end, which locks the fold (`renders/fists.jpg`).
 - **Shoulder link:** hidden behind the front wheel. The side pulls out in two stages (27.2 mm on the shaft, 12 mm along the shoulder pin), swings up beside the chest and locks. Once the link has swung, the second stage can't slide back in.
-- **Size:** the robot is 177 mm across the shoulder blades, 0.66 of its height (0.64 on the robot sheet).
+- **Size:** the robot is 177 mm across the shoulders, 0.66 of its height (0.64 on the robot sheet).
 
-**Stacks** (`renders/stacks.jpg`): upright exhaust pipes, attached all the time. They stand on the silver boxes in truck mode. Each pair slides 27 mm up on a rail, and the arm that holds the rail swings 90° in behind the cab. On the robot they rise over the back rack, either side of the head, with their bends turned outwards.
+**Exhausts** (`renders/stacks.jpg`): upright, attached all the time. They stand on the silver boxes in truck mode. Each heat shield slides 27 mm up on a rail while its pipe sinks 18 mm into it, and the arm that holds the rail swings 90° in behind the cab. On the robot they stand over the back rack, either side of the head.
 
 ## Step 4: the chest and the backpack (done)
 
-`renders/chest.jpg` shows the chest beside the new robot sheet, `renders/chest_steps.jpg` how it folds, `renders/robot_step15.jpg` the robot beside the new robot sheet. GUIDE.md section 1.1 has the measurements, section 1.4 what still differs from the sheet.
+`renders/chest.jpg` shows the chest beside the new robot sheet, `renders/chest_steps.jpg` how it folds, `renders/robot_step16.jpg` the robot beside the new robot sheet. GUIDE.md section 1.1 has the measurements, section 1.4 what still differs from the sheet.
 
-**Proportions:** above the hood line the cab is 6 mm taller and 8 % wider. That makes room for the head and gives the arms thicker forearm armour. The sides of the truck are 2 mm wider each, for thicker forearms. The stacks, the bed, the grille and the windshield were then corrected after photos of a real truck (GUIDE.md section 1.3, `renders/truck_proportions.jpg`).
+**Proportions:** above the hood line the cab is 6 mm taller and 8 % wider. That makes room for the head and gives the arms thicker forearm armour. The sides of the truck are 2 mm wider each, for thicker forearms. The front now follows the newest truck sheet (GUIDE.md section 1.3, `renders/truck_proportions.jpg`).
 
-**Chest:** the two halves of the truck's windshield, side by side: two broad plain windows with a thin orange seam, as on the new robot sheet. The grille hangs below them as the abs.
+**Chest:** the two halves of the truck's windshield, side by side: two large windows, each in its own thick orange frame, as on the newest robot sheet. The grille hangs below them as the abs.
 - The cab splits at the hood line. The upper cab turns 180° on a round boss, so the windshield faces the robot's front.
-- Each half of the windshield is one thick block: a light grey visor band with a grab handle, a black pane in a dark bevel with crossed wipers, a light grey lower frame with amber rivets, an orange frame and side, and an amber lamp in a dark housing under it. The housing is the cowl in the truck, flush with the hood. It tilts 38° forward on three lugs at the foot of the glass, so the raked window stands upright and its lamp hangs over the grille. A stop and a click hold it at both ends.
+- Each half of the windshield is one thick block: a large dark pane with a wiper, an orange frame with bevelled corners, a light grey brow with two bolts on top (flat under the roof bar in the truck) and a dark chin. It tilts 38° forward on three lugs at the foot of the glass, so the raked window stands upright and its lower edge fits round the grille's cap. A stop and a click hold it at both ends.
 - The nose (middle of the hood, grille and headlights) hangs on a hinge at the foot of the windshield. It folds up in front of the windshield while the cab turns, then swings down below it. The hood folds shut across its middle and hides behind the grille.
 - The grille hangs upright below the windows. Its foot stands in a socket in the front of the skirt, so the chest can't turn back.
-- The headlights fold 70° back on upright hinges beside the grille and lie along the sides of the belly, so the waist is narrow. The abs are four broad silver plates that narrow to the waist. Light grey flank plates with amber slashes stand beside them, a second pair on the front of the skirt; the lower cab behind them is a dark recess.
+- The headlight blocks slide 13 mm in on slanting rails behind the grille, before the nose folds up, so their two lamps stand close beside the abs. Dark stepped blocks on the front of the skirt fill the waist beside them.
 
-**Back** (`renders/back.jpg`): a louvred rack stands on the back of the upper cab, between the stacks: two orange frames with light grey bezels and dark louvres, and a raised light grey spine plate. Below it the front wall of the lower cab, hidden under the hood in the truck, carries an amber lamp under each panel, light grey vertebra plates and flank plates.
+**Back** (`renders/back.jpg`): a louvred rack stands on the back of the upper cab, between the exhausts: two orange frames with light grey bezels and dark louvres, and a light grey spine plate in an orange frame. Below it the front wall of the lower cab, hidden under the hood in the truck, carries dark stepped plates with light grey vertebra plates down the middle.
 
 ## Step 5: the head and the roof (done)
 
-`renders/head.jpg` shows the head beside the sheet's helmet, `renders/robot_step15.jpg` the robot beside the new robot sheet.
+`renders/head.jpg` shows the head beside the sheet's helmet, `renders/robot_step16.jpg` the robot beside the new robot sheet.
 
 **Head:** modelled after the robot sheet's helmet, at the sheet's size: 21 mm from chin to helmet, 24 mm over the ears, fins 5 mm higher. It is sculpted in depth: a prow-shaped face, eyes deep under the brow, a crest leaning back over a faceted helmet, cheek guards that run back to the ears.
 - In truck mode it lies face down in a well inside the cab, under the roof.
@@ -181,11 +176,11 @@ Checks (every pose, 12 samples per stroke, 0.3 mm tolerance):
 - It turns 60° to each side on a captive neck post, with a click every 30°.
 
 **Roof:** the middle of the cab roof and black fairing is a hatch.
-- Its front edge lies behind the dark middle between the roof lamps and its sides read as panel lines on the fairing.
+- Its front edge lies behind the black roof bar and its sides read as panel lines on the fairing.
 - It opens 180° back on pins at the fairing's rear edge and lies flat behind the head.
 - Its inside faces up on the robot, so it is sculpted too: ribs, two amber lights and a slotted orange lip.
 
-**Size:** the robot is 269 mm tall to the tips of the fins, 276 mm to the tops of the stacks, 177 mm wide and 106 mm deep.
+**Size:** the robot is 269 mm tall to the tips of the fins, 276 mm to the exhaust tops, 177 mm wide and 114 mm deep.
 
 ## Planned breakdown
 
@@ -196,18 +191,18 @@ These parts are already separate. Which truck part becomes which robot part, fol
 | windshield | its two halves are the two sides of the chest (done) |
 | grille | abs, with its foot in the skirt (done) |
 | middle of the hood | folded in two behind the grille (done) |
-| headlights | folded back along the sides of the belly (done) |
+| headlights | slid in beside the abs (done) |
 | rest of the upper cab, with the louvred rack behind it | back (done) |
 | lower cab's front wall, under the hood | lower back (done) |
-| hood's outer strips | shoulder blades (done) |
-| crowns of the front fenders | fronts of the upper arms (done) |
-| bumper ends | flat behind the shoulders (done) |
+| hood's side pieces | shoulder plates (done) |
+| tops of the mudguards | lower ends of the shoulders (done) |
+| bumper halves | flat behind the shoulders (done) |
 | air tanks behind the cab | ribbed drums round the elbows (done) |
 | front fenders with the front wheels | shoulders (done) |
 | step boxes, panels behind the front wheels | elbow guards (done) |
 | outer faces of the green side tanks | forearm shells (done) |
 | low side panels, stack boxes, cab sides with doors and roof edges | forearms (done) |
-| stacks | upright over the back, either side of the head (done) |
+| exhausts | upright over the back, either side of the head (done) |
 | cab roof, fairing | middle: a hatch that lies open behind the head; sides: the collar bones beside it (done) |
 | inside the cab, under the roof | head and its collar (done) |
 | deck behind the cab | back skirt, waist block and waist latch (done) |
