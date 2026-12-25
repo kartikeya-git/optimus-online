@@ -32,7 +32,7 @@ YEL = (0.98, 0.76, 0.14)
 AMB = (1.0, 0.70, 0.26)
 GLASS_K = (0.05, 0.06, 0.075)
 LAMP_W = (1.0, 0.93, 0.52)              # the white-hot core of a lit lamp (the shader makes it glow)
-EYE = (0.66, 0.88, 1.0)                  # pale blue, for the robot's eyes (the head stage uses it; no other part has it)
+EYE = (0.66, 0.88, 1.0)                  # pale blue, for the robot's eyes (no other part has it)
 LAMP_RW = (1.0, 0.45, 0.36)             # the bright core of a red tail lamp
 
 # ------------------------------------------------------------------ key dimensions (from the sheet's side view)
@@ -223,13 +223,18 @@ def slab(poly, y0, y1, k=0.0):
     """A convex plate facing the front: outline poly (X, Z), from its face at y0 back to y1; the face's edges bevelled by k."""
     return hull([(x, y1, z) for x, z in poly] + [(x, y0 + k, z) for x, z in poly] + ([(x, y0, z) for x, z in offset_in(poly, k)] if k else []))
 
-G_LOW, G_TOP, G_Y = (15.0, 21.4), (18.3, 58.8), -3.8        # the grille's frame: half width and Z at its foot and its top; its face (Y)
+G_LOW, G_TOP, G_Y = (15.0, 21.4), (18.3, 59.6), -3.8        # the grille's frame: half width and Z at its foot and its top; its face (Y)
 def grille_outline(d=0.0):
     """The frame's outline (X, Z), narrower towards the foot, its corners cut off; moved in by d."""
     (a, z0), (b, z1) = G_LOW, G_TOP; w = lambda z: a + (b - a) * (z - z0) / (z1 - z0)
     half = [(a - 2.8, z0), (w(z0 + 3.0), z0 + 3.0), (w(z1 - 5.2), z1 - 5.2), (b - 4.9, z1)]
     p = [(-x, z) for x, z in half] + half[::-1]
     return offset_in(p, d) if d else p
+
+def grille_cap(c=0.0):
+    """The rear part of the grille's top (grown by c), over the hinge: the frame's own outline down to where the hood begins; behind the frame it draws in, so its rear corners lie on the hood and not beside it."""
+    (a, z0), (b, z1) = G_LOW, G_TOP; x = lambda z: b - 4.9 + (z1 - z) * 4.4 / 5.2; zb = 57.0
+    return hull([(s_ * (x(zz) - d + c), yy, zz + (c if zz > zb + 1.0 else -c)) for s_ in (1, -1) for yy, zz, d in ((1.0 - c, zb, 0.0), (1.0 - c, z1, 0.0), (5.6 + 0.4 * c, zb, 0.0), (5.6 + 0.4 * c, z1, 0.0), (8.9 + c, z1, 2.6), (9.7 + c, z1 - 0.9, 2.6), (9.7 + c, zb, 2.6))])
 
 def grille():
     """The grille, the robot's abs: one heavy grey frame with bevelled corners, a little narrower towards the foot, six broad slats that run from side to side in it, and a small
@@ -241,14 +246,14 @@ def grille():
         z = za + p * i + 0.55; h = p - 1.15
         slats.append(rnd(hull([(s * 20.0, yy, zz) for s in (1, -1) for yy, zz in ((y + 0.75, z + 0.4), (y + 0.5, z + h * 0.62), (y + 2.2, z + h), (0.4, z + h), (0.4, z - 0.1), (y + 1.4, z - 0.1))]), 0.2) ^ room)
     core = slab(grille_outline(1.0), 0.2, 1.5)                                                      # the black panel behind the slats
-    mid = box(-3.6, 3.6, 1.0, 5.7, 37.0, 55.4) + box(-3.6, 3.6, 1.0, 3.6, 21.6, 37.5)                  # the spine that holds the headlight blocks' rails
+    mid = box(-3.6, 3.6, 1.0, 6.0, 37.0, 55.4) + box(-3.6, 3.6, 1.0, 3.6, 21.6, 37.5)                  # the spine that holds the headlight blocks' rails
     foot = hull([(s * x, yy, z) for s in (1, -1) for yy in (1.4, 3.6) for x, z in ((12.2, 21.5), (14.7, 24.4), (15.3, 27.5), (3.6, 33.2))])
-    cap = rnd(hull([(s * w, yy, z) for s in (1, -1) for w, yy, z in ((12.8, y + 1.4, 58.4), (12.8, 0.4, 59.9), (12.8, 9.0, 59.6), (12.8, 9.7, 59.0), (12.8, 9.7, 57.4), (12.8, 5.2, 57.0), (12.8, y + 1.4, 57.0))]), 0.3)        # the frame's top runs back over the hinge, straight across
-    sc = rnd(hull([(s * w, yy, z) for s in (1, -1) for w, yy, z in ((6.8, y - 0.5, 56.0), (6.8, 1.0, 56.0), (5.6, y - 0.5, 60.0), (5.6, 0.4, 60.5), (4.4, 7.6, 59.9), (4.4, 7.6, 59.0))]), 0.3)
-    mouth = hull([(s * w, yy, z) for s in (1, -1) for w, z in ((5.5, 56.7), (4.7, 59.4)) for yy in (y - 1.0, y + 1.4)])
-    lou = union([box(-6.0, 6.0, y + 0.0, y + 1.6, z, z + 0.55) for z in (57.4, 58.4)]) ^ mouth
+    cap = grille_cap()                                                                              # the frame's top runs back over the hinge, its corners cut off like the frame's
+    sc = rnd(hull([(s * w, yy, z) for s in (1, -1) for w, yy, z in ((6.8, y - 0.5, 56.6), (6.8, 1.0, 56.6), (5.6, y - 0.5, 60.3), (5.6, 0.4, 60.8), (4.4, 6.8, 59.9), (4.4, 6.8, 59.0))]), 0.3)
+    mouth = hull([(s * w, yy, z) for s in (1, -1) for w, z in ((5.5, 57.3), (4.7, 59.7)) for yy in (y - 1.0, y + 1.4)])
+    lou = union([box(-6.0, 6.0, y + 0.0, y + 1.6, z, z + 0.55) for z in (57.9, 58.8)]) ^ mouth
     tabs = both_solid(rnd(hull([(x, yy, z) for x, e_ in ((12.0, 0.0), (TAB_X, 0.5)) for yy in (1.5 + e_, 3.6 - e_) for z in (TAB_Z[0] + e_, TAB_Z[1] - e_)]), 0.2))      # tabs of its foot
-    crown_ = (slab(o, 1.0, 5.9) - slab(grille_outline(3.3), 0.0, 9.0)) ^ box(-30.0, 30.0, 0.0, 4.7, 53.3, 70.0)      # its top is deeper: it closes the front of the hood
+    crown_ = (slab(o, 1.0, 7.0) - slab(grille_outline(3.3), 0.0, 9.0)) ^ box(-30.0, 30.0, 0.0, 5.6, 54.1, 70.0)      # its top is deeper: it closes the front of the hood
     grey = union([frame, crown_, cap, sc - mouth] + slats)
     return keep([(grey, SILVER), (((core + mid) - grey) + ((mouth ^ box(-9.0, 9.0, y + 1.2, 1.0, 50.0, 62.0)) - lou), BLACK), (lou, GREY_D), (foot - grey, BLACK), (tabs, GREY_D)])
 
@@ -268,26 +273,47 @@ def lamp_bar(z0, z1, d, k=0.0, dk=0.0, xa=-9.0, xb=99.0):
     q = union([hull([(x, y, z) for x, y in a for z in (z0, z1)] + [(x, y, z) for x, y in b for z in (z0 + k, z1 - k)]) for a, b in zip(lamp_plan(d + dk), lamp_plan(d))])
     return q ^ box(xa, xb, -9.0, 30.0, z0 - 1.0, z1 + 1.0) if xa > -9.0 or xb < 99.0 else q
 
+LAMP_E = ((40.4, 28.2), (45.8, 43.0))                         # the outer end of its lamps (X, Z): it slants, so on the robot the waist narrows downwards; the fender's corner stands beside it
+def lamp_past(d=0.0, z0=20.0, z1=43.0):
+    """What lies outside the slanting end of the lamps (moved out by d), up to the grey cap."""
+    (xa, za), (xb, zb) = LAMP_E; x = lambda z: xa + (xb - xa) * (z - za) / (zb - za) + d
+    return hull([(x_, y, z) for y in (-9.0, 30.0) for x_, z in ((x(z0), z0), (x(z1), z1), (60.0, z0), (60.0, z1))])
+
+def lamp_faces():
+    """Its back runs forward a little towards the outer end, and its underside rises: straight gaps would let light through from side to side."""
+    z0, z1 = LAMP_Z; y1 = LAMP_P[3][1]
+    return hull([(x, y, z) for z in (z0 - 5.0, z1 + 5.0) for x, y in ((40.0, y1), (47.4, y1 - 0.9), (60.0, y1 - 2.4), (60.0, y1 + 3.0), (40.0, y1 + 3.0))]) \
+        + hull([(x, y, z) for y in (-9.0, 30.0) for x, z in ((35.0, z0), (42.0, z0 + 1.1), (60.0, z0 + 1.1), (60.0, z0 - 3.0), (35.0, z0 - 3.0))])
+
+def lamp_back(x0=29.0, x1=49.0, d=0.0):
+    """The rear half of the cap's top falls backwards, out of the way of the window's chin on the robot (d: moved up by that much)."""
+    return px(x0, x1, [(3.6, 46.9 + d), (10.0, 44.0 + d), (12.0, 44.0 + d), (12.0, 49.0), (3.6, 49.0)])
+
+def lamp_cover(c=0.0):
+    """The fender's lip that lies on it (grown by c), under the hood's side piece, with a tongue up into that piece: no light through the seam."""
+    p = [(33.0, 6.4), (39.8, 6.4), (47.3, 11.8), (47.3, 13.0), (33.0, 13.0)]
+    lip = (lamp_back(33.0, 47.3, 0.3) ^ pz(40.0, WZ - 0.28, p)) if not c else M()
+    return lip + (lamp_back(34.0 - c, 38.6 + c, 0.3 - c) ^ box(30.0, 40.0, 7.0 - c, 12.0 + c, 44.0, 48.2 + c))
+
 def headlight():
-    """Side A headlight, one block beside the grille: a grey cap on top, under it a large amber lamp sunk in a black housing, two ribbed lenses one above the other, and a narrow second lamp in an orange foot. Its
-    inner end is tucked behind the grille's frame. It slides on a slanting rail behind the grille: on the robot its inner half is hidden there and its lamps stand one above the other beside the abs."""
-    z0, z1 = LAMP_Z; zf, zc = 33.5, 42.4; xo = 46.6
-    cap = lamp_bar(zc, z1, 0.0, 0.7, 0.7); cap = cap - lamp_bar(zc - 1.0, zc + 1.0, -9.0) if False else cap
-    foot = lamp_bar(z0, zf, 0.2, 0.6, 0.6); black = lamp_bar(zf - 0.1, zc + 0.1, 0.3)
-    big = (18.0, 45.4, zf + 1.1, zc - 1.1); sm = (19.6, 44.4, z0 + 1.55, zf - 1.55)
-    pit = lamp_bar(big[2], big[3], -0.2, xa=big[0], xb=big[1]) - lamp_bar(big[2] - 1.0, big[3] + 1.0, 1.45); P = []
-    zm = (big[2] + big[3]) / 2
-    for a, b in ((big[2] + 0.35, zm - 0.2), (zm + 0.2, big[3] - 0.35)):                                # two ribbed lenses
-        h = (b - a) / 2; P.append((lamp_bar(a + h - 0.42, a + h + 0.42, 0.30, xa=big[0] + 1.6, xb=big[1] - 1.4), LAMP_W)); P.append((lamp_bar(a, b, 0.42, h - 0.5, 0.85, big[0] + 0.5, big[1] - 0.4), AMB))
-    div = union([lamp_bar(big[2], big[3], 0.75, xa=x, xb=x + 0.7) for x in (27.0, 36.2)])                # their upright ribs
-    P = [(q - div, c) for q, c in P] + [(div, BLACK)]
-    spit = lamp_bar(sm[2] - 0.45, sm[3] + 0.45, -0.2, xa=sm[0] - 0.5, xb=sm[1] + 0.5) - lamp_bar(z0, zf, 1.1)
-    h = (sm[3] - sm[2]) / 2; P += [(lamp_bar(sm[2] + h - 0.3, sm[2] + h + 0.3, 0.22, xa=sm[0] + 1.4, xb=sm[1] - 1.4), LAMP_W), (lamp_bar(sm[2], sm[3], 0.32, h - 0.4, 0.6, sm[0], sm[1]), AMB)]
-    ends = union([q for q, _ in P[-2:]])
+    """Side A headlight, one block beside the grille: a grey cap on top, under it one tall amber lamp sunk in a black housing, and a narrow second lamp in an orange foot. Its inner end is tucked behind the grille's
+    frame, its outer end slants in towards the foot. It slides on a slanting rail behind the grille: on the robot its inner half is hidden there and its lamps stand one above the other beside the abs."""
+    z0, z1 = LAMP_Z; zf, zc = 33.0, 43.0; past = lamp_past()
+    cap = lamp_bar(zc, z1, 0.0, 0.7, 0.7); foot = lamp_bar(z0, zf, 0.2, 0.6, 0.6); black = lamp_bar(zf - 0.1, zc + 0.1, 0.3)
+    a, b = 34.8, 41.9; pit = lamp_bar(a, b, -0.2, xa=17.6) - lamp_bar(a - 1.0, b + 1.0, 1.0) - lamp_past(-1.3)
+    h = (b - a) / 2 - 0.3; P = [(lamp_bar(a + 0.3 + h - 0.75, a + 0.3 + h + 0.75, 0.05, 0.3, 0.3, 21.0) - lamp_past(-4.2), LAMP_W), (lamp_bar(a + 0.3, b - 0.3, 0.2, h - 0.8, 1.2, 18.0) - lamp_past(-1.6), AMB)]      # a tall lens, its front a blunt ridge from end to end
+    c, d = 29.7, 31.6; h = (d - c) / 2; spit = lamp_bar(c - 0.4, d + 0.4, -0.2, xa=18.8) - lamp_bar(z0 - 1.0, zf + 1.0, 1.1) - lamp_past(-1.1)
+    P += [(lamp_bar(c + h - 0.3, c + h + 0.3, 0.22, xa=21.0) - lamp_past(-3.4), LAMP_W), (lamp_bar(c, d, 0.32, h - 0.4, 0.6, 19.2) - lamp_past(-1.5), AMB)]
     B = stacked(P + [(cap, SILVER), (foot - spit, ORANGE), (black - pit, BLACK)])
     body = lamp_bar(z0, z1, 0.0)
-    P = [((q ^ body), c) for q, c in B] + [(((lamp_bar(z0 + 0.6, z1 - 1.2, 1.45) - union([q for q, _ in B])) ^ body), BLACK)]
-    sl = lamp_slot(); return keep([(q - sl, c) for q, c in P])
+    P = [((q ^ body), c) for q, c in B] + [(((lamp_bar(z0 + 0.6, z1 - 1.2, 1.0) - union([q for q, _ in B])) ^ body), BLACK)]
+    sl = lamp_slot() + past + lamp_faces() + lamp_back(); return keep([(q - sl, c) for q, c in P])
+
+def lamp_corner(g=0.35):
+    """The fender's corner outside the headlight's slanting end, flush with it: orange, like the frame round the lamps; and the step that closes the seam behind the grey cap."""
+    (z0, z1), zt, y1 = LAMP_Z, LAMP_E[1][1] - g, LAMP_P[3][1]; zb = z0 + 0.95; low = box(0.0, 47.4, -9.0, 30.0, zb, zt)
+    q = (lamp_bar(z0, zt, 0.2) + hull([(x, y, z) for x, y in ((40.0, 8.6), (47.4, 8.6), (47.4, 10.4), (40.0, 10.4)) for z in (zb, zt)])) ^ lamp_past(g, z1=zt) ^ low
+    return q + hull([(x, y, z) for x, y in ((40.0, y1 + 0.4), (47.4, y1 - 0.5), (47.4, 10.6), (40.0, 10.6)) for z in (zt - 1.0, z1 + 0.1)])
 
 LR_AT, LR_S, LR_Y = (3.0, 50.0), (22.0, 25.0), (3.9, 5.5)    # its rail on the grille: where it starts (X, Z), where its end widens to a stop (mm along it), its front and back (Y)
 LR_A, LR_L = np.degrees(np.arctan2(LAMP_SL[2], -LAMP_SL[0])), float(np.hypot(LAMP_SL[0], LAMP_SL[2]))      # it falls outwards by this angle (deg); the slide's length
@@ -318,7 +344,7 @@ def headlight_zone(c=0.0):
 HOOD_T, HOOD_B = 58.15, 55.0                               # its top (just under the fold's plane) and underside
 LIP_Y, TNG = 45.0, (15.3, 50.0)                            # the front edge of the windows' lower lips; between them the centre piece runs on to the windshield as a tongue (half width, rear end)
 HOOD_F = 1.7                                               # its front end is this much lower: the hood rises to the windshield
-RAMP = (2.9, 10.4, 16.5, 27.2)                              # the ramp in front of the fold's barrel: X, X, Y, Y
+RAMP = (2.9, 10.9, 14.0, 27.2)                              # the ramp in front of the fold's barrel: X, X, Y, Y
 def hood_mid(rear, c=0.0):
     """One half of the hood's centre piece, front or rear of the fold: plain orange with one broad bevel along each side, rising from the grille to the windshield. A black vent field lies in the rear half; the
     fold's barrel, with a ramp up to it, is its front lip."""
@@ -329,15 +355,18 @@ def hood_mid(rear, c=0.0):
         body = body + hull([(s * w, y, z) for s in (1, -1) for w, y, z in ((TNG[0], b - 1.5, B), (TNG[0], TNG[1], B), (TNG[0], b - 1.5, T - e + 0.6), (TNG[0], TNG[1], T - e + 0.6), (W - v, b - 1.5, T), (W - v, TNG[1], T))])
         fld = [(10.7, a - 1.0), (11.8, 49.0), (-11.8, 49.0), (-10.7, a - 1.0)]
         pit = pz(T - 0.9, T + 1.0, fld); base = pz(T - 2.5, T - 0.9, fld)
-        bed = both_solid(hull([(x, y, z) for x in (r0 - 0.3, r1 + 0.3) for y, z in ((2 * fy - rb - 0.5, 2 * fz - zt - 0.3), (2 * fy - rb + 0.1, 2 * fz - zt - 0.3), (2 * fy - ra, 2 * fz - T + 0.6), (2 * fy - rb - 0.5, 2 * fz - T + 0.6))]))      # the ramp lies in here once the hood is folded
+        bed = hull([(x, y, z) for x in (-3.4, 3.4) for y, z in ((2 * fy - rb - 0.5, 2 * fz - T - 0.7), (2 * fy - rb + 0.1, 2 * fz - T - 0.7), (2 * fy - ra - 4.0, T + 0.6), (2 * fy - rb - 0.5, T + 0.6))]) + both_solid(hull([(x, y, z) for x in (r0 - 0.3, r1 + 0.3) for y, z in ((2 * fy - rb - 0.5, 2 * fz - zt - 0.3), (2 * fy - rb + 0.1, 2 * fz - zt - 0.3), (2 * fy - ra, 2 * fz - T + 0.6), (2 * fy - rb - 0.5, 2 * fz - T + 0.6))]))      # the ramp lies in here once the hood is folded
+        cowl = hull([(s * w, y, z) for s in (1, -1) for w, d in ((W - v, 0.0), (W, -e)) for y, z in ((40.0, T - 0.02 + d), (45.4, T + 1.1 + d), (46.35, T + 1.1 + d), (46.35, T - 1.5 + d), (40.0, T - 1.5 + d))])
+        cowl = cowl + hull([(s * x, y, z) for s in (1, -1) for x in (W - v,) for y, z in ((44.0, T), (45.4, T + 1.1), (47.9, T + 1.4), (47.9, T - 1.0), (44.0, T - 1.0))]) - pz(T - 0.9, T + 9.0, fld)      # behind the vent the hood rises to the foot of the windows
+        body = body + cowl - both_solid(box(ARM_X + 0.1, TNG[0] - 0.9, 49.0, 60.0, T - 0.75, T + 5.0))
         fins = union([rnd(hull([(s * 11.0, y + d, z) for s in (1, -1) for d, z in ((0.0, T - 1.2), (0.0, T - 0.75), (1.3, T - 0.1), (1.9, T - 0.1), (1.9, T - 1.2))]), 0.1) for y in np.arange(35.0, 48.0, 3.0)]) ^ pz(T - 1.4, T, offset_in(fld, 0.5))
         bar = box(-0.6, 0.6, 34.6, 48.6, T - 1.2, T - 0.05)
         P += [(body - pit - base, ORANGE), ((base ^ body) - fins - bed, BLACK), ((fins + bar) - bed, GREY_D)]
     else:
         a, b, f = 6.5, fy - 0.25, HOOD_F
         body = hull([(s * w, y, z) for s in (1, -1) for w, y, z in ((W - 1.0, a, B - 0.6), (W - 1.0, a, T - f - e - 0.3), (W - v - 1.0, a + 0.5, T - f - 0.3), (W, a + 3.0, B - 0.4), (W, a + 3.4, T - f * 0.86 - e), (W - v, a + 3.8, T - f * 0.86), (W, b, B), (W, b, T - e), (W - v, b, T), (W - v, b - 1.5, T))])
-        ramp = both_solid(hull([(x, y, z) for x in (r0, r1) for y, z in ((ra, T - 1.8), (ra, T - 0.95), (rb, zt), (rb + 0.2, zt), (rb + 0.2, T - 0.4))]))
-        P += [(body + ramp, ORANGE)]
+        ramp = both_solid(hull([(x, y, z) for x in (r0, r1) for y, z in ((ra, T - 2.4), (ra, T - 1.35), (rb, zt), (rb + 0.2, zt), (rb + 0.2, T - 0.4))]))
+        P += [(body + ramp + hull([(s * 3.0, y, z) for s in (1, -1) for y, z in ((ra + 4.0, T - 2.0), (ra + 4.0, T - 1.0), (rb, T + 0.3), (rb, T - 0.8))]), ORANGE)]
     lowp = box(-40.0, 40.0, 0.0, 60.0, 40.0, (T - e - (0.0 if rear else HOOD_F)) - 0.4); P = keep([(q - lowp, c_) for q, c_ in P] + [(union([q for q, _ in P]) ^ lowp, DARK)])                     # dark below its bevel: on the robot these sides show beside the grille
     return P
 
@@ -375,7 +404,7 @@ def spine():
     w = ARM_X; kn = hull([(x, y + KN_R * np.cos(t), z + KN_R * np.sin(t)) for x in (-w, w) for t in np.linspace(0, 2 * np.pi, 49)[:-1]] + [(x, *q) for x in (-w, w) for q in ((48.0, HOOD_B), (54.9, HOOD_B), (51.6, HOOD_T))])       # a narrow neck up to the hinge, between the two windows
     kn = kn - box(-6.0, 6.0, 40.0, 51.6, HOOD_T, 80.0)                                # clear of the grille's top, folded on it
     front = box(-6.0, 6.0, 40.0, 70.0, HOOD_T - 0.6, 80.0)
-    P.append((kn ^ front, ORANGE)); P.append((kn - front, BLACK)); P.append((fold_barrel(FOLD_B), BLACK))
+    P.append((kn ^ front, ORANGE)); P.append((kn - front, BLACK)); P.append((fold_barrel(FOLD_B), ORANGE))
     cut_ = rib_slot() + fold_barrel(FOLD_A, 0.3) + cyl((0.0, y, z), 'x', 1.45 + SC, 30.0, 48) + cyl((0.0, *FOLD), 'x', 0.8 + SC, 40.0, 40) + both_solid(cyl((8.6, 2 * FOLD[0] - GRL[0], 2 * FOLD[1] - GRL[1]), 'x', H3_R + 0.35, 7.0, 48))      # (the last one: dents for the grille's hinge, folded on it)
     cut_ = cut_ + union([M.sphere(0.75, 16).translate([s * ARM_X, y + 1.75 * np.cos(np.radians(a)), z + 1.75 * np.sin(np.radians(a))]) for s in (1, -1) for a in (90.0, -180.0, 0.0)])      # clicks: truck, up, down
     return keep([(q - cut_, c) for q, c in P])
@@ -397,7 +426,7 @@ def nose_centre():
     folded flat against the rear half and hidden behind the grille."""
     y, z = GRL; y1 = FOLD[0] - 0.25
     P = hood_mid(False)
-    P.append((fold_barrel(FOLD_A), BLACK)); P.append((both_solid(cyl((5.3, *FOLD), 'x', 0.8, 10.6, 40)), SILVER))
+    P.append((fold_barrel(FOLD_A), ORANGE)); P.append((both_solid(cyl((5.3, *FOLD), 'x', 0.8, 10.6, 40)), SILVER))
     a, b = H3_F
     P.append((both_solid(hull([(x, y + H3_R * np.cos(t), z + H3_R * np.sin(t)) for x in (a, b) for t in np.linspace(0, 2 * np.pi, 41)[:-1]] + [(x, yy, zz) for x in (a, b) for yy, zz in ((12.4, 56.6), (12.4, 55.2), (9.4, 55.2))])), DARK))
     return P
@@ -408,7 +437,7 @@ def nose_cuts():
     c = [both_solid(cyl((sum(H3_G) / 2, y, z), 'x', H3_R + 0.3, H3_G[1] - H3_G[0] + 0.6, 56)), fold_barrel(FOLD_B, 0.3)]
     c.append(both_solid(swept(grille_lug(0.3), GRL, 0.0, GRL_FOLD) ^ box(0.0, 30.0, 0.0, 30.0, 40.0, 70.0)))
     c += [M.sphere(0.6, 16).translate([s * H3_F[1], y + dy, z + dz]) for s in (1, -1) for dy, dz in ((0.0, 1.0), (-1.0, 0.0))]
-    c.append(box(-14.0, 14.0, 0.0, 10.05, 50.0, 61.0) - both_solid(cyl((sum(H3_F) / 2, y, z), 'x', H3_R, H3_F[1] - H3_F[0] + 0.01, 56)))          # where the cap of the grille goes as it folds
+    c.append((box(-14.0, 14.0, 0.0, 10.05, 50.0, 61.0) + swept(grille_cap(0.3), GRL, 0.0, GRL_FOLD)) - both_solid(cyl((sum(H3_F) / 2, y, z), 'x', H3_R, H3_F[1] - H3_F[0] + 0.01, 56)))          # where the cap of the grille goes as it folds
     return union(c)
 
 def grille_lug(c=0.0):
@@ -426,17 +455,19 @@ def swept(solid, point, a0, a1, step=6.0):
 
 
 # ---- the bumper
-BUMP_H, BUMP_KN = (8.4, 14.0), (28.3, 33.7)                 # its hinge (Y, Z), along X, behind its face; the shoulder's knuckle there
+BUMP_H, BUMP_KN = (8.4, 14.8), (28.3, 33.7)                 # its hinge (Y, Z), along X, behind its face; the shoulder's knuckle there
 BUMP_Y, BUMP_Z = -4.6, (8.8, 20.6, 27.6)                    # its face; its underside, the top of its middle, the top of its ends
-BUMP_X, BUMP_B = (34.4, 47.4), ((15.5, 27.6), (15.5, 14.0), (13.2, 8.8))      # where the bevelled corner starts and ends (X); its rear edge at the side (Y, Z)
+BUMP_X, BUMP_B = (34.4, 47.4), ((15.5, 24.8), (15.5, 14.0), (13.2, 8.8))      # where the bevelled corner starts and ends (X); its rear edge at the side (Y, Z)
 def bumper_half():
     """Side A half of the bumper, one piece from the middle round the corner: a low middle under the grille's foot, a higher end beside it whose edge slopes away from the grille, bevelled along the top and with a
     large bevelled corner; sunk in it a black fog lamp field, the dark number field and a tow hook, and a thin amber line."""
     y, (z0, zm, z1) = BUMP_Y, BUMP_Z; xc, xe = BUMP_X; gx = lambda z: 15.8 + (z - zm) * 0.62
     face = lambda d, x0: [(x0, y + d), (xc - d * 0.42, y + d), (xe - d * 0.95, 5.0 + d * 0.3), (xe - d * 0.95, 9.0), (x0, 9.0)]
     end = hull([(x, yy, z) for z, d in ((z0, 1.8), (z0 + 1.8, 0.0), (23.6, 0.0), (z1, 3.2)) for x, yy in face(d, gx(z) if z > zm else 15.8)])
-    side = hull([(x, *p) for x in (40.4, xe) for p in BUMP_B[:2] + ((13.2, 10.6), (6.0, 10.6), (6.0, 24.0), (8.0, z1))] + [(x, *p) for x in (40.4, xe - 1.6) for p in (BUMP_B[2], (6.0, 8.8), (6.0, 26.4))]) ^ hull([(x, yy, z) for z, d in ((z0, 1.7), (z0 + 1.8, 0.0), (23.6, 0.0), (z1, 3.2)) for x, yy in ((30.0, 40.0), (30.0, -20.0), (xe - d * 0.95, 40.0), (xe - d * 0.95, -20.0))])
+    side = hull([(x, *p) for x in (40.4, xe) for p in BUMP_B[:2] + ((13.2, 10.6), (6.0, 10.6), (6.0, 24.0), (8.0, z1), (9.6, z1))] + [(x, *p) for x in (40.4, xe - 1.6) for p in (BUMP_B[2], (6.0, 8.8), (6.0, 26.4))]) ^ hull([(x, yy, z) for z, d in ((z0, 1.7), (z0 + 1.8, 0.0), (23.6, 0.0), (z1, 3.2)) for x, yy in ((30.0, 40.0), (30.0, -20.0), (xe - d * 0.95, 40.0), (xe - d * 0.95, -20.0))])
     mid = hull([(x, yy, z) for x in (0.0, 22.0) for yy, z in ((y + 1.8, z0), (y, z0 + 1.8), (y, zm - 1.4), (y + 1.3, zm), (3.4, zm), (3.4, z0))])
+    end = end + hull([(x, yy, z1 - 0.8) for x, yy in ((36.4, 2.6), (43.2, 7.4), (43.2, 9.0), (36.4, 9.0))] + [(36.4, 2.6, z1 - 0.05), (36.4, 9.0, z1 - 0.05)] + [(x, yy, z1 + 1.05) for x, yy in ((42.0, 6.9), (43.2, 7.8), (43.2, 9.0), (42.0, 9.0))])
+    fld = [(18.4, 0.6), (33.0, 0.6), (36.0, 2.7), (36.0, 7.4), (18.4, 7.4)]; lou = union([box(17.0, 40.0, yy, yy + 0.75, z1 - 1.3, z1 - 0.25) for yy in (1.55, 3.0, 4.45, 5.9)])
     back = box(0.0, 24.0, 3.3, 5.6, 9.6, z1 + 0.4)                                                       # a black wall behind the seams round the grille's foot
     fog = [(21.4, 12.8), (33.2, 12.8), (34.4, 14.0), (34.4, 20.0), (32.0, 22.4), (22.6, 22.4), (21.4, 21.2)]
     pit = hull([(x, y - 0.1, z) for x, z in offset_in(fog, -0.9)] + [(x, y + 0.9, z) for x, z in fog]) + slab(fog, y + 0.8, y + 3.2)
@@ -445,15 +476,16 @@ def bumper_half():
     npl = slab([(-1.0, 12.4), (7.6, 12.4), (7.6, 17.4), (-1.0, 17.4)], y + 0.55, y + 2.0, 0.4)
     hook = rnd(hull([(x, yy, z) for x in (12.0, 14.6) for yy, z in ((y - 1.0, 10.4), (y - 1.4, 12.0), (y - 1.4, 16.0), (y - 0.6, 18.4), (y + 1.4, 18.4), (y + 1.4, 10.4))]), 0.3) - rbox(11.0, 16.0, y - 0.7, y + 0.1, 12.0, 14.2, 0.2)
     amb = slab([(22.4, 10.4), (33.6, 10.4), (33.6, 11.5), (22.4, 11.5)], y - 0.2, y + 1.0, 0.15)
-    grey = (end + side + mid) - pit - npit; tab = box(0.0, TAB_X + 0.4, 1.0, 3.9, TAB_Z[0] - 0.4, 40.0) + box(0.0, 15.7, 1.0, 3.9, 21.1, 40.0)
-    P = stacked([(hook, BLACK), (amb, AMB), (grey, SILVER), (lens, DARK), (npl, DARK), ((pit + npit) ^ slab([(-1.0, 10.0), (40.0, 10.0), (40.0, 27.0), (-1.0, 27.0)], y + 1.3, y + 4.4), BLACK), (back, BLACK)])
+    sink = pz(z1 - 1.0, z1 + 3.0, fld); dark = pz(z1 - 1.5, z1 - 1.0, fld)
+    grey = (end + side + mid) - pit - npit - sink; tab = box(0.0, TAB_X + 0.4, 1.0, 3.9, TAB_Z[0] - 0.4, 40.0) + box(0.0, 15.7, 1.0, 3.9, 21.1, 40.0)
+    P = stacked([(hook, BLACK), (amb, AMB), (dark, BLACK), (lou ^ pz(z1 - 1.5, z1, fld), GREY_D), (grey, SILVER), (lens, DARK), (npl, DARK), ((pit + npit) ^ slab([(-1.0, 10.0), (40.0, 10.0), (40.0, 27.0), (-1.0, 27.0)], y + 1.3, y + 4.4), BLACK), (back, BLACK)])
     return [((q ^ box(0.12, 60.0, -20.0, 40.0, 0.0, 60.0)) - tab, c) for q, c in P]
 
 def bumper_zone(c=0.0):
     """Side A's half of the bumper in the truck (grown by c), as convex pieces."""
     y, (z0, zm, z1) = BUMP_Y, BUMP_Z; xc, xe = BUMP_X; k = 0.6 * c
-    q = pz(z0 - c, z1 + c, [(14.0 - c, y - c), (xc + k, y - c), (xe + c, 5.0 - k), (xe + c, 9.0 + c), (14.0 - c, 9.0 + c)]); s = px(40.4 - c, xe + c, [(6.0, z0 - c), (13.2 + k, z0 - c), (15.5 + c, 14.0 - k), (15.5 + c, z1 + c), (6.0, z1 + c)])
-    return [q, s, box(-1.0, 24.0, y - c, 3.4 + c, z0 - c, zm + c), box(-1.0, 24.0 + c, 3.3 - c, 5.6 + c, 9.6 - c, z1 + 0.4 + c)]
+    q = pz(z0 - c, z1 + c, [(14.0 - c, y - c), (xc + k, y - c), (xe + c, 5.0 - k), (xe + c, 9.0 + c), (14.0 - c, 9.0 + c)]); s = px(40.4 - c, xe + c, [(6.0, z0 - c), (13.2 + k, z0 - c), (15.5 + c, 14.0 - k), (15.5 + c, 24.8 + k), (9.6 + k, z1 + c), (6.0, z1 + c)])
+    return [q, s, hull([(x, yy, z) for x, z in ((35.0 - c, z1 - 1.0), (35.0 - c, z1 + c), (42.0, z1 + 1.1 + c), (44.4 + c, z1 + 1.1 + c), (44.4 + c, z1 - 1.0)) for yy in (-0.6, 9.0 + c)]), box(-1.0, 24.0, y - c, 3.4 + c, z0 - c, zm + c), box(-1.0, 24.0 + c, 3.3 - c, 5.6 + c, 9.6 - c, z1 + 0.4 + c)]
 
 def bumper_fold():
     """Side A half of the bumper: it folds 180 degrees under the front corner on its hinge, so on the robot it lies across the back of the shoulder, a light grey band."""
@@ -473,7 +505,7 @@ def bumper_room(c=0.35):
 
 def bumper_knuckle():
     """The shoulder's side of the bumper's hinge: a knuckle on an arm that comes down from the shoulder's front, with the click."""
-    y, z = BUMP_H; x0, x1 = BUMP_KN; q = hull([(x, y + 2.2 * np.cos(t), z + 2.2 * np.sin(t)) for x in (x0, x1) for t in np.linspace(0, 2 * np.pi, 41)[:-1]] + [(x, yy, 21.0) for x in (x0, x1) for yy in (y - 2.0, y + 2.2)]) + box(x0, x1, y - 2.0, 14.0, 20.0, 24.6)
+    y, z = BUMP_H; x0, x1 = BUMP_KN; q = hull([(x, y + 2.2 * np.cos(t), z + 2.2 * np.sin(t)) for x in (x0, x1) for t in np.linspace(0, 2 * np.pi, 41)[:-1]] + [(x, yy, 21.6) for x in (x0, x1) for yy in (y - 2.0, y + 2.2)]) + box(x0, x1, y - 2.0, 14.0, 21.2, 24.9)
     return [(q - cyl(((x0 + x1) / 2, y, z), 'x', 1.1 + SC, 30.0, 40), DARK), (M.sphere(0.45, 16).translate([x0, y, z + 1.75]), DARK)]
 
 # ---- the mudguard, and its top that slides in
@@ -483,12 +515,14 @@ def fender():
     """Side A front fender and mudguard: one continuous angular arch close round the front wheel, with an even edge, and the plain panel in front of it that runs flush from the headlight block and the bumper into the
     arch. Nothing of it stands higher than the underside of the hood's side piece."""
     wy = AXLES[0]; hole = cyl((40.0, wy, WR), 'x', ARCH_R - 0.6, 60.0, 128); top = 46.9; P = []
-    pan = [px(34.4, 47.4, [(9.8, 28.4), (9.8, top), (36.0, top), (36.0, 28.4)]), px(34.4, 47.4, [(21.9, 9.0), (21.9, 34.0), (36.0, 34.0), (36.0, 9.0)]), px(44.2, 47.4, [(13.7, 9.0), (15.9, 14.0), (15.9, 30.0), (24.0, 30.0), (24.0, 9.0)]),
+    pan = [px(34.4, 47.4, [(9.8, 28.4), (9.8, top), (36.0, top), (36.0, 28.4)]), px(34.4, 47.4, [(9.8, 28.0), (9.8, 34.0), (24.0, 34.0), (24.0, 24.6), (16.6, 24.6)]), px(34.4, 47.4, [(21.9, 9.0), (21.9, 34.0), (36.0, 34.0), (36.0, 9.0)]), px(44.2, 47.4, [(13.7, 9.0), (15.9, 14.0), (15.9, 30.0), (24.0, 30.0), (24.0, 9.0)]),
            px(34.4, 47.4, [(34.0, 40.0), (34.0, top), (62.0, top), (62.0, 40.0)]), px(34.4, 47.4, [(60.0, 34.0), (60.0, top), (62.0, top), (72.6, 37.0), (72.6, 34.0)]), px(34.4, 47.4, [(62.0, 7.0), (62.0, 36.0), (74.4, 36.0), (74.4, 7.0)])]
     P.append((union(pan) - hole, ORANGE))
     c = (wy, WR); guard = band(44.0, MG_X, MG, 4.6, c, k=1.3, rr=0.35)
     taper = pz(-5.0, 60.0, [(60.0, 61.6), (MG_X - 0.1, 61.6), (47.2, 74.2), (47.2, 90.0), (60.0, 90.0)])      # its rear leg runs in towards the door: on the robot the shoulder tapers down to the arm there
-    P.append((guard - cyl((40.0, wy, WR), 'x', WR + 1.3, 60.0, 160) - taper, ORANGE))
+    taper = taper + px(29.0, 47.6, [(CR_Y[1] - 0.5, 45.95), (62.2, 45.95), (70.4, 37.9), (74.0, 37.9), (74.0, 52.0), (CR_Y[1] - 0.5, 52.0)])      # its inner part lies a little lower, in one line with the sliding top's
+    end = pz(-5.0, 60.0, [(60.0, 70.4), (48.2, 70.4), (44.4, 74.9), (44.4, 90.0), (60.0, 90.0)]) + px(30.0, 60.0, [(70.2, 5.0), (75.0, 11.6), (90.0, 11.6), (90.0, 5.0)])                # and is bevelled: no ragged corners on the robot
+    P = [(q - end, c_) for q, c_ in P]; P.append((guard - cyl((40.0, wy, WR), 'x', WR + 1.3, 60.0, 160) - taper - end, ORANGE))
     P.append((arch('x', 30.6, 45.0, wy, WR, ARCH_R - 1.3, ARCH_R - 0.4, deg0=-32, deg1=212, n=48, k=0.3), BLACK))   # liner
     return P + axle(wy)
 
@@ -500,15 +534,22 @@ def crown_zone(c=0.0):
     a, b = CR_Y; (t0, t1), (t2, t3), (z0, z1) = CR_T; x0, x1 = 34.4 - c, MG_X + 1.0 + c
     return box(x0, x1, a - c, b + c, 40.8 - c, 48.0) + box(x0, 49.4 + c, t0 - c, t1, z0 - c, z1 + c) + box(x0, 49.4 + c, t2, t3 + c, z0 - c, z1 + c)
 
+def crown_flange(c=0.0, d=0.0):
+    """Low flanges on the inner end of the mudguard's top (grown by c, drawn d mm inwards), behind the seams at its two ends."""
+    f = lambda y0, y1: px(34.5 - c - d, 35.7 + c, [(y0, 41.0 - c), (y0, 46.2 + c), (y1, 44.6 + 0.6 * c), (y1, 41.0 - c)])
+    return f(36.0, 33.5 - c) + f(60.0, 62.5 + c)
+
 def crown():
     """Side A: the top of the mudguard, the part between the two bends of the arch, so its ends lie in creases of the arch. On the robot it slides in on its tongues: the wheel is bare, and it covers the
     root of the upper arm, the lower end of the orange shoulder."""
     z = crown_zone(); P = keep([(q ^ z, c) for q, c in soft(fender()) if c != SILVER])
     a, b = CR_Y; (t0, t1), (t2, t3), (z0, z1) = CR_T
     tyre = cyl((40.0, *SHT), 'x', WR + 1.2, 60.0, 160)
-    body = rnd(px(34.4, 47.0, [(a + 0.1, 46.8), (b - 0.1, 46.8), (b - 1.4, 41.0), (a + 1.4, 41.0)]), 0.2) - tyre; low = box(30.0, HS_IN + 2.4 + CR_IN, 0.0, 80.0, WZ - 1.25, 60.0) + box(HS_IN + 0.4, HS_IN + 2.4, 10.3, 44.5, WZ - 1.25, 60.0).translate([-WPIV[0], -WPIV[1], 0.0]).rotate([0.0, 0.0, WSWING]).translate([WPIV[0] + CR_IN, WPIV[1], 0.0])      # (its inner edge is lower: on the robot it stands under the rib of the shoulder plate, and a groove for that rib once the plate has turned)
+    body = rnd(px(34.4, 47.0, [(a + 0.1, 46.8), (b - 0.1, 46.8), (b - 1.4, 41.0), (a + 1.4, 41.0)]), 0.2) - tyre; low = box(29.0, 47.6, 0.0, 80.0, WZ - 1.25, 60.0)      # (its inner edge is lower: on the robot it stands under the rib of the shoulder plate, and a groove for that rib once the plate has turned)
     P = stacked([(union([q for q, c in P if c == ORANGE] + [body]), ORANGE)] + [(q, c) for q, c in P if c != ORANGE])
     P.append((box(34.7, 49.2, t0, t1, z0, z1) + box(34.7, 49.2, t2, t3, z0, z1) - tyre, DARK))
+    P.append((box(29.8, 34.6, a + 0.3, 45.2, 43.2, 45.7) + box(29.8, 30.9, a + 0.3, 45.2, 39.6, 45.7), DARK))                    # closes the arch over the tyre from the inside
+    P.append((crown_flange(), DARK))
     dim = M.sphere(0.55, 16).translate([36.6, (t0 + a) / 2 - 0.2, z0])
     lines = [slot((37.6, y0, 46.8), (37.6, y1, 46.8), (0, 0, 1), 0.7, 0.7) for y0, y1 in ((40.0, 56.0),)]
     return [(grooves(q, lines) - low, c) if c == ORANGE else (q - low, c) for q, c in stacked(P)] + [(dim, DARK)]
@@ -516,7 +557,8 @@ def crown():
 def crown_room():
     """Cut from the fender and the shoulder for the mudguard's top: its place in the truck, its path inwards, the grooves of its tongues and the two clicks."""
     z = crown_zone(0.3); a, b = CR_Y; (t0, t1), _, (z0, z1) = CR_T
-    path = px(34.4 - CR_IN - 0.3, 36.0, [(a - 0.3, 48.0), (b + 0.3, 48.0), (b + 0.3, 40.6), (a - 0.3, 40.6)]) + box(34.4 - CR_IN - 0.3, 36.0, t0 - 0.3, t1, z0 - 0.3, z1 + 0.3) + box(34.4 - CR_IN - 0.3, 36.0, 58.0, 63.9, z0 - 0.3, z1 + 0.3)
+    path = box(29.8 - CR_IN - 0.3, 31.2, a, 45.5, 39.3, 46.2) + box(29.8 - CR_IN - 0.3, 36.0, a, 45.5, 40.5, 46.2) + px(34.4 - CR_IN - 0.3, 36.0, [(a - 0.3, 48.0), (b + 0.3, 48.0), (b + 0.3, 40.6), (a - 0.3, 40.6)]) + box(34.4 - CR_IN - 0.3, 36.0, t0 - 0.3, t1, z0 - 0.3, z1 + 0.3) + box(34.4 - CR_IN - 0.3, 36.0, 58.0, 63.9, z0 - 0.3, z1 + 0.3)
+    path = path + crown_flange(0.3, CR_IN)
     return z + path + union([M.sphere(0.75, 16).translate([36.6 - d, (t0 + a) / 2 - 0.2, z0]) for d in (0.0, CR_IN)])
 
 AXLE_R, COLLAR_R = 2.0, 3.4                 # wheel axle pin and its captive collar
@@ -799,24 +841,24 @@ def pec():
     """Side A half of the windshield: one of the two big windows of the robot's chest, one block. A dark pane sunk in one thick orange frame with bevelled corners, a wiper on it; on top a light grey brow plate with
     two round bolts that leans back, and under it a dark chin. In the truck it is half of a split windshield: the brow lies flat under the roof's edge there, the frame's foot runs down behind the hood."""
     ex = lambda x0, x1, pts: hull([(x, y, z) for x in (x0, x1) for y, z in pts]); lo = PEC_FLOOR; flat = lambda x0, x1, pts: bent(hull([(x, t, h) for x in (x0, x1) for t, h in pts])); T1 = PEC_TOP; W = pec_x; F = PEC_F; X0 = 0.45
-    lim = cyl((0.0, *PEC_H), 'x', PEC_R, 90.0, 360) ^ (box(-1.0, 45.0, 40.0, PEC_BACK, lo, 100.0) + box(-1.0, 45.0, 40.0, 52.6, PEC_LOW, 60.0) + box(18.6, 45.0, 38.0, 49.0, 49.0, 60.0))
-    out_ = plate([(X0, -9.6), (18.7, -9.6), (18.7, PEC_LIP), (32.6, PEC_LIP), (36.4, -8.2), (38.4, -4.6), (PEC_W, -2.4), (PEC_W, 0.0), (W(22.8), 22.8), (W(T1) - 1.6, T1), (X0, T1)], -26.0, 9.0)                  # its outline from the front
+    lim = cyl((0.0, *PEC_H), 'x', PEC_R, 90.0, 360) ^ (box(-1.0, 45.0, 40.0, PEC_BACK, lo, 100.0) + box(-1.0, 45.0, 40.0, 52.6, PEC_LOW, 60.0) + box(18.2, 45.0, 38.0, 49.0, 49.0, 60.0))
+    out_ = plate([(X0, -9.6), (18.3, -9.6), (18.3, PEC_LIP), (36.0, PEC_LIP), (38.6, -9.4), (PEC_W, -4.4), (PEC_W, -2.4), (PEC_W, 0.0), (W(22.8), 22.8), (W(T1) - 1.6, T1), (X0, T1)], -26.0, 9.0)                  # its outline from the front
     side = bent(hull([(x, t, h) for t in (-14.0, 0.0, 26.0) for x, h in ((-1.0, 8.0), (-1.0, -24.0), (W(t) + 0.13 * PEC_ST * 4, 8.0), (W(t) - PEC_ST * 26.0, -24.0))]))
-    lim = (lim ^ out_ ^ side) - cyl((0.0, CHEST_Y, PEC_LOW - 5.0), 'z', 44.5, 10.0, 160)              # (the last one: over the lower cab's front edge as the chest turns)
+    lim = (lim ^ out_ ^ side) - cyl((0.0, CHEST_Y, PEC_LOW - 5.0), 'z', 43.2, 10.0, 160)              # (the last one: over the lower cab's front edge as the chest turns)
     (ta, ha), (tb, hb), th_ = BROW; u = np.array([tb - ta, hb - ha]); sl = float(np.hypot(*u)); u = u / sl; n = np.array([-u[1], u[0]]); at = lambda x, s, k: (x, ta + u[0] * s + n[0] * k, ha + u[1] * s + n[1] * k)
     core = ex(X0, PEC_IN, [(59.8, 62.95), (PEC_BACK, 62.95), (PEC_BACK, 79.0)] + pec_arc(PEC_R, 44.0, 60.0, 6) + [gl(24.8, -1.6), gl(4.0, -1.6)]) - flat(0.0, 45.0, [(-30.0, -0.6), (40.0, -0.6), (40.0, 20.0), (-30.0, 20.0)])
     back = flat(X0, PEC_W, [(-7.6, 0.6), (T1, -2.4), (T1, 2.0), (-7.6, 2.0)])                                                                                       # the plate all the layers stand on
-    fr = [(X0, -0.6), (18.2, -0.6), (19.6, -2.0), (19.6, -7.0), (20.4, -7.8), (33.6, -7.8), (37.4, -5.0), (PEC_W, -2.2), (PEC_W, 0.0), (W(20.4), 20.4), (X0, 20.4)]; PN = [(3.0, 1.2), (W(1) - 4.6, 1.2), (W(2) - 2.9, 3.0), (W(18) - 2.9, 17.1), (W(18) - 4.4, 18.6), (3.0, 18.6)]
+    fr = [(X0, -0.6), (13.4, -0.6), (18.7, -6.9), (19.8, -7.8), (33.6, -7.8), (37.4, -5.0), (PEC_W, -2.2), (PEC_W, 0.0), (W(20.4), 20.4), (X0, 20.4)]; PN = [(3.0, 1.2), (W(1) - 4.6, 1.2), (W(2) - 2.9, 3.0), (W(18) - 2.9, 17.1), (W(18) - 4.4, 18.6), (3.0, 18.6)]
     frame = plate(fr, 1.0, F, 0.8) - plate(mitre(PN, -0.6), F - 0.45, 9.0) - plate(PN, -1.0, 9.0)                                                                                  # one orange frame, with a step round the pane
     bz = plate(mitre(PN, -0.1), 1.0, F - 0.7) - plate(mitre(PN, 0.6), 3.0, 9.0); glass = plate(mitre(PN, 0.55), 1.5, F - 1.2)
-    chin = ex(18.7, PEC_W, [gl(t, h) for t, h in ((-7.0, 3.9), (PEC_LIP + 1.0, 3.9), (PEC_LIP, 3.3), (PEC_LIP, 2.0), (-7.0, 0.4))]) + flat(X0, PEC_W, [(-7.7, 0.4), (-9.6, 1.0), (-9.6, -4.0), (-4.0, -6.0), (2.4, -6.0), (2.4, 2.0), (-7.6, 2.0)])       # the dark housing under the window
+    chin = ex(18.3, PEC_W, [gl(t, h) for t, h in ((-7.0, 3.9), (PEC_LIP + 1.0, 3.9), (PEC_LIP, 3.3), (PEC_LIP, 2.0), (-7.0, 0.4))]) + flat(X0, PEC_W, [(-7.7, 0.4), (-9.6, 1.0), (-9.6, -4.0), (-4.0, -6.0), (2.4, -6.0), (2.4, 2.0), (-7.6, 2.0)])       # the dark housing under the window
     xm = (3.0 + W(4) - 2.9) / 2; arm = lambda a, b, w, h: along([a, b], w, 2.6, h, 0.2)
     wipe = arm((xm - 6.6, 4.2), (xm + 7.0, 4.6), 0.9, F - 0.3) + arm((xm - 0.6, 4.4), (xm + 6.0, 0.4), 0.9, F - 0.1) + bent(M.cylinder(1.8, 1.0, 1.0, 24).translate([xm + 6.0, 0.4, F - 1.2]))              # the wiper: a long blade, low on the pane, on a slanted arm
     fc = lambda x0, x1, s0, s1, k: [at(x, s, k) for x in (x0, x1) for s in (s0, s1)]; bx1 = W(20) - 1.3
-    brow = bent(hull(fc(2.0, bx1 - 0.5, 0.5, sl - 0.5, 0.0) + fc(1.5, bx1, 0.0, sl, -0.55) + [(x, t, h) for x in (1.5, bx1) for t, h in ((ta - 0.25, 1.5), (tb - 2.4, -2.0))]))
+    brow = bent(hull(fc(2.0, bx1 - 0.5, 0.5, sl - 0.5, 0.0) + fc(1.5, bx1, 0.0, sl, -0.55) + [(x, t, h) for x in (1.5, bx1 - 4.6) for t, h in ((ta - 0.25, 1.5), (tb - 2.4, -2.0))]))
     ax = np.array(at(0, 0, 1)) - np.array(at(0, 0, 0)); bolt = lambda x, r, k0, k1: bent(hull([tuple(np.array(at(x + r * np.cos(a), sl * 0.5 + r * np.sin(a), k))) for a in np.linspace(0, 2 * np.pi, 33)[:-1] for k in (k0, k1)]))
     bolts_ = union([bolt(x, 1.45, -1.0, 0.45) - bolt(x, 0.95, 0.15, 2.0) for x in (6.2, W(20) - 6.4)]); caps = union([bolt(x, 0.97, -0.5, 0.3) for x in (6.2, W(20) - 6.4)])
-    edge = ex(PEC_IN + 1.85, 45.0, [(45.0, 54.0), (75.0, 54.0), (75.0, 90.0), (45.0, 90.0)]) - flat(0.0, 45.0, [(-30.0, 1.0), (40.0, 1.0), (40.0, 20.0), (-30.0, 20.0)]); low = flat(0.0, 45.0, [(-14.0, 9.0), (-4.9, 9.0), (-4.9, -26.0), (-14.0, -26.0)]) + flat(0.0, 45.0, [(-5.0, 0.3), (2.6, 0.3), (2.6, -26.0), (-5.0, -26.0)]) + flat(0.0, 45.0, [(2.5, 0.3), (8.2, -11.6), (15.0, -26.0), (2.5, -26.0)])
+    edge = ex(PEC_IN + 1.85, 45.0, [(45.0, 54.0), (75.0, 54.0), (75.0, 90.0), (45.0, 90.0)]) - flat(0.0, 45.0, [(-30.0, 1.0), (40.0, 1.0), (40.0, 20.0), (-30.0, 20.0)]); low = flat(0.0, 45.0, [(-14.0, 9.0), (-4.9, 9.0), (-4.9, -26.0), (-14.0, -26.0)]) + flat(0.0, 45.0, [(-5.0, 0.3), (2.6, 0.3), (2.6, -26.0), (-5.0, -26.0)]) + flat(0.0, 45.0, [(2.5, 0.3), (10.6, -12.2), (15.0, -26.0), (2.5, -26.0)]) + flat(0.0, 45.0, [(8.0, -12.0), (19.4, -12.0), (19.4, -26.0), (8.0, -26.0)])
     q = lambda d: flat(30.0, 45.0, [(5.0 + d, -1.6 - d), (4.4 + d, -4.6), (10.4 + d, -12.4 + d * 0.6), (18.8 - d, -12.4 + d), (18.8 - d, -1.6 - d)]); win = q(0.0) ^ side_skin(side, 0.7); wd = q(0.0) ^ side_skin(side, 1.6) - win; wl = union([flat(30.0, 45.0, [(t, -1.0), (t + 0.8, -1.0), (t + 0.8, -14.0), (t, -14.0)]) for t in (7.6, 10.8, 14.0)]) ^ q(0.5) ^ side_skin(side, 1.0) - side_skin(side, 0.25)          # a sunk side vent with three ribs
     top = flat(X0, PEC_W, [(20.2, 2.4), (20.2, 1.0), (T1, -3.0), (T1, -1.5)])
     P = stacked([(caps, GREY), (bolts_, GREY_D), (wipe, BLACK), (brow, GREY_L), (glass, PANE), (bz, BLACK), (frame, ORANGE), (chin, BLACK), (wl, GREY_D), (wd, BLACK), (edge ^ low, BLACK), (edge - win, ORANGE), (back, ORANGE), (top, ORANGE), (core, DARK)])
@@ -830,7 +872,7 @@ def grille_top(c):
     """Where the top of the grille and the headlight blocks stand on the robot, seen from the upper cab once the windows are tilted (grown by c): the windows' frames stay clear of them. Turned back into the truck's pose of the windows."""
     w = 0.1 + c                                                                                # a grille point (y, z) is at t = z - 61.56, h = 4.35 - y in the windows' own frame there
     o = grille_outline(-w); top = hull([(x, z, h) for x, z in o if z > 40 for h in (4.35 - (G_Y - w), 4.35 - (5.9 + w))] + [(s * (G_TOP[0] + w), 48.0, h) for s in (1, -1) for h in (4.35 - (G_Y - w), 4.35 - (5.9 + w))])
-    cap = hull([(s * x, z, 4.35 - y) for s in (1, -1) for x, y, z in ((13.2, G_Y + 1.0, 58.0), (13.2, 0.2, 60.3), (13.2, 10.0, 60.0), (13.2, 10.0, 54.0), (13.2, G_Y + 1.0, 54.0))]) + hull([(s * x, z, 4.35 - y) for s in (1, -1) for x, y, z in ((7.2, G_Y - 0.9, 56.0), (7.2, 2.0, 56.0), (6.0, G_Y - 0.9, 60.2), (6.0, 1.0, 60.7), (4.8, 8.0, 60.1))])
+    cap = hull([(s * (x + w), z, 4.35 - y) for s in (1, -1) for x, z in ((13.4, G_TOP[1] + w), (15.7, 57.0), (17.8, 54.4)) for y in (G_Y + 1.0, 9.8 + w)]) + hull([(s * x, z, 4.35 - y) for s in (1, -1) for x, y, z in ((7.2, G_Y - 0.9, 56.0), (7.2, 2.0, 56.0), (6.0, G_Y - 0.9, 60.6), (6.0, 1.0, 61.1), (4.8, 8.0, 60.6))])
     lamps = union([hull([(s * x, z, 4.35 - y) for x, y in ((3.0, 1.62), (29.6, 1.62), (36.6, 7.0), (36.6, 10.0), (3.0, 10.0)) for z in (33.0, LAMP_Z[1] + LAMP_SL[2] + 0.35)]) for s in (1, -1)])
     g = np.array([[1, 0, 0, 0], [0, GL_T[0], -GL_T[1], WS0[0]], [0, GL_T[1], GL_T[0], WS0[1]]], float)
     return (top + cap + lamps).translate([0.0, -61.56, 0.0]).transform(g.tolist())
@@ -1026,12 +1068,12 @@ def lip_room(c=0.35):
 
 def wing_zone(c=0.0):
     """Side A: the space of the hood's side piece (grown by c): from the headlight block, over its back, to the windshield and out to the mudguard, and the shelf under the hood's centre piece."""
-    q = [[(HS_IN - c, 6.1 - c), (40.0 + 0.4 * c, 6.1 - c), (47.4 + c, 11.4 - 0.4 * c), (47.4 + c, 34.6 + c), (45.4 + c, 45.6), (HS_IN - c, 45.6)], [(PEC_W + 0.7, 40.0), (45.8 + c, 43.4), (45.4 + c, 45.6 + 0.5 * c), (PEC_W + 0.7 - c, 50.8 + 1.5 * c)],
+    q = [[(HS_IN - c, 6.1 - c), (40.0 + 0.4 * c, 6.1 - c), (47.4 + c, 11.4 - 0.4 * c), (47.4 + c, 34.6 + c), (45.4 + c, 45.6), (HS_IN - c, 45.6)], [(PEC_W + 0.7, 40.0), (45.8 + c, 43.4), (45.5 + c, 45.6 + c), (PEC_W + 0.7 - c, 45.6 + c)],
          [(HS_IN - c, 40.0), (PEC_W + 0.8, 40.0), (PEC_W + 0.8, 49.0), (HS_IN - c, 49.0)]]
     z0 = WZ - 1.2 * c; x, y0, y1, zt = STRIP
     return union([pz(z0, 80.0, p) for p in q]) - (lip_room(0.42 - c) + box(0.0, PEC_W + 0.7, 45.6 + c, 60.0, 0.0, 50.0)) + box(x - c, HS_IN + 1.0, y0 - c, y1 + c, z0, zt + 0.6 + c) + box(HS_IN + 0.7 - c, HS_IN + 2.1 + c, 10.6 - c, 44.2 + c, WZ - 0.9 - c, WZ + 1.0)
 
-HSIDE = ((5.8, 53.4, 51.6, 50.2, 49.7, 48.9, 28.0), (20.0, 55.0, 54.4, 52.7, 51.8, 50.2, 30.5), (54.0, 57.2, 58.4, 56.4, 54.6, 51.6, 37.4))      # its faces at three places along the truck: Y; height at the inner edge, on the crease, below it, on the outer crease, at the outer edge; X of the crease
+HSIDE = ((5.8, 53.9, 53.0, 51.5, 49.9, 48.1, 28.0), (20.0, 55.0, 54.7, 52.8, 50.9, 48.7, 30.5), (54.0, 57.2, 58.6, 56.2, 53.0, 49.6, 37.4))      # its faces at three places along the truck: Y; height at the inner edge, on the crease, below it, on the outer crease, at the outer edge; X of the crease
 def hood_side(d=0.0):
     """The faces of the hood's side piece: a raised inner field that rises from the headlight to the windshield, a long crisp step along it, and a lower outer field with a second crease that falls to the mudguard."""
     x0, x1 = HS_IN - 0.4, 47.6; out = []
@@ -1064,8 +1106,10 @@ def wing_plate():
     shelf = box(x, HS_IN + 1.6, y0, y1, WZ, zt)
     rim = box(HS_IN, 60.0, -5.0, 60.0, 40.0, 80.0)
     body = (body ^ rim) + shelf
+    body = body - hull([(xx, yy, zz) for xx in (PEC_W + 0.4, 60.0) for yy, zz in ((38.6, 53.8), (44.4, 50.4), (60.0, 41.3), (60.0, 70.0), (38.6, 70.0))]) - box(PEC_W + 0.4, 60.0, 44.4, 60.0, 40.0, 80.0)      # its outer rear end falls to the mudguard: a bevel on the robot's shoulder, no horn
     rib = box(HS_IN + 0.7, HS_IN + 2.1, 10.6, 44.2, WZ - 0.9, WZ + 0.5)                              # runs in a groove under it: no light through the seam
     body = body + rib
+    body = body - lamp_cover(0.3) - wing_turned(lamp_cover(0.3), -WSWING)
     e = hull([(xx, yy, zz) for yy in (0.0, 60.0) for xx, zz in ((x - 0.1, WZ - 0.1), (x + 1.6, WZ - 0.1), (x - 0.1, WZ + 1.6))])
     body = body - e
     intake = [(37.6, 27.0), (41.6, 26.0), (42.6, 36.0), (38.6, 38.2)]
@@ -1155,6 +1199,7 @@ def shoulder():
     P.append((sp - room, DARK))
     P += upper_arm(turn, plug)
     P += [(q - bed - guard_zone(0.35), c) for q, c in soft(fender(), 0.5)]      # without its rear end: that is the elbow guard
+    P.append((lamp_corner() - bumper_room() - crown_room(), ORANGE)); P.append((lamp_cover(), DARK))
     P.append((box(29.0, 36.0, 66.0, 74.2, 13.0, 28.4) - cyl((40.0, *SHT), 'x', WR + 1.2, 30.0, 128), DARK))      # joins the rear end of the arch to the spine
     return elbow_upper(keep(P))
 
@@ -1567,7 +1612,7 @@ def back_shelf():
     body = px(x0, x1, [(134.5, 53.6), (134.5, T), (y, T), (y + 1.4, z + 1.4), (y + 1.4, z - 1.0), (y - 1.0, 53.6)]) + cyl(((x0 + x1) / 2, y, z), 'x', 2.1, x1 - x0, 64)
     kn = union([box(a, b, fy, 135.0, 53.6, T) + cyl(((a + b) / 2, fy, fz), 'x', 1.6, b - a, 48) for a, b in ((x0, 12.6), (26.6, x1))]) - cyl((19.0, fy, fz), 'x', 0.8 + SC, 60.0, 32)
     body = body - cyl(((12.6 + 26.6) / 2, fy, fz), 'x', 1.95, 14.0, 48)
-    arm = px(*BRK_X, back_turned([(138.0, 56.6), (149.0, 56.75), (149.0, 54.0), (141.4, 50.6), (138.6, 50.4), (137.4, 52.0)]), k=0.3)
+    arm = px(*BRK_X, back_turned([(138.0, 56.6), (150.8, 56.75), (150.8, 54.6), (141.4, 50.6), (138.6, 50.4), (137.4, 52.0)]), k=0.3)
     q = body + kn + arm - cyl((19.0, y, z), 'x', 1.0 + SC, 60.0, 40)
     lug = back_lug(*BLUGS[1], SC); q = q - lug - lug.transform(np.linalg.inv(kin.about((0.0, y, z), (1, 0, 0), BS_TURN))[:3].tolist())
     q = q - M.sphere(0.6, 16).translate([31.3, 135.4, 54.9])
@@ -1595,7 +1640,7 @@ def back_room():
     for s in (1, -1):
         X = lambda a, c: sorted((s * a, s * c))
         Q += [box(*X(6.0, 31.3), 126.9, 145.0, BED_Z, 60.0), box(*X(5.9, 28.2), 112.9, 128.0, BED_Z, 60.0), box(*X(5.9, 17.4), 111.0, 113.0, BED_Z, 60.0), cyl((s * 18.65, fy, fz), 'x', 2.0, 25.3, 48),
-              cyl((s * (BRK_X[0] + BRK_X[1]) / 2, y, z), 'x', 11.45, BRK_X[1] - BRK_X[0] + 0.6, 96), cyl((s * 18.65, y, z), 'x', 2.45, 25.3, 64),
+              cyl((s * (BRK_X[0] + BRK_X[1]) / 2, y, z), 'x', 13.2, BRK_X[1] - BRK_X[0] + 0.6, 96), cyl((s * 18.65, y, z), 'x', 2.45, 25.3, 64),
               box(*X(6.0, 31.3), 135.95, 150.0, 46.4, 60.0), box(*X(11.6, 31.3), 135.2, 137.0, 50.4, 52.4),
               px(*X(6.0, 34.0), [tuple(e + 3.0 * -u), tuple(e + 30.0 * u), tuple(e + 30.0 * u + 30.0 * n), tuple(e - 3.0 * u + 30.0 * n)])]
     return union(Q)
@@ -2567,7 +2612,7 @@ def head_shape():
     P.append((rnd(hull([(sx * x, cy(z) + d, z) for sx in (1, -1) for x, z, d in ((0.35, 15.9, -0.55), (0.45, 13.0, -0.6), (0.95, 15.9, 0.0), (1.05, 13.0, 0.0), (0.08, 11.1, -0.1), (0.95, 15.9, 1.0), (1.05, 13.0, 1.0), (0.08, 11.1, 1.0))]) ^ box(-5.0, 5.0, 0.0, 20.0, 0.0, 30.0), 0.1), LAMP_W))          # the gem, cut to a ridge
     Q = []
     # eye: deep under the brow
-    Q.append((block([(1.3, 0.95, 7.45), (4.5, 0.75, 8.2), (6.1, 0.55, 10.4), (3.6, 0.8, 9.5), (1.3, 0.95, 8.4)], [2.0], 0.1), LAMP_W))
+    Q.append((block([(1.3, 0.95, 7.45), (4.5, 0.75, 8.2), (6.1, 0.55, 10.4), (3.6, 0.8, 9.5), (1.3, 0.95, 8.4)], [2.0], 0.1), EYE))
     # brow ridge: stands 1.5 mm over the eye, rising to the temple
     Q.append((rnd(hull([(x, prow(x, d), z) for x, d, z in ((0.25, 0.3, 8.1), (3.4, -0.65, 9.55), (6.9, -0.9, 11.2), (7.3, -0.6, 12.3), (3.4, -0.2, 11.1), (0.25, 0.75, 9.6))] + [(x, prow(x, 2.4), z) for x, z in ((0.25, 8.3), (3.4, 9.9), (6.9, 11.5), (7.3, 12.4), (3.4, 11.3), (0.25, 9.6))]), 0.15), GREEN))
     # forehead: two dark plates, the outer one runs back to the temple
@@ -2906,7 +2951,7 @@ def build():
     strut, pocket = belly_struts(); cabp = keep([(q - pocket - strut, c) for q, c in cabp] + [(union([q for q, _ in cabp]) ^ strut, GREY_D)])
     cabp = keep([(q - ring_step(False), c) for q, c in cabp]); foot = union([q for q, _ in cabp]) ^ box(-60.0, 60.0, 0.0, 200.0, SPLIT[0] - 0.6, SPLIT[0])
     ribs = ring_ribs() ^ M.extrude(foot.project(), 80.0)
-    m.add('cab', 'chassis', _dark_in(dk, cabp) + [(ribs, DARK)] + chest_boss() + [(latch_bar(), GREY)], 'cab')
+    m.add('cab', 'chassis', _dark_in(dk, cabp) + [(ribs, DARK), (px(-5.0, 5.0, [(73.0, 33.5), (73.0, 30.3), (87.2, 30.3), (89.3, 32.5), (89.3, 33.5)]), DARK)] + chest_boss() + [(latch_bar(), GREY)], 'cab')
     hd, nk = head(), collar(); well = sunk(head_well(hd, nk)); hatch = sunk(roof_hatch(inner_dark(hatchp))); hd, nk = sunk(hd), sunk(nk)
     dr = cyl(((DRUM_X[0] + DRUM_X[1]) / 2, DRUM[0], DRUM[1]), 'x', DRUM[2] + 0.35, DRUM_X[1] - DRUM_X[0] + 0.8, 72); dr = dr + dr.mirror([1, 0, 0])      # clear of the elbow drums
     room = dr + dz + chest_room() + cyl((0.0, *NOSE), 'x', KN_R + 0.35, 2 * ARM_X + 0.6, 48) + well; front = pec_room()
@@ -2951,11 +2996,8 @@ def build():
     carve(m, 'chest', ['spine'], 'chest: the whole nose', five); carve(m, 'chest', ['spine', 'hood', 'grille'], 'nose: the rear half', (0.0, 0.2, 0.4) + last)
     carve(m, 'cab', ['spine'], 'chest: the whole nose', five); carve(m, 'cab', ['spine', 'hood', 'grille'], 'nose: the rear half', last); carve(m, 'waist', ['grille'], 'nose: the rear half', (0.8, 0.85, 0.9, 0.95, 1.0), 0.25)
     for s in 'AB': carve(m, 'pec_' + s, ['hood'], 'nose: the rear half', (0.75, 0.8, 0.85, 0.9, 0.95), 0.25, box(-15.3, 15.3, 0.0, 200.0, 0.0, 200.0))
-    p = m.parts['cab']; m.parts['cab'] = kin.Part(p.name, p.parent, whole([(q - box(-29.4, 29.4, 109.0, 114.0, 36.0, 62.0) - (box(-40.0, 40.0, 40.0, 58.0, 51.0, 56.0) - cyl((0.0, CHEST_Y, 53.5), 'z', 44.2, 7.0, 160)), c) for q, c in p.pieces]), p.role)      # nothing thin left of its rear wall behind the folded nose; its front corners rounded for the windows, which turn past them
+    p = m.parts['cab']; m.parts['cab'] = kin.Part(p.name, p.parent, whole([(q - box(-29.4, 29.4, 109.0, 114.0, 36.0, 62.0) - (box(-40.0, 40.0, 40.0, 60.4, 51.0, 56.0) - cyl((0.0, CHEST_Y, 53.5), 'z', 42.9, 7.0, 160)), c) for q, c in p.pieces]), p.role)      # nothing thin left of its rear wall behind the folded nose; its front corners rounded for the windows, which turn past them
     p = m.parts['chassis']; m.parts['chassis'] = kin.Part(p.name, p.parent, whole([(q - box(-11.0, 11.0, 109.2, 114.9, 32.9, 34.5), c) for q, c in p.pieces]), p.role)      # (the nose swings past here)
-    q0 = hull([(x, y, z) for x in (29.0, 46.0) for y, z in ((10.0, 44.4), (10.0, 47.5), (3.6, 47.5), (3.6, 46.9))])                                              # headlight block: its hidden top rear edge, where the window's chin passes
-    for t in 'AB':
-        q1 = q0 if t == 'A' else q0.mirror([1, 0, 0]); p = m.parts['lamp_' + t]; m.parts['lamp_' + t] = kin.Part(p.name, p.parent, whole([(q - q1, c) for q, c in p.pieces]), p.role)
     dent = hull([(x, y, z) for x, d in ((15.0, 0.0), (17.8, 1.4)) for y in (73.0 + d, 87.2 - d) for z in (65.6 + d, 80.0 - d)])                                              # forearm: a shallow recess in its inner side, where the other leg's wheel pod passes
     for t in 'AB': p = m.parts['door_' + t]; m.parts['door_' + t] = kin.Part(p.name, p.parent, whole([(q - (dent if t == 'A' else dent.mirror([1, 0, 0])), c) for q, c in p.pieces]), p.role)
     for p in m.parts.values(): p.solid = p.solid.as_original(); p.pieces = no_twins(p.pieces)
