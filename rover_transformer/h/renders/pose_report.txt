@@ -56,9 +56,9 @@ bshelf_A  hipj_A     0.65 /  3.00
 bskirt_A  hipj_A     3.00 /  0.57
 chassis   shang_A    0.30 /  3.00
 chest     pec_A      0.13 /  0.10
-hood      cab        3.00 /  1.01
+hood      cab        3.00 /  0.34
 spine     chassis    3.00 /  0.20
-grille    waist      3.00 /  0.35
+grille    waist      3.00 /  0.27
 door_A    fplate_A   0.24 /  0.24
 chest     sarm_A     0.25 /  0.25
 sarm_A    stack_A    0.19 /  0.10
@@ -81,7 +81,7 @@ neck      head       0.29 /  0.29
 chest     head       0.38 /  2.48
 roof      neck       0.30 /  0.35
 roof      head       0.19 /  2.85
-cab       hood       3.00 /  1.01
+cab       hood       3.00 /  0.34
 hood      grille     0.27 /  0.29
 waist     chassis    0.21 /  0.21
 waist     fskirt_A   0.30 /  0.30
@@ -132,31 +132,31 @@ truck mode, moving neighbours closer than 0.17 mm: waist/bshelf_A 0.14, waist/la
 bshelf  one solid  562
 bskirt  one solid  805
 latch   one solid  543
-pec     one solid  7113
+pec     one solid  8840
 fplate  one solid  832
 sarm    one solid  172
-waist   one solid  23414
+waist   one solid  23382
 chassis one solid  4180
-cab     one solid  48274
-chest   one solid  34001
-spine   one solid  2073
+cab     one solid  47609
+chest   one solid  36105
+spine   one solid  2072
 roof    one solid  4874
 neck    one solid  1597
 head    one solid  3807
 hood    one solid  2481
-grille  one solid  4444
+grille  one solid  5768
 fskirt  one solid  1475
 shang   one solid  2376
 sskirt  one solid  1132
 sblade  one solid  258
 slink   one solid  3036
 fender  one solid  66636
-wing    one solid  9918
+wing    one solid  9371
 bump    one solid  7183
 acov    one solid  547
 lamp    one solid  966
 farm    one solid  14569
-door    one solid  14109
+door    one solid  13933
 fist    one solid  6243
 fing    one solid  3025
 stack   one solid  3229
@@ -203,14 +203,14 @@ elbow    +0.. +60 deg: clear
 head    -60.. +60 deg: clear
         gap to its parent at each click {-60: 0.29, -30: 0.29, 0: 0.29, 30: 0.29, 60: 0.29}
 -- each joint swept with its neighbours at their ends (nothing listed = clear)
-hip swept with twist=-30: {('rbody_A', 'rbody_B'): 6.75, ('toe_A', 'heel_B'): 43.86, ('tfront_A', 'waist'): 205.85, ('toe_A', 'toe_B'): 0.64, ('thigh_A', 'waist'): 327.38, ('tcap_A', 'waist'): 189.14, ('thigh_A', 'sblade_A'): 0.34, ('tcap_A', 'sskirt_A'): 0.39}
-hip swept with twist=+30: {('heel_A', 'toe_B'): 24.43, ('thigh_A', 'waist'): 16.52, ('tcap_A', 'shang_A'): 0.45, ('tcap_A', 'sskirt_A'): 49.95}
-twist swept with hip=+45: {('tfront_A', 'waist'): 160.99, ('thigh_A', 'waist'): 327.38, ('tcap_A', 'waist'): 189.14, ('tcap_A', 'shang_A'): 5.16}
+hip swept with twist=-30: {('rbody_A', 'rbody_B'): 6.75, ('toe_A', 'heel_B'): 43.86, ('tfront_A', 'waist'): 205.85, ('toe_A', 'toe_B'): 0.64, ('tcap_A', 'waist'): 189.14, ('thigh_A', 'waist'): 327.38, ('tcap_A', 'sskirt_A'): 0.39, ('thigh_A', 'sblade_A'): 0.34}
+hip swept with twist=+30: {('heel_A', 'toe_B'): 24.43, ('tcap_A', 'shang_A'): 0.45, ('tcap_A', 'sskirt_A'): 49.95, ('thigh_A', 'waist'): 16.52}
+twist swept with hip=+45: {('tcap_A', 'waist'): 189.14, ('tfront_A', 'waist'): 160.99, ('thigh_A', 'waist'): 327.38, ('tcap_A', 'shang_A'): 5.16}
 twist swept with abd=+0: {('tfront_A', 'waist'): 0.32, ('toe_A', 'toe_B'): 0.64}
 abd swept with twist=-30: {('tfront_A', 'waist'): 0.36, ('toe_A', 'toe_B'): 0.64}
-ank_x swept with ank_z=-15: {('heel_A', 'pod_A'): 0.61, ('tail_A', 'rbody_A'): 0.33, ('tail_A', 'pod_A'): 257.54}
+ank_x swept with ank_z=-15: {('tail_A', 'rbody_A'): 0.33, ('tail_A', 'pod_A'): 257.54, ('heel_A', 'pod_A'): 0.61}
 ank_x swept with ank_z=+15: {('tail_A', 'rbody_A'): 0.46}
-ank_z swept with ank_x=-15: {('heel_A', 'pod_A'): 0.61, ('tail_A', 'rbody_A'): 0.46, ('tail_A', 'pod_A'): 257.54}
+ank_z swept with ank_x=-15: {('tail_A', 'rbody_A'): 0.46, ('tail_A', 'pod_A'): 257.54, ('heel_A', 'pod_A'): 0.61}
 -- limits
 legs out  0: one leg twisting -25..+30, both twisting -10..+10
 legs out 15: one leg twisting -30..+30, both twisting -30..+30
@@ -242,18 +242,18 @@ shoulder wing lifted, turned 8 deg on from either end: 0.0 / 0.0 mm^3 (free to t
 side pushed 4 mm back in along the shoulder pin: 0.0 mm^3 before the link swings (free), 172.6 after, 112.0 with the arm down (BLOCKED)
 fist half folded, before it is pushed back in, forced 8 deg open / shut: 0.0 / 219.7 mm^3 (free to fold back)
 fist half pushed back in, forced 8 deg open / shut: 15.7 / 233.1 mm^3 (BLOCKED)
-upper cab in the truck, forced 5 deg either way: BLOCKED (204.7 / 204.7 mm^3)
-upper cab turned, before the nose swings down, forced 5 deg either way: BLOCKED (2.6 / 2.6 mm^3)
-upper cab on the robot, forced 5 deg either way: BLOCKED (195.6 / 195.6 mm^3)
-whole torso on the skirt in the truck, forced 5 deg either way: BLOCKED (152.9 / 152.9 mm^3)
+upper cab in the truck, forced 5 deg either way: BLOCKED (229.3 / 229.3 mm^3)
+upper cab turned, before the nose swings down, forced 5 deg either way: BLOCKED (2.8 / 2.8 mm^3)
+upper cab on the robot, forced 5 deg either way: BLOCKED (202.3 / 202.3 mm^3)
+whole torso on the skirt in the truck, forced 5 deg either way: BLOCKED (134.9 / 134.9 mm^3)
 whole torso on the skirt before the nose swings down, forced 5 deg either way: BLOCKED (53.6 / 53.6 mm^3)
-whole torso on the skirt on the robot, forced 5 deg either way: BLOCKED (60.8 / 60.8 mm^3)
+whole torso on the skirt on the robot, forced 5 deg either way: BLOCKED (72.3 / 72.3 mm^3)
 torso pulled 1.5 mm up on the robot: waist latch shut 10.3 mm^3 (BLOCKED), latch open 0.0 (free)
 torso lifted 16 mm in the truck: side skirts in 25.0 mm^3 (BLOCKED by their pins), side skirts out 0.0 (free)
 back skirt arm under the torso, forced 5 deg up / down: BLOCKED (9.9 / 32.1 mm^3)
-nose on the robot, forced 8 deg out / in: 1930.0 / 1.5 mm^3
-windshield half closed (truck), forced 6 deg back / forward: 559.0 / 0.0 mm^3
-windshield half open (robot), forced 6 deg back / forward: 0.0 / 7.9 mm^3
+nose on the robot, forced 8 deg out / in: 2183.4 / 1.5 mm^3
+windshield half closed (truck), forced 6 deg back / forward: 589.7 / 0.0 mm^3
+windshield half open (robot), forced 6 deg back / forward: 0.0 / 19.3 mm^3
 stacks pushed 1.5 mm past their stops, down in the truck / up on the robot: BLOCKED (6.5 / 7.0 mm^3)
 click ride-over: stack arm 0.04 mm^3, windshield half 0.11
 raised head pushed 8 deg further up: 4.1 mm^3 (BLOCKED); its click ride-over folding back 0.17 mm^3, leaving the cab 0.26
@@ -272,4 +272,4 @@ legs all min       {('rbody_A', 'rbody_B'): 3595.25, ('rbody_A', 'knee_B'): 41.1
 twist in, leg out  clear   lowest point z -123.5
 arms max           clear   lowest point z -141.6
 == 6. balance
-centre of mass (solid) x -0.0, y 139.0; the feet reach from y 94.5 to 166.5: stands
+centre of mass (solid) x -0.0, y 138.8; the feet reach from y 94.5 to 166.5: stands
