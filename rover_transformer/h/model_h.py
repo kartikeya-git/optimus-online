@@ -848,6 +848,7 @@ def pec():
     ribs = union([along([(12.4 + d, t), (12.4 + d + n * 0.8, t + n * 0.6)], 1.15, 1.0, 5.2, 0.3) for d, t, n in ((0.5, 4.2, 12.0), (0.0, 1.3, 14.0), (0.7, -1.4, 14.0))])
     ribs = ribs - along([(28.4, 9.4), (15.8, -3.4)], 1.4, 0.0, 9.0) ^ plate([(0.0, -9.0), (15.0, -9.0), (40.0, 14.2), (40.0, 8.6), (22.0, 8.2), (0.0, 6.6)], 0.0, 9.0)
     PN = [(1.0, 9.6), (13.0, 7.6), (24.6, 9.0), (33.5, 10.0), (33.5, 23.9), (1.0, 23.9)]; bead = plate(mitre(PN, -0.7), -0.5, 1.9, 0.3) - plate(PN, -2.0, 4.0)      # a thin grey bead round the pane
+    rim = rim - plate(PN, 0.4, 4.0); glass = plate(PN, -0.9, 0.4)                                # the pane lies 1 mm down in its black rim, open to the front
     P = stacked([(stone, AMB), (pad, BLACK), (key - pit, GREY_L), (collar - line - pit, GREY_L), (lamps, AMB), (bed, BLACK), (lapel, ORANGE), (pillar, ORANGE), (bars, GREY_L), (ribs, GREY_D), (bead, GREY_D), (glass, PANE), (edge, ORANGE), (union([rim, top, foot, mid]), BLACK), (cover - vent, ORANGE), (cover ^ vent, PANE), (core, DARK)])
     skin = box(PEC_IN - 1.1, PEC_IN + 1.0, 50.0, 75.0, 60.0, 90.0); slot_ = union([slot((PEC_IN, *gl(a, -8.0)), (PEC_IN, *gl(a, -14.0)), XA, 0.7, 0.6) for a in (13.0, 15.4, 17.8)])
     P = P[:-1] + [(P[-1][0] - skin, DARK), ((P[-1][0] ^ skin) - slot_, ORANGE)]                    # the block's side, seen on the robot

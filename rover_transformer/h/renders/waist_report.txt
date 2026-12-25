@@ -1,4 +1,4 @@
-torso with arms: 5.0 N, balance point y 141.5 z 72.2; whole robot 10.5 N, y 138.9 z 5.0
+torso with arms: 5.0 N, balance point y 141.5 z 72.1; whole robot 10.5 N, y 139.0 z 4.9
 the torso settles 0.30 mm; then it stands on:
    chassis on waist: x -14.0..-6.2, y 116.5..125.6, z 51.3
    chassis on waist: x -2.2..2.2, y 117.2..126.4, z 51.3
@@ -8,7 +8,7 @@ the torso settles 0.30 mm; then it stands on:
    cab on bshelf_A: x 6.9..11.3, y 138.0..149.0, z 56.8
    cab on bshelf_B: x -11.3..-6.9, y 138.0..149.0, z 56.8
 bearing 28.0 mm wide, 32.5 mm front to back; the torso, held by nothing else, leans before it tips: 50 deg forward, 20 back, 34 sideways
-whole robot on its feet: 17 deg forward, 11 back, 20 sideways (balance point 147 mm up)
+whole robot on its feet: 17 deg forward, 11 back, 20 sideways (balance point 146 mm up)
 neck, weakest sideways: z 58.4, 28.0 x 4.5 mm, area 76 mm2, modulus 315 mm3; own weight 0.07 MPa; 10 N at the shoulders 2 MPa
 neck, weakest fore and aft: z 61.4, 28.0 x 4.5 mm, area 76 mm2, modulus 25 mm3; own weight 0.07 MPa; 10 N at the shoulders 20 MPa
 hip pin 4.8 mm: standing on one leg 3.1 MPa, with 20 N pressed down on the torso 10.9 MPa
