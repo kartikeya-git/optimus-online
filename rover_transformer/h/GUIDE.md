@@ -184,7 +184,7 @@ For the later stages:
 | Ankle joint | 9.7 | 6.6 | 6.7 |
 | Front armour of the shin, wide at the knee | 14.8 | 10.8 | 12.0; 17.6 with the wheel side |
 | the same at the ankle | 10.5 to 11.6 | 10.8 | 11.3; 17.6 with the wheel side |
-| Foot: length, width, height | 29.5, 15.7, 6.5 to 9 | 26.1, 16.6, 7.3 | 28.4, 13.5, 7.5 |
+| Foot: length, width, height | 29.5, 15.7, 6.5 to 9 | 26.1, 16.6, 7.3 | 27.3, 13.5, 7.5 |
 | Legs out to the side | about 11° | 0° | 15° |
 
 Where the lower body is only the nearest shape, and why:
@@ -192,8 +192,8 @@ Where the lower body is only the nearest shape, and why:
 - **Knee height:** the shin holds two wheels one behind the other and is as long as the truck's bed. It can't get longer, so the knee stays 10 mm higher than on the sheet. The thigh kept its length (54 mm from the hip joint to the knee joint), so it stays clearly visible.
 - **Shin outline from the front:** the armour in front of the shin is angled, but the bed's side with the wheels stays 47 mm wide from top to bottom: it is the outside of the truck.
 - **Stance:** the legs click every 15°, so they stand 15° out, not 11°. Seen from behind, the wheels turn inwards with them.
-- **Side skirts:** they hang on dark ribbed bars a few millimetres outside the waist. The bars are also what locks the torso in the truck.
-- **Ankle:** a small see-through slot stays beside the instep's grey tongue: the foot needs it to roll.
+- **Side skirts:** they hang on dark ribbed bars a few millimetres outside the waist. The round thigh swings past behind them, so they can't come closer (8.8 mm out; less than 8.7 mm touches it).
+- **Shin, inner side:** its plates are only 0.5 mm deep: right behind them is the hollow for the thigh. The sheet's leg has deeper facets there.
 - **Knee key:** the small yellow tab of the knee lock stays visible at the knee's outer side: you push it to unlock the knee.
 
 Where the shoulders, arms and back are only the nearest shape, and why:
@@ -304,7 +304,7 @@ Start in truck mode on a table. Do both sides (A and B) at each step. Each strok
 | 2 | Sides out | each whole side of the front: fender with the hood's outer strip, bumper end, wheel, step box, cab side, side panel | pull it 39.2 mm straight out, in two stages: 27.2 on the shoulder shaft, then 12 along the shoulder pin | both stages at their end stops |
 | 3 | Stacks in | each pair on its arm | swing it 90° in behind the cab | click; the bends point outwards |
 | 4 | Thighs | shin slides down the thigh and knee block | pull each shin 52 mm down (legs still level) | detent at the end |
-| 5 | Side skirts out | hanger with its skirt | slide it 9.8 mm out on its two flat bars | captive bar ends; they leave the torso's feet: **torso unlocked** |
+| 5 | Side skirts out | hanger with its skirt | slide it 8.8 mm out on its two flat bars | captive bar ends; they leave the torso's feet: **torso unlocked** |
 | 6 | Torso up | the whole torso | lift it 29 mm off the skirt on its post | the post's flange stops it |
 | 7 | Stance | whole leg | slide 4.4 mm outwards along the hip pin | clear of the other leg, not locked yet |
 | 8 | Hips | each leg | swing down 90° on its hip pin in the skirt | the hip pawl clicks every 15° |
@@ -326,7 +326,7 @@ Start in truck mode on a table. Do both sides (A and B) at each step. Each strok
 | 24 | Wheel pods out | the outer part of each shin with its two wheels | pull it 3 mm out on its pivot | click; its pegs have left the shin |
 | 25 | Wheel pods round | the same | turn it 180° | the wheels are at the back of the leg, the armour at the front |
 | 26 | Pod lock | the same | press it 3 mm back in | click; two pegs drop into the shin: **pod locked** |
-| 27 | Toes | the toe, a wedge stored inside the foot (rear bumper half) | slide it 12 mm forward | detent; the orange stripe runs on from the instep |
+| 27 | Toes | the toe, a wedge stored inside the foot (rear bumper half) | slide it 10.4 mm forward | detent; the orange stripe runs on from the instep |
 | 28 | Heels | top of the rear face | slide it 6 mm back | detent |
 | 29 | Boot sides | the truck's outer tail corner with its lamp and mud flap | fold it 90° up on its hinge | click; it stands beside the ankle as the boot's outer side |
 | 30 | Knees | knee piece, behind the point of the V | slide it 22 mm up between the V's arms | click |
@@ -417,7 +417,7 @@ Strength figures are estimates for PLA (E ≈ 3.5 GPa) from the modelled sizes; 
 | **Back skirt bracket** | `bshelf_` (skirt) | hinge | X through (y 138.2, z 54.0), 270° | 0.3 | bumps and dimples at both ends | two positions | down in the deck, under the torso |
 | **Back skirt flap** | `bskirt_` (bracket) | hinge | X through (y 132.6, z 54.4) | 0.3 | light click flat in the deck; friction when it hangs 26° out | 0 to 60 more, pushed by the thigh | flat in the deck |
 | **Waist latch** | `latch` (skirt) | hinge | X through (y 137.4, z 47.8), 28° | 0.25 | bump and dimple, shut | open or shut | shut |
-| Side skirt | `shang_`, `sskirt_`, `sblade_` (skirt) | slide, hinge, slide | 9.8 mm out; Y hinge at (x 27, z 36.6); 17 mm down | two captive flat bars; hinge pin r 0.9; captive blade in a pocket, all 0.3 | none | flare 12, up to 15 more | in, behind the arm |
+| Side skirt | `shang_`, `sskirt_`, `sblade_` (skirt) | slide, hinge, slide | 8.8 mm out; Y hinge at (x 27, z 36.6); 17 mm down | two captive flat bars; hinge pin r 0.9; captive blade in a pocket, all 0.3 | none | flare 12, up to 15 more | in, behind the arm |
 | **Nose swing** | `spine` rear half of the hood (upper cab) | hinge | X through (y 57.0, z 63.9), 90° up, then 180° down | knuckles r 2.3, 0.3 | bumps and dimples | up, level or down | level, as the hood |
 | **Hood fold** | `hood` front half (rear half) | hinge | X through (y 29.2, z 58.4), 180° | barrel r 1.9, 0.3 | bump and dimples at both ends | two positions | flat, behind the hood's twin scoops |
 | **Chest turn** | `chest` upper cab (lower cab) | revolute, captive | Z through (x 0, y 85.5), 180° | boss r 6.5 with a coned flange, 0.35 | bump and dimples at 0 and 180 | two positions | the cab sides hold it |
@@ -454,7 +454,7 @@ Strength figures are estimates for PLA (E ≈ 3.5 GPa) from the modelled sizes; 
 | Ankle slide | `ankle_` (shin) | prismatic | 15 mm | 0.3 | detents | two positions | in |
 | Ankle tilt | `anklb_` (ankle tongue) | revolute | X through (y 223.8, z 28) | pin r 1.5 on the tongue prongs in a 1.85 bore | face detents at r 8.5: −15, 0, 15 | ±15 | 0° |
 | Ankle roll | `tail_` foot (ankle block) | revolute | Z through (x 15, y 229.2) | pin r 1.5 fused to the foot in the block hub bore r 1.85 | face detents at r 10.5: −15, 0, 15 | ±15 | 0° |
-| Toe | `toe_` (foot) | prismatic | 12 mm | 0.3 | detents | two positions | inside the foot |
+| Toe | `toe_` (foot) | prismatic | 10.4 mm | 0.3 | detents | two positions | inside the foot |
 | Heel | `heel_` (foot) | prismatic | 6 mm | 0.3 | detents | two positions | in |
 | **Boot side** | `cheek_` (foot) | hinge | Z through (x 31.3, y 236.5), 90° | pin r 1.0, 18 mm long, in a bore r 1.35 | bump and dimples at both ends | two positions | flat, as the outer corner of the tail |
 | Wheels (6) | `rwh1_`, `rwh2_`, front wheels | revolute, free | X | axle r 2.0 with retaining collar, 0.4 | none | free | free |
@@ -668,6 +668,7 @@ Renders:
 
 | Date | Change | Checked |
 |---|---|---|
+| 2026-12-25 | **Stage 4, leg fixes:**<br>• **ground clearance** of the truck 4.2 mm for everything but the wheels (was 2.2): the undersides of the V frame, toe, foot and mud flap are pressed flatter; the toe slides 10.4 mm out (was 12), so the foot is 3 mm shorter;<br>• **shin, inner side:** facetted green plates over dark seams, one grey piece, thin orange lines, dark insets; the amber lamp has its grey frame; the magnets' faces are green;<br>• **wheel arches:** the black strip ends short of the tail and of the outer knee;<br>• **hip:** the cap under the hip plate is domed and runs into the thigh;<br>• **ankle:** a grey facetted cuff either side of the dark column and a plate on its front; the slot beside the tongue is closed, the ankle still tilts and rolls 15°;<br>• **side skirts** 1 mm nearer the waist (8.8 mm out, was 9.8) | 49 strokes clear; ankle 3 × 3 table clear; ankle cuff 0.30 to the shin; stands (centre of mass y 141.7, feet from 101.2 to 178.5) |
 | 2026-12-25 | 3D Builds project and its **Fold it** tab rebuilt for the 49 strokes and the new parts (`cheek_`, `ctip`; `tarm_` and `tfront_` are gone). The project may hold 512 files, so tiny plates of a part (under 60 mm³) now join its nearest shade there, and both greens of a part are one body; the lamps stay apart. Side B of the front bumper needs one file of its own now (`bump_black_b`) | project: 381 bodies, all 94 parts placed as in the model in 30 poses and 20 moments of the fold (within 0.0002 mm), no overlaps found as truck or robot; the tab's formulas give the model's joint values in every stroke; live files the same as the local ones (487); the tab was not watched in the page |
 | 2026-12-25 | **After stage 3:** the green tip behind the waist is narrower, and the ankle tongue has more room under the instep: with the legs 30° out the toes turn the full ±30° again, and the ankle's gap at toe up is 0.30 mm (was 0.21).<br>`Truck_to_Rover.html` starts posing from the new stance; new preset **Legs straight**. Texts here, in the README and on the page; new pictures `legs.jpg`, `feet.jpg`, `waist.jpg`, `leg_steps.jpg`, `robot_step15.jpg`; `truck_proportions.jpg`, `chest.jpg`, `chest_steps.jpg` and `stacks.jpg` redone | full pose and waist checks: 49 strokes, all eight presets and all nine ankle positions clear, every part one solid; page: no errors on desktop and phone sizes |
 | 2026-12-25 | **New robot sheet, stage 3, waist, skirt and stance:**<br>• **front skirts** (`fskirt_`): sharp green plates that hang in a V, each with an amber lamp in a light grey frame; the hinge is hidden behind the plate (it was a green tube with grey blocks);<br>• **centre plate** (`waist`): light grey, tapering, with a large amber lamp at its top; its green point is a new part, `ctip`, that slides 11 mm down;<br>• **side skirts** (`shang_`, `sskirt_`, `sblade_`): the broad face looks half forward, half out, with an amber line; the blade is the same wedge, is now captive (its pocket was open) and slides 17 mm (was 12); the hanger runs on two flat ribbed bars instead of two bare pins;<br>• **sides of the waist:** the hip's outer joint covers are 3 mm wider and close them; waist block and hip plate dark;<br>• **back:** V-shaped flaps with a slanted lamp, light grey plate with a green point below the latch;<br>• **stance** (new last stroke): legs 15 degrees out, toes turned 15 degrees out, soles flat, arms 15 degrees forward so that the fists clear the knees;<br>• **truck:** hinge rail on the side tanks plain instead of ribbed, light grey plates on the hood's edges flush with a thinner outline;<br>• 49 strokes, 94 parts | every stroke, every joint on its own and all presets clear; 12 tight spots found and widened. Limits: one leg turns its toes in to -20 (was -25), both to -5 (was -10), because the boots are bigger; with toes out the hip goes 30 degrees forward, for 45 turn the leg straight first |

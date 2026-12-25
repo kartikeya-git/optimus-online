@@ -114,14 +114,14 @@ How the leg is divided:
 - **Wheel pod**: the outer part of each shin, with both rear wheels, their arches and the green side armour. It sits on one captive pivot, pulls 3 mm out, turns 180° and presses back in, where two pegs lock it. So the wheels are at the outer back of the leg and the side armour is in front of them. The truck's deck ends up on the back of the leg.
 - **Foot**: a wedge boot. Its body is the rear face with the inner block between the wheels (below y 222): a sloping instep with light grey plates, green flanks, a dark sole, and a grey tongue over the instep.
 - **Heel**: the top of the rear face, a dark block with a light grey cap; it slides 6 mm back.
-- **Toe**: a wedge with an orange stripe between light grey plates. It is stored inside the foot and slides 12 mm forward.
+- **Toe**: a wedge with an orange stripe between light grey plates. It is stored inside the foot and slides 10.4 mm forward.
 - **Boot side**: the truck's outer tail corner with its lamp and mud flap folds 90° up on an 18 mm hinge and stands beside the ankle.
 - All six wheels turn on captive axles: silver axle r 2.0 with a retaining collar, 0.4 mm bore clearance. The front axles hang from dark hangers inside the fenders.
 
 ### Snaps and magnets
 
 Every stroke now ends in a click, so the pose holds without friction tuning:
-- **Slides** (thigh 52 mm, ankle 15 mm, toe 12 mm, heel 6 mm, knee piece 22 mm): a 0.5 to 0.55 mm bump on each tongue drops into 0.95 mm dimples at both ends of its travel.
+- **Slides** (thigh 52 mm, ankle 15 mm, toe 10.4 mm, heel 6 mm, knee piece 22 mm): a 0.5 to 0.55 mm bump on each tongue drops into 0.95 mm dimples at both ends of its travel.
 - **Hip**: a spring pawl finger in the skirt clicks into the toothed hip knuckle every 15° (truck at 0°, robot at 90°, then ±45° for posing).
 - **Stance**: the same kind of bump on the knuckle's outer end clicks into a dimple in the outer lug once the leg has slid out.
 - **Boot side**: a bump on its hinge clicks at both ends, flat (truck) and up (robot).

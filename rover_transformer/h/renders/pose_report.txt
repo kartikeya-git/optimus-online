@@ -3,7 +3,7 @@ stroke  1: clear  stacks: each pair of pipes slides 27 mm up on the rail between
 stroke  2: clear  arms: each side of the truck (fender with the hood's outer strip, wheel, step,
 stroke  3: clear  stacks: each pair swings 90 degrees in on its arm and stands side by side behi
 stroke  4: clear  thighs: each hollow shin slides 52 mm down its thigh and knee block (detents a
-stroke  5: clear  side skirts: each slides 9.8 mm out on its hanger, clear of the leg; the ends 
+stroke  5: clear  side skirts: each slides 8.8 mm out on its hanger, clear of the leg; the ends 
 stroke  6: clear  waist: the torso lifts 29 mm on its post, up off the skirt that joins it to th
 stroke  7: clear  stance: each leg slides 4.4 mm outwards along its hip pin
 stroke  8: clear  (click ride-over 0.33 mm^3)  hips: each leg swings down 90 degrees on its hip pin in the skirt (the hip paw
@@ -25,7 +25,7 @@ stroke 23: clear  ankles: each ankle tongue slides 15 mm out of its shin, taking
 stroke 24: clear  wheel pods: pull the outer part of each shin, with its two wheels, 3 mm out on
 stroke 25: clear  wheel pods: turn each one 180 degrees, so the wheels come round to the back of
 stroke 26: clear  pod lock: press each pod 3 mm back in; its two pegs drop into the shin, so it 
-stroke 27: clear  toes: each toe (bumper with the toe lights) slides 12 mm forward out of the fo
+stroke 27: clear  toes: each toe (bumper with the toe lights) slides 10 mm forward out of the fo
 stroke 28: clear  heels: each heel (the top of the rear face) slides 6 mm back on a tongue (dete
 stroke 29: clear  boots: the outer side of each boot (tail corner with the mud flap) folds 90 de
 stroke 30: clear  knees: each knee piece slides 22 mm up from behind the V and stands between it
@@ -56,7 +56,7 @@ latch     waist      0.12 /  0.12
 latch     cab        3.00 /  0.25
 bshelf_A  cab        3.00 /  0.25
 bshelf_A  hipj_A     0.65 /  3.00
-bskirt_A  hipj_A     3.00 /  0.51
+bskirt_A  hipj_A     3.00 /  0.57
 chassis   shang_A    1.10 /  3.00
 chest     pec_A      0.13 /  0.10
 hood      cab        3.00 /  0.34
@@ -132,7 +132,7 @@ klock_A   kneeb_A    0.30 /  0.30
 klock_A   thigh_A    0.30 /  0.30
 rbody_A   kneeb_A    0.30 /  0.30
 rbody_A   thigh_A    0.30 /  3.00
-knee_A    rbody_A    0.28 /  0.27
+knee_A    rbody_A    0.30 /  0.30
 pod_A     rbody_A    0.18 /  0.18
 ankle_A   rbody_A    0.30 /  0.30
 anklb_A   ankle_A    0.30 /  0.30
@@ -141,7 +141,7 @@ tail_A    ankle_A    0.63 /  0.30
 toe_A     tail_A     0.30 /  0.30
 heel_A    tail_A     0.30 /  0.30
 cheek_A   tail_A     0.35 /  0.30
-cheek_A   toe_A      0.70 /  0.93
+cheek_A   toe_A      0.70 /  0.88
 cheek_A   pod_A      0.40 /  3.00
 rwh1_A    pod_A      0.40 /  0.40
 rwh2_A    pod_A      0.40 /  0.40
@@ -153,7 +153,7 @@ latch   one solid  537
 pec     one solid  8840
 fplate  one solid  832
 sarm    one solid  172
-waist   one solid  25523
+waist   one solid  25560
 chassis one solid  4180
 cab     one solid  49944
 chest   one solid  52278
@@ -181,33 +181,33 @@ door    one solid  13889
 fist    one solid  6337
 fing    one solid  3126
 stack   one solid  3229
-hipj    one solid  4651
+hipj    one solid  3416
 hpawl   one solid  111
-tcap    one solid  7508
-thigh   one solid  23325
+tcap    one solid  6345
+thigh   one solid  23252
 kneeb   one solid  14503
 kpawl   one solid  92
 klock   one solid  155
-rbody   one solid  54155
-pod     one solid  27520
+rbody   one solid  51348
+pod     one solid  27405
 knee    one solid  1755
-ankle   one solid  5925
+ankle   one solid  6772
 anklb   one solid  3422
-tail    one solid  11823
-toe     one solid  5836
+tail    one solid  11722
+toe     one solid  5406
 heel    one solid  5964
-cheek   one solid  2776
+cheek   one solid  2734
 == 4. posing (robot left moves, right stands straight; right is the mirror)
 hip     -45.. +45 deg: clear  (click ride-over 0.33)
         gap to its parent at each click {-45: 0.32, -30: 0.32, -15: 0.32, 0: 0.32, 15: 0.32, 30: 0.32, 45: 0.32}
-twist   -30.. +30 deg: {('toe_A', 'toe_B'): 368.1}
+twist   -30.. +30 deg: {('toe_A', 'toe_B'): 194.08}
         gap to its parent at each click {-30: 0.3, -15: 0.3, 0: 0.3, 15: 0.3, 30: 0.3}
 abd      +0.. +30 deg: clear
         gap to its parent at each click {0: 0.25, 15: 0.3, 30: 0.25}
 knee     +0.. +90 deg: clear  (click ride-over 0.33)
         gap to its parent at each click {0: 0.3, 15: 0.3, 30: 0.3, 45: 0.3, 60: 0.3, 75: 0.3, 90: 0.3}
 ank_x   -15.. +15 deg: clear
-        gap to its parent at each click {-15: 0.3, 0: 0.3, 15: 0.3}
+        gap to its parent at each click {-15: 0.3, 0: 0.3, 15: 0.24}
 ank_z   -15.. +15 deg: clear
         gap to its parent at each click {-15: 0.3, 0: 0.3, 15: 0.3}
 fskirt   +0.. +80 deg: clear
@@ -223,13 +223,13 @@ elbow    +0.. +60 deg: clear
 head    -60.. +60 deg: clear
         gap to its parent at each click {-60: 0.29, -30: 0.29, 0: 0.29, 30: 0.29, 60: 0.29}
 -- each joint swept with its neighbours at their ends (nothing listed = clear)
-hip swept with twist=-30: {('tcap_A', 'waist'): 138.72, ('toe_A', 'tail_B'): 199.24, ('toe_A', 'heel_B'): 66.3, ('toe_A', 'toe_B'): 368.1, ('thigh_A', 'waist'): 141.26}
-hip swept with twist=+30: {('tcap_A', 'waist'): 38.37, ('heel_A', 'tail_B'): 2.58, ('heel_A', 'toe_B'): 71.11, ('tcap_A', 'sskirt_A'): 57.73, ('thigh_A', 'waist'): 12.16}
-twist swept with hip=+45: {('tcap_A', 'waist'): 137.65, ('thigh_A', 'waist'): 141.26, ('tcap_A', 'shang_A'): 0.54}
-twist swept with abd=+0: {('toe_A', 'toe_B'): 368.1}
-abd swept with twist=-30: {('toe_A', 'toe_B'): 368.1}
+hip swept with twist=-30: {('tcap_A', 'waist'): 37.58, ('toe_A', 'tail_B'): 87.46, ('toe_A', 'heel_B'): 65.8, ('toe_A', 'toe_B'): 194.08, ('thigh_A', 'waist'): 139.14, ('tcap_A', 'sskirt_A'): 2.32, ('thigh_A', 'sskirt_A'): 0.61}
+hip swept with twist=+30: {('heel_A', 'tail_B'): 2.15, ('heel_A', 'toe_B'): 72.67, ('tcap_A', 'waist'): 6.04, ('tcap_A', 'sskirt_A'): 24.69, ('thigh_A', 'waist'): 12.16, ('thigh_A', 'sskirt_A'): 3.0}
+twist swept with hip=+45: {('tcap_A', 'waist'): 37.58, ('thigh_A', 'waist'): 139.14}
+twist swept with abd=+0: {('toe_A', 'toe_B'): 194.08}
+abd swept with twist=-30: {('toe_A', 'toe_B'): 194.08}
 -- each leg joint swept from the robot's stance
-hip    from the stance: {('tcap_A', 'sskirt_A'): 28.91}
+hip    from the stance: {('tcap_A', 'sskirt_A'): 14.14}
 twist  from the stance: clear
 abd    from the stance: {('heel_A', 'heel_B'): 277.77}
 knee   from the stance: clear
@@ -239,7 +239,7 @@ fskirt from the stance: clear
 bskirt from the stance: clear
 sskirt from the stance: clear
 -- limits
-legs out  0: one leg twisting -20..+30, both twisting -5..+10
+legs out  0: one leg twisting -20..+30, both twisting -10..+10
 legs out 15: one leg twisting -30..+30, both twisting -30..+30
 legs out 30: one leg twisting -30..+30, both twisting -30..+30
 ankle tilt x roll at the clicks (one foot; . = clear, X = clash)
@@ -259,7 +259,7 @@ knee  locked at +90: gap 0.30 mm, free play -3.25 / +3.25 deg, forced 8 deg: BLO
 knee  unlocked, swept +0..+90 every 2.5 deg: free
 hip   locked at -45: gap 0.32 mm, free play -4.75 / +4.75 deg, forced 8 deg: BLOCKED
 hip   locked at  +0: gap 0.32 mm, free play -4.75 / +4.75 deg, forced 8 deg: BLOCKED
-hip   locked at +45: gap 0.32 mm, free play -4.75 / +2.0 deg, forced 8 deg: BLOCKED
+hip   locked at +45: gap 0.32 mm, free play -4.75 / +2.75 deg, forced 8 deg: BLOCKED
 hip   unlocked, swept -45..+45 every 2.5 deg: free
 shoulder link in truck mode, forced 8 deg either way: BLOCKED (3.8 / 4.4 mm^3)
 shoulder blade in truck mode, forced 8 deg either way: BLOCKED (3.3 / 4.4 mm^3)
@@ -274,7 +274,7 @@ fist half folded, before it is pushed back in, forced 8 deg open / shut: 0.0 / 2
 fist half pushed back in, forced 8 deg open / shut: 15.7 / 241.0 mm^3 (BLOCKED)
 upper cab in the truck, forced 5 deg either way: BLOCKED (38.0 / 38.0 mm^3)
 upper cab turned, before the nose swings down, forced 5 deg either way: BLOCKED (3.0 / 3.0 mm^3)
-upper cab on the robot, forced 5 deg either way: BLOCKED (190.4 / 190.4 mm^3)
+upper cab on the robot, forced 5 deg either way: BLOCKED (191.3 / 191.3 mm^3)
 whole torso on the skirt in the truck, forced 5 deg either way: BLOCKED (137.6 / 137.6 mm^3)
 whole torso on the skirt before the nose swings down, forced 5 deg either way: BLOCKED (53.6 / 53.6 mm^3)
 whole torso on the skirt on the robot, forced 5 deg either way: BLOCKED (68.0 / 68.0 mm^3)
@@ -291,16 +291,16 @@ open roof pushed 8 deg further: 121.1 mm^3 (BLOCKED); its click ride-over closin
 head pulled 1.5 mm off its post: 37.1 mm^3 (held by the flange)
 -- combined poses
 Wide stance        clear   lowest point z -124.5
-Lunge              clear   lowest point z -147.5
+Lunge              clear   lowest point z -146.8
 Kneel              clear   lowest point z -139.0
-Deep crouch        clear   lowest point z -131.7
+Deep crouch        clear   lowest point z -130.2
 Kick               clear   lowest point z -139.0
 Legs straight      clear   lowest point z -139.0
 Arms forward       clear   lowest point z -134.5
 Guard              clear   lowest point z -134.5
-legs all max       {('waist', 'tcap_A'): 3.95, ('waist', 'tcap_B'): 3.95, ('waist', 'thigh_A'): 24.71, ('waist', 'thigh_B'): 24.71, ('sskirt_A', 'tcap_A'): 39.8, ('sskirt_B', 'tcap_B'): 39.8, ('kneeb_A', 'kneeb_B'): 38.21, ('kneeb_A', 'rbody_B'): 515.04, ('kneeb_B', 'rbody_A'): 515.04, ('rbody_A', 'rbody_B'): 12546.57, ('rbody_A', 'pod_B'): 4099.73, ('rbody_A', 'rwh1_B'): 1184.11, ('rbody_A', 'rwh2_B'): 3.47, ('rbody_A', 'ankle_B'): 1957.09, ('rbody_A', 'anklb_B'): 38.16, ('rbody_B', 'pod_A'): 4099.73, ('rbody_B', 'rwh1_A'): 1184.11, ('rbody_B', 'rwh2_A'): 3.47, ('rbody_B', 'ankle_A'): 1957.09, ('rbody_B', 'anklb_A'): 38.16, ('pod_A', 'pod_B'): 1101.28, ('pod_A', 'rwh1_B'): 569.31, ('pod_A', 'ankle_B'): 697.49, ('pod_B', 'rwh1_A'): 569.31, ('pod_B', 'ankle_A'): 697.49, ('rwh1_A', 'rwh1_B'): 3343.41, ('ankle_A', 'ankle_B'): 372.5, ('tail_A', 'tail_B'): 20.23, ('toe_A', 'toe_B'): 360.23, ('cheek_A', 'cheek_B'): 86.21}   lowest point z -128.3
-legs all min       {('rbody_A', 'rbody_B'): 3046.59, ('rbody_A', 'knee_B'): 112.51, ('rbody_B', 'knee_A'): 112.51, ('tail_A', 'tail_B'): 203.37, ('toe_A', 'toe_B'): 1297.89}   lowest point z -120.5
-twist in, leg out  clear   lowest point z -127.9
+legs all max       {('waist', 'thigh_A'): 24.52, ('waist', 'thigh_B'): 24.52, ('sskirt_A', 'tcap_A'): 5.5, ('sskirt_B', 'tcap_B'): 5.5, ('kneeb_A', 'kneeb_B'): 38.21, ('kneeb_A', 'rbody_B'): 488.35, ('kneeb_B', 'rbody_A'): 488.35, ('rbody_A', 'rbody_B'): 11175.15, ('rbody_A', 'pod_B'): 3978.34, ('rbody_A', 'rwh1_B'): 1184.11, ('rbody_A', 'rwh2_B'): 3.47, ('rbody_A', 'ankle_B'): 1574.31, ('rbody_A', 'anklb_B'): 38.16, ('rbody_B', 'pod_A'): 3978.34, ('rbody_B', 'rwh1_A'): 1184.11, ('rbody_B', 'rwh2_A'): 3.47, ('rbody_B', 'ankle_A'): 1574.31, ('rbody_B', 'anklb_A'): 38.16, ('pod_A', 'pod_B'): 1101.28, ('pod_A', 'rwh1_B'): 569.31, ('pod_A', 'ankle_B'): 837.5, ('pod_B', 'rwh1_A'): 569.31, ('pod_B', 'ankle_A'): 837.5, ('rwh1_A', 'rwh1_B'): 3343.41, ('ankle_A', 'ankle_B'): 507.31, ('tail_A', 'tail_B'): 6.18, ('toe_A', 'toe_B'): 97.29, ('cheek_A', 'cheek_B'): 43.54}   lowest point z -126.4
+legs all min       {('rbody_A', 'rbody_B'): 2860.32, ('rbody_A', 'knee_B'): 100.78, ('rbody_B', 'knee_A'): 100.78, ('tail_A', 'tail_B'): 181.21, ('toe_A', 'toe_B'): 908.77}   lowest point z -118.2
+twist in, leg out  clear   lowest point z -126.0
 arms max           clear   lowest point z -134.5
 == 6. balance
-centre of mass (solid) x -0.0, y 141.5; the feet reach from y 98.2 to 178.5: stands
+centre of mass (solid) x -0.0, y 141.7; the feet reach from y 101.2 to 178.5: stands
