@@ -21,12 +21,12 @@ PAWL = {('bshelf', 'waist'): 0.6, ('bskirt', 'waist'): 0.6, ('latch', 'waist'): 
       # pawl tooth or detent bump riding over: expected, small
 SINGLE = ('ctip', 'latch', 'chassis', 'waist', 'cab', 'chest', 'spine', 'roof', 'neck', 'head', 'hood', 'grille')
 JOINTS = [('bshelf', 'waist'), ('bskirt', 'bshelf'), ('bskirt', 'waist'), ('latch', 'waist'), ('latch', 'cab'), ('bshelf', 'cab'), ('bshelf', 'hipj'), ('bskirt', 'hipj'), ('chassis', 'shang'), ('chest', 'pec'), ('hood', 'cab'), ('spine', 'chassis'), ('grille', 'waist'), ('door', 'fplate'), ('chest', 'sarm'), ('sarm', 'stack'), ('stack', 'pipe'), ('sarm', 'pipe'), ('chest', 'stack'), ('chest', 'pipe'), ('pec', 'spine'), ('pec', 'grille'), ('pec', 'lamp'), ('pec', 'wing'), ('cab', 'pec'), ('cab', 'chest'), ('chest', 'spine'), ('spine', 'hood'), ('grille', 'lamp'), ('hood', 'lamp'), ('hood', 'chassis'), ('hood', 'chest'), ('fender', 'wing'), ('fender', 'bump'), ('fender', 'crown'), ('fender', 'vent'), ('wing', 'crown'), ('wing', 'vent'), ('crown', 'fwh'), ('crown', 'cab'), ('wing', 'lamp'), ('vent', 'lamp'), ('bump', 'lamp'), ('farm', 'shell'), ('farm', 'fwh'), ('farm', 'crown'), ('hood', 'wing'), ('grille', 'bump'), ('chassis', 'chest'), ('chest', 'roof'), ('chest', 'neck'), ('neck', 'head'), ('chest', 'head'), ('roof', 'neck'), ('roof', 'head'), ('cab', 'hood'), ('hood', 'grille'), ('waist', 'chassis'), ('waist', 'fskirt'), ('waist', 'ctip'), ('waist', 'shang'), ('shang', 'fskirt'), ('sskirt', 'fskirt'), ('sskirt', 'thigh'), ('shang', 'sskirt'), ('sskirt', 'sblade'),
-          ('cab', 'slink'), ('slink', 'fender'), ('fender', 'lamp'), ('chest', 'door'), ('fender', 'farm'), ('farm', 'door'), ('door', 'fist'), ('door', 'fing'), ('fist', 'fing'), ('cab', 'door'), ('fender', 'fwh'), ('cab', 'fender'), ('cab', 'sarm'), ('cab', 'grille'), ('chassis', 'waist'), ('chassis', 'grille'), ('cab', 'waist'),
+          ('cab', 'slink'), ('slink', 'fender'), ('fender', 'lamp'), ('chest', 'door'), ('fender', 'farm'), ('farm', 'door'), ('door', 'fist'), ('door', 'fplate'), ('farm', 'shell'), ('fender', 'door'), ('stack', 'sleeve'), ('cab', 'door'), ('fender', 'fwh'), ('cab', 'fender'), ('cab', 'sarm'), ('cab', 'grille'), ('chassis', 'waist'), ('chassis', 'grille'), ('cab', 'waist'),
           ('hipj', 'waist'), ('hpawl', 'hipj'), ('tcap', 'hipj'), ('thigh', 'tcap'), ('kneeb', 'thigh'), ('kpawl', 'thigh'), ('klock', 'kneeb'), ('klock', 'thigh'),
           ('rbody', 'kneeb'), ('rbody', 'thigh'), ('knee', 'rbody'), ('pod', 'rbody'), ('guard', 'pod'), ('guard', 'rbody'), ('guard', 'rwh1'), ('guard', 'rwh2'), ('guard', 'cheek'), ('guard', 'heel'), ('ankle', 'rbody'),
           ('anklb', 'ankle'), ('tail', 'anklb'), ('tail', 'ankle'), ('toe', 'tail'), ('heel', 'tail'), ('cheek', 'tail'), ('cheek', 'toe'), ('cheek', 'pod'), ('rwh1', 'pod'), ('rwh2', 'pod')]
-SOLID = ('bshelf', 'bskirt', 'latch', 'pec', 'fplate', 'sarm', 'waist', 'chassis', 'cab', 'chest', 'spine', 'roof', 'neck', 'head', 'hood', 'grille', 'fskirt', 'ctip', 'shang', 'sskirt', 'sblade', 'slink', 'fender', 'wing', 'bump', 'crown', 'vent', 'shell', 'lamp', 'farm', 'door', 'fist', 'fing', 'stack', 'pipe',
-         'hipj', 'hpawl', 'tcap', 'thigh', 'kneeb', 'kpawl', 'klock', 'rbody', 'pod', 'guard', 'knee', 'ankle', 'anklb', 'tail', 'toe', 'heel', 'cheek')
+SOLID = ('bshelf', 'bskirt', 'latch', 'pec', 'fplate', 'sarm', 'waist', 'chassis', 'cab', 'chest', 'spine', 'roof', 'neck', 'head', 'hood', 'grille', 'fskirt', 'ctip', 'shang', 'sskirt', 'sblade', 'slink', 'fender', 'wing', 'bump', 'crown', 'vent', 'shell', 'lamp', 'farm', 'door', 'fist', 'stack', 'pipe',
+         'hipj', 'hpawl', 'tcap', 'thigh', 'kneeb', 'kpawl', 'klock', 'rbody', 'pod', 'guard', 'knee', 'ankle', 'anklb', 'tail', 'toe', 'heel', 'cheek', 'sleeve')
 ARMS = ('arm', 'elbow')
 UPPER = ARMS + ('head',)                                    # joints on the torso: the legs' positions don't matter to them
 FREE_ARMS = {'arm': (60, 60)}
@@ -193,17 +193,14 @@ def j_arm_locks():
     out.append('exhaust pipe pushed 1.5 mm ' + ends('pipe_A', 'stack_A', (0.0, 0.0, -1.0), R))
     v = [forced(P, 'pipe_A', 'stack_A', (mh.STK_X, mh.STK_Y, 0.0), (0, 0, 1), s * 8.0) for P in (poses[0], R) for s in (1, -1)]
     out.append(f'exhaust pipe turned 8 deg in its shield: {"BLOCKED" if min(v) > 0.3 else "NOT BLOCKED"} (at least {min(v):.1f} mm^3)')
-    n = next(i for i, x in enumerate(m.strokes) if x[1].startswith('forearm shells'))
-    v = [max((kin.placed(m, Q, 'shell_A') ^ kin.placed(m, Q, 'farm_A')).volume() for Q in (kin.apply(m, P, [('rot', 'shell_A', (mh.SHX, 0.0, mh.SHZ), (0, 1, 0), a, None, False)], 1.0) for a in s)) for P, s in ((poses[n], (-8.0, -14.0, -20.0)), (poses[n + 1], (8.0, 14.0, 20.0)))]
-    out.append(f'forearm shell opened up to 20 deg from the truck / from the robot: its click ride-over {v[0]:.2f} / {v[1]:.2f} mm^3 ({"free to flip" if max(v) <= 0.6 else "NOT FREE"})')
+    n = next(i for i, x in enumerate(m.strokes) if x[1].startswith('elbow guards'))
+    v = [max((kin.placed(m, Q, 'shell_A') ^ kin.placed(m, Q, 'farm_A')).volume() for Q in (kin.apply(m, P, [('rot', 'shell_A', (mh.SHX, mh.SHY, 0.0), (0, 0, 1), a, None, False)], 1.0) for a in s)) for P, s in ((poses[n], (8.0, 14.0, 20.0)), (R, (-8.0, -14.0, -20.0)))]
+    out.append(f'tank face opened up to 20 deg from the truck / from the robot: its click ride-over {v[0]:.2f} / {v[1]:.2f} mm^3 ({"free to flip" if max(v) <= 0.6 else "NOT FREE"})')
+    out.append('lower section of the heat shield pushed 1.5 mm ' + ends('sleeve_A', 'stack_A', (0.0, 0.0, 1.0), R))
+    out.append('fist pushed 1.5 mm ' + ends('fist_A', 'door_A', (0.0, -1.0, 0.0), R))
     push = lambda P, d: (lambda Q: (kin.placed(m, Q, 'fender_A') ^ kin.placed(m, Q, 'slink_A')).volume())(kin.apply(m, P, [('slide', 'fender_A', (d, 0.0, 0.0), None, None, None, False)], 1.0))
     n, n2 = (next(i for i, x in enumerate(m.strokes) if x[1].startswith(w)) + 1 for w in ('arms: each side of', 'shoulder lock'))
     out.append(f'side pushed 4 mm back in along the shoulder pin: {push(poses[n], -4.0):.1f} mm^3 before the link swings (free), {push(poses[n2], -4.0):.1f} after, {push(R, -4.0):.1f} with the arm down ({"BLOCKED" if min(push(poses[n2], -4.0), push(R, -4.0)) > 0.3 else "NOT BLOCKED"})')
-    n = next(i for i, x in enumerate(m.strokes) if x[1].startswith('fist lock'))
-    for lab, P in (('folded, before it is pushed back in', poses[n]), ('pushed back in', R)):
-        v = [sum((kin.placed(m, Q, 'fing_A') ^ kin.placed(m, Q, o)).volume() for o in ('door_A', 'fist_A'))
-             for Q in (kin.apply(m, P, [('rot', 'fing_A', (mh.FIST_AX[0], 0.0, mh.FIST_AX[1]), (0, 1, 0), s * 8.0, None, False)], 1.0) for s in (-1, 1))]
-        out.append(f'fist half {lab}, forced 8 deg open / shut: {v[0]:.1f} / {v[1]:.1f} mm^3 ({"BLOCKED" if min(v) > 0.3 else "free to fold back"})')
     return out
 
 def j_body_locks():
