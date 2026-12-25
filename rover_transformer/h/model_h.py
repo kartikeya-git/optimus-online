@@ -82,7 +82,7 @@ GRL, GRL_FOLD = (9.2, 57.6), 90.0             # the grille's hinge (Y, Z), along
 PIPE_UP = 27.0                              # stacks: they slide this far up on their rail before they swing in behind the cab
 SARM = (31.6, 130.0)                        # the pin (X, Y) of the arm that carries side A's stacks
 SPREAD = 6.0                            # how far each leg spreads (stance)
-ANKLE_SLIDE, TOE_SLIDE = 11.0, 8.0      # how far each foot slides out of its shin, how far each toe slides forward
+ANKLE_SLIDE, TOE_SLIDE = 15.0, 12.0      # how far each foot slides out of its shin, how far each toe slides forward
 # ------------------------------------------------------------------ posable leg joints (robot mode), see GUIDE.md
 RATCHET_R = 6.0                         # toothed knuckles (hip, knee): radius
 GROOVE_R, GROOVE_C = 0.65, 6.15         # their teeth: axial grooves of this radius, centred this far from the axis
@@ -111,11 +111,11 @@ KNEE_PIN = (150.0, 9.0)                 # knee cap hinge (Y, Z), along X, on the
 HIP_DET = 3.4                           # hip detents: bumps on the knuckle's end faces at this radius from the pin
 MAG_R, MAG_D = 3.1, 2.2                 # magnet pockets for 6 x 2 mm disc magnets (press-fit after printing)
 HEEL_Z, HEEL_SLIDE = 52.9, 6.0          # the top of the rear face (above HEEL_Z) is the heel; it slides back this far
-HEEL_TONGUE = (27.0, 35.0, RB_Y1 + 0.9, RB_Y1 + 3.5, 38.0, 53.5)
+HEEL_TONGUE = (17.0, 25.0, RB_Y1 + 0.9, RB_Y1 + 3.5, 38.0, 53.8)
 FOOT_CUT = 222.0                        # the shin's inner block below this (between the wheels) rides down with the foot
 FOOT_Y0 = RB_Y1 - 0.2                   # the rear face starts here (on the foot block; the shin's outer edge is clipped clear)
 ANKLE_TONGUE = (6.0, 24.0, 196.0, FOOT_CUT + 0.5, 18.0, 32.0)   # the foot's tongue in the shin frame (box)
-TOE_TONGUE = (3.5, 13.5, FOOT_Y0 + 1.3, FOOT_Y0 + 3.6, 22.5, 40.0)   # the toe's tongue in the foot's panel (box)
+TOE_TONGUE = (3.5, 13.5, FOOT_Y0 + 1.3, FOOT_Y0 + 3.6, 22.5, 50.0)   # the toe's tongue in the foot's panel (box)
 SC = 0.3                                # sliding clearance
 XA = (1.0, 0.0, 0.0)                    # outward normal of a side-A face
 
@@ -2101,6 +2101,7 @@ def rear_body():
     x0, x1, y0, y1, z0, z1 = ANKLE_TONGUE
     frame = frame - box(x0 - SC, x1 + SC, y0 - SC, FOOT_CUT, z0 - SC, z1 + SC)               # ankle pocket the foot's tongue slides in
     frame = frame - union([M.sphere(0.95, 20).translate([15.0, y, z1 + SC]) for y in (y0 + 4.0, y0 + 4.0 + ANKLE_SLIDE)])   # its detents
+    frame = frame - box(1.2, x1, ANK_DISC[0] - ANK_DISC_R - SC, FOOT_CUT, ANK_DISC[1] - ANK_DISC_R - SC, ANK_DISC[1] + ANK_DISC_R + SC) - box(x1 - 1.0, 40.0, ANK_DISC[0] - ANK_DISC_R - SC, FOOT_CUT, ANK_DISC[1] - ANK_DISC_R - SC, ANK_DISC[1] + ANK_DISC_R + SC)
     ky, kz = KNEE_PIN
     frame = frame - box(4.2, 25.8, 146.6, 166.0, 13.0, 14.7)                                    # room for the knee cap's sculpted face
     P.append((frame, DARK))                                                                     # lower frame inside the wheels
@@ -2186,7 +2187,7 @@ def rear_body():
         if t.volume() > 1e-3: shell.append((t, c_t))
         if a.volume() > 1e-3: shin.append((a, c))
         if b.volume() > 1e-3: foot.append((b, c))
-    core_z, pod_z = shin_zone(), pod_zone(); c0 = pod_socket() + box(30.2, 31.3, 145.2, 148.4, 35.3, 43.2)               # the last box clears the foot's edge when the toe points down
+    core_z, pod_z = shin_zone(), pod_zone() - pod_front(); c0 = pod_socket() + box(30.2, 31.3, 145.2, 148.4, 35.3, 43.2)               # the last box clears the foot's edge when the toe points down
     pod = [(q ^ pod_z, c) for q, c in soft(shin)]; pod = [(q - c0, c) for q, c in pod if q.volume() > 1e-3] + pod_pegs()
     shin = [(q ^ core_z, c) for q, c in soft(shin)]; shin = [(q - peg_holes(), c) for q, c in shin if q.volume() > 1e-3] + pod_boss()
     for y, z in mags:                                                                         # the magnets, pressed in after printing
@@ -2205,6 +2206,11 @@ def shin_zone():
 
 def pod_zone():
     return box(POD_X[1], 70.0, 100.0, 260.0, 14.45, 90.0) - box(0.0, 31.3, 100.0, 145.9, -5.0, 90.0)
+
+def pod_front():
+    """Cut from the pod's front end (truck): the rear body's front corners are swept back in plan. On the robot this is the leg's outer edge, drawn in
+    towards the ankle, and the room the boot's side needs when the foot rolls."""
+    return union([hull([(x, y, z) for x, y in q for z in (-5.0, 90.0)]) for q in (((29.0, 130.0), (29.0, 144.6), (35.0, 145.2), (35.0, 130.0)), ((34.9, 130.0), (34.9, 145.2), (48.6, 154.0), (60.0, 154.0), (60.0, 130.0)))])
 
 def pod_plate():
     """The pod's inner plate, behind the tyres: it joins the axles to the armour above them."""
@@ -2478,82 +2484,128 @@ def knee_cap():
 def rear_wheel(k):
     return wheel_on_axle(AXLES[k], RWX, RWW)
 
-def tail():
-    """Side A half of the rear face: green panel; black centre recess with the three-bar yellow light and a vent above
-    it; green blocks; the upper lamp block in a yellow C-bracket; red tail lamp standing out in a black bezel; black
-    bumper with a D-ring shackle and the centre hitch plate."""
-    P = []
-    y0, y1 = FOOT_Y0, RB_Y1 + 5.0
-    panel = rbox(0.3, 44.0, y0, y1, 24.3, 61.0, 0.9)
-    x0, x1, ya, yb, z0, z1 = TOE_TONGUE
-    panel = panel - box(x0 - SC, x1 + SC, ya - SC, yb + SC, 20.0, z1 + SC)                       # pocket the toe's tongue slides in
-    panel = panel - union([M.sphere(0.95, 20).translate([x1 + SC, (ya + yb) / 2, z]) for z in (z1 - 3.0, z1 - 3.0 - TOE_SLIDE)])
-    T = []                                                                                        # the toe: bumper, toe lights, shackle
-    x0, x1, ya, yb, z0, z1 = TOE_TONGUE
-    T.append((rbox(x0, x1, ya, yb, z0, z1, 0.5), BLACK))
-    T.append((M.sphere(0.55, 16).translate([x1 - 0.15, (ya + yb) / 2, z1 - 3.0]), GREY_D))
-    P.append((grooves(panel, [slot((15.0, y1, 61.0), (15.0, y1, 33.0), (0, 1, 0), 0.5, 0.5),
-                                                                  slot((0.3, y1, 33.8), (44.0, y1, 33.8), (0, 1, 0), 0.5, 0.5)]), GREEN))
-    P.append((cut(rbox(0.3, 15.0, y1 - 0.4, y1 + 1.0, 35.5, 52.5, 0.6), box(0.0, 13.4, y1 + 0.4, y1 + 2.0, 37.0, 51.0)), BLACK))   # centre recess
+F_TOP, F_LIP, F_SOLE = 222.4, 228.4, RB_Y1 + 8.0           # Y of the boot's top, of the seam between instep and toe, and of its sole (the truck's rear face)
+F_SLOPE = (14.9, 0.47)                                     # the instep falls from F_TOP at this Z towards the toe, by this much per mm
+CH_AX = (31.3, 236.5)                                      # the boot's outer side (the truck's tail corner with the mud flap) hinges here (X, Y), along Z
+CH_X = 44.1                                                # its outer edge in the truck: the boot's height at the side
+CH_Z = (34.0, 52.4)                                        # its hinge runs from here to here (Z)
+
+def zy(x0, x1, pts, k=0.0, x0b=None, x1b=None):
+    """Prism along X of the outline pts [(Z, Y)]; x0b, x1b: its ends at the outline's first two points (a taper)."""
+    a = [(x, y, z) for i, (z, y) in enumerate(pts) for x in ((x0b if x0b is not None and i < 2 else x0), (x1b if x1b is not None and i < 2 else x1))]
+    return rhull(a, k) if k else hull(a)
+
+def on_slope(x0, x1, z0, z1, y0, m, h, t=2.0, k=0.35, c=0.7, x0b=None, x1b=None):
+    """A plate lying on a slope of the boot: the slope passes (z1, y0) and falls m per mm towards the toe (low Z); the plate runs from z0 to z1,
+    stands h proud of it, with bevelled edges c. x0b, x1b: its edges at the toe end."""
+    n = np.array([-1.0, -1.0 / 1.0]); L = np.hypot(1.0, m); n = np.array([-m, -1.0]) / L                       # outward: up (-Y) and forward (-Z)
+    x0b = x0 if x0b is None else x0b; x1b = x1 if x1b is None else x1b
+    f = lambda z: y0 + (z1 - z) * m; out = []
+    for d, e in ((-t, 0.0), (0.0, 0.0), (h, c)):
+        for z, (xa, xb), s in ((z0, (x0b, x1b), 1), (z1, (x0, x1), -1)):
+            zz = z + s * e; out += [(x, f(zz) + n[1] * d, zz + n[0] * d) for x in (xa + e, xb - e)]
+    return rhull(out, k)
+
+def foot():
+    """Side A boot, in the truck the tail of the rear body: its body (on the ankle), the toe, the heel and the outer side."""
+    F, T, H, C = [], [], [], []
+    y1 = F_SOLE - 3.0                                                                         # the tail panel's face
+    z0, m_ = F_SLOPE; top, lip = F_TOP, F_LIP
+    # ---- the body: green sides on a dark floor, the instep's slope in front, the tail panel (its sole) below
+    F.append((rbox(0.4, 31.0, top, 231.2, z0 - 0.1, 52.8, 0.9) , GREEN))
+    F.append((box(0.6, 30.8, 230.6, F_SOLE - 6.3, z0 - 0.1, 52.8), DARK))
+    F.append((rbox(27.8, 31.0, F_SOLE - 7.0, F_SOLE - 0.2, 24.4, 52.8, 0.6), DARK))           # the sole's outer edge
+    F.append((zy(0.8, 31.0, [(3.2, 227.6), (3.2, lip), (z0 + 0.4, lip), (z0 + 0.4, top + 0.1)], 0.3, 3.4, 29.6), GREEN))
+    F += [(on_slope(a, b, 3.1, z0 + 0.6, top, m_, 0.9, x0b=c_, x1b=d_), GREY_L) for a, b, c_, d_ in ((1.4, 8.6, 3.0, 9.6), (22.4, 30.2, 21.0, 28.8))]          # light grey plates left and right of the tongue
+    F.append((on_slope(9.9, 20.7, 3.1, 7.4, top + (z0 - 7.4) * m_, m_, 0.5), ORANGE))
+    for xa, xb, xs in ((1.2, 7.4, -1), (23.2, 30.0, 1)):                                      # the instep's shoulders beside the ankle
+        F.append((rhull([(x, y, z) for x in (xa, xb) for y, z in ((top - 0.4, 17.4), (top + 1.0, 14.6), (top + 1.0, 31.0), (top - 0.4, 30.2))], 0.3), GREY_L))
+        F.append((rhull([(x, y, z) for x in (xa, xb) for y, z in ((top - 0.4, 32.2), (top + 1.0, 31.6), (top + 1.0, 47.0), (top - 0.4, 46.2))], 0.3), GREY_D))
+    F = [(q ^ (box(-1.0, 60.0, 0.0, lip, -9.0, z0 + 0.2) + box(-1.0, 60.0, 0.0, 300.0, z0 - 0.2, 90.0)), c) for q, c in F]
+    panel = rbox(0.4, 31.0, F_SOLE - 6.5, y1, 24.4, 52.9, 0.6)
+    F.append((grooves(panel, [slot((0.3, y1, 33.8), (31.0, y1, 33.8), (0, 1, 0), 0.5, 0.5)]), DARK))
+    F.append((rbox(1.6, 28.4, y1 - 0.5, y1 + 0.9, 25.6, 52.4, 0.4), GREEN))                   # the truck's green tail face on it (the robot stands on it)
+    F.append((cut(rbox(0.4, 15.0, y1 - 0.4, y1 + 1.0, 35.5, 52.6, 0.6), box(0.0, 13.4, y1 + 0.4, y1 + 2.0, 37.0, 51.0)), BLACK))   # centre recess
     for z in (38.4, 42.8, 47.2):                                                              # light bar
-        P.append((rhull([(x, y, zz) for x in (0.3, 12.4) for y in (y1, y1 + 0.9) for zz in (z, z + 2.6)] +
-                        [(x, y1 + 1.3, zz) for x in (0.3, 11.8) for zz in (z + 0.5, z + 2.1)], 0.3), YEL))
-        P.append((rbox(0.3, 10.6, y1 + 1.0, y1 + 1.6, z + 0.85, z + 1.75, 0.25), LAMP_W))
-    P.append((rbox(0.3, 13.0, y1 - 0.4, y1 + 0.6, 53.6, 60.0, 0.4), BLACK))                  # upper vent
-    P += [(rbox(0.3, 12.0, y1 + 0.2, y1 + 0.9, z, z + 0.8, 0.2), GREY_D) for z in (54.6, 56.3, 58.0)]
-    P.append((rnd(py(y1 - 0.5, y1 + 3.0, [(15.0, 34.5), (24.0, 34.5), (24.0, 60.0), (15.0, 60.0)], k=1.3), 0.8), GREEN))   # chamfered green block
-    P.append((grooves(rbox(16.6, 22.4, y1 + 2.3, y1 + 2.95, 39.0, 55.6, 0.3), [slot((16.6, y1 + 3.5, 47.3), (22.4, y1 + 3.5, 47.3), (0, 1, 0), 0.35, 0.35)]), GREEN_D))
-    P.append((bolts('y', y1 + 2.4, [(17.0, 36.8), (22.0, 36.8), (17.0, 57.8), (22.0, 57.8)], r=0.4, h=0.6), GREY_D))
-    P.append((rnd(py(y1 - 0.5, y1 + 1.6, [(24.0, 37.0), (37.0, 37.0), (37.0, 55.5), (24.0, 55.5)], k=0.9), 0.6), GREEN))   # lamp block
-    P.append((rbox(27.0, 34.0, y1 + 0.9, y1 + 1.6, 43.0, 53.6, 0.4), BLACK))
-    P.append((rhull([(x, y, z) for x in (28.0, 33.0) for y in (y1 + 1.3, y1 + 1.8) for z in (49.2, 52.6)] +
-                    [(x, y1 + 2.2, z) for x in (28.8, 32.2) for z in (49.8, 52.0)], 0.3), AMB))
-    P.append((rbox(28.0, 33.0, y1 + 1.3, y1 + 1.9, 44.2, 47.8, 0.3), ORANGE_D))             # second lens
-    P.append((cut(rbox(37.0, 44.8, y1 - 0.6, y1 + 1.4, 37.0, 57.0, 0.6), rbox(39.4, 42.4, y1 + 0.6, y1 + 3.0, 41.0, 53.0, 0.6)), YEL))   # C-bracket
-    P.append((box(39.4, 42.4, y1 + 0.5, y1 + 0.8, 41.0, 53.0), BLACK))
-    bezel = [(19.6, 32.0), (22.8, 28.0), (38.4, 28.0), (41.6, 32.0), (38.4, 36.0), (22.8, 36.0)]
-    lamp = [(22.2, 32.0), (24.2, 29.6), (37.0, 29.6), (39.2, 32.0), (37.0, 34.4), (24.2, 34.4)]
-    P.append((rnd(py(y1 - 0.5, y1 + 2.4, bezel, k=0.6), 0.5), BLACK))                       # tail lamp bezel
-    P.append((rnd(hull([(x, y, z) for x, z in lamp for y in (y1 + 2.0, y1 + 2.6)] +
-                       [(x * 0.9 + 3.0, y1 + 3.0, (z - 32.0) * 0.6 + 32.0) for x, z in lamp]), 0.3), LAMP_R))
-    P.append((rbox(25.0, 36.6, y1 + 2.4, y1 + 2.98, 31.4, 32.6, 0.25), LAMP_RW))
-    P.append((rbox(0.3, 19.6, y1 - 0.5, y1 + 0.8, 24.3, 34.6, 0.4), BLACK))                  # lower frame
-    P, F = T, P                                                                                   # the rest is the toe
-    y0 = RB_Y1
-    P.append((cut(rbox(0.3, 38.0, y0 + 1.3, y1 + 3.0, 12.0, 23.9, 1.3), cyl((WX, AXLES[2], WR), 'x', WR + 1.0, 20.0, 96)), BLACK))   # bumper
-    P += mud_flap(32.6, 46.2, y0 + 3.2, 3.0, 12.6)                                              # mud flap behind the last wheel
-    P.append((rnd(px(38.6, 45.6, [(y0 + 3.0, 12.0), (y0 + 3.0, 24.0), (y0 + 4.6, 24.0), (y0 + 4.6, 12.0)], k=0.4), 0.4), SILVER))   # flap hanger
-    P.append((bolts('y', y0 + 4.6, [(40.2, 22.6), (44.0, 22.6), (40.2, 14.6), (44.0, 14.6)], r=0.35, h=0.5), GREY_D))
-    P += [(rbox(x0, x0 + 8.0, y1 + 2.4, y1 + 2.98, 12.8, 15.4, 0.25), DARK) for x0 in (2.0, 22.0)]   # step plates
-    P.append((bolts('y', y1 + 2.4, [(9.0, 22.4), (24.0, 22.4), (34.0, 22.4), (34.0, 14.0)], r=0.42, h=0.6), GREY_D))
-    P.append((rbox(0.3, 6.5, y1 + 2.4, y1 + 2.98, 16.0, 21.0, 0.25), SILVER))                 # hitch plate
-    P.append((rbox(0.3, 4.0, y1 + 2.7, y1 + 3.0, 17.4, 19.4, 0.1), BLACK))
-    yc = y0 + 4.5                                                                             # shackle under the bumper (sheet rear view)
-    P.append((rnd(pz(9.4, 12.4, [(13.2, yc - 2.0), (19.8, yc - 2.0), (19.8, yc + 2.0), (13.2, yc + 2.0)], k=0.5), 0.4), SILVER))
-    P += [(rbox(x - 0.9, x + 0.9, yc - 1.1, yc + 1.1, 6.0, 10.0, 0.4), SILVER) for x in (13.9, 19.1)]   # clevis ears
-    ring = [(16.5 + 2.9 * np.cos(t), 6.6 + 2.9 * np.sin(t)) for t in np.radians(np.linspace(200, 340, 9))]
-    ring = [(13.9, 7.4)] + ring + [(19.1, 7.4)]
-    P.append((union([rod((a[0], yc, a[1]), (b[0], yc, b[1]), 0.7, 24) for a, b in zip(ring[:-1], ring[1:])] +
-                     [M.sphere(0.7, 24).translate([q[0], yc, q[1]]) for q in ring[1:-1]]), SILVER))   # D-ring
-    P.append((cyl((16.5, yc, 7.4), 'x', 0.7, 7.4, 24), GREY_L))                                  # pin
-    P += [(cyl((16.5 + s * 3.9, yc, 7.4), 'x', 0.95, 0.6, 6), GREY_D) for s in (1, -1)]
-    for y in (y0 + 2.6, y0 + 5.2):                                                             # toe lights (robot mode), bumper underside
-        for xa, xb in ((2.4, 12.4), (20.6, 31.0)):
-            P.append((rbox(xa, xb, y, y + 1.6, 11.5, 12.4, 0.3), AMB))
-            P.append((rbox(xa + 0.8, xb - 0.8, y + 0.4, y + 1.2, 11.2, 11.7, 0.2), LAMP_W))
-    F.append((rbox(34.0, 44.0, FOOT_Y0, y1 + 0.4, 57.0, 61.0, 0.7), YEL))                    # yellow top corner
-    F.append((rbox(37.0, 41.0, y1 + 0.2, y1 + 0.9, 58.0, 60.2, 0.3), AMB))
-    # the heel: the rear face above HEEL_Z slides back on a tongue in the panel below it
-    hreg = box(-1.0, 60.0, FOOT_Y0 + 0.5, 260.0, HEEL_Z, 90.0)
-    fcut = box(-1.0, 60.0, FOOT_Y0 - 0.1, 260.0, HEEL_Z - SC, 90.0)
-    x0, x1, ya, yb, z0, z1 = HEEL_TONGUE
-    pocket = union([box(x0 - SC, x1 + SC, ya - SC, yb + SC, z0 - SC, HEEL_Z + 1.0)] +
-                   [M.sphere(0.95, 20).translate([(x0 + x1) / 2, yb + SC, z]) for z in (45.0, 45.0 + HEEL_SLIDE)])
-    H = [(q ^ hreg, c) for q, c in F]
-    F = [((q - fcut - pocket) if c == GREEN else (q - fcut), c) for q, c in F]
-    H += [(rbox(x0, x1, ya, yb, z0, z1, 0.5), GREEN_D), (M.sphere(0.55, 16).translate([(x0 + x1) / 2, yb - 0.15, 45.0]), GREY_D)]
-    keep = lambda L: [(q, c) for q, c in L if q.volume() > 1e-3]
-    return keep(F), P, keep(H)
+        F.append((rhull([(x, y, zz) for x in (0.4, 12.4) for y in (y1, y1 + 0.9) for zz in (z, z + 2.6)] +
+                        [(x, y1 + 1.3, zz) for x in (0.4, 11.8) for zz in (z + 0.5, z + 2.1)], 0.3), YEL))
+        F.append((rbox(0.4, 10.6, y1 + 1.0, y1 + 1.6, z + 0.85, z + 1.75, 0.25), LAMP_W))
+    F.append((rnd(py(y1 - 0.5, y1 + 3.0, [(16.0, 38.4), (27.6, 38.4), (27.6, 52.6), (16.0, 52.6)], k=1.3), 0.8), GREEN))           # raised green block
+    F.append((grooves(rbox(18.2, 25.4, y1 + 2.3, y1 + 2.95, 41.0, 50.4, 0.3), [slot((18.2, y1 + 3.5, 45.7), (25.4, y1 + 3.5, 45.7), (0, 1, 0), 0.35, 0.35)]), GREEN_D))
+    F.append((bolts('y', y1 + 2.4, [(17.2, 39.8), (26.4, 39.8), (17.2, 51.2), (26.4, 51.2)], r=0.4, h=0.6), GREY_D))
+    F.append((rnd(py(y1 - 0.5, y1 + 2.4, [(19.4, 32.0), (22.4, 28.0), (30.9, 28.0), (30.9, 36.4), (22.4, 36.4)], k=0.6), 0.5), BLACK))                       # the tail lamp's bezel
+    F.append((rnd(hull([(x, y, z) for x, z in ((21.8, 32.1), (23.8, 29.5), (30.4, 29.5), (30.4, 34.9), (23.8, 34.9)) for y in (y1 + 2.0, y1 + 2.7)]), 0.3), LAMP_R))
+    F.append((rbox(24.6, 30.0, y1 + 2.3, y1 + 2.8, 31.5, 32.8, 0.25), LAMP_RW))
+    F.append((rbox(0.4, 18.6, y1 - 0.5, y1 + 0.8, 24.4, 34.6, 0.4), BLACK))                  # lower frame
+    # ---- the toe: a drawer under the instep; orange stripe between light grey plates, dark sole; in the truck the bumper
+    sole = hull([(x, y, z) for y in (235.9, F_SOLE - 0.1) for x, z in ((4.0, 3.2), (26.6, 3.2), (31.1, 8.8), (31.1, 23.9), (0.6, 23.9), (0.6, 7.0))])
+    T.append((grooves(rnd(sole, 0.7), [slot((0.0, F_SOLE, 12.0), (32.0, F_SOLE, 12.0), (0, 1, 0), 0.6, 0.6), slot((10.2, 239.0, 3.0), (10.2, 236.2, 3.0), (0, 0, -1), 0.5, 0.8), slot((20.6, 239.0, 3.0), (20.6, 236.2, 3.0), (0, 0, -1), 0.5, 0.8)]), DARK))
+    tl, tm = lip + 0.4, 0.5; zt = 14.4
+    T.append((zy(0.8, 31.0, [(3.5, 234.6), (3.5, 236.3), (zt, 236.3), (zt, tl)], 0.4, 4.4, 27.0), GREEN))
+    T += [(box(xa, xb, tl, 236.2, zt - 1.0, 26.6), GREEN) for xa, xb in ((0.8, 2.9), (28.5, 31.0))]                                                                  # rails either side: they fill the boot's flanks behind the toe
+    T += [(on_slope(a, b, 3.4, zt, tl + 0.35, tm, 0.75, x0b=c_, x1b=d_), GREY_L) for a, b, c_, d_ in ((1.6, 9.6, 5.4, 10.0), (21.0, 30.2, 20.6, 26.6))]
+    T.append((on_slope(10.2, 20.4, 3.3, zt, tl + 0.35, tm, 1.0), ORANGE))
+    T.append((rhull([(x, y, z) for x in (10.2, 20.4) for y, z in ((234.0, 3.2), (238.8, 3.0), (238.8, 5.0), (234.0, 5.0))], 0.4), ORANGE))      # the stripe turns down over the toe's edge
+    T = [(q ^ (box(-1.0, 60.0, tl, 300.0, 0.0, zt) + box(-1.0, 60.0, F_SOLE - 6.2, 300.0, 0.0, 30.0) + box(-1.0, 3.0, tl, 300.0, 0.0, 30.0) + box(28.4, 60.0, tl, 300.0, 0.0, 30.0)), c) for q, c in T]
+    x0, x1, ya, yb, za, zb = TOE_TONGUE
+    T.append((rbox(x0, x1, ya, yb, za, zb, 0.5), BLACK)); T.append((M.sphere(0.55, 16).translate([x1 - 0.15, (ya + yb) / 2, zb - 3.0]), GREY_D))
+    pocket = box(x0 - SC, x1 + SC, ya - SC, yb + SC, 5.0, zb + SC) + union([M.sphere(0.95, 20).translate([x1 + SC, (ya + yb) / 2, z]) for z in (zb - 3.0, zb - 3.0 - TOE_SLIDE)])
+    rails = union([box(xa - 0.4, xb + 0.3, tl - 0.3, 236.6, 0.0, 27.0) for xa, xb in ((0.5, 2.9), (28.5, 33.0))])
+    T.append((rbox(0.6, 8.0, F_SOLE - 0.6, F_SOLE + 0.0, 16.0, 21.0, 0.25), SILVER))         # hitch plate
+    T += [(rbox(x, x + 8.0, F_SOLE - 0.7, F_SOLE - 0.02, 13.6, 15.4, 0.25), GREY_D) for x in (11.0, 21.6)]   # step plates
+    T.append((bolts('y', F_SOLE - 0.6, [(10.0, 22.4), (24.0, 22.4), (30.0, 14.0)], r=0.42, h=0.6), GREY_D))
+    # ---- the heel: a block of its own at the back; dark, two lighter corner blocks, a light grey cap over the ankle
+    x0, x1, ya, yb, za, zb = HEEL_TONGUE
+    H.append((rbox(0.5, 31.0, 226.4, F_SOLE - 0.4, 53.2, 60.2, 0.8), DARK))
+    H += [(rhull([(x, y, z) for x in (xa, xb) for y, z in ((227.6, 53.4), (227.6, 59.6), (230.6, 61.4), (F_SOLE - 0.4, 61.4), (F_SOLE - 0.4, 53.4))], 0.7), GREY_D) for xa, xb in ((0.7, 8.4), (22.8, 30.8))]
+    H.append((rhull([(x, y, z) for x, e in ((8.8, 1), (22.4, -1)) for y, z in ((top + 0.2, 53.4), (top + 0.2, 57.6), (226.6, 61.0), (229.6, 61.0), (229.6, 53.4))], 0.6), GREY_L))
+    H += [(rhull([(x, y, z) for x in (xa, xb) for y, z in ((225.0, 53.4), (225.0, 57.4), (227.6, 59.4), (227.6, 53.4))], 0.5), GREY_L) for xa, xb in ((0.9, 8.2), (23.0, 30.6))]
+    H.append((grooves(rbox(9.4, 21.8, 232.0, 240.4, 59.6, 60.8, 0.3), [slot((9.4, 236.2, 60.8), (21.8, 236.2, 60.8), (0, 0, 1), 0.5, 0.5)]), BLACK))
+    H.append((rbox(0.5, 13.0, y1 + 1.0, F_SOLE - 0.2, 54.0, 60.0, 0.4), BLACK))              # the vent above the light bar
+    H += [(rbox(0.5, 12.0, F_SOLE - 0.7, F_SOLE - 0.05, z, z + 0.8, 0.2), GREY_D) for z in (55.0, 56.8, 58.6)]
+    H.append((rbox(x0, x1, ya, yb, za, zb, 0.5), GREEN_D)); H.append((M.sphere(0.55, 16).translate([(x0 + x1) / 2, yb - 0.15, 45.0]), GREY_D))
+    core = (4.4, 27.0, 224.2, 233.2, 44.8, 53.6); H.append((rbox(*core, 0.5), DARK))           # its thick neck, telescoping into the body: no hole between body and heel
+    hp = box(x0 - SC, x1 + SC, ya - SC, yb + SC, za - SC, 60.0) + union([M.sphere(0.95, 20).translate([(x0 + x1) / 2, yb + SC, z]) for z in (45.0, 45.0 + HEEL_SLIDE)])
+    hp = hp + box(core[0] - SC, core[1] + SC, core[2] - SC, core[3] + SC, core[4] - SC, 60.0)
+    # ---- the outer side: tail corner and mud flap; it folds up round CH_AX and stands beside the boot
+    hx, hy = CH_AX; X = CH_X; a, b = CH_Z
+    C.append((rbox(31.6, X, hy - 0.1, y1 + 0.2, 24.5, 61.0, 0.6), GREEN))
+    C.append((rhull([(x, y, z) for y in (y1 - 0.5, y1 + 2.2) for x, z in ((31.7, 38.2), (38.4, 38.2), (38.4, 60.4), (31.7, 60.4))], 0.6), DARK))              # heel side: a dark facet low down ...
+    C.append((rhull([(x, y, z) for y, e in ((y1 - 0.5, 0.0), (y1 + 1.6, 0.0), (y1 + 2.4, 0.7)) for x, z in ((38.8 + e, 38.2 + e), (X - 0.2 - e, 40.2 + e), (X - 0.2 - e, 60.6 - e), (38.8 + e, 60.6 - e))], 0.4), GREY_L))    # ... under a light grey band
+    C.append((rhull([(x, y, z) for y, e in ((y1 - 0.5, 0.0), (y1 + 1.8, 0.0), (y1 + 2.5, 0.6)) for x, z in ((31.7 + e, 27.4 + e), (40.0 - e, 27.4 + e), (X - 1.4 - e, 31.0), (X - 1.4 - e, 34.4), (40.0 - e, 37.4 - e), (31.7 + e, 37.4 - e))], 0.3), GREY_L))
+    C.append((rhull([(x, y, z) for y in (y1 + 1.8, y1 + 2.8) for x, z in ((32.6, 29.4), (39.0, 29.4), (41.2, 32.0), (41.2, 33.4), (39.0, 35.4), (32.6, 35.4))], 0.3), AMB))                            # the lamp's outer half: amber in a grey frame
+    C.append((rbox(33.4, 38.4, y1 + 2.5, y1 + 2.99, 31.6, 33.2, 0.2), LAMP_W))
+    flap = [(31.8, 25.0), (31.8, 4.6), (33.4, 3.2), (35.6, 3.2), (X, 18.0), (X, 25.0)]
+    C.append((rhull([(x, y, z) for x, z in flap for y in (236.7, 239.6)], 0.5), DARK))                                                                             # the mud flap ...
+    C.append((rhull([(x, y, z) for y, e in ((239.0, 0.0), (F_SOLE - 0.8, 0.0), (F_SOLE - 0.1, 0.7)) for x, z in ((31.8 + e, 24.0 - e), (31.8 + e, 12.4 + e), (36.6 - e, 12.4 + e), (36.6 - e, 24.0 - e))], 0.3), DARK))        # ... the bumper's end on it: the sole's edge
+    C.append((rhull([(x, y, z) for y, e in ((239.0, 0.0), (240.8, 0.0), (241.6, 0.8)) for x, z in ((36.9 + e, 24.0 - e), (36.9 + e, 10.4 + e), (X - 0.7 - e, 19.0 + e), (X - 0.5 - e, 24.0 - e))], 0.3), GREEN))                 # and a faceted green plate
+    C.append((rhull([(x, y, z) for y, e in ((239.0, 0.0), (240.2, 0.0), (240.8, 0.6)) for x, z in ((32.6 + e, 11.8 - e), (32.6 + e, 5.4 + e), (34.4, 5.4 + e), (36.4 - e, 8.6), (36.4 - e, 11.8 - e))], 0.3), GREEN_D))
+    bev_ = hull([(x, y, z) for x, y in ((X + 1.0, y1 - 0.4), (X + 1.0, F_SOLE + 1.0), (X - 2.6, F_SOLE + 1.0)) for z in (-1.0, 70.0)]); C = [(q - bev_, c) for q, c in C]
+    seg = [(a, a + 4.4), (a + 4.8, b - 4.8), (b - 4.4, b)]
+    F += [(cyl((hx, hy, (za_ + zb_) / 2), 'z', 2.0, zb_ - za_, 40) + box(28.0, hx, hy - 2.0, hy + 1.0, za_, zb_), DARK) for za_, zb_ in (seg[0], seg[2])]
+    F.append((cyl((hx, hy, (a + b) / 2), 'z', 1.0, b - a, 24), SILVER))
+    za_, zb_ = seg[1]
+    kn = (cyl((hx, hy, (za_ + zb_) / 2), 'z', 2.0, zb_ - za_, 40) + box(hx, hx + 2.6, hy, hy + 2.0, za_, zb_)) - cyl((hx, hy, (za_ + zb_) / 2), 'z', 1.0 + 0.35, 30.0, 24); C.append((kn, DARK))
+    room = cyl((hx, hy, (za_ + zb_) / 2), 'z', 2.35, zb_ - za_ + 0.7, 40)                       # room for its knuckle in the body, and for the body's knuckles in it
+    croom = union([cyl((hx, hy, (p + q) / 2), 'z', 2.35, q - p + 0.7, 40) for p, q in (seg[0], seg[2])]) + cyl((hx, hy, (a + b) / 2), 'z', 1.35, b - a + 0.8, 24)
+    n = len(C) - 1; C = [(q - croom if i != n else q, c) for i, (q, c) in enumerate(C)]
+    nf = len(F) - 3; F = [(q - room, c) if i < nf else (q, c) for i, (q, c) in enumerate(F)]
+    F = [((q - hp - pocket - rails) if i < nf else q, c) for i, (q, c) in enumerate(F)]
+    return keep(F), keep(T), keep(H), keep(C)
+
+def tongue_plate():
+    """The grey tongue over the instep, on the ankle block's front: in the truck it lies in the notch of the shin's lower plate."""
+    P = [(rhull([(x, y, z) for x, y, z in ((9.6, 214.0, 18.6), (20.4, 214.0, 18.6), (9.4, 214.0, 15.0), (20.6, 214.0, 15.0), (9.6, 221.0, 18.6), (20.4, 221.0, 18.6), (8.6, 221.0, 12.0), (21.4, 221.0, 12.0))], 0.6), GREY_D),
+         (rhull([(x, y, z) for x, y, z in ((8.6, 219.6, 15.8), (21.4, 219.6, 15.8), (8.6, 219.6, 12.4), (21.4, 219.6, 12.4), (9.4, 224.4, 8.4), (20.6, 224.4, 8.4), (9.4, 225.2, 10.4), (20.6, 225.2, 10.4))], 0.6), GREY)]
+    P.append((rhull([(x, y, z) for x in (11.6, 18.4) for y, z in ((215.0, 14.8), (215.0, 13.7), (219.4, 11.9), (219.4, 13.6))], 0.25), GREY))
+    return P
+
+def tongue_room(c=SC):
+    """The room for it in the shin and in the foot (which rolls +-15 degrees round it)."""
+    q = hull([(x, y, z) for x, y, z in ((8.6 - c, 213.6, 19.0), (21.4 + c, 213.6, 19.0), (8.6 - c, 213.6, 13.0), (21.4 + c, 213.6, 13.0), (8.2 - c, 226.0, 19.0), (21.8 + c, 226.0, 19.0), (8.2 - c, 226.0, 5.0), (21.8 + c, 226.0, 5.0))])
+    return q
+
+ANK_DISC, ANK_DISC_R = (213.4, 27.0), 4.2                  # the round discs at the ankle's sides (Y, Z)
 
 def ankle_tongue():
     """Side A ankle tongue: slides ANKLE_SLIDE mm down out of the shin's pocket (detent bump on top). Its lower end is a
@@ -2564,7 +2616,13 @@ def ankle_tongue():
     t = rbox(x0, x1, ya, yb, z0, z1, 0.6) - box(9.0, 21.0, 213.7, 240.0, z0 - 1.0, z1 + 1.0)         # fork: notch between the prongs
     prongs = [union([box(xa, xb, 220.0, Ay + 1.0, z0, z1), cyl(((xa + xb) / 2, Ay, Az), 'x', 3.3, xb - xa, 40)]) for xa, xb in ((x0, 9.0), (21.0, x1))]
     t = union([t] + prongs)
-    P = [(t, GREY_D), (cyl((15.0, Ay, Az), 'x', 1.5, 17.0, 24), SILVER),
+    tp = union([q for q, _ in tongue_plate()]); tp = hull([v for v in np.asarray(tp.to_mesh().vert_properties)[:, :3]]); tp = tp ^ box(0.0, 30.0, 213.0, 219.0, 10.0, 19.0)
+    tp = tp.translate([-15.0, 0.0, 0.0]).scale([1.05, 1.0, 1.0]).translate([15.0, 0.0, 0.0]); t = t - union([rot_about(tp.translate([0.0, dy_, 0.0]), (0.0, Ay, Az), 'x', -a) for a in np.arange(1.5, 16.6, 1.5) for dy_ in (0.0, -0.4)])       # room for the instep's tongue when the toe points up
+    P = [(t, DARK), (cyl((15.0, Ay, Az), 'x', 1.5, 17.0, 24), SILVER)]
+    for xa, xb, s in ((1.6, 6.4, -1), (23.6, 29.6, 1)):                                          # round ankle discs either side: they fill the gap under the shin
+        xo = xb if s > 0 else xa; dy, dz = ANK_DISC
+        P += [(cyl(((xa + xb) / 2, dy, dz), 'x', ANK_DISC_R, xb - xa, 48) - (cyl((xo, dy, dz), 'x', ANK_DISC_R - 1.1, 1.2, 48) - cyl((xo, dy, dz), 'x', ANK_DISC_R - 2.3, 1.4, 48)), GREY_D), (cyl((xo - s * 0.4, dy, dz), 'x', 1.2, 0.9, 24), GREY_L)]
+    P += [
          (M.sphere(0.55, 16).translate([15.0, ya + 4.0, z1 - 0.15]), GREY_D)]                     # slide detent bump
     for x in (8.85, 21.15):                                                                     # toe up/down detent bumps
         P.append((M.sphere(0.55, 16).translate([x, Ay, Az - FACE_DET['ank_x']]), GREY_D))
@@ -2587,7 +2645,7 @@ def ankle_block():
     b = b - cyl((15.0, Ay, Az), 'x', 1.5 + 0.35, 14.0, 24) - cyl((Bx, By, 28.15), 'z', 1.5 + 0.35, 22.0, 24)
     d = FACE_DET['ank_x']
     b = b - dimple_ring([(x, Ay - d * np.sin(np.radians(a)), Az - d * np.cos(np.radians(a))) for x in (9.3, 20.7) for a in (-15, 0, 15)])
-    P = [(b, GREY)]
+    P = [(b, GREY)] + tongue_plate()
     for sx in (-1, 1):
         P.append((union([M.sphere(0.55, 16).translate([Bx + sx * FACE_DET['ank_z'], By, 37.85]),
                          box(Bx + sx * FACE_DET['ank_z'] - 0.6, Bx + sx * FACE_DET['ank_z'] + 0.6, By - 0.6, By + 0.6, 37.5, 37.9)]), GREY_D))
@@ -2610,7 +2668,7 @@ def foot_joint_parts():
     Bx, By = ANK_B
     d = FACE_DET['ank_z']
     dims = dimple_ring([(Bx + sx * d * np.cos(np.radians(b)), By - sx * d * np.sin(np.radians(b)), 38.3) for sx in (-1, 1) for b in (-15, 0, 15)])
-    return [(cyl((Bx, By, 28.15), 'z', 1.5, 21.5, 24), SILVER)], dims
+    return [(cyl((Bx, By, 28.9), 'z', 1.5, 28.0, 24), SILVER)], dims
 
 # ================================================================== assembly
 # ================================================================== the head, its collar and the roof it comes out of
@@ -2879,10 +2937,7 @@ def carve(m, target, movers, label, ts, c=0.3, spare=None):
                 if not (h ^ body).is_empty(): tools.append(h)
     if tools: s = union(tools) - (spare or M()); s.num_tri(); m.parts[target] = kin.Part(p.name, p.parent, whole([(q - s, col) for q, col in p.pieces], 0.15), p.role)
 
-def build():
-    m = kin.Model('H: Rover Mk II truck (step 1)')
-    sc = shoulder_cut(1) + shoulder_cut(-1)
-    m.add('waist', None, soft(waist()) + waist_deck(), 'frame')
+def add_skirt(m):
     m.side('fskirt_', 'waist', soft(front_skirt()), 'frame')
     m.side('shang_', 'waist', side_hanger(), 'frame')
     m.side('sskirt_', 'shang_', soft(side_skirt()), 'frame')
@@ -2890,6 +2945,108 @@ def build():
     m.side('bshelf_', 'waist', back_shelf(), 'frame')
     m.side('bskirt_', 'bshelf_', back_flap(), 'frame')
     m.add('latch', 'waist', latch(), 'frame')
+
+def add_legs(m):
+    shin, _, pod = rear_body()
+    m.side('hpawl_', 'waist', hip_pawl(), 'leg')
+    m.side('hipj_', 'waist', soft(hip_yoke()), 'leg')
+    m.side('tcap_', 'hipj_', soft(thigh_carrier()), 'leg')
+    m.side('thigh_', 'tcap_', soft(thigh_body()), 'leg')
+    m.side('tarm_', 'thigh_', soft(thigh_armour()), 'leg')
+    m.side('tfront_', 'thigh_', soft(thigh_front()), 'leg')
+    m.side('kneeb_', 'thigh_', soft(knee_block()), 'leg')
+    m.side('kpawl_', 'kneeb_', knee_pawl(), 'leg')
+    m.side('klock_', 'kneeb_', knee_key(), 'leg')
+    rel = union([box(x - 1.2, x + 1.2, 140.0, 151.2, 15.8, 17.0) for x in (6.0, 24.0)])         # clears the carrier's bolt heads
+    trm = tongue_room(); m.side('rbody_', 'kneeb_', keep([(q - rel - trm, c) for q, c in shin]), 'rear')
+    hr = cyl((*CH_AX, (CH_Z[0] + CH_Z[1]) / 2), 'z', 2.4, CH_Z[1] - CH_Z[0] + 1.0, 40)                                # room for the hinge of the boot's side
+    m.side('pod_', 'rbody_', keep([(q - hr, c) for q, c in pod]), 'rear')
+    m.side('rwh1_', 'pod_', rear_wheel(1), 'wheel')
+    m.side('rwh2_', 'pod_', rear_wheel(2), 'wheel')
+    m.side('knee_', 'rbody_', soft(knee_cap()), 'leg')
+    m.side('ankle_', 'rbody_', soft(ankle_tongue()), 'leg')
+    m.side('anklb_', 'ankle_', soft(ankle_block()), 'leg')
+    clear = cyl((WX, AXLES[2], WR), 'x', WR + 1.0, 20.0, 128)                                   # the last wheel's clearance
+    cav = foot_cavity()
+    cav = union([cav, hull([(x, y, z) for x, y in ((28.6, 221.0), (31.6, 221.0), (31.6, 227.0)) for z in (12.0, 63.0)])])   # roll clearance: chamfer on the foot's hidden outer top edge
+    pin, dims = foot_joint_parts()
+    body, toe, heel, side = foot(); tr = union([rot_about(tongue_room(0.4), (*ANK_B, 0), 'z', b) for b in (-15, 0, 15)]).hull()
+    m.side('tail_', 'anklb_', [(s - clear - cav - dims - tr, c) for s, c in body] + pin, 'rear')
+    m.side('toe_', 'tail_', [(s - clear, c) for s, c in toe], 'rear')
+    m.side('heel_', 'tail_', heel, 'rear')
+    m.side('cheek_', 'tail_', [(s - clear, c) for s, c in side], 'rear')
+
+def add_strokes(m):
+    # step 2: the robot
+    m.stroke('Stacks', f'stacks: each pair of pipes slides {PIPE_UP:.0f} mm up on the rail between them, clear of the arms', kin.slide_move('stack_', (0, 0, PIPE_UP)))
+    m.stroke('Arms', f'arms: each side of the truck (fender with the hood\'s outer strip, wheel, step, door and side panel) slides {SH_OUT + SH_TEL:.1f} mm out: {SH_OUT:.1f} on its shoulder shaft and {SH_TEL:.0f} along its shoulder pin',
+             kin.slide_move('slink_', (SH_OUT, 0, 0)), kin.slide_move('fender_', (SH_TEL, 0, 0)))
+    m.stroke('Stacks', 'stacks: each pair swings 90 degrees in on its arm and stands side by side behind the cab, bends outwards: the robot\'s exhausts, rising over the shoulders', kin.rot_move('sarm_', (*SARM, 0), (0, 0, 1), -90.0))
+    m.stroke('Legs', f'thighs: each hollow shin slides {THIGH_SLIDE:.0f} mm down its thigh and knee block (detents at both ends)',
+             kin.slide_move('rbody_', (0, THIGH_SLIDE, 0)))
+    m.stroke('Skirt', f'side skirts: each slides {SIDE_OUT:.1f} mm out on its hanger, clear of the leg; the ends of its two pins leave the shaft over the torso\'s feet, and the torso is free to lift', kin.slide_move('shang_', (SIDE_OUT, 0, 0)))
+    m.stroke('Skirt', f'waist: the torso lifts {LIFT:.0f} mm on its post, up off the skirt that joins it to the legs',
+             kin.slide_move('chassis', (0, 0, LIFT), sides=False))
+    m.stroke('Legs', f'stance: each leg slides {SPREAD - UNLOCK:.1f} mm outwards along its hip pin', kin.slide_move('hipj_', (SPREAD - UNLOCK, 0, 0)))
+    m.stroke('Legs', 'hips: each leg swings down 90 degrees on its hip pin in the skirt (the hip pawl clicks every 15 degrees)',
+             kin.rot_move('hipj_', (12.0, HIP[0], HIP[1]), (1, 0, 0), -90.0))
+    m.stroke('Legs', f'hip lock: push each leg the last {UNLOCK:.1f} mm out, and the lock dogs engage', kin.slide_move('hipj_', (UNLOCK, 0, 0)))
+    m.stroke('Skirt', f'back skirt: each green plate swings {-BS_TURN:.0f} degrees up out of the deck, back and down behind its hip, and its flap hangs {BFLARE:.0f} degrees out. The grey arm on its back now reaches out under the torso\'s place',
+             kin.rot_move('bshelf_', (0, *BSH), (1, 0, 0), BS_TURN), kin.rot_move('bskirt_', (0, *BFH), (1, 0, 0), BFLARE))
+    m.stroke('Skirt', f'waist latch: pull the grey plate on the skirt\'s back {LATCH_OPEN:.0f} degrees out; its hook opens', kin.rot_move('latch', (0, *LATCH), (1, 0, 0), LATCH_OPEN, sides=False))
+    m.stroke('Chest', 'chest: the whole nose (hood, grille and headlights) folds 90 degrees up in front of the windshield', kin.rot_move('spine', (0, *NOSE), (1, 0, 0), -90.0, sides=False))
+    m.stroke('Chest', 'chest: the upper cab turns 180 degrees, and the nose turns with it to the robot\'s front; the cab behind it is the backpack',
+             kin.rot_move('chest', (0, CHEST_Y, 0), (0, 0, 1), 180.0, sides=False))
+    m.stroke('Arms', 'shoulders: the shoulder link swings the whole side back and up beside the cab; it stays level',
+             kin.rot_move('slink_', (24.0, *SHP), (1, 0, 0), SH_SWING), kin.rot_move('fender_', (24.0, *SHT), (1, 0, 0), -SH_SWING))
+    m.stroke('Arms', f'shoulder lock: push each side back in {SH_LOCK:.1f} mm; the wing on the shaft drops into its socket in the cab', kin.slide_move('slink_', (-SH_LOCK, 0, 0)))
+    m.stroke('Skirt', 'waist: the torso turns 180 degrees on the skirt; this also brings it over the legs',
+             kin.rot_move('chassis', (0, POST_Y, 0), (0, 0, 1), 180.0, sides=False))
+    m.stroke('Skirt', f'waist lock: the torso drops {SETTLE:.0f} mm onto the skirt: its feet sink into their sockets, its back lands on the back skirt\'s two arms, and it can\'t turn any more', kin.slide_move('chassis', (0, 0, -SETTLE), sides=False))
+    m.stroke('Skirt', 'waist latch: press the grey plate back in; its hook closes over the bar under the torso, which can\'t lift off any more', kin.rot_move('latch', (0, *LATCH), (1, 0, 0), -LATCH_OPEN, sides=False))
+    m.stroke('Chest', f'grille: it folds {GRL_FOLD:.0f} degrees on its hinge at the front of the hood, and hangs in front of the raised hood', kin.rot_move('grille', (0, *GRL), (1, 0, 0), GRL_FOLD, sides=False))
+    m.stroke('Chest', 'nose: the rear half of the hood swings down on its hinge in front of the windshield, and lowers the front half with the grille below the windows: the robot\'s abs. The two halves of the hood close flat on each other behind it',
+             kin.rot_move('spine', (0, *NOSE), (1, 0, 0), 180.0, sides=False), kin.rot_move('hood', (0, *FOLD), (1, 0, 0), -180.0, sides=False))
+    m.stroke('Chest', f'headlights: each unit folds {LAMP_TURN:.0f} degrees back on its hinge beside the grille and lies along the side of the belly: the narrow waist', kin.rot_move('lamp_', (*LAMP_AX, 0), (0, 0, 1), LAMP_TURN))
+    m.stroke('Chest', f'windshield: its two halves tilt {PEC_TILT:.0f} degrees forward on their hinges at the foot of the glass. The raked windows stand upright, their lower lip comes forward over the grille: the two sides of the chest', kin.rot_move('pec_', (0, *PEC_H), (1, 0, 0), PEC_TILT))
+    m.stroke('Legs', f'thigh armour: each grey thigh plate slides {FLAP_SLIDE:.0f} mm outwards on a tongue inside the thigh', kin.slide_move('tarm_', (FLAP_SLIDE, 0, 0)))
+    m.stroke('Legs', f'thigh front: each thigh front plate pops {FRONT_SLIDE:.0f} mm forward on its tongue', kin.slide_move('tfront_', (0, 0, -FRONT_SLIDE)))
+    m.stroke('Legs', f'ankles: each ankle tongue slides {ANKLE_SLIDE:.0f} mm out of its shin, taking the foot (detents at both ends)',
+             kin.slide_move('ankle_', (0, ANKLE_SLIDE, 0)))
+    m.stroke('Legs', f'wheel pods: pull the outer part of each shin, with its two wheels, {POD_OUT:.0f} mm out on its pivot', kin.slide_move('pod_', (POD_OUT, 0, 0)))
+    m.stroke('Legs', 'wheel pods: turn each one 180 degrees, so the wheels come round to the back of the leg and the armour to its front', kin.rot_move('pod_', (0, *POD_AT), (1, 0, 0), 180.0))
+    m.stroke('Legs', f'pod lock: press each pod {POD_OUT:.0f} mm back in; its two pegs drop into the shin, so it can\'t turn', kin.slide_move('pod_', (-POD_OUT, 0, 0)))
+    m.stroke('Legs', f'toes: each toe (bumper with the toe lights) slides {TOE_SLIDE:.0f} mm forward out of the foot',
+             kin.slide_move('toe_', (0, 0, -TOE_SLIDE)))
+    m.stroke('Legs', f'heels: each heel (the top of the rear face) slides {HEEL_SLIDE:.0f} mm back on a tongue (detents at both ends)',
+             kin.slide_move('heel_', (0, 0, HEEL_SLIDE)))
+    m.stroke('Legs', 'boots: the outer side of each boot (tail corner with the mud flap) folds 90 degrees up on its hinge and stands beside the ankle', kin.rot_move('cheek_', (*CH_AX, 0), (0, 0, 1), -90.0))
+    m.stroke('Legs', 'knees: each knee cap flips 180 degrees up over the knee on its pin',
+             kin.rot_move('knee_', (15.0, KNEE_PIN[0], KNEE_PIN[1]), (1, 0, 0), -180.0))
+    m.stroke('Arms', 'arms: each side turns 90 degrees down on the shoulder joint: fender on top with the wheel behind it, forearm hanging', kin.rot_move('fender_', (24.0, *SHT), (1, 0, 0), -90.0))
+    m.stroke('Arms', 'bumper ends: each folds 180 degrees round and lies flat behind its shoulder', kin.rot_move('bump_', (31.0, *BUMP_H), (1, 0, 0), 180.0))
+    m.stroke('Arms', f'shoulder tops: slide the dark cap with the vent box {VUP:.0f} mm up out of the top of each shoulder', kin.slide_move('vent_', (0, -VUP, 0)))
+    m.stroke('Arms', 'fender crowns: flip the crown of each fender 180 degrees in on its hinge; the wheel is bare, and its light grey side is the front of the upper arm', kin.rot_move('crown_', (CRH[0], 0, CRH[1]), (0, 1, 0), -180.0))
+    m.stroke('Arms', f'shoulder blades: lift each blade (the hood\'s outer strip) {WPOP:.1f} mm forward on its post, up out of its bed', kin.slide_move('wing_', (0, 0, WPOP)))
+    m.stroke('Arms', f'shoulder blades: turn each one {-WSWING:.0f} degrees: its back end swings up and out, beyond the wheel, and its front end with the amber lamp comes down beside the chest', kin.rot_move('wing_', (*WPIV, 0), (0, 0, 1), WSWING))
+    m.stroke('Arms', f'blade lock: press each blade {WPOP:.1f} mm back in; the key under it drops into the second of its two slots, so it can\'t turn', kin.slide_move('wing_', (0, 0, -WPOP)))
+    m.stroke('Arms', 'forearms: each cab side (door, window and roof edge) unfolds 180 degrees at the elbow and lies along the forearm', kin.rot_move('door_', (34.0, *DOOR_H), (1, 0, 0), -180.0))
+    m.stroke('Arms', 'forearm shells: flip the outer face of each side tank 180 degrees over the silver boxes; its hidden side is the forearm\'s orange shell with the light grey plates', kin.rot_move('shell_', (SHX, 0, SHZ), (0, 1, 0), -180.0))
+    m.stroke('Arms', f'forearm plates: slide the orange plate on the front of each forearm {FP_OUT:.0f} mm up over the hollow at the elbow', kin.slide_move('fplate_', (0, FP_OUT, 0)))
+    m.stroke('Arms', f'fists: each fist slides {FIST_OUT:.1f} mm out of the end of the door, its outer half folded on top', kin.slide_move('fist_', (0, -FIST_OUT, 0)))
+    m.stroke('Arms', 'fists: the outer half, with the ring and little finger, swings 180 degrees round beside the inner half', kin.rot_move('fing_', (FIST_AX[0], 0, FIST_AX[1]), (0, 1, 0), 180.0))
+    m.stroke('Arms', f'fist lock: push each fist back in {FIST_BACK:.1f} mm; its peg drops into the end of the door, so it can\'t fold back', kin.slide_move('fist_', (0, FIST_BACK, 0)))
+    m.stroke('Skirt', f'side skirts: flare out {FLARE:.0f} degrees', kin.rot_move('sskirt_', (SSH[0], 0, SSH[1]), (0, 1, 0), -FLARE))
+    m.stroke('Skirt', f'side skirts: a blade slides {BLADE:.0f} mm down out of each', kin.slide_move('sblade_', (0, 0, -BLADE)))
+    m.stroke('Head', 'roof: the middle of the cab roof and fairing opens 180 degrees back on its hinge; it is the top of the backpack',
+             kin.rot_move('roof', (0, *HATCH), (1, 0, 0), -180.0, sides=False))
+    m.stroke('Head', 'head: it swings 90 degrees up out of the cab with its collar, until the collar clicks level across the opening', kin.rot_move('neck', (0, *NECK), (1, 0, 0), -90.0, sides=False))
+
+def build():
+    m = kin.Model('H: Rover Mk II truck (step 1)')
+    sc = shoulder_cut(1) + shoulder_cut(-1)
+    m.add('waist', None, soft(waist()) + waist_deck(), 'frame')
+    add_skirt(m)
     m.add('chassis', 'waist', soft(chassis()), 'frame')
     body = [(q - skirt_room(), c) for q, c in cab_grow(soft(cab()))]; fair = cab_grow(soft(fairing())); ub = union([q for q, _ in body])
     hatchp = sunk(body, True) + keep([(q - ub.translate([0.0, 0.0, SINK]), c) for q, c in fair]); full = body + keep([(q - ub, c) for q, c in sunk(fair)])
@@ -2944,95 +3101,8 @@ def build():
     m.side('fing_', 'fist_', fist_half(), 'arm')
     m.side('sarm_', 'chest', stack_arm(), 'stack')
     m.side('stack_', 'sarm_', stacks(), 'stack')
-    shin, fblock, pod = rear_body()
-    m.side('hpawl_', 'waist', hip_pawl(), 'leg')
-    m.side('hipj_', 'waist', soft(hip_yoke()), 'leg')
-    m.side('tcap_', 'hipj_', soft(thigh_carrier()), 'leg')
-    m.side('thigh_', 'tcap_', soft(thigh_body()), 'leg')
-    m.side('tarm_', 'thigh_', soft(thigh_armour()), 'leg')
-    m.side('tfront_', 'thigh_', soft(thigh_front()), 'leg')
-    m.side('kneeb_', 'thigh_', soft(knee_block()), 'leg')
-    m.side('kpawl_', 'kneeb_', knee_pawl(), 'leg')
-    m.side('klock_', 'kneeb_', knee_key(), 'leg')
-    rel = union([box(x - 1.2, x + 1.2, 140.0, 151.2, 15.8, 17.0) for x in (6.0, 24.0)])         # clears the carrier's bolt heads
-    m.side('rbody_', 'kneeb_', [(q - rel, c) for q, c in shin], 'rear')
-    m.side('pod_', 'rbody_', pod, 'rear')
-    m.side('rwh1_', 'pod_', rear_wheel(1), 'wheel')
-    m.side('rwh2_', 'pod_', rear_wheel(2), 'wheel')
-    m.side('knee_', 'rbody_', soft(knee_cap()), 'leg')
-    m.side('ankle_', 'rbody_', soft(ankle_tongue()), 'leg')
-    m.side('anklb_', 'ankle_', soft(ankle_block()), 'leg')
-    clear = cyl((WX, AXLES[2], WR), 'x', WR + 1.0, 20.0, 128)                                   # the last wheel's clearance
-    cav = foot_cavity()
-    cav = union([cav, hull([(x, y, z) for x, y in ((28.6, 221.0), (31.6, 221.0), (31.6, 227.0)) for z in (12.0, 63.0)])])   # roll clearance: chamfer on the foot's hidden outer top edge
-    pin, dims = foot_joint_parts()
-    foot, toe, heel = tail()
-    m.side('tail_', 'anklb_', [(s - clear - cav - dims, c) for s, c in soft(foot)] + [(s - cav - dims, c) for s, c in soft(fblock)] + pin, 'rear')
-    m.side('toe_', 'tail_', [(s - clear, c) for s, c in soft(toe)], 'rear')
-    m.side('heel_', 'tail_', soft(heel), 'rear')
-    # step 2: the robot
-    m.stroke('Stacks', f'stacks: each pair of pipes slides {PIPE_UP:.0f} mm up on the rail between them, clear of the arms', kin.slide_move('stack_', (0, 0, PIPE_UP)))
-    m.stroke('Arms', f'arms: each side of the truck (fender with the hood\'s outer strip, wheel, step, door and side panel) slides {SH_OUT + SH_TEL:.1f} mm out: {SH_OUT:.1f} on its shoulder shaft and {SH_TEL:.0f} along its shoulder pin',
-             kin.slide_move('slink_', (SH_OUT, 0, 0)), kin.slide_move('fender_', (SH_TEL, 0, 0)))
-    m.stroke('Stacks', 'stacks: each pair swings 90 degrees in on its arm and stands side by side behind the cab, bends outwards: the robot\'s exhausts, rising over the shoulders', kin.rot_move('sarm_', (*SARM, 0), (0, 0, 1), -90.0))
-    m.stroke('Legs', f'thighs: each hollow shin slides {THIGH_SLIDE:.0f} mm down its thigh and knee block (detents at both ends)',
-             kin.slide_move('rbody_', (0, THIGH_SLIDE, 0)))
-    m.stroke('Skirt', f'side skirts: each slides {SIDE_OUT:.1f} mm out on its hanger, clear of the leg; the ends of its two pins leave the shaft over the torso\'s feet, and the torso is free to lift', kin.slide_move('shang_', (SIDE_OUT, 0, 0)))
-    m.stroke('Skirt', f'waist: the torso lifts {LIFT:.0f} mm on its post, up off the skirt that joins it to the legs',
-             kin.slide_move('chassis', (0, 0, LIFT), sides=False))
-    m.stroke('Legs', f'stance: each leg slides {SPREAD - UNLOCK:.1f} mm outwards along its hip pin', kin.slide_move('hipj_', (SPREAD - UNLOCK, 0, 0)))
-    m.stroke('Legs', 'hips: each leg swings down 90 degrees on its hip pin in the skirt (the hip pawl clicks every 15 degrees)',
-             kin.rot_move('hipj_', (12.0, HIP[0], HIP[1]), (1, 0, 0), -90.0))
-    m.stroke('Legs', f'hip lock: push each leg the last {UNLOCK:.1f} mm out, and the lock dogs engage', kin.slide_move('hipj_', (UNLOCK, 0, 0)))
-    m.stroke('Skirt', f'back skirt: each green plate swings {-BS_TURN:.0f} degrees up out of the deck, back and down behind its hip, and its flap hangs {BFLARE:.0f} degrees out. The grey arm on its back now reaches out under the torso\'s place',
-             kin.rot_move('bshelf_', (0, *BSH), (1, 0, 0), BS_TURN), kin.rot_move('bskirt_', (0, *BFH), (1, 0, 0), BFLARE))
-    m.stroke('Skirt', f'waist latch: pull the grey plate on the skirt\'s back {LATCH_OPEN:.0f} degrees out; its hook opens', kin.rot_move('latch', (0, *LATCH), (1, 0, 0), LATCH_OPEN, sides=False))
-    m.stroke('Chest', 'chest: the whole nose (hood, grille and headlights) folds 90 degrees up in front of the windshield', kin.rot_move('spine', (0, *NOSE), (1, 0, 0), -90.0, sides=False))
-    m.stroke('Chest', 'chest: the upper cab turns 180 degrees, and the nose turns with it to the robot\'s front; the cab behind it is the backpack',
-             kin.rot_move('chest', (0, CHEST_Y, 0), (0, 0, 1), 180.0, sides=False))
-    m.stroke('Arms', 'shoulders: the shoulder link swings the whole side back and up beside the cab; it stays level',
-             kin.rot_move('slink_', (24.0, *SHP), (1, 0, 0), SH_SWING), kin.rot_move('fender_', (24.0, *SHT), (1, 0, 0), -SH_SWING))
-    m.stroke('Arms', f'shoulder lock: push each side back in {SH_LOCK:.1f} mm; the wing on the shaft drops into its socket in the cab', kin.slide_move('slink_', (-SH_LOCK, 0, 0)))
-    m.stroke('Skirt', 'waist: the torso turns 180 degrees on the skirt; this also brings it over the legs',
-             kin.rot_move('chassis', (0, POST_Y, 0), (0, 0, 1), 180.0, sides=False))
-    m.stroke('Skirt', f'waist lock: the torso drops {SETTLE:.0f} mm onto the skirt: its feet sink into their sockets, its back lands on the back skirt\'s two arms, and it can\'t turn any more', kin.slide_move('chassis', (0, 0, -SETTLE), sides=False))
-    m.stroke('Skirt', 'waist latch: press the grey plate back in; its hook closes over the bar under the torso, which can\'t lift off any more', kin.rot_move('latch', (0, *LATCH), (1, 0, 0), -LATCH_OPEN, sides=False))
-    m.stroke('Chest', f'grille: it folds {GRL_FOLD:.0f} degrees on its hinge at the front of the hood, and hangs in front of the raised hood', kin.rot_move('grille', (0, *GRL), (1, 0, 0), GRL_FOLD, sides=False))
-    m.stroke('Chest', 'nose: the rear half of the hood swings down on its hinge in front of the windshield, and lowers the front half with the grille below the windows: the robot\'s abs. The two halves of the hood close flat on each other behind it',
-             kin.rot_move('spine', (0, *NOSE), (1, 0, 0), 180.0, sides=False), kin.rot_move('hood', (0, *FOLD), (1, 0, 0), -180.0, sides=False))
-    m.stroke('Chest', f'headlights: each unit folds {LAMP_TURN:.0f} degrees back on its hinge beside the grille and lies along the side of the belly: the narrow waist', kin.rot_move('lamp_', (*LAMP_AX, 0), (0, 0, 1), LAMP_TURN))
-    m.stroke('Chest', f'windshield: its two halves tilt {PEC_TILT:.0f} degrees forward on their hinges at the foot of the glass. The raked windows stand upright, their lower lip comes forward over the grille: the two sides of the chest', kin.rot_move('pec_', (0, *PEC_H), (1, 0, 0), PEC_TILT))
-    m.stroke('Legs', f'thigh armour: each grey thigh plate slides {FLAP_SLIDE:.0f} mm outwards on a tongue inside the thigh', kin.slide_move('tarm_', (FLAP_SLIDE, 0, 0)))
-    m.stroke('Legs', f'thigh front: each thigh front plate pops {FRONT_SLIDE:.0f} mm forward on its tongue', kin.slide_move('tfront_', (0, 0, -FRONT_SLIDE)))
-    m.stroke('Legs', f'ankles: each ankle tongue slides {ANKLE_SLIDE:.0f} mm out of its shin, taking the foot (detents at both ends)',
-             kin.slide_move('ankle_', (0, ANKLE_SLIDE, 0)))
-    m.stroke('Legs', f'wheel pods: pull the outer part of each shin, with its two wheels, {POD_OUT:.0f} mm out on its pivot', kin.slide_move('pod_', (POD_OUT, 0, 0)))
-    m.stroke('Legs', 'wheel pods: turn each one 180 degrees, so the wheels come round to the back of the leg and the armour to its front', kin.rot_move('pod_', (0, *POD_AT), (1, 0, 0), 180.0))
-    m.stroke('Legs', f'pod lock: press each pod {POD_OUT:.0f} mm back in; its two pegs drop into the shin, so it can\'t turn', kin.slide_move('pod_', (-POD_OUT, 0, 0)))
-    m.stroke('Legs', f'toes: each toe (bumper with the toe lights) slides {TOE_SLIDE:.0f} mm forward out of the foot',
-             kin.slide_move('toe_', (0, 0, -TOE_SLIDE)))
-    m.stroke('Legs', f'heels: each heel (the top of the rear face) slides {HEEL_SLIDE:.0f} mm back on a tongue (detents at both ends)',
-             kin.slide_move('heel_', (0, 0, HEEL_SLIDE)))
-    m.stroke('Legs', 'knees: each knee cap flips 180 degrees up over the knee on its pin',
-             kin.rot_move('knee_', (15.0, KNEE_PIN[0], KNEE_PIN[1]), (1, 0, 0), -180.0))
-    m.stroke('Arms', 'arms: each side turns 90 degrees down on the shoulder joint: fender on top with the wheel behind it, forearm hanging', kin.rot_move('fender_', (24.0, *SHT), (1, 0, 0), -90.0))
-    m.stroke('Arms', 'bumper ends: each folds 180 degrees round and lies flat behind its shoulder', kin.rot_move('bump_', (31.0, *BUMP_H), (1, 0, 0), 180.0))
-    m.stroke('Arms', f'shoulder tops: slide the dark cap with the vent box {VUP:.0f} mm up out of the top of each shoulder', kin.slide_move('vent_', (0, -VUP, 0)))
-    m.stroke('Arms', 'fender crowns: flip the crown of each fender 180 degrees in on its hinge; the wheel is bare, and its light grey side is the front of the upper arm', kin.rot_move('crown_', (CRH[0], 0, CRH[1]), (0, 1, 0), -180.0))
-    m.stroke('Arms', f'shoulder blades: lift each blade (the hood\'s outer strip) {WPOP:.1f} mm forward on its post, up out of its bed', kin.slide_move('wing_', (0, 0, WPOP)))
-    m.stroke('Arms', f'shoulder blades: turn each one {-WSWING:.0f} degrees: its back end swings up and out, beyond the wheel, and its front end with the amber lamp comes down beside the chest', kin.rot_move('wing_', (*WPIV, 0), (0, 0, 1), WSWING))
-    m.stroke('Arms', f'blade lock: press each blade {WPOP:.1f} mm back in; the key under it drops into the second of its two slots, so it can\'t turn', kin.slide_move('wing_', (0, 0, -WPOP)))
-    m.stroke('Arms', 'forearms: each cab side (door, window and roof edge) unfolds 180 degrees at the elbow and lies along the forearm', kin.rot_move('door_', (34.0, *DOOR_H), (1, 0, 0), -180.0))
-    m.stroke('Arms', 'forearm shells: flip the outer face of each side tank 180 degrees over the silver boxes; its hidden side is the forearm\'s orange shell with the light grey plates', kin.rot_move('shell_', (SHX, 0, SHZ), (0, 1, 0), -180.0))
-    m.stroke('Arms', f'forearm plates: slide the orange plate on the front of each forearm {FP_OUT:.0f} mm up over the hollow at the elbow', kin.slide_move('fplate_', (0, FP_OUT, 0)))
-    m.stroke('Arms', f'fists: each fist slides {FIST_OUT:.1f} mm out of the end of the door, its outer half folded on top', kin.slide_move('fist_', (0, -FIST_OUT, 0)))
-    m.stroke('Arms', 'fists: the outer half, with the ring and little finger, swings 180 degrees round beside the inner half', kin.rot_move('fing_', (FIST_AX[0], 0, FIST_AX[1]), (0, 1, 0), 180.0))
-    m.stroke('Arms', f'fist lock: push each fist back in {FIST_BACK:.1f} mm; its peg drops into the end of the door, so it can\'t fold back', kin.slide_move('fist_', (0, FIST_BACK, 0)))
-    m.stroke('Skirt', f'side skirts: flare out {FLARE:.0f} degrees', kin.rot_move('sskirt_', (SSH[0], 0, SSH[1]), (0, 1, 0), -FLARE))
-    m.stroke('Skirt', f'side skirts: a blade slides {BLADE:.0f} mm down out of each', kin.slide_move('sblade_', (0, 0, -BLADE)))
-    m.stroke('Head', 'roof: the middle of the cab roof and fairing opens 180 degrees back on its hinge; it is the top of the backpack',
-             kin.rot_move('roof', (0, *HATCH), (1, 0, 0), -180.0, sides=False))
-    m.stroke('Head', 'head: it swings 90 degrees up out of the cab with its collar, until the collar clicks level across the opening', kin.rot_move('neck', (0, *NECK), (1, 0, 0), -90.0, sides=False))
+    add_legs(m)
+    add_strokes(m)
     five = (0.0, 0.25, 0.5, 0.75, 1.0); last = (0.6, 0.7, 0.8, 0.9, 1.0)                    # what the folding nose needs of the parts round it
     carve(m, 'chest', ['spine'], 'chest: the whole nose', five); carve(m, 'chest', ['spine', 'hood', 'grille'], 'nose: the rear half', (0.0, 0.2, 0.4) + last)
     carve(m, 'cab', ['spine'], 'chest: the whole nose', five); carve(m, 'cab', ['spine', 'hood', 'grille'], 'nose: the rear half', last); carve(m, 'waist', ['grille'], 'nose: the rear half', (0.8, 0.85, 0.9, 0.95, 1.0), 0.25)
