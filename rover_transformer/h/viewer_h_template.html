@@ -191,13 +191,13 @@ function setdown(t){
  return mul(trans([S[12]*t,S[13]*t,S[14]*t]),W);
 }
 // posable joints: slider values (degrees) per side, applied root to leaf on top of robot mode
-const JP=c.poses||[],PV={},UNLOCK={};JP.forEach(j=>PV[j.key]=[0,0]);
+const JP=c.poses||[],PV={},UNLOCK={};JP.forEach(j=>PV[j.key]=[j.st||0,j.st||0]);   // each joint starts at its angle in the robot's stance
 function posed(P0){
- if(!JP.some(j=>PV[j.key][0]||PV[j.key][1]||UNLOCK[j.key]))return P0;
+ if(!JP.some(j=>PV[j.key][0]!==(j.st||0)||PV[j.key][1]!==(j.st||0)||UNLOCK[j.key]))return P0;
  const P=P0.slice();
  for(const j of JP)for(const [sd,v] of [['A',PV[j.key][0]],['B',PV[j.key][1]]]){
   if(j.lock&&(UNLOCK[j.key]||!j.lock.at.includes(v)))applyStroke(P,j.lock[sd],1);   // unlocked: leg slid in / key pushed out
-  if(v)applyStroke(P,j[sd],v);
+  if(v!==(j.st||0))applyStroke(P,j[sd],v-(j.st||0));
  }
  return P;
 }
@@ -343,10 +343,10 @@ window.viewer={set(o){
  if('hl' in o){showHL=o.hl;$('hl').checked=o.hl}
  if('forceHL' in o)forceHL=o.forceHL;
  if('hlParts' in o)hlParts=o.hlParts?o.hlParts.map(nm=>c.parts.findIndex(p=>p.name===nm)).filter(i=>i>=0):null;
- if('preset' in o){const pr=PR[o.preset]||{};JP.forEach(j=>PV[j.key]=(pr[j.key]||[0,0]).slice());poseUI()}
+ if('preset' in o){const pr=PR[o.preset]||{};JP.forEach(j=>PV[j.key]=(pr[j.key]||[j.st||0,j.st||0]).slice());poseUI()}
  if('focus' in o)focus=o.focus;
  if('unlock' in o){UNLOCK.hip=UNLOCK.knee=!!o.unlock;$('unl').checked=!!o.unlock;poseUI()}
- if('pose' in o){JP.forEach(j=>PV[j.key]=(o.pose[j.key]||[0,0]).slice());poseUI()}
+ if('pose' in o){JP.forEach(j=>PV[j.key]=(o.pose[j.key]||[j.st||0,j.st||0]).slice());poseUI()}
  if('bare' in o)document.body.classList.toggle('bare',o.bare);
  stop();legend();draw();return {N};
 },info(){return {N,END,strokes:c.strokes.map(x=>x.phase+': '+x.label)}}};
@@ -371,7 +371,7 @@ function poseUI(){
 function toRobot(){stop();if(s<N)s=END;repaint()}
 buttons('poseside',SIDES,i=>{side=i;pick('poseside',i);poseUI()});pick('poseside',0);
 const PR=Object.assign({Reset:{}},c.presets||{});
-buttons('presets',Object.keys(PR),(i,k)=>{JP.forEach(j=>PV[j.key]=(PR[k][j.key]||[0,0]).slice());poseUI();toRobot()});
+buttons('presets',Object.keys(PR),(i,k)=>{JP.forEach(j=>PV[j.key]=(PR[k][j.key]||[j.st||0,j.st||0]).slice());poseUI();toRobot()});
 if(!JP.length)$('posebox').hidden=true;
 $('unl').onchange=e=>{UNLOCK.hip=UNLOCK.knee=e.target.checked;poseUI();toRobot()};
 poseUI();

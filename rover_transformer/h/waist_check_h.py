@@ -48,7 +48,7 @@ def main():
     x0, x1, y0, y1, z = B[:, 0].min(), B[:, 3].max(), B[:, 1].min(), B[:, 4].max(), B[:, 5].min(); h = C[2] - z
     lean = lambda d, h_: np.degrees(np.arctan2(d, h_))
     print(f'bearing {x1 - x0:.1f} mm wide, {y1 - y0:.1f} mm front to back; the torso, held by nothing else, leans before it tips: {lean(C[1] - y0, h):.0f} deg forward, {lean(y1 - C[1], h):.0f} back, {lean(x1 - C[0], h):.0f} sideways')
-    F = np.array([pl(n).bounding_box() for n in names if mh_base(n) in ('tail', 'toe', 'heel')]); fz = F[:, 2].min(); H = CA[2] - fz
+    F = np.array([pl(n).bounding_box() for n in names if mh_base(n) in ('tail', 'toe', 'heel', 'cheek')]); fz = F[:, 2].min(); H = CA[2] - fz
     print(f'whole robot on its feet: {lean(CA[1] - F[:, 1].min(), H):.0f} deg forward, {lean(F[:, 4].max() - CA[1], H):.0f} back, {lean(F[:, 3].max(), H):.0f} sideways (balance point {H:.0f} mm up)')
     # 2. the neck between the torso's foot and the cab
     q = up['chassis']; S = [(z_, section(q, z_)) for z_ in np.arange(mh.BLOCK_TOP + 0.4, 68.0, 0.5)]; S = [(a, b) for a, b in S if b]
