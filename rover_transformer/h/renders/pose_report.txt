@@ -22,12 +22,12 @@ stroke 20: clear  grille: it folds 90 degrees on its hinge at the front of the h
 stroke 21: clear  nose: the rear half of the hood swings down on its hinge in front of the winds
 stroke 22: clear  windshield: its two halves tilt 38 degrees forward on their hinges at the foot
 stroke 23: clear  ankles: each ankle tongue slides 15 mm out of its shin, taking the foot (deten
-stroke 24: clear  wheel pods: pull the outer part of each shin, with its two wheels, 3 mm out on
+stroke 24: clear  wheel pods: pull each plate with its two wheels and their mudguard 3 mm out of
 stroke 25: clear  wheel pods: turn each one 180 degrees, so the wheels come round to the back of
 stroke 26: clear  pod lock: press each pod 3 mm back in; its two pegs drop into the shin, so it 
-stroke 27: clear  mudguards: fold each one 118 degrees on its two hinges, in against the shin: i
-stroke 28: clear  toes: each toe (bumper with the toe lights) slides 10 mm forward out of the fo
-stroke 29: clear  heels: each heel (the top of the rear face) slides 12 mm back on a tongue (det
+stroke 27: clear  rear mudguards: fold each one 118 degrees on its two hinges, in against the sh
+stroke 28: clear  toes: each toe (the lower rear panel) slides 10 mm forward out of the foot
+stroke 29: clear  heels: each heel (the end of the deck) slides 12 mm back on a tongue (detents 
 stroke 30: clear  boots: the outer side of each boot (tail corner with the mud flap) folds 90 de
 stroke 31: clear  knees: each knee piece slides 22 mm up from behind the V and stands between it
 stroke 32: clear  arms: each side turns 90 degrees down on the shoulder joint: fender on top wit
@@ -245,7 +245,7 @@ head    -60.. +60 deg: clear
 -- each joint swept with its neighbours at their ends (nothing listed = clear)
 hip swept with twist=-30: {('rbody_A', 'rbody_B'): 4.11, ('toe_A', 'tail_B'): 15.84, ('toe_A', 'heel_B'): 27.28, ('toe_A', 'toe_B'): 235.8, ('thigh_A', 'waist'): 89.37, ('tcap_A', 'waist'): 34.22}
 hip swept with twist=+30: {('heel_A', 'tail_B'): 5.49, ('heel_A', 'toe_B'): 57.88}
-twist swept with hip=+45: {('thigh_A', 'waist'): 23.8, ('tcap_A', 'waist'): 25.85}
+twist swept with hip=+45: {('tcap_A', 'waist'): 25.85, ('thigh_A', 'waist'): 23.8}
 twist swept with abd=+0: {('toe_A', 'tail_B'): 0.88, ('toe_A', 'toe_B'): 235.8}
 abd swept with twist=-30: {('toe_A', 'tail_B'): 0.88, ('toe_A', 'toe_B'): 235.8}
 abd swept with twist=+30: {('rbody_A', 'sblade_A'): 4.09}
