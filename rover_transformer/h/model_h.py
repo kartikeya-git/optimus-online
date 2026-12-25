@@ -463,7 +463,8 @@ def spine():
     P.append((hull([(s * x, yy, zz) for s in (1, -1) for x, yy in ((HOOD_W - 0.5, FOLD[0] + 0.6), (HOOD_W - 0.5, 37.8), (X - 0.6, HOOD_END - 0.2)) for zz in (HOOD_B, HOOD_B + 0.8)]) ^ union([q for q, _ in P]), DARK))
     w = ARM_X; kn = hull([(x, y + KN_R * np.cos(t), z + KN_R * np.sin(t)) for x in (-w, w) for t in np.linspace(0, 2 * np.pi, 49)[:-1]] + [(x, *q) for x in (-w, w) for q in ((49.0, HOOD_B), (54.6, HOOD_B), (52.2, HOOD_T), *LIP[2:5])])       # a narrow neck up to the hinge, flush with the windows' lips either side of it
     kn = kn - box(-6.0, 6.0, 40.0, TNG[1] + 0.2, HOOD_T - 0.05, 80.0)                                # clear of the front half, folded on it
-    P.append((kn, BLACK)); P.append((fold_barrel(FOLD_B), BLACK))
+    band = union([hull([(x, y + r * np.cos(a), z + r * np.sin(a)) for x in (-5.0, 5.0) for r in (2.2, 5.0) for a in np.radians(q)]) for q in ((97.0, 137.0), (32.0, 64.0))])      # two grey stripes on the knuckle: on the robot they carry the grey bars on across the seam
+    P.append((kn - band, BLACK)); P.append((kn ^ band, GREY_L)); P.append((fold_barrel(FOLD_B), BLACK))
     cut_ = rib_slot() + fold_barrel(FOLD_A, 0.3) + cyl((0.0, y, z), 'x', 1.45 + SC, 30.0, 48) + cyl((0.0, *FOLD), 'x', 0.8 + SC, 40.0, 40)
     cut_ = cut_ + union([M.sphere(0.75, 16).translate([s * ARM_X, y + 1.75 * np.cos(np.radians(a)), z + 1.75 * np.sin(np.radians(a))]) for s in (1, -1) for a in (90.0, -180.0, 0.0)])      # clicks: truck, up, down
     return keep([(q - cut_, c) for q, c in P])
@@ -813,7 +814,7 @@ def stacked(P):
 
 LAPEL = [(35.5, 1.0), (35.5, 9.4), (28.4, 9.4), (15.8, -3.4), (15.8, -9.0), (35.5, -9.0)]      # the orange lapel (X, t); CUT_ takes its outer lower corner
 LAP_T = (6.03, -0.118)                                     # its face: h at t = 0, and its slope: from the hood's rear edge straight up to the glass
-COLLAR = [(0.2, 8.6), (4.4, 8.6), (6.9, 11.4), (24.7, 19.6), (35.5, 21.0), (35.5, 26.0), (22.0, 26.0), (6.1, 17.9), (0.2, 17.9)]      # the light grey collar: a V from the outer top corners down to a point in the middle
+COLLAR = [(0.2, 8.6), (6.2, 8.6), (9.0, 11.8), (24.7, 19.6), (35.5, 21.0), (35.5, 26.0), (23.0, 26.0), (8.0, 18.0), (0.2, 18.0)]      # the light grey collar: a V from the outer top corners down to a point in the middle
 
 def pec():
     """Side A half of the windshield: one side of the robot's chest, in layers after the robot sheet: a light grey collar that dips in a V to a point in the middle, black ribs and the big black pane in the recess
@@ -839,11 +840,11 @@ def pec():
     well_ = along([ax(-0.6), ax(12.6)], 3.1, 1.0, s0 + 1.0, 0.0, sl, 0.9); bed = along([ax(-0.6), ax(12.6)], 3.1, 0.5, s0 - 0.75, 0.0, sl, 0.9)
     lamps = union([along([ax(u), ax(u + 1.75)], 1.9, 0.5, s0 - 0.05, 0.3, sl, 0.5) for u in (0.2, 2.65, 5.1, 7.55, 10.0)])                                        # the lapel's strip of amber lamps, sunk in it
     gill = union([along([(30.4, t + 1.1), (34.0, t - 2.0)], 1.05, 1.0, s0 + 1.0, 0.0, sl, 0.4) for t in (6.1, 3.9)]); lapel = lapel - well_ - seam_ - (gill - plate(LAPEL, 0.0, s0 - 1.3, 0.0, sl))      # two gills in its outer end
-    collar = plate(COLLAR, 0.5, 4.5, 0.6); line = along([(5.0, 14.4), (23.0, 22.7), (36.0, 24.3)], 0.45, 4.05, 6.0)
-    key = plate([(0.2, 9.4), (3.8, 9.4), (5.6, 11.6), (5.6, 17.2), (0.2, 17.2)], 0.5, 5.7, 0.7); pit = plate([(0.0, 11.6), (2.9, 11.6), (3.3, 12.0), (3.3, 13.8), (2.9, 14.2), (0.0, 14.2)], 4.8, 9.0)
+    collar = plate(COLLAR, 0.5, 4.5, 0.6); line = along([(7.0, 14.6), (23.8, 22.7), (36.0, 24.3)], 0.45, 4.05, 6.0)
+    key = plate([(0.2, 9.4), (5.6, 9.4), (7.6, 11.7), (7.6, 15.6), (6.3, 17.3), (0.2, 17.3)], 0.5, 5.7, 0.7); pit = plate([(0.0, 11.6), (2.9, 11.6), (3.3, 12.0), (3.3, 13.8), (2.9, 14.2), (0.0, 14.2)], 4.8, 9.0)
     stone = plate([(0.2, 12.1), (2.3, 12.1), (2.75, 12.5), (2.75, 13.3), (2.3, 13.7), (0.2, 13.7)], 4.0, 5.9, 0.3); pad = plate([(0.2, 11.2), (3.0, 11.2), (3.7, 11.9), (3.7, 13.9), (3.0, 14.6), (0.2, 14.6)], 3.0, 4.8)
     # between the lapels: light grey bars in the middle, dark ribs that fan up and out beside them
-    bars = union([plate([(x, t), (w, t), (w - 0.7, t + 2.2), (x, t + 2.2)], 1.5, h, 0.55) for x, t, w, h in ((2.4, 4.7, 11.4, 5.2), (5.4, 0.7, 10.6, 5.1), (5.4, -2.8, 9.6, 3.0))])
+    bars = union([plate([(x, t), (w, t), (w - 0.7, t + g), (x, t + g)], 1.5, h, 0.5) for x, t, w, h, g in ((2.4, 5.0, 11.4, 5.2, 2.2), (2.4, 1.5, 10.6, 5.1, 2.1), (5.4, -2.4, 9.8, 3.2, 1.7))])
     ribs = union([along([(12.4 + d, t), (12.4 + d + n * 0.8, t + n * 0.6)], 1.15, 1.0, 5.2, 0.3) for d, t, n in ((0.5, 4.2, 12.0), (0.0, 1.3, 14.0), (0.7, -1.4, 14.0))])
     ribs = ribs - along([(28.4, 9.4), (15.8, -3.4)], 1.4, 0.0, 9.0) ^ plate([(0.0, -9.0), (15.0, -9.0), (40.0, 14.2), (40.0, 8.6), (22.0, 8.2), (0.0, 6.6)], 0.0, 9.0)
     PN = [(1.0, 9.6), (13.0, 7.6), (24.6, 9.0), (33.5, 10.0), (33.5, 23.9), (1.0, 23.9)]; bead = plate(mitre(PN, -0.7), -0.5, 1.9, 0.3) - plate(PN, -2.0, 4.0)      # a thin grey bead round the pane

@@ -132,7 +132,7 @@ truck mode, moving neighbours closer than 0.17 mm: waist/bshelf_A 0.14, waist/la
 bshelf  one solid  562
 bskirt  one solid  805
 latch   one solid  543
-pec     one solid  7372
+pec     one solid  7400
 fplate  one solid  832
 sarm    one solid  172
 waist   one solid  23414
@@ -180,7 +180,7 @@ heel    one solid  2269
 == 4. posing (robot left moves, right stands straight; right is the mirror)
 hip     -45.. +45 deg: clear  (click ride-over 0.33)
         gap to its parent at each click {-45: 0.32, -30: 0.32, -15: 0.32, 0: 0.32, 15: 0.32, 30: 0.32, 45: 0.32}
-twist   -30.. +30 deg: {('tfront_A', 'waist'): 0.32, ('toe_A', 'toe_B'): 0.64}
+twist   -30.. +30 deg: {('toe_A', 'toe_B'): 0.64, ('tfront_A', 'waist'): 0.32}
         gap to its parent at each click {-30: 0.3, -15: 0.3, 0: 0.3, 15: 0.3, 30: 0.3}
 abd      +0.. +30 deg: clear
         gap to its parent at each click {0: 0.25, 15: 0.3, 30: 0.25}
@@ -203,14 +203,14 @@ elbow    +0.. +60 deg: clear
 head    -60.. +60 deg: clear
         gap to its parent at each click {-60: 0.29, -30: 0.29, 0: 0.29, 30: 0.29, 60: 0.29}
 -- each joint swept with its neighbours at their ends (nothing listed = clear)
-hip swept with twist=-30: {('rbody_A', 'rbody_B'): 6.75, ('toe_A', 'heel_B'): 43.86, ('tfront_A', 'waist'): 205.85, ('toe_A', 'toe_B'): 0.64, ('thigh_A', 'waist'): 327.38, ('tcap_A', 'waist'): 189.14, ('thigh_A', 'sblade_A'): 0.34, ('tcap_A', 'sskirt_A'): 0.39}
+hip swept with twist=-30: {('rbody_A', 'rbody_B'): 6.75, ('toe_A', 'heel_B'): 43.86, ('toe_A', 'toe_B'): 0.64, ('tfront_A', 'waist'): 205.85, ('thigh_A', 'waist'): 327.38, ('tcap_A', 'waist'): 189.14, ('thigh_A', 'sblade_A'): 0.34, ('tcap_A', 'sskirt_A'): 0.39}
 hip swept with twist=+30: {('heel_A', 'toe_B'): 24.43, ('thigh_A', 'waist'): 16.52, ('tcap_A', 'shang_A'): 0.45, ('tcap_A', 'sskirt_A'): 49.95}
 twist swept with hip=+45: {('thigh_A', 'waist'): 327.38, ('tcap_A', 'waist'): 189.14, ('tfront_A', 'waist'): 160.99, ('tcap_A', 'shang_A'): 5.16}
-twist swept with abd=+0: {('tfront_A', 'waist'): 0.32, ('toe_A', 'toe_B'): 0.64}
-abd swept with twist=-30: {('tfront_A', 'waist'): 0.36, ('toe_A', 'toe_B'): 0.64}
+twist swept with abd=+0: {('toe_A', 'toe_B'): 0.64, ('tfront_A', 'waist'): 0.32}
+abd swept with twist=-30: {('toe_A', 'toe_B'): 0.64, ('tfront_A', 'waist'): 0.36}
 ank_x swept with ank_z=-15: {('tail_A', 'rbody_A'): 0.33, ('tail_A', 'pod_A'): 257.54, ('heel_A', 'pod_A'): 0.61}
 ank_x swept with ank_z=+15: {('tail_A', 'rbody_A'): 0.46}
-ank_z swept with ank_x=-15: {('heel_A', 'pod_A'): 0.61, ('tail_A', 'rbody_A'): 0.46, ('tail_A', 'pod_A'): 257.54}
+ank_z swept with ank_x=-15: {('tail_A', 'rbody_A'): 0.46, ('tail_A', 'pod_A'): 257.54, ('heel_A', 'pod_A'): 0.61}
 -- limits
 legs out  0: one leg twisting -25..+30, both twisting -10..+10
 legs out 15: one leg twisting -30..+30, both twisting -30..+30
@@ -272,4 +272,4 @@ legs all min       {('rbody_A', 'rbody_B'): 3595.25, ('rbody_A', 'knee_B'): 41.1
 twist in, leg out  clear   lowest point z -123.5
 arms max           clear   lowest point z -141.6
 == 6. balance
-centre of mass (solid) x -0.0, y 139.0; the feet reach from y 94.5 to 166.5: stands
+centre of mass (solid) x -0.0, y 138.9; the feet reach from y 94.5 to 166.5: stands
