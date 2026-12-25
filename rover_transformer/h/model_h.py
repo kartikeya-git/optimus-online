@@ -1755,7 +1755,7 @@ def front_skirt():
     a, z = SKH; o = [(9.9, 38.4), (27.4, 43.3), (29.2, 41.4), (29.2, 28.6), (27.6, 26.6), (12.2, 18.6), (9.9, 20.2)]
     room = box(16.65, 22.15, 99.7, 112.0, 30.0, 60.0) + cyl((19.4, a, z), 'x', 2.05, 5.5, 48)                              # the arm of the hinge
     pl = plate_y(o, 100.6, 96.6, 1.2, 0.4, [1.7, 1.7, 1.2, 0.0, 0.0, 0.0, 0.0])
-    kn = union([box(14.5, 24.4, 98.6, a, z - 1.7, z + 0.9), cyl((19.45, a, z), 'x', 1.7, 9.9, 48)]) - room
+    kn = union([box(14.5, 24.4, 98.6, a, z - 2.0, z + 0.9), cyl((19.45, a, z), 'x', 2.0, 9.9, 48)]) - room
     P = [(pl - room, GREEN), (kn, GREEN)]
     g = [(11.1, 37.5), (26.9, 41.9), (27.9, 40.8), (27.9, 34.6), (11.1, 28.4)]
     P.append((plate_y(g, 99.6, 96.25, 0.7, 0.25, [1.7, 1.7, 1.6, 0.0, 0.0]) - room, GREY_L))
@@ -1782,17 +1782,17 @@ SS_LUG = ((114.4, 116.6), (123.4, 125.6))                    # the hanger's two 
 SS_CLICKS = (0.0, 10.0, 15.0, 20.0)                          # the side skirt clicks at these angles (0 in the truck, FLARE on the robot)
 SK_OUT = [(113.4, 55.2), (113.4, 36.0), (110.7, 25.6), (107.6, 21.0), (107.6, 13.0), (110.0, 9.8), (125.6, 9.8), (128.2, 13.0), (128.2, 40.0), (126.6, 44.6), (126.6, 55.2)]      # the side skirt seen from the side (Y, Z)
 SK_X = lambda y, z: 34.4 - (z - 14.0) * 0.02                # X of its outer face, at Y and Z
-SK_PL = (30.0, 32.4, 114.6, 125.0)                          # its lower plate: X, X, Y, Y; its front edge is wider (from SK_FR)
+SK_PL = (30.35, 32.55, 114.6, 125.0)                         # its lower plate: X, X, Y, Y; its front edge is wider (from SK_FR)
 SK_FR = 27.2
 def side_skirt():
     """Side A side skirt: one long green slab that hangs beside the hip and the thigh, hinged near its top on the hanger, so that all of it stands out at an angle; a dark
     raised panel on its broad outer face, a light grey strip and an amber marker on its front edge. A lower plate slides down out of it."""
     x, z = SSH; at = lambda u, v, h: (h, u, v)
     pl = ringed(SK_OUT, [(0, 28.8), (0, lambda u, v: SK_X(u, v) - 1.1), (1.1, SK_X)], at)
-    kn = cyl((x, 120.0, z), 'y', 1.7, 6.0, 40) + box(x, x + 2.6, 117.0, 123.0, z - 1.7, z + 1.7)
+    kn = cyl((x, 120.0, z), 'y', 2.05, 6.0, 40) + box(x, x + 2.6, 117.0, 123.0, z - 1.7, z + 1.7)
     turn = lambda q: union([rot_about(q, (x, 0.0, z), 'y', a) for a in np.arange(0.0, SS_CLICKS[-1] + 2.1, 2.0)])                       # the hanger, seen from the skirt as it swings out
-    room = union([cyl((x, (a + b) / 2, z), 'y', 2.0, b - a + 0.7, 40) for a, b in SS_LUG]) + turn(union([box(20.0, x, a - 0.35, b + 0.35, z - 2.0, z + 2.0) for a, b in SS_LUG])) + turn(box(20.0, 28.7, 100.0, 127.1, 38.0, 58.0)) + cyl((x, 120.0, z), 'y', 2.05, 13.0, 40)
-    front = rhull([(a, b, c) for a, b, c in ((28.0, 113.4, 36.6), (29.6, 113.4, 36.6), (28.0, 119.0, 36.6), (26.0, 111.0, 26.0), (29.2, 111.0, 26.0), (25.7, 119.0, 26.0), (26.6, 107.7, 20.6), (25.7, 109.0, 20.6), (31.0, 107.7, 20.6),
+    room = union([cyl((x, (a + b) / 2, z), 'y', 2.0, b - a + 0.7, 40) for a, b in SS_LUG]) + turn(union([box(20.0, x, a - 0.35, b + 0.35, z - 2.0, z + 2.0) for a, b in SS_LUG])) + turn(box(20.0, 28.7, 100.0, 127.1, 38.0, 58.0)) + cyl((x, 120.0, z), 'y', 2.05, 12.0, 40)
+    front = rhull([(a, b, c) for a, b, c in ((26.8, 113.4, 36.6), (29.6, 113.4, 36.6), (25.7, 115.0, 36.6), (25.7, 119.0, 36.6), (26.0, 111.0, 26.0), (29.2, 111.0, 26.0), (25.7, 119.0, 26.0), (26.6, 107.7, 20.6), (25.7, 109.0, 20.6), (31.0, 107.7, 20.6),
                                               (26.6, 107.7, 13.2), (25.7, 109.0, 13.2), (31.0, 107.7, 13.2), (26.4, 110.2, 9.8), (31.0, 110.2, 9.8), (25.7, 119.0, 12.0), (26.4, 118.4, 9.8), (31.0, 119.0, 9.8))], 0.4)      # its broad front edge
     pl = ((pl + front) - room) + kn
     fin = hull([(a, b, c) for a in (24.4, 30.0) for b in (127.15, 128.2) for c in (39.9, 42.5)]) + box(28.7, 30.6, 127.15, 128.2, 33.0, 42.5)                                              # it reaches behind the hanger's edge and carries the click bump
@@ -1951,6 +1951,7 @@ def shin_front():
     P.append((on_front([(15.1, 136.6), (16.2, 138.0), (17.4, 150.0), (17.4, 172.0), (14.2, 190.0), (13.2, 198.4), (6.6, 198.4), (6.4, 177.0), (7.2, 166.0), (14.3, 146.6)], slope, 0.8, 11.4), GREEN))
     P.append((on_front([(14.0, 143.0), (14.6, 148.0), (14.6, 172.0), (11.8, 184.6), (8.4, 187.6), (6.6, 187.6), (6.4, 177.0), (7.2, 166.0)], slope, 0.8, 11.4, -1), GREEN))
     P.append((on_front([(16.4, 160.4), (16.4, 171.6), (13.2, 189.0), (10.2, 189.0), (9.4, 180.0)], lambda u, v: slope(u, v) - 0.7, 0.6, 11.4), GREEN))      # a second layer on it, as on the sheet
+    P += [(ringed([(15.0 + s * a, b) for a, b in ((11.4, 155.0), (8.0, 165.6), (7.4, 178.0), (5.4, 178.0), (5.4, 165.0), (9.0, 155.0))], [(0, 7.8), (0, 12.0)], lambda u, v, h: (u, v, h)), DARK) for s in (1, -1)]      # the bottom of the joints between them, over the knee piece's slot
     P.append((on_front([(8.8, 199.4), (13.6, 199.4), (16.6, 205.0), (16.2, 219.0), (12.0, 229.6), (9.4, 229.6), (9.0, 219.8)], low, 0.8, 11.4), GREEN))
     P.append((on_front([(9.0, 217.6), (12.6, 216.0), (12.4, 222.0), (10.6, 229.6), (9.4, 229.6)], low, 0.6, 11.4, -1), GREEN))
     P.append((rhull([(x, y, z) for y0, y1, x, z in ((188.6, 215.6, 6.3, 6.5), (189.0, 214.6, 5.6, 6.2), (186.0, 213.0, 0.4, 15.6), (186.0, 211.6, 0.4, 22.0), (188.6, 215.6, 6.3, 14.0), (186.0, 211.6, 4.0, 22.0)) for y in (y0, y1)], 0.35), GREY_L))
@@ -2017,7 +2018,7 @@ def rear_body():
     P = []; inner, bed = inner_side()
     P.append((hull([(x, y, z) for z in (17.0, 36.0) for x, y in ((0.3, RB_Y0), (30.1, RB_Y0), (30.1, 206.0), (0.3, 206.0), (28.4, 229.7), (2.4, 229.7))]) - bed, DARK))
     P.append((box(0.3, 30.1, RB_Y0, 229.7, 35.5, 50.0) - bed, DARK))
-    side = box(26.9, 40.0, 100.0, 171.0, 17.4, 52.0); P = [(q - side, c) for q, c in P] + [(union([q for q, _ in P]) ^ side, GREEN_D)]      # in front of the wheels the truck's side is green (on the robot the mudguard lies over it)
+    side = box(26.9, 40.0, 100.0, 171.4, 17.2, 52.0); P = [(q - box(27.8, 40.0, 100.0, 170.6, 17.8, 52.0), c) for q, c in P] + [(union([q for q, _ in P]) ^ side, GREEN_D)]      # in front of the wheels the truck's side is green (on the robot the mudguard lies over it)
     P += [(q - bed, c) for q, c in soft(deck(), 0.4)] + shin_front()
     x0, x1, y0, y1, z0, z1 = ANKLE_TONGUE
     cut_ = cyl((15.0, *HIP), 'x', HIP_R + PIN_C, 32.0, 96) + box(5.6, 18.4, RB_Y0 - 1.0, 147.4, 13.0, 20.4)      # clear of the hip lugs and knuckle, and of the thigh's neck
@@ -2076,7 +2077,7 @@ def peg_holes():
 GD_AX, GD_TURN = (33.0, 51.0), -118.0                         # its hinge (X, Z), along Y, on the pod's plate; how far it folds (deg about +Y)
 GD_Y, GD_AT = (150.6, 249.8), (171.0, 221.0)                  # its length; the middles of its two hinges (Y)
 GD_OUT, GD_IN = [(31.0, 55.2), (40.5, 52.0), (46.0, 47.4), (47.0, 43.6)], [(44.8, 43.6), (43.9, 46.4), (39.6, 49.8), (31.0, 52.9)]      # its section (X, Z): outer face, inner face
-GD_KN, GD_PIN = 2.5, 1.0                                      # radius of its knuckles and of its pins
+GD_KN, GD_PIN = 2.3, 1.0                                      # radius of its knuckles and of its pins
 def along_y(poly, y0, y1):
     """A prism along Y of the outline (X, Z)."""
     return M.extrude(ccw(poly), y1 - y0).transform([[1, 0, 0, 0], [0, 0, 1, y0], [0, 1, 0, 0]])
@@ -2366,14 +2367,14 @@ def foot():
     T = lifted(T, 15.0, 3.0)
     x0, x1, ya, yb, za, z1 = TOE_TONGUE
     T.append((rbox(x0, x1, ya, yb, 13.0, z1, 0.5) + box(x0, x1, yb - 0.5, ts + 0.4, 13.0, 20.0), BLACK)); T.append((M.sphere(0.55, 16).translate([x1 - 0.15, (ya + yb) / 2, z1 - 3.0]), GREY_D))
-    pocket = box(x0 - SC, x1 + SC, ya - SC, yb + SC, 0.0, z1 + SC) + box(x0 - SC, x1 + SC, ya, 260.0, 0.0, 20.0 + SC) + union([M.sphere(0.95, 20).translate([x1 + SC, (ya + yb) / 2, z]) for z in (z1 - 3.0, z1 - 3.0 - TOE_SLIDE)])
+    pocket = box(x0 - SC, x1 + SC, ya - SC, yb + SC, 0.0, z1 + SC) + box(x0 - SC, x1 + SC, yb, 246.4, 0.0, 24.2) + box(x0 - SC, x1 + SC, ya, 260.0, 0.0, 20.0 + SC) + union([M.sphere(0.95, 20).translate([x1 + SC, (ya + yb) / 2, z]) for z in (z1 - 3.0, z1 - 3.0 - TOE_SLIDE)])
     rails = union([box(xa - 0.4, xb + 0.3, tl - 0.3, 244.6, 0.0, 27.0) for xa, xb in ((xa_, 2.6), (26.3, xb_ + 1.0))]) + box(-1.0, 32.0, ts - SC, 260.0, 0.0, 24.2)
     # ---- the heel: a block of its own at the back, the end of the truck's deck, on a thick neck that telescopes into the body
     x0, x1, ya, yb, za, z1 = HEEL_TONGUE; h0 = HEEL_Z + 0.2
     H.append((rhull([(x, y, z) for y in (top - 0.2, F_SOLE) for x, z in ((0.4, h0), (30.6, h0), (30.6, 55.0), (2.2, 55.0), (0.4, 53.4))], 0.5), DARK))
     H.append((rhull([(x, y, z) for y in (top - 0.2, F_SOLE - 0.4) for x, z in ((17.4, 53.0), (21.6, 53.0), (17.4, DECK - 0.8), (21.6, DECK - 0.8), (18.2, DECK), (20.8, DECK))], 0.3), GREEN))
     H.append((rbox(3.0, 15.6, F_SOLE - 5.0, F_SOLE - 0.4, 54.0, 56.0, 0.4), GREY_L)); H.append((rbox(3.0, 15.6, top + 1.0, F_SOLE - 6.0, 54.0, 55.6, 0.4), GREY_D))
-    core = (3.0, 25.4, 232.2, 242.4, 40.7, 52.0); H.append((rbox(*core, 0.4), DARK)); H.append((rbox(x0, x1, ya - 1.0, yb, za, z1, 0.4), DARK)); H.append((M.sphere(0.55, 16).translate([(x0 + x1) / 2, yb - 0.15, za + 3.0]), GREY_D))
+    core = (3.0, 25.4, 232.2, 241.2, 40.7, 52.0); H.append((rbox(*core, 0.4), DARK)); H.append((rbox(x0, x1, ya - 1.0, yb, za, z1, 0.4), DARK)); H.append((M.sphere(0.55, 16).translate([(x0 + x1) / 2, yb - 0.15, za + 3.0]), GREY_D))
     pinr = cyl((ANK_B[0], ANK_B[1], 40.0), 'z', 1.5 + SC, 30.0, 24); H = [(q - pinr if i in (3, 4, 5) else q, c) for i, (q, c) in enumerate(H)]
     hp = box(x0 - SC, x1 + SC, ya - SC - 1.0, yb + SC, za - SC, 60.0) + union([M.sphere(0.95, 20).translate([(x0 + x1) / 2, yb + SC, z]) for z in (za + 3.0, za + 3.0 + HEEL_SLIDE)])
     hp = hp + box(core[0] - SC, core[1] + SC, core[2] - SC, core[3] + SC, core[4] - SC, 60.0)
@@ -2383,12 +2384,12 @@ def foot():
     C.append((box(31.8, 42.7, F_SOLE - 2.2, F_SOLE - 1.5, 32.5, 42.3), BLACK)); C.append((fr(32.4, 41.8, 34.2, 41.4, F_SOLE - 1.8, F_SOLE - 0.3, 0.4), LAMP_R)); C.append((fr(33.6, 40.6, 37.2, 38.4, F_SOLE - 0.7, F_SOLE - 0.2, 0.1), LAMP_RW))
     C.append((rhull([(x, y, z) for y, e in ((F_SOLE - 0.4, 0.0), (F_SOLE + 0.0, 0.5)) for x, z in ((33.0 + e, 28.6 - e), (33.0 + e, 9.0 + e), (36.6, 9.0 + e), (43.8 - e, 19.4), (43.8 - e, 28.6 - e))], 0.15), DARK))
     seg = [(a, a + 4.4), (a + 4.8, b - 4.8), (b - 4.4, b)]
-    F += [(cyl((hx, hy, (za_ + zb_) / 2), 'z', 2.0, zb_ - za_, 40) + box(28.0, hx, hy, hy + 2.0, za_, zb_), DARK) for za_, zb_ in (seg[0], seg[2])]
+    F += [(cyl((hx, hy, (za_ + zb_) / 2), 'z', 2.3, zb_ - za_, 40) + box(28.0, hx, hy, hy + 2.0, za_, zb_), DARK) for za_, zb_ in (seg[0], seg[2])]
     F.append((cyl((hx, hy, (a + b) / 2), 'z', 1.0, b - a, 24), SILVER))
     za_, zb_ = seg[1]
-    kn = (cyl((hx, hy, (za_ + zb_) / 2), 'z', 2.0, zb_ - za_, 40) + box(hx, hx + 2.6, hy - 1.0, hy + 1.0, za_, zb_)) - cyl((hx, hy, (za_ + zb_) / 2), 'z', 1.0 + 0.35, 30.0, 24); C.append((kn, DARK))
-    room = cyl((hx, hy, (za_ + zb_) / 2), 'z', 2.35, zb_ - za_ + 0.7, 40)                       # room for its knuckle in the body, and for the body's knuckles in it
-    croom = union([cyl((hx, hy, (p + q) / 2), 'z', 2.35, q - p + 0.7, 40) for p, q in (seg[0], seg[2])]) + cyl((hx, hy, (a + b) / 2), 'z', 1.35, b - a + 0.8, 24)
+    kn = (cyl((hx, hy, (za_ + zb_) / 2), 'z', 2.3, zb_ - za_, 40) + box(hx, hx + 2.6, hy - 1.0, hy + 1.0, za_, zb_)) - cyl((hx, hy, (za_ + zb_) / 2), 'z', 1.0 + 0.35, 30.0, 24); C.append((kn, DARK))
+    room = cyl((hx, hy, (za_ + zb_) / 2), 'z', 2.65, zb_ - za_ + 0.7, 40)                       # room for its knuckle in the body, and for the body's knuckles in it
+    croom = union([cyl((hx, hy, (p + q) / 2), 'z', 2.65, q - p + 0.7, 40) for p, q in (seg[0], seg[2])]) + cyl((hx, hy, (a + b) / 2), 'z', 1.35, b - a + 0.8, 24)
     n = len(C) - 1; C = [(q - croom if i != n else q, c) for i, (q, c) in enumerate(C)]
     nf = len(F) - 3; F = [(q - room, c) if i < nf else (q, c) for i, (q, c) in enumerate(F)]
     mg = lambda y, z: cyl((0.3 + MAG_D / 2 - 0.5, y, z), 'x', MAG_R, MAG_D + 1.0, 48); mp_ = ((238.6, 31.0),)
