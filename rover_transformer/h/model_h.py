@@ -246,7 +246,7 @@ def grille():
         z = za + p * i + 0.55; h = p - 1.15
         slats.append(rnd(hull([(s * 20.0, yy, zz) for s in (1, -1) for yy, zz in ((y + 0.75, z + 0.4), (y + 0.5, z + h * 0.62), (y + 2.2, z + h), (0.4, z + h), (0.4, z - 0.1), (y + 1.4, z - 0.1))]), 0.2) ^ room)
     core = slab(grille_outline(1.0), 0.2, 1.5)                                                      # the black panel behind the slats
-    mid = box(-3.6, 3.6, 1.0, 6.0, 37.0, 55.4) + box(-3.6, 3.6, 1.0, 3.6, 21.6, 37.5)                  # the spine that holds the headlight blocks' rails
+    mid = box(-3.6, 3.6, 1.0, 5.7, 37.0, 55.4) + box(-3.6, 3.6, 1.0, 3.6, 21.6, 37.5)                  # the spine that holds the headlight blocks' rails
     foot = hull([(s * x, yy, z) for s in (1, -1) for yy in (1.4, 3.6) for x, z in ((12.2, 21.5), (14.7, 24.4), (15.3, 27.5), (3.6, 33.2))])
     cap = grille_cap()                                                                              # the frame's top runs back over the hinge, its corners cut off like the frame's
     sc = rnd(hull([(s * w, yy, z) for s in (1, -1) for w, yy, z in ((6.8, y - 0.5, 56.6), (6.8, 1.0, 56.6), (5.6, y - 0.5, 60.3), (5.6, 0.4, 60.8), (4.4, 6.8, 59.9), (4.4, 6.8, 59.0))]), 0.3)
@@ -287,7 +287,7 @@ def lamp_faces():
 
 def lamp_back(x0=29.0, x1=49.0, d=0.0):
     """The rear half of the cap's top falls backwards, out of the way of the window's chin on the robot (d: moved up by that much)."""
-    return px(x0, x1, [(3.6, 46.9 + d), (10.0, 44.0 + d), (12.0, 44.0 + d), (12.0, 49.0), (3.6, 49.0)])
+    return px(x0, x1, [(3.6, 46.9 + d), (10.0, 44.0 + d), (14.0, 44.0 + d), (14.0, 49.0), (3.6, 49.0)])
 
 def lamp_cover(c=0.0):
     """The fender's lip that lies on it (grown by c), under the hood's side piece, with a tongue up into that piece: no light through the seam."""
@@ -353,10 +353,10 @@ def hood_mid(rear, c=0.0):
         a, b = fy + 0.25, HOOD_END
         body = hull([(s * w, y, z) for s in (1, -1) for y in (a, b) for w, z in ((W, B), (W, T - e), (W - v, T))])
         body = body + hull([(s * w, y, z) for s in (1, -1) for w, y, z in ((TNG[0], b - 1.5, B), (TNG[0], TNG[1], B), (TNG[0], b - 1.5, T - e + 0.6), (TNG[0], TNG[1], T - e + 0.6), (W - v, b - 1.5, T), (W - v, TNG[1], T))])
-        fld = [(10.7, a - 1.0), (11.8, 49.0), (-11.8, 49.0), (-10.7, a - 1.0)]
+        fld = [(11.4, a - 1.0), (12.1, 49.0), (-12.1, 49.0), (-11.4, a - 1.0)]
         pit = pz(T - 0.9, T + 1.0, fld); base = pz(T - 2.5, T - 0.9, fld)
         bed = hull([(x, y, z) for x in (-3.4, 3.4) for y, z in ((2 * fy - rb - 0.5, 2 * fz - T - 0.7), (2 * fy - rb + 0.1, 2 * fz - T - 0.7), (2 * fy - ra - 4.0, T + 0.6), (2 * fy - rb - 0.5, T + 0.6))]) + both_solid(hull([(x, y, z) for x in (r0 - 0.3, r1 + 0.3) for y, z in ((2 * fy - rb - 0.5, 2 * fz - zt - 0.3), (2 * fy - rb + 0.1, 2 * fz - zt - 0.3), (2 * fy - ra, 2 * fz - T + 0.6), (2 * fy - rb - 0.5, 2 * fz - T + 0.6))]))      # the ramp lies in here once the hood is folded
-        cowl = hull([(s * w, y, z) for s in (1, -1) for w, d in ((W - v, 0.0), (W, -e)) for y, z in ((40.0, T - 0.02 + d), (45.4, T + 1.1 + d), (46.35, T + 1.1 + d), (46.35, T - 1.5 + d), (40.0, T - 1.5 + d))])
+        cowl = hull([(s * w, y, z) for s in (1, -1) for w, d in ((W - v, 0.0), (W, -e)) for y, z in ((40.0, T - 0.02 + d), (45.4, T + 1.1 + d), (46.35, T + 1.1 + d), (46.35, T - 1.2 + d), (40.0, T - 1.2 + d))])
         cowl = cowl + hull([(s * x, y, z) for s in (1, -1) for x in (W - v,) for y, z in ((44.0, T), (45.4, T + 1.1), (47.9, T + 1.4), (47.9, T - 1.0), (44.0, T - 1.0))]) - pz(T - 0.9, T + 9.0, fld)      # behind the vent the hood rises to the foot of the windows
         body = body + cowl - both_solid(box(ARM_X + 0.1, TNG[0] - 0.9, 49.0, 60.0, T - 0.75, T + 5.0))
         fins = union([rnd(hull([(s * 11.0, y + d, z) for s in (1, -1) for d, z in ((0.0, T - 1.2), (0.0, T - 0.75), (1.3, T - 0.1), (1.9, T - 0.1), (1.9, T - 1.2))]), 0.1) for y in np.arange(35.0, 48.0, 3.0)]) ^ pz(T - 1.4, T, offset_in(fld, 0.5))
@@ -437,7 +437,7 @@ def nose_cuts():
     c = [both_solid(cyl((sum(H3_G) / 2, y, z), 'x', H3_R + 0.3, H3_G[1] - H3_G[0] + 0.6, 56)), fold_barrel(FOLD_B, 0.3)]
     c.append(both_solid(swept(grille_lug(0.3), GRL, 0.0, GRL_FOLD) ^ box(0.0, 30.0, 0.0, 30.0, 40.0, 70.0)))
     c += [M.sphere(0.6, 16).translate([s * H3_F[1], y + dy, z + dz]) for s in (1, -1) for dy, dz in ((0.0, 1.0), (-1.0, 0.0))]
-    c.append((box(-14.0, 14.0, 0.0, 10.05, 50.0, 61.0) + swept(grille_cap(0.3), GRL, 0.0, GRL_FOLD)) - both_solid(cyl((sum(H3_F) / 2, y, z), 'x', H3_R, H3_F[1] - H3_F[0] + 0.01, 56)))          # where the cap of the grille goes as it folds
+    c.append((box(-14.0, 14.0, 0.0, 10.05, 50.0, 61.0) + swept(grille_cap(0.4), GRL, 0.0, GRL_FOLD) + both_solid(in_grille(px(12.0, HOOD_W + 1.0, [(1.0, 54.0), (6.0, 54.0), (6.0, 58.0), (1.0, 58.0)])))) - both_solid(cyl((sum(H3_F) / 2, y, z), 'x', H3_R, H3_F[1] - H3_F[0] + 0.01, 56)))          # where the cap of the grille goes as it folds
     return union(c)
 
 def grille_lug(c=0.0):
@@ -536,7 +536,7 @@ def crown_zone(c=0.0):
 
 def crown_flange(c=0.0, d=0.0):
     """Low flanges on the inner end of the mudguard's top (grown by c, drawn d mm inwards), behind the seams at its two ends."""
-    f = lambda y0, y1: px(34.5 - c - d, 35.7 + c, [(y0, 41.0 - c), (y0, 46.2 + c), (y1, 44.6 + 0.6 * c), (y1, 41.0 - c)])
+    f = lambda y0, y1: px(34.5 - c - d, 35.7 + c, [(y0, 41.2 - c), (y0, 46.2 + c), (y1, 44.6 + 0.6 * c), (y1, 41.2 - c)])
     return f(36.0, 33.5 - c) + f(60.0, 62.5 + c)
 
 def crown():
@@ -2951,7 +2951,7 @@ def build():
     strut, pocket = belly_struts(); cabp = keep([(q - pocket - strut, c) for q, c in cabp] + [(union([q for q, _ in cabp]) ^ strut, GREY_D)])
     cabp = keep([(q - ring_step(False), c) for q, c in cabp]); foot = union([q for q, _ in cabp]) ^ box(-60.0, 60.0, 0.0, 200.0, SPLIT[0] - 0.6, SPLIT[0])
     ribs = ring_ribs() ^ M.extrude(foot.project(), 80.0)
-    m.add('cab', 'chassis', _dark_in(dk, cabp) + [(ribs, DARK), (px(-5.0, 5.0, [(73.0, 33.5), (73.0, 30.3), (87.2, 30.3), (89.3, 32.5), (89.3, 33.5)]), DARK)] + chest_boss() + [(latch_bar(), GREY)], 'cab')
+    m.add('cab', 'chassis', _dark_in(dk, cabp) + [(ribs, DARK), (px(-5.0, 5.0, [(73.0, 33.5), (73.0, 30.3), (87.0, 30.3), (89.0, 32.6), (89.3, 33.5)]), DARK)] + chest_boss() + [(latch_bar(), GREY)], 'cab')
     hd, nk = head(), collar(); well = sunk(head_well(hd, nk)); hatch = sunk(roof_hatch(inner_dark(hatchp))); hd, nk = sunk(hd), sunk(nk)
     dr = cyl(((DRUM_X[0] + DRUM_X[1]) / 2, DRUM[0], DRUM[1]), 'x', DRUM[2] + 0.35, DRUM_X[1] - DRUM_X[0] + 0.8, 72); dr = dr + dr.mirror([1, 0, 0])      # clear of the elbow drums
     room = dr + dz + chest_room() + cyl((0.0, *NOSE), 'x', KN_R + 0.35, 2 * ARM_X + 0.6, 48) + well; front = pec_room()
