@@ -922,7 +922,8 @@ def back_rack():
     pan = ccw([(-3.6, 64.2), (-3.6, 80.4), (3.6, 80.4), (3.6, 64.2)])
     lift = lambda pts, d, y: [(x, 134.0 + y, z) for x, _, z in ring(pts, d, 0.0)]
     dent = hull(lift(pan, 0.0, 1.8) + lift(pan, -0.7, 4.0))
-    P += [(rnd(hull(lift(sp, 0.0, -2.0) + lift(sp, 0.0, 0.8) + lift(sp, 2.0, 2.6)), 0.3) - dent, GREY_L), (rnd(hull(lift(pan, 0.6, 1.0) + lift(pan, 0.6, 2.1) + lift(pan, 1.1, 2.5)), 0.2), GREY_L), (hull(lift(pan, -0.4, 1.0) + lift(pan, -0.4, 1.85)), BLACK)]
+    mid_ = rnd(hull(lift(sp, 2.5, -1.0) + lift(sp, 2.5, 2.0) + lift(sp, 3.1, 2.6)), 0.15) - dent; well = hull(lift(sp, 2.3, -0.4) + lift(sp, 2.3, 4.0))
+    P += [(rnd(hull(lift(sp, 0.0, -2.0) + lift(sp, 0.0, 0.7) + lift(sp, 1.0, 1.7)), 0.3) - dent - well, ORANGE), (mid_, GREY_L), ((hull(lift(sp, 1.5, -1.0) + lift(sp, 1.5, -0.1)) - mid_) - dent, BLACK), (rnd(hull(lift(pan, 0.6, 1.0) + lift(pan, 0.6, 2.1) + lift(pan, 1.1, 2.5)), 0.2), GREY_L), (hull(lift(pan, -0.4, 1.0) + lift(pan, -0.4, 1.85)), BLACK)]
     return P
 
 def belly_struts():
@@ -2879,7 +2880,8 @@ def add_strokes(m):
     m.stroke('Skirt', f'side skirts: a blade slides {BLADE:.0f} mm down out of each', kin.slide_move('sblade_', (0, 0, -BLADE)))
     at = {q[0]: q for q in POSES}; mv = lambda k: kin.rot_move(at[k][2], at[k][3], at[k][4], at[k][5] * STANCE[k])
     m.stroke('Skirt', f'centre plate: its green tip slides {CTIP:.0f} mm down', kin.slide_move('ctip', (0, 0, -CTIP), sides=False))
-    m.stroke('Legs', f"stance: turn each leg {STANCE['twist']} degrees out, swing it {STANCE['abd']} degrees to the side and roll its foot {STANCE['ank_z']} degrees in, one click each; the arms swing {STANCE['arm']} degrees forward and the elbows bend {STANCE['elbow']} degrees, clear of the legs: the robot stands with its feet apart, soles flat", mv('twist'), mv('abd'), mv('ank_z'), mv('arm'), mv('elbow'))
+    m.stroke('Arms', f"arms: swing each one {STANCE['arm']} degrees forward and bend its elbow {STANCE['elbow']} degrees, clear of the legs", mv('arm'), mv('elbow'))
+    m.stroke('Legs', f"stance: turn each leg {STANCE['twist']} degrees out, swing it {STANCE['abd']} degrees to the side and roll its foot {STANCE['ank_z']} degrees in, one click each: the robot stands with its feet apart, soles flat", mv('twist'), mv('abd'), mv('ank_z'))
     m.stroke('Head', 'roof: the middle of the cab roof and fairing opens 180 degrees back on its hinge; it is the top of the backpack',
              kin.rot_move('roof', (0, *HATCH), (1, 0, 0), -180.0, sides=False))
     m.stroke('Head', 'head: it swings 90 degrees up out of the cab with its collar, until the collar clicks level across the opening', kin.rot_move('neck', (0, *NECK), (1, 0, 0), -90.0, sides=False))
@@ -2949,7 +2951,13 @@ def build():
     carve(m, 'chest', ['spine'], 'chest: the whole nose', five); carve(m, 'chest', ['spine', 'hood', 'grille'], 'nose: the rear half', (0.0, 0.2, 0.4) + last)
     carve(m, 'cab', ['spine'], 'chest: the whole nose', five); carve(m, 'cab', ['spine', 'hood', 'grille'], 'nose: the rear half', last); carve(m, 'waist', ['grille'], 'nose: the rear half', (0.8, 0.85, 0.9, 0.95, 1.0), 0.25)
     for s in 'AB': carve(m, 'pec_' + s, ['hood'], 'nose: the rear half', (0.75, 0.8, 0.85, 0.9, 0.95), 0.25, box(-15.3, 15.3, 0.0, 200.0, 0.0, 200.0))
-    p = m.parts['cab']; m.parts['cab'] = kin.Part(p.name, p.parent, whole([(q - box(-29.4, 29.4, 109.0, 114.0, 36.0, 62.0), c) for q, c in p.pieces]), p.role)      # nothing thin left of its rear wall behind the folded nose
+    p = m.parts['cab']; m.parts['cab'] = kin.Part(p.name, p.parent, whole([(q - box(-29.4, 29.4, 109.0, 114.0, 36.0, 62.0) - (box(-40.0, 40.0, 40.0, 58.0, 51.0, 56.0) - cyl((0.0, CHEST_Y, 53.5), 'z', 44.2, 7.0, 160)), c) for q, c in p.pieces]), p.role)      # nothing thin left of its rear wall behind the folded nose; its front corners rounded for the windows, which turn past them
+    p = m.parts['chassis']; m.parts['chassis'] = kin.Part(p.name, p.parent, whole([(q - box(-11.0, 11.0, 109.2, 114.9, 32.9, 34.5), c) for q, c in p.pieces]), p.role)      # (the nose swings past here)
+    q0 = hull([(x, y, z) for x in (29.0, 46.0) for y, z in ((10.0, 44.4), (10.0, 47.5), (3.6, 47.5), (3.6, 46.9))])                                              # headlight block: its hidden top rear edge, where the window's chin passes
+    for t in 'AB':
+        q1 = q0 if t == 'A' else q0.mirror([1, 0, 0]); p = m.parts['lamp_' + t]; m.parts['lamp_' + t] = kin.Part(p.name, p.parent, whole([(q - q1, c) for q, c in p.pieces]), p.role)
+    dent = hull([(x, y, z) for x, d in ((15.0, 0.0), (17.8, 1.4)) for y in (73.0 + d, 87.2 - d) for z in (65.6 + d, 80.0 - d)])                                              # forearm: a shallow recess in its inner side, where the other leg's wheel pod passes
+    for t in 'AB': p = m.parts['door_' + t]; m.parts['door_' + t] = kin.Part(p.name, p.parent, whole([(q - (dent if t == 'A' else dent.mirror([1, 0, 0])), c) for q, c in p.pieces]), p.role)
     for p in m.parts.values(): p.solid = p.solid.as_original(); p.pieces = no_twins(p.pieces)
     m.poses = POSES
     return m
