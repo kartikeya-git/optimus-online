@@ -2810,13 +2810,13 @@ def add_strokes(m):
     m.stroke('Chest', f'windshield: its two halves tilt {PEC_TILT:.0f} degrees forward on their hinges at the foot of the glass. The raked windows stand upright, their lower lip comes forward over the grille: the two sides of the chest', kin.rot_move('pec_', (0, *PEC_H), (1, 0, 0), PEC_TILT))
     m.stroke('Legs', f'ankles: each ankle tongue slides {ANKLE_SLIDE:.0f} mm out of its shin, taking the foot (detents at both ends)',
              kin.slide_move('ankle_', (0, ANKLE_SLIDE, 0)))
-    m.stroke('Legs', f'wheel pods: pull the outer part of each shin, with its two wheels, {POD_OUT:.0f} mm out on its pivot', kin.slide_move('pod_', (POD_OUT, 0, 0)))
-    m.stroke('Legs', 'wheel pods: turn each one 180 degrees, so the wheels come round to the back of the leg and the armour to its front', kin.rot_move('pod_', (0, *POD_AT), (1, 0, 0), 180.0))
+    m.stroke('Legs', f'wheel pods: pull each plate with its two wheels and their mudguard {POD_OUT:.0f} mm out of the shin on its pivot', kin.slide_move('pod_', (POD_OUT, 0, 0)))
+    m.stroke('Legs', 'wheel pods: turn each one 180 degrees, so the wheels come round to the back of the leg', kin.rot_move('pod_', (0, *POD_AT), (1, 0, 0), 180.0))
     m.stroke('Legs', f'pod lock: press each pod {POD_OUT:.0f} mm back in; its two pegs drop into the shin, so it can\'t turn', kin.slide_move('pod_', (-POD_OUT, 0, 0)))
-    m.stroke('Legs', f'mudguards: fold each one {-GD_TURN:.0f} degrees on its two hinges, in against the shin: it is the shin\'s green side now, and the wheels stand free beside it', kin.rot_move('guard_', (GD_AX[0], 0, GD_AX[1]), (0, 1, 0), GD_TURN))
-    m.stroke('Legs', f'toes: each toe (bumper with the toe lights) slides {TOE_SLIDE:.0f} mm forward out of the foot',
+    m.stroke('Legs', f'rear mudguards: fold each one {-GD_TURN:.0f} degrees on its two hinges, in against the shin: it is the shin\'s green side now, and the wheels stand free beside it', kin.rot_move('guard_', (GD_AX[0], 0, GD_AX[1]), (0, 1, 0), GD_TURN))
+    m.stroke('Legs', f'toes: each toe (the lower rear panel) slides {TOE_SLIDE:.0f} mm forward out of the foot',
              kin.slide_move('toe_', (0, 0, -TOE_SLIDE)))
-    m.stroke('Legs', f'heels: each heel (the top of the rear face) slides {HEEL_SLIDE:.0f} mm back on a tongue (detents at both ends)',
+    m.stroke('Legs', f'heels: each heel (the end of the deck) slides {HEEL_SLIDE:.0f} mm back on a tongue (detents at both ends)',
              kin.slide_move('heel_', (0, 0, HEEL_SLIDE)))
     m.stroke('Legs', 'boots: the outer side of each boot (tail corner with the mud flap) folds 90 degrees up on its hinge and stands beside the ankle', kin.rot_move('cheek_', (*CH_AX, 0), (0, 0, 1), -90.0))
     m.stroke('Legs', f'knees: each knee piece slides {KN_UP:.0f} mm up from behind the V and stands between its arms', kin.slide_move('knee_', (0, -KN_UP, 0)))
