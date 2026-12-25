@@ -116,6 +116,7 @@ HEEL_TONGUE = (14.6, 25.4, RB_Y1 + 0.2, RB_Y1 + 4.6, 32.0, 52.0)
 FOOT_CUT = 230.0                        # the shin's inner block below this (between the wheels) rides down with the foot
 FOOT_Y0 = RB_Y1 - 0.2                   # the rear face starts here (on the foot block; the shin's outer edge is clipped clear)
 ANKLE_TONGUE = (6.0, 24.0, 204.0, FOOT_CUT + 0.5, 18.0, 32.0)   # the foot's tongue in the shin frame (box)
+ANK_DISC = (222.6, 25.0)                # the round joint covers on both sides of the ankle (Y, Z)
 TOE_TONGUE = (3.5, 13.5, FOOT_Y0 + 1.3, FOOT_Y0 + 3.6, 22.5, 44.5)   # the toe's tongue in the foot's panel (box)
 SC = 0.3                                # sliding clearance
 XA = (1.0, 0.0, 0.0)                    # outward normal of a side-A face
@@ -1924,6 +1925,13 @@ def on_front(poly, zf, k, foot=15.0, s=1):
     f = zf if callable(zf) else (lambda u, v: zf)
     return ringed([(s * x, y) for x, y in poly], [(0, foot), (0, lambda u, v: f(u, v) + k), (k, f)], lambda u, v, h: (15.0 + u, v, h))
 
+CHAM = [(221.2, 55.6), (229.7, 47.1)]                       # the shin's back is cut off at the ankle from here to here (Y, Z); the heel fills the corner in the truck
+def flank(xa, za, xb, zb, y0, y1, e=1.0, c=1.6, foot=51.9):
+    """One green facet beside the spine on the deck: it falls from (xa, za) at the spine to (xb, zb) at the shin's edge, from y0 to y1, all its edges bevelled."""
+    s = 1 if xb > xa else -1; t = lambda x: za + (x - xa) / (xb - xa) * (zb - za)
+    return rhull([(x, y, z) for x, y, z in ((xa, y0, foot), (xb, y0, zb - 1.0 - 1.4), (xa, y1, foot), (xb, y1, zb - 2.4), (xa, y0, za - e), (xb, y0, zb - e), (xa, y1, za - e), (xb, y1, zb - e),
+                                                 (xa, y0 + c, za), (xa, y1 - c, za), (xb - s * 0.7, y0 + c, t(xb - s * 0.7)), (xb - s * 0.7, y1 - c, t(xb - s * 0.7)))], 0.3)
+
 def ring_groove(poly, zf, w=0.55, d=0.55):
     """Cut from a plate on the shin's front: a groove w wide and d deep along the inside of the outline (a panel's edge)."""
     f = zf if callable(zf) else (lambda u, v: zf); at = lambda u, v, h: (15.0 + u, v, h)
@@ -1958,9 +1966,11 @@ def shin_front():
     P.append((rhull([(x, y, z) for y0, y1, x, z in ((188.6, 215.6, 6.3, 6.5), (189.0, 214.6, 5.6, 6.2), (186.0, 213.0, 0.4, 15.6), (186.0, 211.6, 0.4, 22.0), (188.6, 215.6, 6.3, 14.0), (186.0, 211.6, 4.0, 22.0)) for y in (y0, y1)], 0.35), GREY_L))
     at = lambda u, y, h: (6.0 - 0.51 * u - 0.86 * h, y, 6.3 + 0.86 * u - 0.51 * h)                  # on its slanted face: u from the front edge, h above it
     P.append((rhull([at(u, y, h) for u, y in ((3.4, 195.4), (9.2, 194.2), (9.2, 208.6), (3.4, 207.4)) for h in (-1.0, 0.25)], 0.2), BLACK)); P.append((rhull([at(u, y, h) for u, y in ((4.0, 196.2), (8.6, 195.2), (8.6, 207.6), (4.0, 206.6)) for h in (-0.8, 0.45)], 0.25), AMB))
-    P.append((on_front([(5.2, 176.9), (5.2, 182.6), (-5.2, 182.6), (-5.2, 176.9)], 5.4, 0.3), BLACK)); P.append((on_front([(4.5, 177.4), (4.5, 182.1), (-4.5, 182.1), (-4.5, 177.4)], 4.6, 0.8), AMB))
-    P += [(on_front([(4.3, y), (4.3, y + 2.2), (-4.3, y + 2.2), (-4.3, y)], 5.5, 0.7), SILVER) for y in np.arange(183.4, 199.0, 2.85)]
-    P += [(on_front([(4.8, 183.0), (6.2, 183.0), (6.2, 200.4), (4.8, 200.4)], 5.8, 0.4, s=s), GREY) for s in (1, -1)]
+    P.append((on_front([(5.2, 176.9), (5.2, 182.6), (-5.2, 182.6), (-5.2, 176.9)], 7.0, 0.3), BLACK)); P.append((on_front([(4.5, 177.4), (4.5, 182.1), (-4.5, 182.1), (-4.5, 177.4)], 5.6, 0.8), AMB))
+    P += [(on_front([(4.3, y), (4.3, y + 2.2), (-4.3, y + 2.2), (-4.3, y)], 7.2, 0.7), SILVER) for y in np.arange(183.4, 199.0, 2.85)]
+    P += [(on_front([(4.8, 183.0), (6.2, 183.0), (6.2, 200.4), (4.8, 200.4)], 6.4, 0.5, s=s), GREY) for s in (1, -1)]
+    for y0, y1, x0, x1, a, b in ((143.2, 187.6, 32.3, 32.3, 0.0, -3.4), (189.6, 226.6, 32.3, 31.0, -3.4, 3.4)):                    # the front edge of the leg's outer side: two green plates with bevelled edges, the lower one drawn in to the ankle
+        P.append((rhull([(x - d, y + e + lean * (16.9 - z) / 8.9, z) for y, x, e, lean in ((y0, x0, 1.4, a), (y1, x1, -1.4, b)) for d, e, z in ((2.6, 0.0, 8.0), (0.9, e, 9.6), (0.0, e, 11.4), (0.0, e, 15.6), (2.6, 0.0, 16.9), (5.0, 0.0, 16.9), (5.0, 0.0, 9.0))], 0.3), GREEN))
     q = [(7.3, 201.0), (8.3, 219.8), (-8.3, 219.8), (-7.3, 201.0)]
     P.append((on_front(q, 4.6, 0.9) - ring_groove([(4.6, 205.0), (5.0, 215.6), (-5.0, 215.6), (-4.6, 205.0)], 4.6), GREY_L))
     return P
@@ -1998,20 +2008,26 @@ def knee_cap():
     return P
 
 def deck():
-    """The top of side A's rear body: the truck's flat dark deck with one long rail; between the rails a grey louvred plate, a ribbed channel and a square plate, which are
-    the back of the robot's leg."""
-    X0, X1 = 1.2, 16.4; up = lambda q, z, k, f, c: (ringed(q, [(0, f), (0, z - k), (k, z)], lambda u, v, h: (u, v, h)), c); R = lambda a, b, c, d: [(a, c), (b, c), (b, d), (a, d)]
-    P = [(box(0.3, 30.1, RB_Y0, 229.7, 48.0, 53.6), GREEN_D)]
-    P.append((rhull([(x, y, z) for y in (RB_Y0 + 0.2, 229.6) for x, z in ((17.4, 53.0), (21.6, 53.0), (17.4, DECK - 0.8), (21.6, DECK - 0.8), (18.2, DECK), (20.8, DECK))], 0.3), GREEN))
-    lv = R(4.0, 13.6, 147.4, 158.6); p1 = up([(X0, 142.6), (X1, 142.6), (X1, 160.0), (14.0, 165.6), (3.6, 165.6), (X0, 160.0)], 56.4, 0.8, 53.0, GREY)
-    P.append((p1[0] - ringed(lv, [(0, 54.2), (0, 60.0)], lambda u, v, h: (u, v, h)), GREY)); P.append((box(3.9, 13.7, 147.3, 158.7, 53.4, 54.4), BLACK))
-    P += [(hull([(x, y + d, z) for x in (4.1, 13.5) for d, z in ((0.0, 54.2), (2.0, 54.2), (0.4, 55.9), (1.2, 55.9))]), GREY_D) for y in (148.0, 150.8, 153.6, 156.4)]
-    P.append((rbox(X0, X1, 167.0, 203.0, 53.2, 54.6, 0.3), DARK)); P += [(rhull([(x, y + d, z) for x in (X0 + 1.8, X1 - 1.8) for d, z in ((0.0, 54.0), (2.6, 54.0), (0.5, 55.7), (2.1, 55.7))], 0.2), BLACK) for y in np.arange(168.6, 200.4, 4.2)]
-    P += [(rbox(a, a + 1.3, 166.6, 203.4, 53.2, 56.0, 0.3), GREY_D) for a in (X0, X1 - 1.3)]
-    sq = [(X0, 204.6), (X1, 204.6), (X1, 226.0), (X1 - 2.0, 228.6), (X0 + 2.0, 228.6), (X0, 226.0)]; f = lambda u, v, h: (u, v, h)
-    P.append((ringed(sq, [(0, 53.0), (0, 55.6), (0.8, 56.4)], f) - (ringed(R(4.4, 13.2, 209.0, 222.6), [(0, 55.8), (0, 60.0)], f) - ringed(R(4.4, 13.2, 209.0, 222.6), [(0.55, 55.0), (0.55, 61.0)], f)), GREY))
-    s = up(R(22.0, 30.0, RB_Y0 + 0.3, 229.5), 55.2, 0.5, 53.0, GREEN_D); P.append((s[0] - union([ringed(R(23.4, 28.8, a, b), [(0, 54.7), (0, 60.0)], f) for a, b in ((146.0, 184.0), (187.0, 225.0))]), GREEN_D))
+    """The top of side A's rear body = the back of the robot's leg: a light grey spine in the middle of the leg, broad at the knee, stepped in beside a louvred channel, broad again
+    at the square plate; angled green facets fall away from it to both edges. In the truck the two spines are the bed's two raised tracks."""
+    xm = 15.0; f = lambda u, v, h: (u, v, h); sy = lambda q: [(xm + a, b) for a, b in q] + [(xm - a, b) for a, b in q[::-1]]; R = lambda a, b, c, d: [(a, c), (b, c), (b, d), (a, d)]
+    P = [(hull([(x, y, z) for y in (RB_Y0, 229.7) for x, z in ((0.3, 48.0), (30.1, 48.0), (0.3, 52.6), (3.0, 53.5), (26.6, 53.5), (30.1, 50.4))]), GREEN_D)]
+    top = sy([(8.8, 142.8), (9.4, 143.6), (9.4, 158.6), (7.2, 162.4), (7.2, 167.0)]); lv = R(xm - 5.0, xm + 5.0, 146.8, 157.4)
+    P.append((ringed(top, [(0, 52.6), (0, DECK - 0.9), (0.9, DECK)], f) - ringed(lv, [(0, 53.9), (0, 60.0)], f), GREY_L)); P.append((box(xm - 5.1, xm + 5.1, 146.7, 157.5, 53.2, 54.1), BLACK))
+    P += [(hull([(x, y + d, z) for x in (xm - 4.9, xm + 4.9) for d, z in ((0.0, 53.9), (2.0, 53.9), (0.4, 56.2), (1.2, 56.2))]), GREY_D) for y in (147.2, 149.8, 152.4, 155.0)]
+    P.append((box(xm - 5.6, xm + 5.6, 166.0, 205.0, 52.8, 54.2), BLACK)); P += [(rhull([(x, y + d, z) for x in (xm - 5.4, xm + 5.4) for d, z in ((0.0, 53.6), (2.4, 53.6), (0.5, 55.7), (1.9, 55.7))], 0.2), DARK) for y in np.arange(168.0, 202.0, 3.75)]
+    P += [(rhull([(xm + s * a, y, z) for y in (165.6, 205.4) for a, z in ((5.4, 53.0), (7.2, 53.0), (5.4, 56.0), (7.2, 55.6), (5.8, 56.4), (6.7, 56.4))], 0.2), GREY_L) for s in (1, -1)]
+    sq = sy([(7.2, 203.6), (8.6, 205.2), (8.6, 217.8), (6.6, 220.9)]); g = sy([(4.9, 207.0), (4.9, 217.0)])
+    P.append((ringed(sq, [(0, 52.6), (0, DECK - 1.0), (1.0, DECK - 0.1)], f) - (ringed(g, [(0, DECK - 0.7), (0, 60.0)], f) - ringed(g, [(0.6, DECK - 1.6), (0.6, 61.0)], f)), GREY_L))
+    P += [(flank(xm + 9.6, 55.6, 30.1, 51.6, 142.4, 163.4), GREEN), (flank(xm + 7.5, 55.4, 30.1, 51.0, 164.6, 203.2), GREEN), (flank(xm + 8.9, 55.6, 30.1, 51.4, 204.6, 221.0), GREEN)]
+    P += [(flank(xm - 9.6, 55.6, 0.4, 53.4, 142.4, 160.0), GREEN), (flank(xm - 7.5, 55.4, 0.4, 53.2, 161.2, 203.2), GREEN), (flank(xm - 8.9, 55.6, 0.4, 53.4, 204.6, 221.0), GREEN)]
+    P.append((hull([(x, y, z) for x in (xm + 9.0, xm + 13.0) for y, z in ((178.0, 53.0), (192.0, 53.0))] + [(x, y, 54.9 - (x - 24.0) * 0.58) for x in (xm + 9.0, xm + 12.6) for y in (179.0, 191.0)]), GREEN))      # a second layer on the long facet
     return P
+
+def heel_wedge(c=0.0):
+    """The corner between the shin's cut-off lower end and the heel (Y, Z), c clear of the shin: in the truck the heel fills it, so the bed is whole."""
+    (y0, z0), (y1, z1) = CHAM; k = c * 0.414
+    return [(y0 + c, z0 + k), (y1 + k + 0.6, z1 + c - 0.6), (y1 + k + 0.6, 70.0), (y0 + c, 70.0)]
 
 def rear_body():
     """Side A half of the dark green rear body. Its core is the robot's shin: hollow for the thigh, the shin's front underneath, the deck on top. Beside it hangs the wheel
@@ -2021,6 +2037,8 @@ def rear_body():
     P.append((box(0.3, 30.1, RB_Y0, 229.7, 35.5, 50.0) - bed, DARK))
     side = box(26.9, 40.0, 100.0, 171.4, 17.2, 52.0); P = [(q - box(27.8, 40.0, 100.0, 170.6, 17.8, 52.0), c) for q, c in P] + [(union([q for q, _ in P]) ^ side, GREEN_D)]      # in front of the wheels the truck's side is green (on the robot the mudguard lies over it)
     P += [(q - bed, c) for q, c in soft(deck(), 0.4)] + shin_front()
+    cz_ = lambda c: hull([(x, y, z) for x in (-5.0, 60.0) for y, z in heel_wedge(c)]); band_ = cz_(-1.6) ^ box(1.6, 28.6, 215.0, 240.0, 40.0, 56.2); knee_ = hull([(x, y, z) for x in (-5.0, 60.0) for y, z in ((144.6, 57.1), (140.0, 52.9), (140.0, 60.0), (144.6, 60.0))])
+    P = [(q - band_ if c not in (GREY_L,) else q, c) for q, c in P] + [(union([q for q, _ in P]) ^ band_, GREEN)]; P = [(q - cz_(0.0) - knee_, c) for q, c in P]      # the lower end of its back is cut off at an angle, for the ankle
     x0, x1, y0, y1, z0, z1 = ANKLE_TONGUE
     cut_ = cyl((15.0, *HIP), 'x', HIP_R + PIN_C, 32.0, 96) + box(5.6, 18.4, RB_Y0 - 1.0, 147.4, 13.0, 20.4)      # clear of the hip lugs and knuckle, and of the thigh's neck
     cut_ = cut_ + box(x0 - SC, x1 + SC, y0 - SC, 260.0, z0 - SC, z1 + SC) + union([M.sphere(0.95, 20).translate([15.0, y, z1 + SC]) for y in (y0 + 4.0, y0 + 4.0 + ANKLE_SLIDE)])   # the pocket the foot's tongue slides in, with its detents
@@ -2046,15 +2064,13 @@ def pod_plate():
     return hull([(x, y, z) for x in (POD_X[1], 32.6) for y, z in ((162.0, 40.0), (164.0, 46.4), (229.0, 46.4), (232.0, 40.0), (232.0, 24.0), (226.0, 17.5), (172.0, 17.5), (165.0, 24.0))])
 
 def pod():
-    """Side A wheel pod: a plate with both rear axles, the housing of its pivot between them, a dark arch round the front of the wheels, and the hinges of the folding mudguard."""
-    y, z = POD_AT; D = [(pod_plate(), DARK), (cyl((35.4, y, z), 'x', 6.0, 10.0, 64), GREY_D)]
+    """Side A wheel pod: a plate with both rear axles, the housing of its pivot between them, the mudguard's fixed front end, and the hinges of the folding mudguard."""
+    y, z = POD_AT; D = [(pod_plate(), BLACK), (cyl((35.4, y, z), 'x', 6.0, 10.0, 64), BLACK)]
     for wy in AXLES[1:]: D += axle(wy, 30.7, RWX, RWW)
-    D.append((cyl((40.3, y, z), 'x', 4.0, 0.8, 48) - cyl((40.6, y, z), 'x', 2.2, 1.0, 32), GREY))
-    D.append((hull([(x, a, b) for x in (32.0, 40.0) for a, b in ((189.0, 44.6), (210.0, 44.6), (199.5, 30.0))]), DARK))
-    arch_ = [((153.6, 19.0), (156.1, 19.0), (153.6, 27.4), (156.2, 26.4)), ((153.6, 27.4), (156.2, 26.4), (157.4, 34.6), (159.4, 32.8)), ((157.4, 34.6), (159.4, 32.8), (164.0, 41.6), (165.6, 39.8))]
-    D.append((union([hull([(x, a, b) for x in (31.4 if k == 2 else 33.6, 46.2) for a, b in q]) for k, q in enumerate(arch_)]), DARK))
+    D.append((cyl((40.3, y, z), 'x', 4.0, 0.8, 48) - cyl((40.6, y, z), 'x', 2.2, 1.0, 32), GREY_D))
+    D.append((hull([(x, a, b) for x in (32.0, 39.4) for a, b in ((189.0, 44.0), (210.0, 44.0), (199.5, 30.0))]), BLACK))
     c0 = pod_socket(); D = [(q - c0, c) for q, c in soft(D, 0.4)]
-    return keep(D) + pod_pegs() + guard_hinge()
+    return keep(D) + guard_nose() + pod_pegs() + guard_hinge()
 
 def pod_boss():
     """Fused to the shin's core: a flange, a neck and the captive head the pod turns on, with two click bumps on the head."""
@@ -2088,20 +2104,39 @@ def guard_ends():
     y0, y1 = GD_Y; corner = hull([(x, y, z) for z in (30.0, 60.0) for x, y in ((38.0, y0 - 9.0), (39.0, y0 - 0.2), (47.2, y0 + 11.0), (60.0, y0 + 11.0), (60.0, y0 - 9.0))])      # and the front corner is cut off: on the robot the shin's side draws in there
     return corner + hull([(x, y, z) for x in (20.0, 60.0) for y, z in ((y0, 43.6), (y0 + 7.0, 57.6), (y0 - 9.0, 57.6), (y0 - 9.0, 43.0), (y0, 43.0))]) + hull([(x, y, z) for x in (20.0, 60.0) for y, z in ((y1, 43.0), (y1, 43.6), (y1 - 1.4, 57.6), (y1 + 9.0, 57.6), (y1 + 9.0, 43.0))])
 
+def guard_face(k):
+    """Points on the mudguard's outer face k (0 the broad top, 1 the slope, 2 the skirt): at(u from its upper edge, Y, height over it)."""
+    (xa, za), (xb, zb) = GD_OUT[k], GD_OUT[k + 1]; e = np.array([xb - xa, zb - za]); e = e / np.hypot(*e); n = np.array([-e[1], e[0]])
+    return lambda u, y, h: (xa + e[0] * u + n[0] * h, y, za + e[1] * u + n[1] * h)
+
+def guard_nose():
+    """Fused to the pod: the mudguard's front corner, which stays with the wheels, and the arch that runs on from it down in front of the first wheel. Its faces continue the mudguard's."""
+    y0 = GD_Y[0]; sec = GD_OUT + GD_IN
+    corner = hull([(x, y, z) for z in (30.0, 60.0) for x, y in ((39.9, y0 - 9.0), (39.9, y0 + 0.75), (47.2, y0 + 10.55), (60.0, y0 + 10.55), (60.0, y0 - 9.0))])
+    front = hull([(x, y, z) for x in (20.0, 60.0) for y, z in ((y0 + 0.4, 40.0), (y0 + 0.4, 44.4), (y0 + 6.4, 57.6), (y0 - 19.0, 57.6), (y0 - 19.0, 40.0))])
+    P = [(((along_y(sec, y0 - 1.0, y0 + 12.0) ^ corner) - front), GREEN)]
+    st = [((151.6, 44.0), (156.0, 43.8)), ((151.6, 43.0), (160.2, 42.8)), ((151.6, 38.0), (161.4, 37.4)), ((152.0, 30.0), (156.9, 30.0)), ((153.6, 17.5), (156.1, 17.5))]      # down the arch: its front edge and its edge by the tyre (Y, Z)
+    q = lambda p, x0, x1, xc: [(x0, *p[0]), (x0, *p[1]), (x1, p[0][0] + 1.3, p[0][1]), (x1, *p[1]), (xc, *p[0])]
+    P += [(rhull(q(st[i], 33.6, 47.0, 44.4) + q(st[i + 1], 33.6, 47.0, 44.4), 0.2), GREEN) for i in range(4)]
+    P.append((hull([(x, y, z) for x in (31.4, 40.0) for y, z in ((157.0, 40.0), (164.0, 41.6), (165.2, 40.2), (158.6, 33.4))]), BLACK))
+    ln = [slot((47.0, 150.0, 31.6), (47.0, 160.0, 31.6), XA, 0.55, 0.5)]; blk = (along_y(sec, y0 - 1.0, y0 + 14.0) - guard_ends()).translate([0.0, -0.3, 0.0])
+    path = union([rot_about(blk, (GD_AX[0], 0.0, GD_AX[1]), 'y', -a) for a in np.arange(0.0, 48.1, 3.0)])                  # room for the mudguard's own corner while it folds
+    return [(grooves(s, ln) - path, c) for s, c in P]
+
 def guard_hinge():
     """The pod's half of the mudguard's two hinges: two knuckles each, the pin between them, a click bump, and the bracket under the mudguard."""
     x, z = GD_AX; P = []
     for ym in GD_AT:
         for s in (1, -1):
             a, b = sorted((ym + s * 3.9, ym + s * 8.0))
-            P.append((cyl((x, (a + b) / 2, z), 'y', GD_KN, b - a, 48) + box(x, x + 2.4, a, b, 44.0, z) + box(POD_X[1], x + 2.4, a, b, 42.0, 46.4) + hull([(u, y, w) for y in (a, b) for u, w in ((x + 1.0, 45.0), (x + 1.0, 50.6), (39.0, 49.4), (39.0, 48.0), (35.6, 44.6))]), DARK))
-            P.append((M.sphere(0.5, 16).translate([x + 1.8 * np.cos(np.radians(-60.0)), ym + s * 3.8 + s * 0.2, z + 1.8 * np.sin(np.radians(-60.0))]), DARK))
+            P.append((cyl((x, (a + b) / 2, z), 'y', GD_KN, b - a, 48) + box(x, x + 2.4, a, b, 44.0, z) + box(POD_X[1], x + 2.4, a, b, 42.0, 46.4) + hull([(u, y, w) for y in (a, b) for u, w in ((x + 1.0, 45.0), (x + 1.0, 50.6), (39.0, 49.4), (39.0, 48.0), (35.6, 44.6))]), BLACK))
+            P.append((M.sphere(0.5, 16).translate([x + 1.8 * np.cos(np.radians(-60.0)), ym + s * 3.8 + s * 0.2, z + 1.8 * np.sin(np.radians(-60.0))]), BLACK))
         P.append((cyl((x, ym, z), 'y', GD_PIN, 15.6, 40), SILVER))
     return P
 
 def guard():
-    """Side A mudguard: three broad green faces over both rear wheels, a yellow cap on its rear corner; two knuckles under its inner edge. Its underside, on the robot the shin's
-    outer side, has a raised plate and an amber marker."""
+    """Side A mudguard: three broad green faces over both rear wheels, the slope with two sunk panels inside a raised rim; a yellow cap on its rear corner; two knuckles under its
+    inner edge. Its underside, over the tyres, is the robot's shin seen from the side: a stepped green panel that is broad at the knee and draws in towards the ankle."""
     x, z = GD_AX; y0, y1 = GD_Y; ends = guard_ends(); body = along_y(GD_OUT + GD_IN, y0, y1) - ends
     room = union([cyl((x, ym + s * 5.95, z), 'y', GD_KN + SC, 4.7, 48) for ym in GD_AT for s in (1, -1)])
     room = room + rot_about(cyl((35.0, *POD_AT), 'x', 6.35, 12.0, 64), (x, 0.0, z), 'y', -GD_TURN)                       # and for the housing of the pod's pivot, once folded
@@ -2110,12 +2145,19 @@ def guard():
     cap = cap.translate([0.0, 0.0, -0.75]).translate([-0.2, 0.0, 0.0]); body = body - bed
     kn = union([cyl((x, ym, z), 'y', GD_KN, 7.2, 48) + (box(x - 2.0, x + 2.5, ym - 3.6, ym + 3.6, z, 54.0) ^ along_y([(31.0, z), (31.0, 55.0), (36.0, 53.3), (36.0, z)], 100.0, 300.0)) for ym in GD_AT])
     bore = union([cyl((x, ym, z), 'y', GD_PIN + 0.35, 17.0, 40) for ym in GD_AT]) + union([M.sphere(0.7, 16).translate([x + 1.8 * np.cos(np.radians(a)), ym + s * 3.6, z + 1.8 * np.sin(np.radians(a))]) for ym in GD_AT for s in (1, -1) for a in (-60.0, -60.0 + GD_TURN)])
-    lines = [slot((31.0, a, 55.2), (40.5, a, 52.0), (0.32, 0, 0.95), 0.6, 0.6) for a in (196.0,)] + [slot((40.5, a, 52.0), (46.0, a, 47.4), (0.64, 0, 0.77), 0.6, 0.6) for a in (196.0,)]
-    e = np.array([39.6 - 43.9, 49.8 - 46.4]); e = e / np.linalg.norm(e); n = np.array([-e[1], -e[0]]) * -1.0; n = np.array([-abs(e[1]), -abs(e[0])])      # on its underside: the slope over the wheels
-    on = lambda u, h, y: (43.9 + e[0] * u + n[0] * h, y, 46.4 + e[1] * u + n[1] * h)
-    pl = hull([on(u, h, y) for u, y0_, y1_ in ((0.7, 160.0, 236.0), (4.8, 163.0, 239.0)) for y in (y0_, y1_) for h in (-0.4, 0.4)] + [on(u, 0.9, y) for u, y0_, y1_ in ((1.2, 161.0, 235.0), (4.3, 164.0, 238.0)) for y in (y0_, y1_)])
-    lamp = hull([on(u, h, y) for u in (1.7, 3.8) for y in (170.0, 180.0) for h in (0.3, 1.2)])
-    return keep([(body - room - bore - union(lines), GREEN), (kn - bore, GREEN), (cap - room - bore, YEL), (pl - lamp - room - cyl((36.0, *POD_AT), 'x', 6.7, 14.0, 64), GREEN), (lamp, AMB)])
+    s_, t_ = guard_face(1), guard_face(0)
+    sunk_ = [([(1.4, 167.0), (1.4, 195.6), (5.6, 192.6), (5.6, 169.8)], s_), ([(1.4, 199.0), (1.4, 232.6), (5.6, 230.0), (5.6, 196.2)], s_), ([(4.4, 160.6), (4.4, 193.0), (8.2, 195.8), (8.2, 163.4)], t_), ([(4.4, 197.0), (4.4, 233.0), (8.2, 233.0), (8.2, 199.8)], t_)]
+    pits = union([ringed(q, [(0.6, -0.75), (0.0, 0.05), (0.0, 1.5)], at) for q, at in sunk_]); floor = union([ringed(q, [(0.65, -1.2), (0.65, -0.55)], at) for q, at in sunk_])
+    # ---- the side of the shin: a thick front edge, and behind it three raised plates between the brackets of the hinges and the housing of the pivot
+    zb = 43.15; edge = along_y([(39.9, 50.2), (39.9, zb + 0.9), (40.8, zb), (44.2, zb), (44.95, 43.7), (44.1, 46.8), (41.6, 49.4)], y0, y1)
+    taper = hull([(a, y, b) for a in (30.0, 60.0) for y, b in ((y0 - 5.0, 40.0), (y0 - 5.0, 53.0), (y0 + 7.4, 53.0), (y0 + 9.4, 46.0), (y0 + 15.0, 40.0))])      # its lower corner is cut off at an angle, as on the sheet
+    gap_ = hull([(a, v, b) for a, b, y in ((45.4, 41.0, 203.6), (45.4, 51.0, 203.6), (38.0, 41.0, 199.4), (38.0, 51.0, 199.4)) for v in (y - 1.1, y + 1.1)])       # the step between its upper and its lower half
+    zt = zb + 0.05; big = rhull([(u, v, w) for v, e in ((228.6, 3.6), (y1 - 0.4, -1.4)) for u, w, k in ((33.4, 53.4, 0.0), (33.4, zt + 1.6, 0.0), (35.0, zt, 1.0), (41.0, zt, 1.0), (41.0, 51.2, 0.0)) for v in (v + e * k,)], 0.3) ^ along_y([(31.0, 54.6), (40.4, 51.4), (45.0, 47.4), (45.0, 40.0), (31.0, 40.0)], y0, y1)      # broad at the knee
+    brk = union([hull([(u, v, w) for v in sorted((ym + s * 3.5, ym + s * 8.4)) for u, w in ((x, 40.0), (x, 51.0), (x + 1.0, 51.0), (39.45, 49.9), (39.45, 47.7), (36.0, 44.2), (36.0, 40.0))]) for ym in GD_AT for s in (1, -1)])                       # clear of the hinges' brackets
+    plates = [(edge - gap_ - taper, GREEN), (big, GREEN)]; pivot_ = cyl((35.4, *POD_AT), 'x', 6.5, 10.8, 64)
+    plates = [(q - ends - room - bore - pivot_ - union([cyl((x, ym, z), 'y', GD_KN + 0.5, 17.6, 48) for ym in GD_AT]) - brk, c) for q, c in plates]
+    lamp = hull([(u, v, w) for u in (41.0, 43.0) for v in (222.0, 231.0) for w in (zb - 0.35, zb + 1.0)])
+    return keep([(body - room - bore - pits, GREEN), (floor - pits - ends - room - bore, GREEN_D), (kn - bore, GREEN), (cap - room - bore, YEL)] + [(q - lamp, c) for q, c in plates] + [(lamp, AMB)])
 
 def ankle_steps():
     """The light grey stepped plates in front of the ankle, on the tongue: they slide out of the shin with it and show between the shin and the instep."""
@@ -2353,13 +2395,17 @@ def foot():
         F.append((rhull([(x, y, z) for x in (xa, xb) for y, z in ((top - 0.3, 17.0), (top + 1.0, 14.4), (top + 1.0, 34.0), (top - 0.3, 32.0))], 0.3), GREY_L))
     F = [(q ^ (box(-1.0, 60.0, 0.0, lip, -9.0, z0 + 0.2) + box(-1.0, 60.0, 0.0, 300.0, z0 - 0.2, 90.0)), c) for q, c in F]
     fr = lambda a, b, c, d, y0, y1, k=0.5: rbox(a, b, y0, y1, c, d, k)
-    F.append((fr(0.4, 31.0, 24.4, zb, sole - 0.1, F_SOLE) - box(-1.0, 9.6, F_SOLE - 1.2, 260.0, 30.0, 40.6) - box(19.8, 40.0, F_SOLE - 1.6, 260.0, 32.4, 43.0), GREEN_D))      # the tail panel: a recess in the middle, one for the lamps
-    F.append((box(0.4, 9.5, F_SOLE - 2.0, F_SOLE - 1.1, 30.1, 40.5), BLACK)); F.append((grooves(fr(0.4, 8.0, 32.0, 38.6, F_SOLE - 1.6, F_SOLE - 0.4, 0.3), []), GREY_D))
-    F.append((box(19.9, 31.0, F_SOLE - 2.2, F_SOLE - 1.5, 32.5, 42.9), BLACK)); F.append((fr(20.9, 30.4, 34.2, 41.4, F_SOLE - 1.8, F_SOLE - 0.3, 0.4), LAMP_R)); F.append((fr(22.2, 29.0, 37.2, 38.4, F_SOLE - 0.7, F_SOLE - 0.2, 0.1), LAMP_RW))
+    fl = lambda poly, lay, c: (ringed(poly, lay, lambda u, v, h: (u, F_SOLE + h, v)), c); rc = lambda a, b, c, d, k=0.0: [(a + k, c), (b - k, c), (b, c + k), (b, d - k), (b - k, d), (a + k, d), (a, d - k), (a, c + k)] if k else [(a, c), (b, c), (b, d), (a, d)]
+    lamps_, mid = rc(15.4, 30.1, 32.6, 43.4, 1.2), rc(-3.0, 12.4, 26.2, 49.6)                    # the tail panel (the foot's sole): sunk dark in the middle with the hitch plate, a raised green frame outside round the twin tail lamps
+    F.append((fr(0.4, 31.0, 24.4, zb, sole - 0.1, F_SOLE) - fl(lamps_, [(0.7, -1.7), (0.0, 0.05), (0.0, 1.0)], 0)[0] - fl(mid, [(0.7, -1.3), (0.0, 0.05), (0.0, 1.0)], 0)[0] - fl(rc(15.4, 30.1, 26.0, 30.2, 0.8), [(0.5, -0.9), (0.0, 0.05), (0.0, 1.0)], 0)[0] - fl(rc(15.4, 30.1, 45.6, 49.4, 0.8), [(0.5, -0.9), (0.0, 0.05), (0.0, 1.0)], 0)[0], GREEN_D))
+    F.append((box(0.4, 11.6, F_SOLE - 2.0, F_SOLE - 1.25, 27.0, 48.8), DARK)); F.append((fl(rc(-8.0, 8.4, 32.0, 40.0, 1.0), [(0, -1.8), (0, -0.7), (0.5, -0.3)], 0)[0] ^ box(0.4, 30.0, 200.0, 300.0, 0.0, 90.0), GREY_D)); F.append((fl(rc(-6.4, 6.8, 33.6, 38.4, 0.6), [(0, -1.0), (0, -0.25), (0.2, -0.1)], 0)[0] ^ box(0.4, 30.0, 200.0, 300.0, 0.0, 90.0), BLACK))
+    F += [(rbox(0.4, 10.6, F_SOLE - 1.6, F_SOLE - 0.7, z, z + 1.3, 0.2), GREY_D) for z in (28.6, 43.0, 45.8)]
+    F.append((box(15.9, 29.6, F_SOLE - 2.2, F_SOLE - 1.65, 33.1, 42.9), BLACK)); F += [(fr(a, b, 34.0, 42.0, F_SOLE - 1.9, F_SOLE - 0.4, 0.5), LAMP_R) for a, b in ((16.3, 22.5), (23.1, 29.3))]; F += [(fr(a, b, 37.4, 38.6, F_SOLE - 0.7, F_SOLE - 0.3, 0.1), LAMP_RW) for a, b in ((17.4, 21.4), (24.2, 28.2))]
     F = lifted(F, 15.0, 3.0)
     # ---- the toe: a drawer under the instep: two light grey blocks, black between them
     tl, tm = lip + 0.4, 0.5; zt = 14.4; ts = 246.3
-    T.append((hull([(x, y, z) for y in (243.6, ts + 0.3) for x, z in ((3.4, 3.2), (25.0, 3.2), (xb_, 7.4), (xb_, zt), (xa_, zt), (xa_, 6.4))]), BLACK)); T.append((hull([(x, y, z) for y in (ts, F_SOLE) for x, z in ((3.4, 3.2), (25.0, 3.2), (xb_, 7.4), (31.0, 13.0), (31.0, 23.9), (0.4, 23.9), (0.4, 6.4))]) - box(28.2, 40.0, 240.0, 247.45, 0.0, 30.0), BLACK))
+    T.append((hull([(x, y, z) for y in (243.6, ts + 0.3) for x, z in ((3.4, 3.2), (25.0, 3.2), (xb_, 7.4), (xb_, zt), (xa_, zt), (xa_, 6.4))]), BLACK)); T.append((hull([(x, y, z) for y in (ts, F_SOLE) for x, z in ((3.4, 3.2), (25.0, 3.2), (xb_, 7.4), (31.0, 13.0), (31.0, 23.9), (0.4, 23.9), (0.4, 6.4))]) - box(28.2, 40.0, 240.0, 247.45, 0.0, 30.0) - union([ringed(q, [(0.7, -0.9), (0.0, 0.05), (0.0, 1.0)], lambda u, v, h: (u, F_SOLE + h, v)) for q in ([(2.6, 8.4), (13.6, 8.4), (13.6, 21.8), (2.6, 21.8)], [(15.6, 8.4), (25.4, 8.4), (28.8, 13.4), (28.8, 21.8), (15.6, 21.8)])]), BLACK))
+    T += [(rbox(a, b, F_SOLE - 1.4, F_SOLE - 0.35, z, z + 1.5, 0.2), DARK) for z in (12.4, 16.6) for a, b in ((3.2, 13.0), (16.2, 28.2))]
     T.append((zy(xa_, xb_, [(3.5, 242.6), (3.5, 244.3), (zt, 244.3), (zt, tl)], 0.4, 3.4, 25.0), GREY_D))
     T += [(box(xa, xb, tl, 244.2, zt - 1.0, 26.6), GREY_D) for xa, xb in ((xa_, 2.6), (26.3, xb_))]                                                                  # rails either side: they fill the boot's flanks behind the toe
     T += [(union([on_slope(a, b, 3.4, zt, tl + 0.35, tm, 1.2, x0b=c_, x1b=d_), rhull([(x, y, z) for x in (c_ + 0.1, d_ - 0.1) for y, z in ((242.0, 3.6), (241.6, 5.0), (246.4, 3.1), (246.4, 5.0))], 0.3)]), GREY_L) for a, b, c_, d_ in ((1.4, 8.4, 3.6, 8.8), (20.6, 27.2, 19.8, 25.0))]
@@ -2369,20 +2415,26 @@ def foot():
     x0, x1, ya, yb, za, z1 = TOE_TONGUE
     T.append((rbox(x0, x1, ya, yb, 13.0, z1, 0.5) + box(x0, x1, yb - 0.5, ts + 0.4, 13.0, 20.0), BLACK)); T.append((M.sphere(0.55, 16).translate([x1 - 0.15, (ya + yb) / 2, z1 - 3.0]), GREY_D))
     pocket = box(x0 - SC, x1 + SC, ya - SC, yb + SC, 0.0, z1 + SC) + box(x0 - SC, x1 + SC, yb, 246.4, 0.0, 24.2) + box(x0 - SC, x1 + SC, ya, 260.0, 0.0, 20.0 + SC) + union([M.sphere(0.95, 20).translate([x1 + SC, (ya + yb) / 2, z]) for z in (z1 - 3.0, z1 - 3.0 - TOE_SLIDE)])
-    rails = union([box(xa - 0.4, xb + 0.3, tl - 0.3, 244.6, 0.0, 27.0) for xa, xb in ((xa_, 2.6), (26.3, xb_ + 1.0))]) + box(-1.0, 32.0, ts - SC, 260.0, 0.0, 24.2)
+    rails = union([box(xa - 0.4, xb + 0.3, tl - 0.3, 244.6, 0.0, 27.0) for xa, xb in ((xa_, 3.0), (26.3, xb_ + 1.0))]) + box(-1.0, 32.0, ts - SC, 260.0, 0.0, 24.2)
     # ---- the heel: a block of its own at the back, the end of the truck's deck, on a thick neck that telescopes into the body
     x0, x1, ya, yb, za, z1 = HEEL_TONGUE; h0 = HEEL_Z + 0.2
-    H.append((rhull([(x, y, z) for y in (top - 0.2, F_SOLE) for x, z in ((0.4, h0), (30.6, h0), (30.6, 55.0), (2.2, 55.0), (0.4, 53.4))], 0.5), DARK))
-    H.append((rhull([(x, y, z) for y in (top - 0.2, F_SOLE - 0.4) for x, z in ((17.4, 53.0), (21.6, 53.0), (17.4, DECK - 0.8), (21.6, DECK - 0.8), (18.2, DECK), (20.8, DECK))], 0.3), GREEN))
-    H.append((rbox(3.0, 15.6, F_SOLE - 5.0, F_SOLE - 0.4, 54.0, 56.0, 0.4), GREY_L)); H.append((rbox(3.0, 15.6, top + 1.0, F_SOLE - 6.0, 54.0, 55.6, 0.4), GREY_D))
+    H.append((rhull([(x, y, z) for y in (top - 0.2, F_SOLE) for x, z in ((0.4, h0), (30.6, h0), (30.6, 53.4), (26.0, 56.2), (4.0, 56.2), (0.4, 54.0))], 0.5), GREY_D))
+    wd = heel_wedge(SC); (wy, wz), (wy1, wz1) = wd[0], wd[1]                                     # the corner over the shin's cut-off end: on the robot it stands up behind the ankle
+    side_ = ((2.0, 1.0), (3.0, 0.0), (27.6, 0.0), (28.6, 1.0)); we = top - 0.25
+    H.append((rhull([(x, y, z) for x, e in side_ for y, z in ((wy + e * 0.4, 56.2 - e * 0.3), (wy + e * 0.4, wz + 0.1), (we, wz + 0.1 - (we - wy)), (we, 56.2 - e * 0.3))], 0.25) + rhull([(x, y, z) for x, e in side_ for y, z in ((we - 3.0, 52.0), (top + 1.6, 52.0), (top + 1.6, 56.2 - e * 0.3), (we - 3.0, 56.2 - e * 0.3))], 0.25), GREY_D))
+    pl_ = lambda q, z0, z1, k, c: (ringed(q, [(0, z0), (0, z1 - k), (k, z1)], lambda u, v, h: (u, v, h)), c)
+    H.append(pl_([(8.2, 222.6), (21.8, 222.6), (22.6, 229.0), (24.4, 233.0), (24.4, 243.4), (5.6, 243.4), (5.6, 233.0), (7.4, 229.0)], 55.4, DECK - 0.2, 0.8, GREY)); H.append((rbox(5.6, 24.4, F_SOLE - 5.6, F_SOLE - 0.5, 54.4, DECK - 0.2, 0.5), GREY_L))
+    H += [(rbox(9.0, 21.0, y, y + 1.2, 56.2, DECK + 0.1, 0.15), DARK) for y in (234.6, 237.4, 240.2)]
     core = (3.0, 25.4, 232.2, 241.2, 40.7, 52.0); H.append((rbox(*core, 0.4), DARK)); H.append((rbox(x0, x1, ya - 1.0, yb, za, z1, 0.4), DARK)); H.append((M.sphere(0.55, 16).translate([(x0 + x1) / 2, yb - 0.15, za + 3.0]), GREY_D))
-    pinr = cyl((ANK_B[0], ANK_B[1], 40.0), 'z', 1.5 + SC, 30.0, 24); H = [(q - pinr if i in (3, 4, 5) else q, c) for i, (q, c) in enumerate(H)]
+    pinr = cyl((ANK_B[0], ANK_B[1], 40.0), 'z', 1.5 + SC, 30.0, 24); H = [(q - pinr if i > 6 else q, c) for i, (q, c) in enumerate(H)]
     hp = box(x0 - SC, x1 + SC, ya - SC - 1.0, yb + SC, za - SC, 60.0) + union([M.sphere(0.95, 20).translate([(x0 + x1) / 2, yb + SC, z]) for z in (za + 3.0, za + 3.0 + HEEL_SLIDE)])
+    ribs_ = union([box(1.0, 30.0, 230.0, 260.0, z, z + 0.9) - box(core[0] + 0.7, core[1] - 0.7, core[2] + 0.7, 260.0, 0.0, 90.0) for z in (42.6, 44.9, 47.2, 49.5)]); H = [(q - ribs_ if i == 7 else q, c) for i, (q, c) in enumerate(H)]      # the neck is ribbed like a bellows
     hp = hp + box(core[0] - SC, core[1] + SC, core[2] - SC, core[3] + SC, core[4] - SC, 60.0)
     # ---- the outer side: tail corner and mud flap; it folds up round CH_AX and stands beside the boot
     hx, hy = CH_AX; X = CH_X; a, b = CH_Z; o = [(31.7, 43.1), (X, 43.1), (X, 18.0), (37.0, 4.6), (31.8, 4.6)]
-    C.append((hull([(x, y, z) for x, z in o for y in (244.5, F_SOLE - 0.7)] + [(x + (0.7 if x < 33 else -0.7), F_SOLE, z + (0.7 if z < 6 else -0.7 if z > 43 else 0.3)) for x, z in o]) - box(31.0, 42.8, F_SOLE - 1.6, 260.0, 32.4, 42.4), GREY_D))
-    C.append((box(31.8, 42.7, F_SOLE - 2.2, F_SOLE - 1.5, 32.5, 42.3), BLACK)); C.append((fr(32.4, 41.8, 34.2, 41.4, F_SOLE - 1.8, F_SOLE - 0.3, 0.4), LAMP_R)); C.append((fr(33.6, 40.6, 37.2, 38.4, F_SOLE - 0.7, F_SOLE - 0.2, 0.1), LAMP_RW))
+    dx, dz_ = 38.2, 35.6; disc = lambda r0, r1, y0, y1, n=48: cyl((dx, (y0 + y1) / 2, dz_), 'y', r1, y1 - y0, n) - (cyl((dx, (y0 + y1) / 2, dz_), 'y', r0, 9.0, n) if r0 else M())
+    C.append((hull([(x, y, z) for x, z in o for y in (244.5, F_SOLE - 0.7)] + [(x + (0.7 if x < 33 else -0.7), F_SOLE, z + (0.7 if z < 6 else -0.7 if z > 43 else 0.3)) for x, z in o]) - disc(0, 5.4, F_SOLE - 1.3, F_SOLE + 1.0) - union([slot((32.0, F_SOLE, 28.0), (46.4, F_SOLE, 28.0), (0, 1, 0), 0.55, 0.6)]), GREY_D))
+    C.append((disc(0, 5.3, F_SOLE - 1.8, F_SOLE - 1.2), BLACK)); C.append((disc(3.1, 4.7, F_SOLE - 1.6, F_SOLE - 0.1), GREY_L)); C.append((disc(0, 2.5, F_SOLE - 1.6, F_SOLE - 0.5, 6), GREY))      # the round cover of the ankle's joint, on the outside of the boot
     C.append((rhull([(x, y, z) for y, e in ((F_SOLE - 0.4, 0.0), (F_SOLE + 0.0, 0.5)) for x, z in ((33.0 + e, 28.6 - e), (33.0 + e, 9.0 + e), (36.6, 9.0 + e), (43.8 - e, 19.4), (43.8 - e, 28.6 - e))], 0.15), DARK))
     seg = [(a, a + 4.4), (a + 4.8, b - 4.8), (b - 4.4, b)]
     F += [(cyl((hx, hy, (za_ + zb_) / 2), 'z', 2.3, zb_ - za_, 40) + box(28.0, hx, hy, hy + 2.0, za_, zb_), DARK) for za_, zb_ in (seg[0], seg[2])]
@@ -2423,7 +2475,9 @@ def ankle_tongue():
     t = union([t] + prongs)
     tp = union([q for q, _ in tongue_plate()]); tp = hull([v for v in np.asarray(tp.to_mesh().vert_properties)[:, :3]]); tp = tp ^ box(0.0, 30.0, 220.0, 227.0, 10.0, 22.5)
     tp = tp.translate([-15.0, 0.0, 0.0]).scale([1.05, 1.0, 1.0]).translate([15.0, 0.0, 0.0]); t = t - union([rot_about(tp.translate([0.0, dy_, dz_]), (0.0, Ay, Az), 'x', -a) for a in np.arange(-16.5, 16.6, 1.5) for dy_, dz_ in ((0.0, 0.0), (-0.4, 0.0), (-0.4, 0.35))])       # room for the instep's tongue when the toe points up
-    P = [(t, DARK), (cyl((15.0, Ay, Az), 'x', 1.5, 17.0, 24), SILVER)] + ankle_steps() + [
+    sl = box(x0 - 1.0, x0 + 0.6, 205.0, 231.0, 0.0, 60.0) + box(x1 - 0.6, x1 + 1.0, 205.0, 231.0, 0.0, 60.0); dc = lambda r: cyl((15.0, *ANK_DISC), 'x', r, 40.0, 72)      # a round joint cover on either side of the ankle: the faces round it are cut back 0.6 mm
+    t = t - (sl - dc(6.0)) - (sl ^ (dc(4.4) - dc(3.7))); ring = t ^ sl ^ dc(6.0) ^ (dc(6.0) - dc(4.0)); hub_ = t ^ sl ^ dc(4.0); t = t - ring - hub_
+    P = [(t, DARK), (cyl((15.0, Ay, Az), 'x', 1.5, 17.0, 24), SILVER), (ring, GREY), (hub_, BLACK)] + ankle_steps() + [
          (M.sphere(0.55, 16).translate([15.0, ya + 4.0, z1 - 0.15]), GREY_D)]                     # slide detent bump
     for x in (8.85, 21.15):                                                                     # toe up/down detent bumps
         P.append((M.sphere(0.55, 16).translate([x, Ay, Az - FACE_DET['ank_x']]), GREY_D))
