@@ -2409,78 +2409,87 @@ def head_stored(P):
 def both_sides(P):
     return P + [(q.mirror([1, 0, 0]), c) for q, c in P]
 
+FIN_S, FIN_U = 9.0, (0.5, 0.8660254)          # the helmet's fins slide this far up and back (depth, height), once the head stands
+FIN_RIB = ((5.0, 5.4), (7.5, 9.73))           # the fin's rib in the truck: the two ends of its middle line (depth, height)
+EAR = (11.4, 9.3)                             # the ear disc's centre (depth, height)
+
+def fin_line(a, b, w, x0, x1, t0=0.0, t1=0.0):
+    """A bar along the fins' slide direction, in the head's frame: from a to b (depth, height), t0 and t1 longer, w to either side, x0 to x1."""
+    u = np.array(FIN_U); n = np.array([u[1], -u[0]]); a, b = np.array(a) - u * t0, np.array(b) + u * t1
+    return hull([(x, *(p + n * k)) for x in (x0, x1) for p in (a, b) for k in (w, -w)])
+
+def fin_slot(c=0.28):
+    """The closed groove in the helmet's side the fin's rib runs in: a narrow mouth, wider behind."""
+    a, b = FIN_RIB; e = c
+    return fin_line(a, b, 0.75 + c, 7.0, 12.0, e, FIN_S + e) + fin_line(a, b, 1.45 + c, 6.5 - c, 7.5 + c, e, FIN_S + e) + union([M.sphere(0.6, 16).translate([6.5 - c, *(np.array(a) + np.array(FIN_U) * (1.2 + k))]) for k in (0.0, FIN_S)])
+
+def fin():
+    """Side A fin of the helmet, where it lies in the truck: a tall thin blade, thick along a ridge, behind the ear disc. It slides 9 mm up and back on a rib."""
+    dn = lambda d, z: (d - FIN_S * FIN_U[0], z - FIN_S * FIN_U[1])                                    # drawn where it stands on the robot
+    P = []; rim = [(6.9, 9.6), (6.3, 11.8), (7.9, 16.5), (10.6, 22.4), (15.9, 32.4), (16.9, 32.6), (17.2, 31.6), (17.3, 24.6), (15.7, 20.2), (12.6, 16.2), (9.2, 10.2), (8.3, 9.0)]; mid = [(8.0, 10.6), (10.0, 15.6), (13.4, 22.4), (16.4, 31.6)]
+    xi = lambda z: 8.85 + max(z - 21.6, 0.0) * 0.215; xo = lambda z: 10.65 + max(z - 21.6, 0.0) * 0.19                                 # it leans outwards above the ear
+    lo = [p for p in rim if p[1] < 21.0]; hi = [p for p in rim if p[1] > 19.0]
+    def blade(R_, M_):
+        return hull([(x, *dn(d, z)) for d, z in R_ for x in (xi(z) + 0.1, xi(z) + 0.65)] + [(xo(z), *dn(d, z)) for d, z in M_] + [(xi(z), *dn(d, z)) for d, z in M_])
+    cut_ = [(10.4, 21.7), (16.1, 21.2)]
+    q = rnd(blade(lo + cut_, mid[:2] + [(13.0, 21.4)]) + blade(hi + cut_, mid[2:] + [(13.0, 21.4)]), 0.12)
+    P.append((q, GREEN))
+    P.append((rnd(hull([(x, *dn(d, z)) for d, z in ((7.6, 10.8), (7.3, 12.0), (8.7, 15.6), (9.3, 15.9), (9.6, 14.4), (8.5, 11.2)) for x in (10.0, 10.72)]), 0.12), GREY_D))              # a dark inlay at its root
+    a, b = FIN_RIB; P.append((fin_line(a, b, 0.75, 7.0, 9.1), GREY)); P.append((fin_line(a, b, 1.45, 6.5, 7.5), GREY)); P.append((M.sphere(0.45, 16).translate([6.54, *(np.array(a) + np.array(FIN_U) * 1.2)]), GREY))
+    return P
+
 def head_shape():
-    """The robot's head (robot sheet: helmet), standing up, face to -Y, chin at Z = 0. It is built in depth: seen from above the face is a
-    prow, its middle 5 mm ahead of its cheeks. A faceted green helmet; a crest that leans back from a lit gem at the brow over the crown;
-    brow ridges over deep-set slanted eyes; a keeled light grey mouth plate; faceted cheek guards that run back to the ears; round ears with
-    an orange ring; two broad swept fins; a raised spine and a neck guard behind."""
-    P = []; SW = 0.62
+    """The robot's head (robot sheet: helmet), standing up, face to -Y, chin at Z = 0. It is built in depth: seen from above the face is a prow, its middle 4 mm ahead of its cheeks.
+    A tall faceted green helmet; a raised crest with an amber lamp that rises from the point of the brow over the crown; a brow in a wide V over slanted pale blue eyes; a keeled light grey
+    face plate with a mouth vent; dark cheek guards; orange ear discs on short hubs, with the fins' blades behind them; a light grey bar down the back."""
+    P = []; SW = 0.56
     prow = lambda x, d=0.0: d + SW * max(abs(x) - 0.9, 0.0)                                          # the face's surface: Y at X, d deeper
     def both(pts): return [(sx * x, y, z) for sx in (1, -1) for x, y, z in pts]
-    def block(front, back, r=0.2):
-        """A facetted solid between front points (x, depth, z), measured from the prow, and the same outline at Y = back."""
-        return rnd(hull([(x, prow(x, d), z) for x, d, z in front] + [(x, back if np.isscalar(back) else prow(x, d) + back[0], z) for x, d, z in front]), r)
-    # helmet: octagon rings
-    def ring(z, w, yf, yb, cf=2.6, cb=3.6): return both([(w * 0.48, yf, z), (w, yf + cf, z), (w, yb - cb, z), (w * 0.52, yb, z)])
-    crown = rnd(hull(ring(21.6, 3.9, 6.6, 12.2, 1.2, 1.6) + ring(19.6, 6.4, 4.2, 13.9, 2.0, 3.0) + ring(15.6, 8.1, 2.9, 15.6) + ring(11.4, 8.5, 3.6, 16.1) + ring(8.4, 8.4, 4.4, 16.0)), 0.5)
-    jaw = rnd(hull(ring(11.0, 8.3, 4.6, 15.6) + ring(5.6, 7.9, 4.2, 15.0) + ring(2.6, 6.0, 4.0, 13.2) + ring(0.9, 4.0, 4.0, 11.0, 1.6, 2.0)), 0.5)
-    face_cut = union([hull([(sx * x, y, z) for x, z in ((0.0, 14.2), (7.5, 14.2), (7.9, 9.0), (6.4, 2.6), (2.9, -1.0), (0.0, -1.0)) for y in (-6.0, prow(x, 1.7))]) for sx in (1, -1)])
-    cuts = [slot((sx * 3.6, 3.0, 18.0), (sx * 5.0, 15.6, 17.2), (sx * 0.75, 0.0, 0.7), 0.45, 1.0, 2.0) for sx in (1, -1)]                  # panel lines along the crown's facets
-    cuts += [hull(both([(5.0, -1.0, 17.0)]) [k:k + 1] + [(sx * x, y, z) for x, y, z in ((4.9, 6.0, 17.4), (6.6, 1.0, 16.0), (6.9, 6.2, 16.6), (6.6, 6.0, 15.8))]) for k, sx in enumerate((1, -1))]     # a small notch in each brow facet
+    face = lambda pts, back, rr=0.15: rnd(hull([(x, prow(x, d), z) for x, d, z in pts] + [(x, prow(x, d) + back, z) for x, d, z in pts]), rr)
+    def ring(z, w, yf, yb, cf=2.4, cb=3.0): return both([(w * 0.5, yf, z), (w, yf + cf, z), (w, yb - cb, z), (w * 0.52, yb, z)])
+    # the shell: five octagon rings, a flared lower edge behind
+    crown = rnd(hull(ring(23.6, 3.7, 6.4, 10.8, 1.4, 1.6) + ring(21.8, 5.9, 4.6, 12.1, 1.9, 2.4) + ring(18.6, 7.6, 3.3, 14.2) + ring(14.6, 8.3, 2.8, 16.0) + ring(9.4, 8.3, 4.2, 16.3)), 0.4)
+    jaw = rnd(hull(ring(11.0, 8.2, 4.8, 15.9) + ring(5.6, 8.0, 4.4, 15.6) + ring(3.0, 7.4, 4.4, 15.0) + ring(1.4, 5.2, 4.2, 12.6, 1.6, 2.0)), 0.4)
+    face_cut = union([hull([(sx * x, y, z) for x, z in ((0.0, 15.0), (7.3, 15.0), (7.8, 10.5), (6.4, 3.0), (2.9, -1.0), (0.0, -1.0)) for y in (-6.0, prow(x, 1.7))]) for sx in (1, -1)])
+    cuts = [slot((sx * 3.7, 3.4, 20.6), (sx * 4.9, 14.6, 18.0), (sx * 0.8, 0.0, 0.6), 0.45, 0.9, 2.0) for sx in (1, -1)] + [slot((sx * 8.3, 6.0, 18.2), (sx * 8.3, 15.4, 15.2), (sx, 0.0, 0.2), 0.45, 0.8, 2.0) for sx in (1, -1)]        # panel lines
     P.append((grooves((crown + jaw) - face_cut, cuts), GREEN))
-    # the dark face behind it all, a prow itself
-    P.append((union([hull([(sx * x, y, z) for x, z in ((0.0, 14.3), (7.3, 14.3), (7.7, 9.0), (6.2, 2.6), (2.8, 0.3), (0.0, 0.3)) for y in (prow(x, 1.3), 6.5)]) for sx in (1, -1)]), BLACK))
-    # mouth plate: a keel down the middle, a facet to each cheek, undercut below the eyes
-    P.append((rnd(hull(both([(1.0, 0.55, 7.3), (4.9, prow(4.9, 0.5), 7.7), (4.4, prow(4.4, 0.25), 5.0), (1.9, 0.75, 1.3), (1.2, 0.2, 5.0)]) + both([(1.0, 3.6, 7.3), (4.9, 4.6, 7.7), (4.4, 4.6, 5.0), (1.9, 3.6, 1.3)])), 0.25), GREY_L))
-    P.append((rnd(hull(both([(0.7, 0.0, 5.3), (1.75, 0.45, 4.6), (1.95, 0.75, 2.0), (0.9, 0.35, 2.0), (0.7, 2.0, 6.2), (1.95, 2.4, 2.0), (1.75, 2.0, 5.2)])), 0.15), GREY))                       # its raised middle
-    P.append((rnd(hull(both([(1.3, 0.1, 2.5), (2.0, 0.6, 1.5), (1.4, 0.35, 0.1), (1.3, 3.2, 2.7), (2.1, 3.2, 1.5), (1.4, 3.2, 0.0)])), 0.2), BLACK))      # chin vent
-    P.append((rnd(hull(both([(0.8, 0.0, 1.95), (1.05, 0.05, 1.5), (0.8, 0.0, 0.5), (0.8, 1.8, 1.95), (1.05, 1.8, 1.5), (0.8, 1.8, 0.5)])), 0.12), GREY))
-    # crest: a deep spear that leans back 24 degrees from its point at the brow, and runs on over the crown
-    cy = lambda z, d=0.0: d + 0.05 + 0.45 * max(z - 12.6, 0.0) + 0.5 * max(12.6 - z, 0.0) * 0.4                                                    # the crest's front face: Y at height z
-    spear = lambda pts, d, t: hull([(sx * x, cy(z, d) + dd, z) for sx in (1, -1) for x, z in pts for dd in (0.0, t)])
-    P.append((rnd(spear([(0.12, 8.9), (2.1, 12.6), (2.2, 21.0), (1.5, 22.3)], 0.55, 4.6) + hull(both([(1.35, cy(21.9, 0.3), 21.9), (1.4, cy(12.8, 0.05), 12.8), (2.2, cy(21.0, 0.9), 21.0), (2.1, cy(12.6, 0.9), 12.6), (0.1, cy(9.6, 0.1), 9.6), (0.12, cy(8.9, 0.9), 8.9)])), 0.2), GREY))
-    P.append((rnd(hull(both([(1.5, 5.6, 22.3), (2.1, 8.0, 21.6), (1.7, 11.4, 21.9), (1.2, 13.0, 20.6), (2.2, 5.6, 19.0), (1.9, 12.4, 19.0)])), 0.3), GREY))
-    P.append((spear([(0.1, 10.4), (1.35, 12.8), (1.3, 20.9)], -0.02, 1.0), BLACK))
-    P.append((rnd(spear([(0.85, 16.4), (0.8, 20.3)], -0.3, 1.2), 0.12), AMB))
-    P.append((rnd(hull([(sx * x, cy(z) + d, z) for sx in (1, -1) for x, z, d in ((0.35, 15.9, -0.55), (0.45, 13.0, -0.6), (0.95, 15.9, 0.0), (1.05, 13.0, 0.0), (0.08, 11.1, -0.1), (0.95, 15.9, 1.0), (1.05, 13.0, 1.0), (0.08, 11.1, 1.0))]) ^ box(-5.0, 5.0, 0.0, 20.0, 0.0, 30.0), 0.1), LAMP_W))          # the gem, cut to a ridge
+    P.append((union([hull([(sx * x, y, z) for x, z in ((0.0, 15.1), (7.1, 15.1), (7.6, 10.5), (6.2, 3.0), (2.8, 0.4), (0.0, 0.4)) for y in (prow(x, 1.35), 6.5)]) for sx in (1, -1)]), BLACK))                  # the dark behind the face
+    # the face plate: a keel down the middle, one facet to each cheek, cut back below the eyes
+    P.append((rnd(hull(both([(0.9, 0.5, 8.7), (5.3, prow(5.3, 0.35), 8.7), (5.0, prow(5.0, 0.1), 6.2), (2.5, 0.7, 1.6), (1.3, 0.15, 5.6)]) + both([(0.9, 3.6, 8.7), (5.3, 4.6, 8.7), (5.0, 4.6, 6.2), (2.5, 3.6, 1.6)])), 0.2), GREY_L))
+    P.append((rnd(hull(both([(1.7, 0.02, 3.9), (1.9, 0.12, 2.4), (1.2, 0.05, 0.1), (1.7, 3.0, 4.1), (1.9, 3.0, 2.4), (1.2, 3.0, 0.0)])), 0.15), GREY_D))                                        # the mouth vent
+    P += [(rbox(-1.05, 1.05, -0.0, 1.0, z, z + 0.55, 0.1), GREY) for z in (1.0, 2.0, 3.0)]
+    # the crest: it climbs back from the brow over the crown
+    line = [(0.55, 12.4), (1.3, 17.0), (2.7, 21.8), (4.9, 23.9), (7.6, 25.1), (9.9, 25.1), (10.9, 22.6), (13.8, 18.4)]
+    P.append((rnd(hull(both([(2.5, y + 0.55, z) for y, z in line] + [(1.9, y, z) for y, z in line] + [(2.5, 8.0, 12.4), (2.5, 13.4, 16.0)])), 0.2), GREEN))
+    f_ = lambda z, d=0.0: d + float(np.interp(z, [p[1] for p in line[:4]], [p[0] for p in line[:4]]))                                                       # its front face
+    strip = lambda pts, d, t: hull([(sx * x, f_(z, d) + k, z) for sx in (1, -1) for x, z in pts for k in (0.0, t)])
+    P.append((strip([(1.6, 12.6), (1.6, 17.0)], -0.06, 1.0) + strip([(1.6, 17.0), (1.6, 21.7)], -0.06, 1.0), BLACK))
+    P.append((rnd(strip([(1.2, 17.3), (1.2, 21.3)], -0.42, 1.4), 0.12), AMB)); P.append((rnd(strip([(1.15, 14.6), (1.15, 16.7), (0.15, 12.7)], -0.38, 1.2), 0.1), GREY_L))
+    P.append((rnd(hull(both([(1.5, 6.4, 25.0), (1.5, 9.8, 25.0), (1.2, 6.9, 25.45), (1.2, 9.4, 25.45), (1.5, 6.4, 24.0), (1.5, 9.8, 24.0)])), 0.12), GREY_D))                            # a dark ridge plate on its top
     Q = []
-    # eye: deep under the brow
-    Q.append((block([(1.3, 0.95, 7.45), (4.5, 0.75, 8.2), (6.1, 0.55, 10.4), (3.6, 0.8, 9.5), (1.3, 0.95, 8.4)], [2.0], 0.1), EYE))
-    # brow ridge: stands 1.5 mm over the eye, rising to the temple
-    Q.append((rnd(hull([(x, prow(x, d), z) for x, d, z in ((0.25, 0.3, 8.1), (3.4, -0.65, 9.55), (6.9, -0.9, 11.2), (7.3, -0.6, 12.3), (3.4, -0.2, 11.1), (0.25, 0.75, 9.6))] + [(x, prow(x, 2.4), z) for x, z in ((0.25, 8.3), (3.4, 9.9), (6.9, 11.5), (7.3, 12.4), (3.4, 11.3), (0.25, 9.6))]), 0.15), GREEN))
-    # forehead: two dark plates, the outer one runs back to the temple
-    Q.append((rnd(hull([(x, prow(x, d), z) for x, d, z in ((1.9, 0.75, 13.0), (4.6, 0.15, 12.9), (7.2, 0.0, 13.4), (7.6, 0.4, 14.9), (4.6, 0.7, 15.0), (1.9, 1.2, 14.6))] + [(x, 6.6, z) for x, z in ((1.9, 13.0), (7.2, 13.2), (7.6, 14.9), (1.9, 14.6))]), 0.25), GREY_D))
-    for k, (a, l) in enumerate(((68.0, 4.3), (52.0, 4.8), (36.0, 4.7))):                              # brow feathers, each layer further forward
-        e, n = np.array([np.sin(np.radians(a)), np.cos(np.radians(a))]), np.array([np.cos(np.radians(a)), -np.sin(np.radians(a))])
-        o = np.array([0.7, 9.7 + 0.4 * k]); pts = []
-        for t, ww in ((0.0, 0.4), (0.72, 1.0), (1.0, 0.35)):
-            for sg in (1, -1):
-                q = o + e * l * t + n * sg * 0.85 * ww
-                pts += [(q[0], prow(q[0], 0.95 - 0.38 * k - (0.3 if sg < 0 else 0.0)), q[1]), (q[0], prow(q[0], 2.2), q[1])]
-        Q.append((rnd(hull(pts), 0.12), GREY))
-    # cheek guard: a front edge that frames the face and a side that runs back to the ear
-    Q.append((rnd(hull([(x, y, z) for x, y, z in ((6.8, prow(6.8, -0.55), 11.2), (7.0, prow(7.0, -0.7), 6.8), (6.1, prow(6.1, -0.6), 3.0), (7.9, 4.7, 12.6), (8.6, 5.6, 11.6), (8.5, 5.4, 6.4), (7.2, 5.0, 2.4), (8.6, 8.4, 11.0), (8.5, 8.6, 6.0), (7.3, 8.2, 2.8), (6.4, 6.0, 11.2), (6.0, 6.0, 3.0))]), 0.25), GREY_D))
-    Q.append((rnd(hull([(x, y, z) for x, y, z in ((6.1, prow(6.1, -0.6), 3.2), (5.5, prow(5.5, -0.5), 4.4), (2.5, 0.75, 1.0), (3.0, 1.1, -0.0 + 0.1), (6.9, 5.0, 2.6), (6.8, 7.8, 2.4), (3.6, 5.6, 0.2), (2.6, 4.0, 1.4), (5.4, 6.0, 4.0))]), 0.25), GREY_D))       # jaw
-    Q.append((rnd(hull([(x, prow(x, d), z) for x, d, z in ((5.2, 0.05, 6.4), (6.3, -0.25, 7.6), (5.75, -0.4, 4.7), (4.4, 0.05, 2.9), (4.1, 0.35, 3.7))] + [(x, prow(x, 1.6), z) for x, z in ((5.2, 6.4), (6.3, 7.6), (5.75, 4.7), (4.4, 2.9), (4.1, 3.7))]), 0.15), AMB))              # cheek strip
-    # ear: dark drum, orange ring, amber middle
-    ey, ez = HEAD_AX, 8.8
-    Q.append((rnd(cyl((9.0, ey, ez), 'x', 4.55, 2.6, 56), 0.5), BLACK))
-    Q.append((revolve_x([(2.3, 9.9), (2.3, 11.15), (2.7, 11.4), (3.3, 11.4), (4.15, 10.8), (4.3, 10.2), (4.3, 9.9)], (0.0, ey, ez), 64), ORANGE)); Q.append((cyl((10.4, ey, ez), 'x', 2.5, 1.0, 40), BLACK))
-    Q.append((rnd(cyl((11.2, ey, ez), 'x', 1.55, 1.7, 40), 0.35), AMB))
-    # fin: a wedge-shaped root at the temple and a broad blade swept back, thick at the front edge
-    Q.append((rnd(hull([(7.6, 3.6, 12.2), (8.3, 3.4, 11.6), (9.2, 5.2, 15.6), (8.4, 4.4, 16.6), (7.2, 4.4, 15.0), (7.4, 12.2, 12.4), (9.4, 11.4, 13.4), (9.3, 11.6, 16.0), (7.2, 11.8, 16.2)]), 0.3), GREEN))
-    Q.append((rnd(hull([(8.0, 4.5, 13.4), (9.7, 5.2, 13.2), (9.3, 10.2, 13.2), (8.0, 10.2, 13.4), (9.5, 8.0, 24.0), (10.9, 8.5, 23.6), (10.8, 11.3, 25.6), (9.9, 11.4, 25.9)]), 0.25) -
-              hull([(x + dx, y, z) for dx in (0.0, 3.0) for x, y, z in ((9.35, 7.4, 15.6), (9.15, 9.0, 15.6), (10.35, 9.5, 22.4), (10.35, 10.4, 23.0))]), GREEN))
-    Q.append((rnd(hull([(7.9, 2.95, 12.0), (8.5, 3.3, 13.6), (9.6, 6.2, 19.0), (9.3, 4.4, 14.0), (8.6, 3.9, 11.8), (7.9, 5.0, 12.4), (9.2, 6.8, 18.6), (9.0, 6.0, 14.0)]), 0.15), AMB))
+    # the brow: one half of a wide V, two facets, its lower edge 1 mm over the eye
+    Q.append((rnd(hull([(x, prow(x, d), z) for x, d, z in ((-0.1, 0.02, 8.9), (3.6, -0.55, 11.4), (7.2, -0.7, 13.0), (7.6, -0.35, 14.1), (3.4, -0.3, 13.0), (-0.1, 0.1, 11.2))] + [(x, prow(x, 2.3), z) for x, z in ((-0.1, 9.0), (3.6, 11.5), (7.2, 13.1), (7.6, 14.2), (3.4, 13.1), (-0.1, 11.4))]), 0.12), GREEN))
+    Q.append((rnd(hull([(x, prow(x, d), z) for x, d, z in ((1.4, 0.35, 12.1), (3.4, 0.0, 12.9), (7.5, 0.0, 14.1), (7.3, 0.7, 16.6), (3.6, 0.9, 16.4), (1.7, 0.75, 14.8))] + [(x, 6.6, z) for x, z in ((1.4, 12.1), (7.5, 14.1), (7.3, 16.6), (1.7, 15.0))]), 0.2), GREEN_D))                             # the forehead over it
+    Q.append((face([(1.5, 0.75, 8.9), (4.6, 0.45, 9.3), (6.5, 0.25, 11.0), (6.4, 0.25, 11.9), (3.8, 0.35, 11.0), (1.5, 0.7, 9.8)], 1.6, 0.1), EYE))
+    # cheek guard: its front edge frames the face, its side runs back to the ear
+    Q.append((rnd(hull([(6.7, prow(6.7, -0.5), 12.2), (7.0, prow(7.0, -0.7), 7.6), (6.0, prow(6.0, -0.55), 3.2), (8.0, 4.4, 13.4), (8.45, 5.0, 12.2), (8.45, 4.8, 6.6), (7.2, 4.6, 2.6), (8.45, 8.4, 12.0), (8.4, 8.6, 6.0), (7.2, 8.2, 2.8), (6.4, 6.0, 12.0), (6.0, 6.0, 3.2)]), 0.2), GREY_D))
+    Q.append((rnd(hull([(6.0, prow(6.0, -0.55), 3.4), (5.5, prow(5.5, -0.45), 5.0), (2.7, 0.75, 1.2), (3.0, 1.1, 0.2), (6.9, 5.0, 2.8), (6.8, 7.8, 2.6), (3.6, 5.6, 0.3), (2.6, 4.0, 1.6), (5.4, 6.0, 4.4)]), 0.2), GREY_D))       # jaw
+    Q.append((face([(5.6, 0.02, 7.6), (6.5, -0.32, 9.0), (6.0, -0.4, 5.6), (4.6, 0.0, 3.5), (4.3, 0.3, 4.4)], 1.5, 0.12), GREY))                                                         # a lighter facet on its edge
+    Q.append((rnd(hull([(7.4, 3.0, 12.9), (8.3, 3.8, 12.7), (8.75, 5.0, 14.2), (8.65, 5.2, 16.9), (7.8, 4.4, 17.6), (7.2, 3.4, 16.4), (7.0, 6.4, 13.0), (8.5, 6.6, 13.6), (8.4, 6.6, 17.0), (7.0, 6.6, 17.2)]), 0.2), AMB))              # the amber marker at the temple
+    pts = lambda q: np.asarray(q.to_mesh().vert_properties)[:, :3]; swept = lambda c: union([M.batch_hull([q.translate([0.0, k * FIN_S * FIN_U[0], k * FIN_S * FIN_U[1]]) for k in (0, 1)]) for q, _ in fin()[:1] for q in [M.hull_points(np.vstack([pts(q) + d for d in np.array([(a, b, e) for a in (-c, c) for b in (-c, c) for e in (-c, c)])]))]])
+    Q.append((M.batch_hull([fin_line(*FIN_RIB, 3.4, 5.6, 6.6, 1.8, FIN_S + 1.8), fin_line(*FIN_RIB, 2.1, 6.0, 8.55, 1.0, FIN_S + 1.0)]) ^ box(0.0, 9.0, 3.4, 17.0, 3.0, 30.0), DARK))                                                                          # the pad with the fin's groove
+    # the ear: an orange disc on a short dark hub, clear of the fin behind it
+    ey, ez = EAR
+    Q.append((cyl((9.4, ey, ez), 'x', 1.6, 3.8, 48), DARK)); Q.append((revolve_x([(0.0, 11.02), (4.0, 11.02), (4.4, 11.4), (4.4, 12.1), (3.7, 12.95), (2.9, 12.95), (2.9, 12.3), (0.0, 12.3)], (0.0, ey, ez), 64), ORANGE))
+    Q.append((cyl((12.3, ey, ez), 'x', 2.95, 0.5, 48), BLACK)); Q.append((rnd(cyl((12.4, ey, ez), 'x', 2.0, 1.1, 40), 0.25), ORANGE))
+    Q.append((rnd(hull([(x, ey + rr * np.cos(t), ez + rr * np.sin(t)) for x, rr in ((7.0, 4.3), (9.6, 4.3), (11.1, 3.7)) for t in np.linspace(0, 2 * np.pi, 9)[:-1] + np.pi / 8]), 0.2) - swept(0.4), DARK))      # the dark cup the disc sits in, open where the fin runs
     P += both_sides(Q)
-    # behind: a raised spine with a dark bar, a neck guard with two uprights, a dark vented nape
-    P.append((rnd(hull(both([(3.1, 14.1, 18.3), (2.2, 11.9, 20.8), (3.9, 16.6, 12.6), (3.6, 16.7, 8.6), (3.9, 13.0, 8.6), (3.0, 11.0, 19.0)])), 0.35), GREEN))
-    P.append((rnd(hull(both([(1.3, 17.0, 9.6), (1.3, 17.0, 12.8), (1.2, 14.65, 18.4), (1.2, 13.6, 19.4), (1.3, 13.0, 18.6), (1.3, 13.0, 9.6)])), 0.25), DARK))
-    P.append((rnd(hull(both([(0.9, 17.5, 10.6), (0.9, 17.5, 13.0), (0.9, 16.3, 15.6), (0.9, 14.0, 10.6), (0.9, 14.0, 15.6)])) ^ box(-3.0, 3.0, 0.0, 17.25, 0.0, 30.0), 0.12), GREY))
-    P.append((rnd(hull(both([(6.9, 13.6, 5.2), (7.1, 13.8, 7.6), (5.2, 17.0, 5.4), (5.4, 17.2, 7.8), (6.6, 10.6, 5.2), (6.6, 10.6, 7.8)])), 0.3), GREEN))
-    P += both_sides([(rnd(hull([(x, y, z) for x, y, z in ((5.0, 16.9, 6.4), (6.7, 14.6, 6.4), (5.2, 16.6, 11.6), (6.9, 14.4, 11.6), (5.0, 13.0, 6.4), (6.7, 12.0, 6.4), (5.2, 13.0, 12.6), (6.9, 12.0, 12.6))]), 0.25), GREEN)])
-    P.append((rnd(hull(both([(4.9, 15.9, 5.6), (4.2, 13.6, 1.9), (4.9, 11.0, 5.6), (4.2, 10.0, 1.9)])), 0.3), DARK))
-    P += [(rbox(-3.3, 3.3, 12.0, 15.35 + 0.62 * (z - 4.4), z, z + 0.7, 0.2), GREY_D) for z in (2.7, 4.0)]
+    # behind: a light grey bar in a raised frame, a neck guard with angled corners, a dark ribbed nape
+    P.append((rnd(hull(both([(3.0, 13.6, 18.8), (2.6, 12.0, 21.4), (3.9, 16.6, 14.0), (3.7, 16.75, 9.0), (3.9, 13.0, 9.0), (3.0, 11.0, 20.0)])), 0.3), GREEN))
+    P.append((rnd(hull(both([(1.7, 17.2, 9.8), (1.7, 17.2, 13.8), (1.6, 14.75, 18.6), (1.6, 13.8, 19.6), (1.7, 13.0, 18.6), (1.7, 13.0, 9.8)])), 0.2), GREY_L))
+    P.append((rnd(hull(both([(8.3, 12.6, 2.7), (7.9, 13.2, 8.6), (5.2, 17.2, 2.7), (4.8, 17.0, 9.0), (8.2, 9.6, 2.9), (7.6, 10.0, 8.0)])), 0.25), GREEN))
+    P.append((rnd(hull(both([(4.9, 15.9, 4.6), (4.2, 14.2, 1.4), (4.9, 11.0, 4.6), (4.2, 10.0, 1.4)])), 0.3), DARK))
+    P += [(rbox(-3.3, 3.3, 12.0, 17.45, z, z + 0.7, 0.2), GREY_D) for z in (4.2, 5.7, 7.2)]
     return P
 
 def xsweep(parts, bands, c, step=5.0, a1=-90.0):
@@ -2512,17 +2521,31 @@ def click_path(x, r, c, point, a1, ridge):
 
 COLLAR_CLICK = (104.4, 72.6)               # the collar's click bumps (Y, Z) on its side edges, and the roof hatch's two pairs
 HATCH_CLICK, HATCH_SNAP = (101.6, 92.9), (81.6, 85.9)
+HEAD_UP = 4.0                                # the head is pulled this far up on its post on the robot
 POST_R, FLANGE_R, HEAD_CLICKS = 2.6, 4.4, 30       # neck post, its captive flange inside the head, one click of the head (deg)
 
-def neck_post(c=0.0):
-    """The post the head turns on, from the collar into the head: a coned flange holds the head on. With c: its bore in the head."""
-    prof = [(0.0, -2.8 - 4 * c), (POST_R + c, -2.8 - 4 * c), (POST_R + c, 4.4 - 0.4 * c), (FLANGE_R + c, 6.2 - 0.4 * c), (FLANGE_R + c, 8.0 + c), (0.0, 8.0 + c)]
+def hatch_bay(hd):
+    """Cut from the roof hatch: 0.35 mm room over the stored head, and the round bay its ear discs turn in when the robot looks round (the open hatch stands behind the head)."""
+    h = union([q for q, _ in hd]); near = union([h.translate([a, b, e]) for a in (-0.3, 0.3) for b in (-0.3, 0.0, 0.3) for e in (0.0, 0.35)])
+    disc = head_stored([(cyl((0.0, HEAD_AX, 19.6), 'z', 15.4, 30.0, 128), DARK)])[0][0]; T = np.linalg.inv(kin.about((0.0, *HATCH0), (1, 0, 0), -180.0)) @ kin.about((0.0, *NECK0), (1, 0, 0), -90.0)
+    return near + disc.transform(T[:3].tolist())
+
+def fin_room(fn, c=0.35):
+    """A pocket in the roof hatch's underside for the tip of a stored fin."""
+    v = np.asarray(union([q for q, _ in fn]).to_mesh().vert_properties)[:, :3]; v = v[(v[:, 2] > 80.0)]
+    return M.hull_points(np.vstack([v + d for d in np.array([(a, b, e) for a in (-c, c) for b in (-c, c) for e in (-3.0, c)])])) if len(v) else M()
+
+def neck_post(c=0.0, up=0.0):
+    """The post the head turns on, from the collar into the head: a coned flange holds the head on. With c and up: its bore in the head, long enough for the head to be pulled up on it."""
+    prof = [(0.0, -2.8 - 4 * c - up), (POST_R + c, -2.8 - 4 * c - up), (POST_R + c, 7.0 - 0.4 * c - up), (FLANGE_R + c, 8.8 - 0.4 * c - up), (FLANGE_R + c, 10.6 + c), (0.0, 10.6 + c)]
     return revolve_x(prof, (0, 0, 0), 64).rotate([0, -90, 0]).translate([0.0, HEAD_AX, 0.0])
 
 def head():
-    P = [(q - neck_post(0.3), c) for q, c in head_shape()]
-    dim = dimple_ring([(3.55 * np.sin(np.radians(a)), HEAD_AX + 3.55 * np.cos(np.radians(a)), 8.3) for a in range(0, 360, HEAD_CLICKS)])
-    return head_stored(keep([(q - dim, c) for q, c in P]))
+    sl = fin_slot(); sl = sl + sl.mirror([1, 0, 0]); P = [(q - neck_post(0.3, HEAD_UP) - sl, c) for q, c in head_shape()]
+    ring = lambda r, h, step: [(r * np.sin(np.radians(a)), HEAD_AX + r * np.cos(np.radians(a)), h) for a in np.arange(0, 360, step)]
+    dim = dimple_ring(ring(3.55, 10.9, HEAD_CLICKS)) + dimple_ring(ring(3.71, 7.69 - HEAD_UP, HEAD_CLICKS), 0.7)                      # the clicks of its turn: over the flange in the truck, under it on the robot
+    snap = union([M.sphere(0.5, 16).translate(list(q)) for q in ring(4.78, 7.2, 90)])                                                   # the flange snaps past these when the head is pulled up
+    return head_stored(keep([(q - dim, c) for q, c in P] + [(snap, DARK)]))
 
 def collar():
     """The collar under the head, stored upright behind it: a plate with raised lapels, two arms to its hinge pins in the fairing,
@@ -2533,7 +2556,7 @@ def collar():
     P.append((rnd(hull([(s * x, y, z) for s in (1, -1) for x, y, z in ((5.6, 104.4, 70.35), (3.4, 104.4, 74.6), (5.0, 102.95, 70.9), (3.1, 102.95, 74.1))]), 0.25), GREY_D))          # gorget
     P.append((rnd(cyl((0.0, 102.7, HEAD_AT[1] + HEAD_AX), 'y', 4.3, 1.8, 56), 0.4), BLACK))                                                      # neck ring
     P += head_stored([(neck_post(), GREY)])
-    bump = [M.sphere(0.55, 16).translate([s * 3.55, HEAD_AX, 7.85]) for s in (1, -1)]
+    bump = [M.sphere(0.55, 16).translate([s * 3.55, HEAD_AX, 10.45]) for s in (1, -1)] + [M.sphere(0.55, 16).translate([s * 3.42, HEAD_AX, 7.98]) for s in (1, -1)]
     P += head_stored([(union(bump), GREY_D)])
     P += [(rbox(-9.4 + 0.25 * k, 9.4 - 0.25 * k, 103.0, 104.0, 78.0 + 0.0 * k + z, 78.9 + z, 0.2) - box(-4.8, 4.8, 100.0, 105.0, 60.0, 90.0), GREY_D) for k, z in enumerate((-2.6, -0.6, 1.4, 3.4))]      # ribs either side of the neck
     Q = []
@@ -2606,9 +2629,9 @@ def head_well(hd, nk):
     as they swing up), the sockets of both hinges, the collar's stop recesses and the clicks."""
     hy, hz = HATCH0; ny, nz = NECK0; X = HATCH_X + 0.3
     top = (cyl((0.0, hy, hz), 'x', 32.7, 60.0, 256) ^ box(-X, X, 60.0, hy, 81.9, 110.0)) + box(-X, X, hy - 0.1, 105.9, 81.9, 110.0) + box(-X, X, 105.8, 125.0, 84.1, 110.0)
-    well = xsweep(hd, ((0.0, 2.6), (2.6, 8.0), (8.0, 11.2), (11.2, 12.4)), 0.4) + xsweep(nk, ((0.0, 5.8), (5.8, 10.6), (10.6, PIT_X)), 0.4)
+    well = xsweep(hd, ((0.0, 2.6), (2.6, 8.0), (8.0, 11.2), (11.2, 12.95)), 0.4) + xsweep(nk, ((0.0, 5.8), (5.8, 10.6), (10.6, PIT_X)), 0.4)
     well = well ^ box(-PIT_X, PIT_X, 0.0, 200.0, 0.0, 200.0)
-    well = well + cyl((0.0, CHEST_Y, 69.8), 'z', 9.0, 0.8, 96)                                # opens the boss's socket below
+    well = well + cyl((0.0, CHEST_Y, 70.3), 'z', 9.0, 1.8, 96)                                # opens the boss's socket below
     cuts = [top, well, rear_round()]
     for s in (1, -1):
         cuts.append(cyl((s * 15.0, ny, nz), 'x', 1.9, 3.7, 48)); cuts.append(cyl((s * 15.1, hy, hz), 'x', 1.8, 4.1, 48))
@@ -2783,6 +2806,8 @@ def add_strokes(m):
     m.stroke('Head', 'roof: the middle of the cab roof and fairing opens 180 degrees back on its hinge; it is the top of the backpack',
              kin.rot_move('roof', (0, *HATCH), (1, 0, 0), -180.0, sides=False))
     m.stroke('Head', 'head: it swings 90 degrees up out of the cab with its collar, until the collar clicks level across the opening', kin.rot_move('neck', (0, *NECK), (1, 0, 0), -90.0, sides=False))
+    m.stroke('Head', f'head: it is pulled {HEAD_UP:.0f} mm up on its neck post, until it clicks', kin.slide_move('head', (0.0, -HEAD_UP, 0.0), sides=False))
+    m.stroke('Head', f'head: the two fins of the helmet slide {FIN_S:.0f} mm up and back out of its sides', kin.slide_move('fin_', (0.0, -FIN_S * FIN_U[1], FIN_S * FIN_U[0])))
 
 def build():
     m = kin.Model('H: Rover Mk II truck (step 1)')
@@ -2805,7 +2830,7 @@ def build():
     cabp = keep([(q - ring_step(False), c) for q, c in cabp]); foot = union([q for q, _ in cabp]) ^ box(-60.0, 60.0, 0.0, 200.0, SPLIT[0] - 0.6, SPLIT[0])
     ribs = ring_ribs() ^ M.extrude(foot.project(), 80.0)
     m.add('cab', 'chassis', _dark_in(dk, cabp) + [(ribs, DARK), (px(-5.0, 5.0, [(73.0, 33.5), (73.0, 30.3), (87.0, 30.3), (89.0, 32.6), (89.3, 33.5)]), DARK)] + chest_boss() + [(latch_bar(), GREY)], 'cab')
-    hd, nk = head(), collar(); well = sunk(head_well(hd, nk)); hatch = sunk(roof_hatch(inner_dark(hatchp))); hd, nk = sunk(hd), sunk(nk)
+    hd, nk, fn = head(), collar(), head_stored(keep(fin())); well = sunk(head_well(hd + both_sides(fn), nk)); tips = union([fin_room(fn), fin_room(fn).mirror([1, 0, 0]), hatch_bay(hd)]); hatch = sunk([(q - tips, c) for q, c in roof_hatch(inner_dark(hatchp))]); hd, nk, fn = sunk(hd), sunk(nk), sunk(fn)
     room = chest_room() + cyl((0.0, *NOSE), 'x', KN_R + 0.35, 2 * ARM_X + 0.6, 48) + well; front = pec_room()
     full = inner_dark(full)
     hol = box(-31.0, 31.0, 50.0, 74.4, SPLIT[1], 79.4) + box(-40.0, 40.0, 50.0, 75.0, 50.0, SPLIT[1] + 0.1) + both_solid(box(15.2, 30.6, 73.4, 110.9, SPLIT[1], 81.9))                                              # behind the windows, and along their foot, the upper cab is black
@@ -2815,6 +2840,7 @@ def build():
     m.add('roof', 'chest', hatch, 'chest')
     m.add('neck', 'chest', nk, 'chest')
     m.add('head', 'neck', hd, 'chest')
+    m.side('fin_', 'head', fn, 'chest')
     m.add('spine', 'chest', spine(), 'hood')
     nc = nose_cuts(); m.add('hood', 'spine', keep([(q - nc, c) for q, c in nose_centre()]) + [(both_solid(cyl((8.65, *GRL), 'x', 0.8, 6.7, 40)), SILVER)], 'hood')
     m.add('grille', 'hood', keep([(q - knuckle_room() - cyl((0.0, *GRL), 'x', 1.1, 24.5, 40), c) for q, c in soft(grille())]) + [((grille_lug() + both_solid(M.sphere(0.4, 16).translate([H3_G[0] + 0.1, GRL[0], GRL[1] + 1.0]))) - cyl((0.0, *GRL), 'x', 0.8 + 0.3, 40.0, 40), GREY_D)] + grille_wings(), 'grille')

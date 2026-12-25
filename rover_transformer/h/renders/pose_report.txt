@@ -49,6 +49,8 @@ stroke 47: clear  arms: swing each one 0 degrees forward and bend its elbow 15 d
 stroke 48: clear  stance: swing each leg 11 degrees to the side and roll its foot 11 degrees in,
 stroke 49: clear  roof: the middle of the cab roof and fairing opens 180 degrees back on its hin
 stroke 50: clear  head: it swings 90 degrees up out of the cab with its collar, until the collar
+stroke 51: clear  head: it is pulled 4 mm up on its neck post, until it clicks
+stroke 52: clear  head: the two fins of the helmet slide 9 mm up and back out of its sides
 == 2. joint gaps (mm), truck / robot
 bshelf_A  waist      0.14 /  0.25
 bskirt_A  bshelf_A   0.30 /  0.30
@@ -101,10 +103,12 @@ grille    bump_A     0.30 /  3.00
 chassis   chest      0.90 /  0.90
 chest     roof       0.21 /  0.21
 chest     neck       0.21 /  0.13
-neck      head       0.29 /  0.29
-chest     head       0.38 /  2.49
+neck      head       0.29 /  0.22
+head      fin_A      0.22 /  0.22
+roof      fin_A      0.35 /  3.00
+chest     head       0.39 /  3.00
 roof      neck       0.30 /  0.35
-roof      head       0.19 /  2.85
+roof      head       0.23 /  3.00
 cab       hood       3.00 /  0.30
 hood      grille     0.25 /  0.25
 waist     chassis    0.21 /  0.21
@@ -175,11 +179,11 @@ sarm    one solid  172
 waist   one solid  25597
 chassis one solid  4136
 cab     one solid  39264
-chest   one solid  63479
+chest   one solid  62926
 spine   one solid  1963
-roof    one solid  4785
-neck    one solid  1597
-head    one solid  3807
+roof    one solid  4664
+neck    one solid  1652
+head    one solid  3958
 hood    one solid  2038
 grille  one solid  7390
 fskirt  one solid  1144
@@ -195,8 +199,8 @@ crown   one solid  2044
 vent    one solid  5959
 shell   one solid  1470
 lamp    one solid  2067
-farm    one solid  16229
-door    one solid  4904
+farm    one solid  16310
+door    one solid  4898
 fist    one solid  5122
 stack   one solid  1992
 pipe    one solid  1010
@@ -218,6 +222,7 @@ toe     one solid  4690
 heel    one solid  7623
 cheek   one solid  2654
 sleeve  one solid  931
+fin     one solid  181
 == 4. posing (robot left moves, right stands straight; right is the mirror)
 hip     -45.. +45 deg: clear  (click ride-over 0.33)
         gap to its parent at each click {-45: 0.32, -30: 0.32, -15: 0.32, 0: 0.32, 15: 0.32, 30: 0.32, 45: 0.32}
@@ -240,9 +245,9 @@ sskirt   +0.. +10 deg: clear
 arm      +0.. +90 deg: clear
         gap to its parent at each click {0: 0.3, 15: 0.3, 30: 0.3, 45: 0.3, 60: 0.3, 75: 0.3, 90: 0.3}
 elbow    +0.. +90 deg: clear
-        gap to its parent at each click {0: 0.29, 15: 0.28, 30: 0.28, 45: 0.28, 60: 0.28, 75: 0.28, 90: 0.29}
+        gap to its parent at each click {0: 0.29, 15: 0.28, 30: 0.28, 45: 0.28, 60: 0.28, 75: 0.28, 90: 0.01}
 head    -60.. +60 deg: clear
-        gap to its parent at each click {-60: 0.29, -30: 0.29, 0: 0.29, 30: 0.29, 60: 0.29}
+        gap to its parent at each click {-60: 0.22, -30: 0.22, 0: 0.22, 30: 0.22, 60: 0.22}
 -- each joint swept with its neighbours at their ends (nothing listed = clear)
 hip swept with twist=-30: {('rbody_A', 'rbody_B'): 4.11, ('toe_A', 'tail_B'): 15.84, ('toe_A', 'heel_B'): 14.35, ('toe_A', 'toe_B'): 228.24, ('thigh_A', 'waist'): 89.37, ('tcap_A', 'waist'): 34.22}
 hip swept with twist=+30: {('heel_A', 'tail_B'): 31.35, ('heel_A', 'toe_B'): 139.68}
@@ -297,6 +302,7 @@ exhaust pipe turned 8 deg in its shield: BLOCKED (at least 2.7 mm^3)
 tank face opened up to 20 deg from the truck / from the robot: its click ride-over 0.01 / 0.01 mm^3 (free to flip)
 lower section of the heat shield pushed 1.5 mm past its end in the truck 1.3 mm^3 (BLOCKED), on the robot 3.3 (BLOCKED); its click ride-over 0.05 / 0.05
 fist pushed 1.5 mm past its end in the truck 229.2 mm^3 (BLOCKED), on the robot 5.3 (BLOCKED); its click ride-over 0.05 / 0.05
+helmet fin pushed 1.5 mm past its end in the truck 5.0 mm^3 (BLOCKED), on the robot 5.0 (BLOCKED); its click ride-over 0.02 / 0.02
 side pushed 4 mm back in along the shoulder pin: 0.0 mm^3 before the link swings (free), 175.0 after, 95.2 with the arm down (BLOCKED)
 upper cab in the truck, forced 5 deg either way: BLOCKED (621.6 / 621.6 mm^3)
 upper cab turned, before the nose swings down, forced 5 deg either way: held by its click only (0.2 / 0.2 mm^3)
@@ -313,8 +319,8 @@ windshield half open (robot), forced 6 deg back / forward: 0.0 / 19.0 mm^3
 stacks pushed 1.5 mm past their stops, down in the truck / up on the robot: BLOCKED (6.5 / 7.0 mm^3)
 click ride-over: stack arm 0.04 mm^3, windshield half 0.11
 raised head pushed 8 deg further up: 4.1 mm^3 (BLOCKED); its click ride-over folding back 0.17 mm^3, leaving the cab 0.26
-open roof pushed 8 deg further: 94.4 mm^3 (BLOCKED); its click ride-over closing 0.21 mm^3, opening 0.17; closed roof pushed 4 deg in: 93.3 mm^3 (BLOCKED)
-head pulled 1.5 mm off its post: 37.1 mm^3 (held by the flange)
+open roof pushed 8 deg further: 94.4 mm^3 (BLOCKED); its click ride-over closing 0.21 mm^3, opening 0.17; closed roof pushed 4 deg in: 54.7 mm^3 (BLOCKED)
+head pulled 1.5 mm off its post: 29.2 mm^3 (held by the flange)
 -- combined poses
 Wide stance        clear   lowest point z -139.3
 Lunge              clear   lowest point z -155.0
