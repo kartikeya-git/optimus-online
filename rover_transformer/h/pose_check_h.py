@@ -16,17 +16,17 @@ import model_h as mh, kin
 
 HERE = Path(__file__).resolve().parent
 TOL = 0.3
-PAWL = {('bshelf', 'waist'): 0.6, ('bskirt', 'waist'): 0.6, ('latch', 'waist'): 0.6, ('chassis', 'waist'): 0.6, ('door', 'fplate'): 0.6, ('chest', 'sarm'): 0.6, ('sarm', 'stack'): 0.6, ('pipe', 'stack'): 0.6, ('hipj', 'hpawl'): 1.2, ('kneeb', 'kpawl'): 1.2, ('kpawl', 'thigh'): 1.2, ('farm', 'fender'): 0.6, ('fender', 'slink'): 0.6, ('fender', 'wing'): 0.6, ('fender', 'bump'): 0.6, ('crown', 'fender'): 0.6, ('fender', 'vent'): 0.6, ('farm', 'shell'): 0.6, ('grille', 'lamp'): 0.6, ('pod', 'rbody'): 0.6, ('hood', 'spine'): 0.6, ('chest', 'spine'): 0.6, ('chest', 'pec'): 0.6, ('door', 'farm'): 0.6, ('door', 'fist'): 0.6, ('cab', 'chest'): 0.6, ('grille', 'hood'): 0.6, ('cab', 'hood'): 0.6,
+PAWL = {('bshelf', 'waist'): 0.6, ('bskirt', 'waist'): 0.6, ('latch', 'waist'): 0.6, ('chassis', 'waist'): 0.6, ('door', 'fplate'): 0.6, ('chest', 'sarm'): 0.6, ('sarm', 'stack'): 0.6, ('pipe', 'stack'): 0.6, ('hipj', 'hpawl'): 1.2, ('kneeb', 'kpawl'): 1.2, ('kpawl', 'thigh'): 1.2, ('farm', 'fender'): 0.6, ('fender', 'slink'): 0.6, ('fender', 'wing'): 0.6, ('fender', 'bump'): 0.6, ('crown', 'fender'): 0.6, ('fender', 'vent'): 0.6, ('farm', 'shell'): 0.6, ('grille', 'lamp'): 0.6, ('pod', 'rbody'): 0.6, ('guard', 'pod'): 0.6, ('hood', 'spine'): 0.6, ('chest', 'spine'): 0.6, ('chest', 'pec'): 0.6, ('door', 'farm'): 0.6, ('door', 'fist'): 0.6, ('cab', 'chest'): 0.6, ('grille', 'hood'): 0.6, ('cab', 'hood'): 0.6,
         ('chest', 'roof'): 0.6, ('chest', 'neck'): 0.6, ('head', 'neck'): 0.6}
       # pawl tooth or detent bump riding over: expected, small
 SINGLE = ('ctip', 'latch', 'chassis', 'waist', 'cab', 'chest', 'spine', 'roof', 'neck', 'head', 'hood', 'grille')
 JOINTS = [('bshelf', 'waist'), ('bskirt', 'bshelf'), ('bskirt', 'waist'), ('latch', 'waist'), ('latch', 'cab'), ('bshelf', 'cab'), ('bshelf', 'hipj'), ('bskirt', 'hipj'), ('chassis', 'shang'), ('chest', 'pec'), ('hood', 'cab'), ('spine', 'chassis'), ('grille', 'waist'), ('door', 'fplate'), ('chest', 'sarm'), ('sarm', 'stack'), ('stack', 'pipe'), ('sarm', 'pipe'), ('chest', 'stack'), ('chest', 'pipe'), ('pec', 'spine'), ('pec', 'grille'), ('pec', 'lamp'), ('pec', 'wing'), ('cab', 'pec'), ('cab', 'chest'), ('chest', 'spine'), ('spine', 'hood'), ('grille', 'lamp'), ('hood', 'lamp'), ('hood', 'chassis'), ('hood', 'chest'), ('fender', 'wing'), ('fender', 'bump'), ('fender', 'crown'), ('fender', 'vent'), ('wing', 'crown'), ('wing', 'vent'), ('crown', 'fwh'), ('crown', 'cab'), ('wing', 'lamp'), ('vent', 'lamp'), ('bump', 'lamp'), ('farm', 'shell'), ('farm', 'fwh'), ('farm', 'crown'), ('hood', 'wing'), ('grille', 'bump'), ('chassis', 'chest'), ('chest', 'roof'), ('chest', 'neck'), ('neck', 'head'), ('chest', 'head'), ('roof', 'neck'), ('roof', 'head'), ('cab', 'hood'), ('hood', 'grille'), ('waist', 'chassis'), ('waist', 'fskirt'), ('waist', 'ctip'), ('waist', 'shang'), ('shang', 'fskirt'), ('sskirt', 'fskirt'), ('sskirt', 'thigh'), ('shang', 'sskirt'), ('sskirt', 'sblade'),
           ('cab', 'slink'), ('slink', 'fender'), ('fender', 'lamp'), ('chest', 'door'), ('fender', 'farm'), ('farm', 'door'), ('door', 'fist'), ('door', 'fing'), ('fist', 'fing'), ('cab', 'door'), ('fender', 'fwh'), ('cab', 'fender'), ('cab', 'sarm'), ('cab', 'grille'), ('chassis', 'waist'), ('chassis', 'grille'), ('cab', 'waist'),
           ('hipj', 'waist'), ('hpawl', 'hipj'), ('tcap', 'hipj'), ('thigh', 'tcap'), ('kneeb', 'thigh'), ('kpawl', 'thigh'), ('klock', 'kneeb'), ('klock', 'thigh'),
-          ('rbody', 'kneeb'), ('rbody', 'thigh'), ('knee', 'rbody'), ('pod', 'rbody'), ('ankle', 'rbody'),
+          ('rbody', 'kneeb'), ('rbody', 'thigh'), ('knee', 'rbody'), ('pod', 'rbody'), ('guard', 'pod'), ('guard', 'rbody'), ('guard', 'rwh1'), ('guard', 'rwh2'), ('guard', 'cheek'), ('guard', 'heel'), ('ankle', 'rbody'),
           ('anklb', 'ankle'), ('tail', 'anklb'), ('tail', 'ankle'), ('toe', 'tail'), ('heel', 'tail'), ('cheek', 'tail'), ('cheek', 'toe'), ('cheek', 'pod'), ('rwh1', 'pod'), ('rwh2', 'pod')]
 SOLID = ('bshelf', 'bskirt', 'latch', 'pec', 'fplate', 'sarm', 'waist', 'chassis', 'cab', 'chest', 'spine', 'roof', 'neck', 'head', 'hood', 'grille', 'fskirt', 'ctip', 'shang', 'sskirt', 'sblade', 'slink', 'fender', 'wing', 'bump', 'crown', 'vent', 'shell', 'lamp', 'farm', 'door', 'fist', 'fing', 'stack', 'pipe',
-         'hipj', 'hpawl', 'tcap', 'thigh', 'kneeb', 'kpawl', 'klock', 'rbody', 'pod', 'knee', 'ankle', 'anklb', 'tail', 'toe', 'heel', 'cheek')
+         'hipj', 'hpawl', 'tcap', 'thigh', 'kneeb', 'kpawl', 'klock', 'rbody', 'pod', 'guard', 'knee', 'ankle', 'anklb', 'tail', 'toe', 'heel', 'cheek')
 ARMS = ('arm', 'elbow')
 UPPER = ARMS + ('head',)                                    # joints on the torso: the legs' positions don't matter to them
 FREE_ARMS = {'arm': (60, 60)}
@@ -261,9 +261,10 @@ def j_twist(ab):
             f'both twisting {free(lambda t: {"abd": (ab, ab), "twist": (t, t)})}']
 
 def j_ankle():
-    out = ['ankle tilt x roll at the clicks (one foot; . = clear, X = clash)', '        roll ' + ' '.join(f'{z:+4d}' for z in range(-15, 16, 15))]
+    lo, hi, st = LIM['ank_z']; Z = range(lo, hi + 1, st)
+    out = ['ankle tilt x roll at the clicks (one foot; . = clear, X = clash)', '        roll ' + ' '.join(f'{z:+4d}' for z in Z)]
     for x in range(-15, 16, 15):
-        out.append(f'tilt {x:+4d}  ' + ' '.join('   X' if clashes(posed({'ank_x': (x, 0), 'ank_z': (z, 0)}), tree('ank_x'))[0] else '   .' for z in range(-15, 16, 15)))
+        out.append(f'tilt {x:+4d}  ' + ' '.join('   X' if clashes(posed({'ank_x': (x, 0), 'ank_z': (z, 0)}), tree('ank_x'))[0] else '   .' for z in Z))
     return out
 
 def j_arms_down():
@@ -278,7 +279,7 @@ def j_arms_down():
 COMBOS = dict(mh.PRESETS)
 _leg = [k for k in KEYS if k not in UPPER]
 COMBOS.update({'legs all max': {k: (LIM[k][1],) * 2 for k in _leg}, 'legs all min': {k: (LIM[k][0],) * 2 for k in _leg},
-               'twist in, leg out': {'twist': (-30, -30), 'abd': (30, 30), 'knee': (45, 45)}, 'arms max': {'arm': (90, 90), 'elbow': (LIM['elbow'][1],) * 2, 'head': (60, 60)}})
+               'twist in, leg out': {'twist': (-30, -30), 'abd': (LIM['abd'][1],) * 2, 'knee': (45, 45)}, 'arms max': {'arm': (90, 90), 'elbow': (LIM['elbow'][1],) * 2, 'head': (60, 60)}})
 
 def j_combo(name):
     m, _, R, names, _ = ctx(); P = posed(COMBOS[name], straight=False)
@@ -312,7 +313,7 @@ def main(quick=False):
     if not quick:
         S += [('-- each joint swept with its neighbours at their ends (nothing listed = clear)', [('j_neigh', k) for k in KEYS]),
               ('-- each leg joint swept from the robot\'s stance', [('j_stance', k) for k in KEYS if k not in UPPER]),
-              ('-- limits', [('j_twist', a) for a in (0, 15, 30)] + [('j_ankle',), ('j_arms_down',)])]
+              ('-- limits', [('j_twist', a) for a in (0, 11, 22, 33)] + [('j_ankle',), ('j_arms_down',)])]
     S += [('== 5. locks (knee key, hip stance dogs, shoulders, shoulder plates, vents, fists, chest, nose, roof, head)', [('j_locks', 'knee'), ('j_locks', 'hip'), ('j_arm_locks',), ('j_body_locks',), ('j_head_locks',)]),
           ('-- combined poses', [('j_combo', c) for c in COMBOS]), ('== 6. balance', [('j_balance',)])]
     for q in ctx()[0].parts.values(): q.solid.num_tri()     # built once here; the workers share it (memory) and are replaced often
