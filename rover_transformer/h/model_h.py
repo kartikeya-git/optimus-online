@@ -594,6 +594,9 @@ def crown():
     P.append((box(34.7, 49.2, t0, t1, h0, h1) + box(34.7, 49.2, t1 - 0.3, a + 1.6, z0, z1), DARK))
     P.append((box(29.8, 34.6, a + 0.3, 45.2, 43.2, 45.7) + box(29.8, 30.9, a + 0.3, 45.2, 39.6, 45.7), DARK))                    # closes the arch over the tyre from the inside
     P.append((crown_flange(), DARK))
+    plate_path = union([wing_turned(wing_zone(0.35), a).translate([CR_IN, 0.0, WPOP]) for a in np.linspace(0.0, WSWING, 29)] + [wing_turned(wing_zone(0.35)).translate([CR_IN, 0.0, d]) for d in (0.0, WPOP)])
+    tail = (hood_side() ^ pz(46.4, 80.0, tail_outline())) - plate_path                                               # the end of the hood's side piece, beside the windshield: it clears the plate as it turns
+    P = [(union([q for q, c in P if c == ORANGE] + [tail]), ORANGE)] + [(q, c) for q, c in P if c != ORANGE]
     ring = cyl((31.75, *SHT), 'x', WR + 4.7, 1.3, 160) - cyl((31.75, *SHT), 'x', WR - 0.4, 3.0, 160)
     P.append(((ring ^ (box(30.0, 33.0, 38.0, 47.0, 40.2, 46.0) + box(30.0, 33.0, 35.4, 38.2, 40.85, 46.0) + box(30.0, 33.0, 46.9, 59.6, 34.5, 43.7))) + rhull([(xx, yy, zz) for xx in (31.25, 32.4) for yy, zz in ((62.1, 32.0), (62.1, 36.4), (64.2, 37.0), (68.4, 32.0))], 0.2)
                + box(32.0, 35.4, 62.1, 64.0, 34.4, 37.0) - cyl((40.0, *SHT), 'x', WR + 0.4, 17.9, 160), BLACK))      # its back wall behind the tyre
@@ -605,7 +608,7 @@ def crown_room():
     """Cut from the fender and the shoulder for the mudguard's top: its place in the truck, its path inwards, the groove of its tongue and the two clicks."""
     z = crown_zone(0.3); a, b = CR_Y; (t0, t1), (h0, h1), (z0, z1) = CR_T; g = CR_IN + 0.3
     path = box(29.8 - g, 31.2, a, 45.5, 39.3, 46.2) + box(29.8 - g, 36.0, a, 45.5, 40.5, 46.2) + box(34.4 - g, 36.0, a - 0.3, b + 1.5, 40.5, 48.0) + pxs(34.4 - g, 36.0, [(58.4, 40.7), (61.4, 36.7), (61.7, CR_B - 0.3), (b + 1.5, CR_B - 0.3), (b + 1.5, 48.0), (58.4, 48.0)]) + box(34.4 - g, 36.0, t0 - 0.3, t1 + 0.3, h0 - 0.3, h1 + 0.3) + box(34.4 - g, 36.0, t1, a + 1.8, z0 - 0.3, z1 + 0.3)
-    path = path + crown_flange(0.3, CR_IN) + box(34.4 - g, 49.5, a - 0.3, a + 2.95, z0 - 0.3, 41.0)
+    path = path + box(PEC_W + 0.55 - g, 47.7, TAIL_Y + 0.05, WEND[1] + 0.3, 46.1, 62.0) + crown_flange(0.3, CR_IN) + box(34.4 - g, 49.5, a - 0.3, a + 2.95, z0 - 0.3, 41.0)
     return z + path + union([M.sphere(0.7, 16).translate([36.6 - d, (t0 + t1) / 2, h0]) for d in (0.0, CR_IN)])
 
 AXLE_R, COLLAR_R = 2.0, 3.4                 # wheel axle pin and its captive collar
@@ -1167,12 +1170,17 @@ def lip_room(c=0.35):
 
 def wing_zone(c=0.0):
     """Side A: the space of the hood's side piece (grown by c): from the headlight block, over its back, to the windshield and beside its foot, out to the mudguard, and the shelf under the hood's centre piece."""
-    q = [[(HS_IN - c, 6.1 - c), (40.0 + 0.4 * c, 6.1 - c), (47.4 + c, 11.4 - 0.4 * c), (47.4 + c, 45.6), (HS_IN - c, 45.6)], [(PEC_W + 0.7 - c, 44.0), (47.4 + c, 44.0), (47.4 + c, WEND[0] + 0.4 * c), (46.0 + 0.4 * c, WEND[1] + c), (PEC_W + 0.7 - c, WEND[1] + c)],
+    q = [[(HS_IN - c, 6.1 - c), (40.0 + 0.4 * c, 6.1 - c), (47.4 + c, 11.4 - 0.4 * c), (47.4 + c, 45.6), (HS_IN - c, 45.6)], [(PEC_W + 0.7 - c, 44.0), (47.4 + c, 44.0), (47.4 + c, TAIL_Y + c), (PEC_W + 0.7 - c, TAIL_Y + c)],
          [(HS_IN - c, 40.0), (PEC_W + 0.8, 40.0), (PEC_W + 0.8, 49.0), (HS_IN - c, 49.0)]]
     z0 = WZ - 1.2 * c; x, y0, y1, zt = STRIP
-    return union([pz(z0, 80.0, p) for p in q]) - (lip_room(0.42 - c) + box(0.0, PEC_W + 0.7 - c, 45.6 + c, 60.0, 0.0, 50.0)) + box(x - c, HS_IN + 1.0, y0 - c, y1 + c, z0, zt + 0.6 + c) + box(HS_IN + 0.7 - c, HS_IN + 2.1 + c, 10.6 - c, 44.2 + c, WZ - 0.9 - c, WZ + 1.0)
+    return union([pz(z0, 80.0, p) for p in q]) - (lip_room(0.42 - c) + box(0.0, PEC_W + 0.7 - c, 45.6 + c, 60.0, 0.0, 50.0)) + pz(z0, zt + 0.6 + c, shelf_outline(c)) + box(HS_IN + 0.7 - c, HS_IN + 2.1 + c, 10.6 - c, 44.2 + c, WZ - 0.9 - c, WZ + 1.0)
 
-WEND = (54.6, 56.4)                                        # the outer corner of its rear end is cut off between these (Y)
+WEND = (54.6, 56.4)                                        # the outer corner of the hood's side piece is cut off between these (Y)
+TAIL_Y = 49.0                                              # the shoulder plate ends here; behind it the hood's side piece belongs to the mudguard's top, so no thin tail stands off the robot's shoulder
+def shelf_outline(c=0.0):
+    x, y0, y1, _ = STRIP; return [(x - c, y0 - c), (HS_IN + 1.0, y0 - c), (HS_IN + 1.0, y1 + c), (x + 5.0, y1 + c), (x - c, y1 - 7.6 + c)]
+def tail_outline():
+    return [(PEC_W + 0.85, TAIL_Y + 0.35), (47.4, TAIL_Y + 0.35), (47.4, WEND[0]), (46.0, WEND[1]), (PEC_W + 0.85, WEND[1])]
 HSIDE = ((5.8, 53.9, 53.0, 51.5, 49.9, 48.1, 28.0), (20.0, 55.0, 54.7, 52.8, 50.9, 48.7, 30.5), (54.0, 57.2, 58.6, 56.2, 53.0, 49.6, 37.4), (60.0, 57.2, 59.2, 56.8, 53.3, 49.8, 38.6))      # its faces at four places along the truck: Y; height at the inner edge, on the crease, below it, on the outer crease, at the outer edge; X of the crease
 def hood_side(d=0.0):
     """The faces of the hood's side piece: a raised inner field that rises from the headlight to the windshield, a long crisp step along it, and a lower outer field with a second crease that falls to the mudguard."""
@@ -1203,11 +1211,13 @@ def wing_plate():
     """Side A shoulder plate, one big orange piece. In the truck it is the hood's side piece, from the headlight's cap to the windshield and out to the mudguard; a shelf on its inner edge, with the light grey band and its
     two round bolts, lies out of sight under the hood's centre piece. Lifted, turned and dropped back in, it is the front of the robot's shoulder, and the band runs across it, falling towards the chest."""
     z = wing_zone(); x, y0, y1, zt = STRIP; body = hood_side() ^ z
-    shelf = box(x, HS_IN + 1.6, y0, y1, WZ, zt)
+    shelf = pz(WZ, zt, shelf_outline()) + box(HS_IN, HS_IN + 1.6, y0, y1, WZ, zt)
     rim = box(HS_IN, 60.0, -5.0, 60.0, 40.0, 80.0)
     body = (body ^ rim) + shelf
     rib = box(HS_IN + 0.7, HS_IN + 2.1, 10.6, 44.2, WZ - 0.9, WZ + 0.5)                              # runs in a groove under it: no light through the seam
     body = body + rib
+    brow = [(42.8, 13.0), (44.8, 11.6), (47.0, 14.0), (47.0, 42.6), (45.0, 44.6), (42.8, 43.0)]                 # a raised, chamfered brow along the outer edge: the top tier of the shoulder on the robot
+    body = body + ((hood_side(-0.7) - hood_side(0.4)) ^ pz(44.0, 80.0, brow)) + ((hood_side(-1.4) - hood_side(0.0)) ^ pz(44.0, 80.0, offset_in(brow, 0.7)))
     body = body - lamp_cover(0.3) - wing_turned(lamp_cover(0.3), -WSWING)
     e = hull([(xx, yy, zz) for yy in (0.0, 60.0) for xx, zz in ((x - 0.1, WZ - 0.1), (x + 1.6, WZ - 0.1), (x - 0.1, WZ + 1.6))])
     tng = box(12.6, 15.4, 5.8, STRIP[1] + 1.0, WZ + 0.1, 52.8); body = body - e - tng                             # (a tongue into the grille's hollow back closes the slit between the two)
@@ -1239,33 +1249,41 @@ def grown2(pts, d):
     """A 2D section: the outline pts, grown by d."""
     return ccw(pts).offset(d, JoinType.Miter, 2.5)
 
-VUP = 14.0                                                 # the vent housing slides this far up out of the shoulder (in the truck: forwards)
-V_OUT = [(35.4, 8.0), (29.6, -4.0), (14.0, -4.0), (6.8, 4.0), (6.8, 15.4), (31.0, 15.4)]      # its outline on the robot (X, Y as in the truck; robot up is -Y)
-V_IN = [(31.0, 7.2), (27.6, -0.8), (15.4, -0.8), (10.4, 4.8), (10.4, 11.6), (29.6, 11.6)]             # its opening
+VUP = 20.0                                                 # the vent housing slides this far up out of the shoulder (in the truck: forwards)
+V_OUT = [(43.6, 4.0), (43.6, 0.6), (42.2, -5.4), (37.6, -9.4), (30.0, -10.0), (23.0, -7.4), (10.0, 0.0), (6.8, 4.0), (6.8, 15.4), (31.0, 15.4)]      # its outline on the robot (X, Y as in the truck; robot up is -Y): swept, rising outwards to a rounded outer shoulder
+V_CR = [(40.8, 2.8), (40.8, -0.4), (39.8, -4.4), (36.4, -7.0), (30.6, -7.4), (24.4, -5.2), (12.0, 1.8), (11.0, 5.6), (33.4, 5.6)]      # the raised plate on its front, one step in
+V_IN = [(37.4, 1.6), (37.0, -3.0), (34.8, -4.6), (30.8, -4.8), (17.4, 2.6), (17.4, 3.0)]             # its louvred mouth, along the slope
+V_BK = [(31.0, 7.2), (27.6, -0.8), (15.4, -0.8), (10.4, 4.8), (10.4, 11.6), (29.6, 11.6)]             # the opening in its back
 VZ = (28.4, 43.0)                                          # its back and front (Z)
-VTAIL = ((15.8, 23.0), (17.4, 21.4), (14.2, 22.6), (21.6, 25.6))       # its T rail behind it: X of the head and the neck, Y range of the head on the robot, Z of the head; the neck runs up to VNECK. The head's groove ends just above it: that is the stop
+VCZ = 45.3                                                 # the front of the raised plate (Z): just under the hood's side piece
+VTAIL = ((15.8, 23.0), (17.4, 21.4), (14.2, 19.6), (21.6, 25.6))       # its T rail behind it: X of the head and the neck, Y range of the head on the robot, Z of the head; the neck runs up to VNECK. The head's groove ends just above it: that is the stop
 VNECK = 4.0
 def vent():
-    """Side A, drawn as on the robot: the upper housing of the shoulder, a chunky bevelled orange frame round a black field with closed louvres, front and back. In the truck it is sunk in the shoulder, under the hood;
+    """Side A, drawn as on the robot: the cap of the shoulder, a swept orange housing that rises outwards, with a raised chamfered plate on its front and closed louvres in it. In the truck it is sunk in the shoulder, under the hood;
     on the robot it slides up on a T rail."""
     z0, z1 = VZ; H = lambda pts, a, b: ccw(pts).extrude(b - a).translate([0.0, 0.0, a]); mit = lambda pts, d: ccw(pts).offset(d, JoinType.Miter, 2.0).to_polygons()[0]
     lay = lambda pts, L: hull([(x, y, z) for d, z in L for x, y in mit(pts, d)])
-    shell = lay(V_OUT, ((-1.4, z0), (0.0, z0 + 1.4), (0.0, z1 - 2.0), (-2.0, z1)))
-    mouth = lay(V_IN, ((0.9, z1 + 0.05), (0.0, z1 - 1.0), (0.0, z1 - 4.2))); rear = H(V_IN, z0 - 0.1, z0 + 1.2)
-    P = [(shell - mouth - rear, ORANGE), (H(V_IN, z1 - 5.2, z1 - 4.1), BLACK), (H(V_IN, z0 + 1.0, z0 + 2.0), BLACK)]
-    fin = lambda y: hull([(x, yy, z) for x in (0.0, 40.0) for yy, z in ((y, z1 - 4.2), (y + 1.7, z1 - 4.2), (y + 1.1, z1 - 1.4), (y + 0.2, z1 - 1.4))])
-    P += [(fin(y) ^ mouth, DARK) for y in np.arange(0.2, 12.0, 2.7)]
-    P += [(rbox(8.0, 34.0, yy, yy + 1.2, z0 + 0.2, z0 + 1.4, 0.2) ^ H(V_IN, z0, z0 + 2.0), GREY_D) for yy in (0.6, 3.2, 5.8, 8.4)]            # louvres in its back, too
+    shell = lay(V_OUT, ((-1.4, z0), (0.0, z0 + 1.4), (0.0, z1 - 2.0), (-1.8, z1)))
+    crest = lay(V_CR, ((0.0, z1 - 1.0), (0.0, z1 + 1.6), (-1.5, VCZ)))
+    mouth = lay(V_IN, ((0.0, VCZ - 3.4), (0.0, VCZ - 1.0), (1.0, VCZ + 0.05))); rear = H(V_BK, z0 - 0.1, z0 + 1.2)
+    P = [(shell + crest - mouth - rear, ORANGE), (H(V_IN, VCZ - 4.4, VCZ - 3.3), BLACK), (H(V_BK, z0 + 1.0, z0 + 2.0), BLACK)]
+    fin = lambda x: hull([(xx, y, z) for y in (-12.0, 8.0) for xx, z in ((x, VCZ - 3.4), (x + 1.6, VCZ - 3.4), (x + 1.1, VCZ - 1.1), (x + 0.3, VCZ - 1.1))])
+    P += [(fin(x) ^ mouth, DARK) for x in np.arange(18.6, 37.0, 3.0)]
+    P += [(rbox(8.0, 34.0, yy, yy + 1.2, z0 + 0.2, z0 + 1.4, 0.2) ^ H(V_BK, z0, z0 + 2.0), GREY_D) for yy in (0.6, 3.2, 5.8, 8.4)]            # louvres in its back, too
+    edge = [(43.6, 0.6), (42.2, -5.4), (37.6, -9.4), (30.0, -10.0), (30.0, -8.4), (37.0, -7.9), (40.8, -4.6), (42.0, 0.6)]      # a light grey trim round its outer top corner
+    P = stacked([(H(edge, z1 - 1.4, z1 + 0.6), GREY_L)] + P)
     (h0, h1), (n0, n1), (y0, y1), (zh0, zh1) = VTAIL
     P += [(box(h0, h1, y0, y1, zh0, zh1 - 1.0), DARK), (box(n0, n1, VNECK, 14.8, zh0, z0 + 1.4) + box(n0, n1, VNECK, y1, zh0, z0 - 0.3), DARK), (M.sphere(0.6, 16).translate([(h0 + h1) / 2, y1 - 2.0, zh0]), DARK)]                      # the T rail
     turn = cyl((0.0, *SHT), 'x', TURN_R[1] + 0.3, 2 * WALL_X + 0.6, 160)                                    # its hidden inner corner is bevelled round: there the shoulder link turns past
-    return keep([(q.translate([0.0, VUP, 0.0]) - turn, c) for q, c in P])
+    tyre = cyl((40.0, *SHT), 'x', ARCH_R - 1.0, 19.6, 128)                                                 # and its outer lower one, round the wheel
+    return keep([(q.translate([0.0, VUP, 0.0]) - turn - tyre - crown_room(), c) for q, c in P])
 
 def vent_room(c=0.3):
     """Cut from the shoulder for its vent housing: its path from the truck to the robot, the T rail's groove and its two clicks."""
     z0, z1 = VZ; (h0, h1), (n0, n1), (y0, y1), (zh0, zh1) = VTAIL
     q = ccw(V_OUT).offset(c, JoinType.Miter, 2.0); sw = CS.batch_boolean([q.translate((0.0, d)) for d in np.linspace(-1.0, VUP, 30)], OpType.Add)
-    path = [sw.extrude(z1 - z0 + 2 * c).translate([0.0, 0.0, z0 - c]), box(h0 - c, h1 + c, y0 - c, y1 + VUP + c, zh0 - c, zh1 - 1.0 + c), box(n0 - c, n1 + c, VNECK - 0.5, y1 + VUP + c, zh0 - c, z0)]
+    cr = ccw(V_CR).offset(c, JoinType.Miter, 2.0); sc = CS.batch_boolean([cr.translate((0.0, d)) for d in np.linspace(-1.0, VUP, 30)], OpType.Add)
+    path = [sw.extrude(z1 - z0 + 2 * c + 0.6).translate([0.0, 0.0, z0 - c]), sc.extrude(VCZ - z1 + 2 * c).translate([0.0, 0.0, z1 - c]), box(h0 - c, h1 + c, y0 - c, y1 + VUP + c, zh0 - c, zh1 - 1.0 + c), box(n0 - c, n1 + c, VNECK - 0.5, y1 + VUP + c, zh0 - c, z0)]
     return union(path) + union([M.sphere(0.8, 16).translate([(h0 + h1) / 2, y1 - 2.0 + d, zh0]) for d in (0.0, VUP)])
 
 # ---- the body of the shoulder
@@ -1298,7 +1316,7 @@ def shoulder():
     P.append((sp - room, DARK))
     P += upper_arm(turn, plug)
     P += [(q - bed - gz - box(30.85, 60.0, 61.0, 90.0, 0.0, 60.0) - box(30.85, 60.0, 57.6, 62.0, 36.0, 42.0), c) for q, c in soft(fender(), 0.5)]      # without its rear end: its slope is on the sliding top, its leg stands beside the elbow
-    P.append((lamp_corner() - bumper_room() - crown_room(), ORANGE)); P.append((lamp_cover(), DARK))
+    P.append((lamp_corner() - bumper_room() - crown_room() - vent_room(), ORANGE)); P.append((lamp_cover() - vent_room(), DARK))
     film = box(15.3, 15.54, 14.0, 47.0, 21.35, 24.95) + box(15.3, 23.35, 11.0, 26.0, 21.1, 21.4)      # two skins too thin to print
     return keep([(q - film, c) for q, c in P])
 
