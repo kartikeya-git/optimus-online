@@ -34,7 +34,7 @@ stroke 32: clear  boots: the outer side of each boot (tail corner with the mud f
 stroke 33: clear  knees: each knee piece slides 22 mm up from behind the V and stands between it
 stroke 34: clear  arms: each side turns 90 degrees down on the shoulder joint: fender on top wit
 stroke 35: clear  bumper: each half folds 180 degrees round and lies flat behind its shoulder
-stroke 36: clear  shoulder tops: the vent housing slides 14 mm up out of each shoulder on its T 
+stroke 36: clear  shoulder tops: the vent housing slides 20 mm up out of each shoulder on its T 
 stroke 37: clear  mudguards: the top of each slides 17 mm in on its tongue; the wheel is bare, a
 stroke 38: clear  shoulder plates: lift each one (the hood's side piece) 2.0 mm forward on its p
 stroke 39: clear  shoulder plates: turn each one 112 degrees outwards: it covers the whole front
@@ -88,14 +88,14 @@ hood      chassis    3.00 /  0.60
 hood      chest      3.00 /  0.42
 fender_A  wing_A     0.19 /  0.19
 fender_A  bump_A     0.19 /  0.19
-fender_A  crown_A    0.19 /  0.19
+fender_A  crown_A    0.19 /  0.30
 fender_A  vent_A     0.19 /  0.30
 wing_A    crown_A    0.30 /  0.30
-wing_A    vent_A     3.00 /  3.00
+wing_A    vent_A     0.30 /  1.90
 crown_A   fwh_A      0.40 /  1.30
 crown_A   cab        0.28 /  3.00
 wing_A    lamp_A     0.51 /  3.00
-vent_A    lamp_A     2.78 /  3.00
+vent_A    lamp_A     0.79 /  3.00
 bump_A    lamp_A     0.20 /  3.00
 farm_A    shell_A    0.16 /  0.16
 farm_A    fwh_A      1.03 /  0.53
@@ -195,11 +195,11 @@ shang   one solid  1670
 sskirt  one solid  3545
 sblade  one solid  1148
 slink   one solid  4443
-fender  one solid  33979
-wing    one solid  9962
+fender  one solid  28879
+wing    one solid  9325
 bump    one solid  8692
-crown   one solid  4882
-vent    one solid  5959
+crown   one solid  4995
+vent    one solid  9107
 shell   one solid  1322
 lamp    one solid  2099
 farm    one solid  14849
@@ -297,8 +297,8 @@ shoulder plate in truck mode, forced 8 deg either way: BLOCKED (22.2 / 23.3 mm^3
 shoulder link in robot mode, forced 8 deg either way: BLOCKED (3.7 / 3.7 mm^3)
 shoulder plate in robot mode, forced 8 deg either way: BLOCKED (21.9 / 21.8 mm^3)
 shoulder plate lifted, turned 8 deg on from either end: 0.0 / 0.0 mm^3 (free to turn); lifted plate pulled 1.5 mm further: 24.2 mm^3 (BLOCKED by its captive head); its click ride-over lifting out in robot mode 0.06 mm^3
-vent housing on the robot, pulled 1.6 mm further up: 10.1 mm^3 (BLOCKED by the end of its groove); its click ride-over going down 0.01 mm^3
-mudguard top pushed 1.5 mm past its end in the truck 13.5 mm^3 (BLOCKED), on the robot 11.3 (BLOCKED); its click ride-over 0.05 / 0.05
+vent housing on the robot, pulled 1.6 mm further up: 10.1 mm^3 (BLOCKED by the end of its groove); its click ride-over going down 0.00 mm^3
+mudguard top pushed 1.5 mm past its end in the truck 13.5 mm^3 (BLOCKED), on the robot 11.3 (BLOCKED); its click ride-over 0.04 / 0.00
 headlight block pushed 1.5 mm past its end in the truck 0.7 mm^3 (BLOCKED), on the robot 56.7 (BLOCKED); its click ride-over 0.05 / 0.05
 exhaust pipe pushed 1.5 mm past its end in the truck 6.7 mm^3 (BLOCKED), on the robot 60.2 (BLOCKED); its click ride-over 0.09 / 0.09
 exhaust pipe turned 8 deg in its shield: BLOCKED (at least 2.6 mm^3)
@@ -307,7 +307,7 @@ lower section of the heat shield pushed 1.5 mm past its end in the truck 0.4 mm^
 fist pushed 1.5 mm past its end in the truck 335.1 mm^3 (BLOCKED), on the robot 5.0 (BLOCKED); its click ride-over 0.10 / 0.10
 helmet fin pushed 1.5 mm past its end in the truck 5.0 mm^3 (BLOCKED), on the robot 5.0 (BLOCKED); its click ride-over 0.02 / 0.02
 side pushed 4 mm back in along the shoulder pin: 0.0 mm^3 before the link swings (free), 182.1 after, 111.4 with the arm down (BLOCKED)
-upper cab in the truck, forced 5 deg either way: BLOCKED (618.9 / 618.9 mm^3)
+upper cab in the truck, forced 5 deg either way: BLOCKED (361.7 / 361.7 mm^3)
 upper cab turned, before the nose swings down, forced 5 deg either way: BLOCKED (12.2 / 12.2 mm^3)
 upper cab on the robot, forced 5 deg either way: BLOCKED (212.6 / 212.6 mm^3)
 whole torso on the skirt in the truck, forced 5 deg either way: BLOCKED (109.7 / 109.7 mm^3)
