@@ -1814,15 +1814,13 @@ def hip_flanks():
     back = hull([(x, y, z) for x, z in ((17.4, 45.8), (25.0, 45.8), (20.4, 51.6), (21.6, 55.4), (17.4, 55.4)) for y in (102.8, 103.6)])
     return both_sides(stacked([(strut, DARK)] + P + [(back, BLACK)]))
 
-PIPE_AT = (95.2, 42.6, 10.4, 36.2)                        # the chrome plumbing under the grille (robot and waist frame): its front (Y), the cross pipe's height (Z), its half width, the foot of its two down pipes (Z)
+PIPE_AT = (96.6, 42.6, 8.0)                               # the chrome plumbing under the grille (robot and waist frame): its middle (Y), its height (Z), its half width; it stays behind the latch's bar and clear of the skirt's plates
 
 def belly_pipes():
-    """The robot's chrome plumbing under the grille: a closed cross pipe that turns back into the waist at both ends, with two short down pipes that do the same, and their flanges. Solid; it joins nothing but the waist."""
-    y, z, w, z1 = PIPE_AT; L = [rod((-w, y, z), (w, y, z), 1.6, 32)]
+    """The robot's chrome plumbing under the grille: a closed cross pipe with two flanges that turns back into the waist at both ends. Solid; it joins nothing but the waist."""
+    y, z, w = PIPE_AT; L = [rod((-w, y, z), (w, y, z), 1.6, 32)]
     for s in (1, -1):
-        L += [M.sphere(1.6, 32).translate([s * w, y, z]), rod((s * w, y, z), (s * w, 101.2, z), 1.6, 32), rod((s * 7.6, y, z), (s * 8.8, y, z), 2.2, 32),
-              M.sphere(1.3, 32).translate([s * 4.8, y, z]), rod((s * 4.8, y, z), (s * 4.8, y, z1), 1.3, 32), M.sphere(1.3, 32).translate([s * 4.8, y, z1]), rod((s * 4.8, y, z1), (s * 4.8, 99.0, z1), 1.3, 32),
-              rod((s * 4.8, y, z1 + 2.4), (s * 4.8, y, z1 + 3.8), 1.9, 32)]
+        L += [M.sphere(1.6, 32).translate([s * w, y, z]), rod((s * w, y, z), (s * w, 101.2, z), 1.6, 32), rod((s * 5.6, y, z), (s * 6.8, y, z), 2.2, 32)]
     return [(union(L), SILVER)]
 
 def waist():
@@ -3191,7 +3189,7 @@ def build():
     side = box(-36.0, 36.0, 56.6, 75.5, 30.0, 48.6) + box(-31.4, 31.4, 57.0, 75.5, 48.0, 60.4) + box(-31.4, 31.4, 75.0, 115.0, 30.0, 60.2) + box(-36.0, 36.0, 72.6, 75.5, 30.0, 60.0) + box(-31.6, 31.6, 54.0, 57.2, 52.8, 60.4); cabp = [(q - side, c) for q, c in cabp] + [(q ^ side, DARK if c != SILVER else c) for q, c in cabp]           # behind the shoulders it is dark: on the robot it is the recess beside the narrow belly
     cabp.append((rnd(hull([(s * x, y, z) for s in (1,) for x, y, z in ((14.9, 72.4, 33.6), (31.4, 72.4, 33.6), (31.4, 74.3, 33.6), (14.9, 74.3, 33.6), (14.9, 72.4, 31.0), (30.4, 72.4, 31.0), (30.4, 74.3, 31.0), (14.9, 74.3, 31.0))]), 0.3), DARK)); cabp.append((cabp[-1][0].mirror([1, 0, 0]), DARK))
     strut, pocket = belly_struts(); cabp = keep([(q - pocket - strut, c) for q, c in cabp] + [(union([q for q, _ in cabp]) ^ strut, GREY_D)])
-    slot_ = box(-12.4, 12.4, 93.2, 97.0, 5.0, 45.2) + union([box(*mirror_box((8.4, 12.4, 96.0, 101.6, 5.0, 45.2), k)) + box(*mirror_box((3.2, 6.8, 96.0, 99.4, 5.0, 45.2), k)) for k in (1, -1)])
+    slot_ = box(-10.0, 10.0, 94.65, 99.3, 5.0, 45.2) + box(5.3, 10.0, 94.1, 101.6, 5.0, 45.2) + box(-10.0, -5.3, 94.1, 101.6, 5.0, 45.2)      # the slot the waist's plumbing leaves the cab by
     cabp = keep([(q - ring_step(False), c) for q, c in cabp]); foot = union([q for q, _ in cabp]) ^ box(-60.0, 60.0, 0.0, 200.0, SPLIT[0] - 0.6, SPLIT[0])
     ribs = ring_ribs() ^ M.extrude(foot.project(), 80.0)
     m.add('cab', 'chassis', _dark_in(dk, cabp) + [(ribs, DARK), (px(-5.0, 5.0, [(73.0, 33.5), (73.0, 30.3), (87.0, 30.3), (89.0, 32.6), (89.3, 33.5)]), DARK)] + chest_boss() + [(latch_bar(), GREY)], 'cab')
