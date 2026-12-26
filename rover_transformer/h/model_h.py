@@ -1344,9 +1344,9 @@ def upper_arm(turn, plug):
     ribs = union([box(0.0, 40.0, v, v + 0.9, 0.0, 45.0) for v in (59.4, 62.4, 65.4, 68.4)])
     rams = union([cyl((x, 61.8, z), 'y', 0.85, 20.0, 32) for x in (20.9, 24.5) for z in (f0(0, 61.8, -0.75)[2], b0(0, 61.8, -0.75)[2])])
     body = up - room - cut_ - dark - rams
-    P.append((body - collar, GREY_L)); P.append((body ^ collar, DARK)); P.append(((fill ^ up) - room - ribs - rams, DARK)); P.append(((rams ^ up) - room, SILVER)); P.append((side - room, GREY)); P.append(((up ^ dark) - room - rnd(hull(octo(73.0, 16.2, 29.2, 13.4, 29.4, 3.4) + octo(76.0, 16.2, 29.2, 13.4, 29.4, 3.4)), 0.2), DARK))
+    P.append((body - collar, DARK)); P.append((body ^ collar, BLACK)); P.append(((fill ^ up) - room - ribs - rams, GREY_D)); P.append(((rams ^ up) - room, SILVER)); P.append((side - room, GREY_D)); P.append(((up ^ dark) - room - rnd(hull(octo(73.0, 16.2, 29.2, 13.4, 29.4, 3.4) + octo(76.0, 16.2, 29.2, 13.4, 29.4, 3.4)), 0.2), DARK))
     P.append((union([bolts('z', (30.0 if n > 0 else 12.8), [(18.8, 76.2), (26.6, 76.2)], s=n, r=0.45, h=0.6) for n in (1, -1)]), GREY_D))
-    eye = rnd(hull(octo(79.0, 18.9, 28.4, 16.2, 26.2, 2.0) + octo(88.0, 18.9, 30.6, 15.8, 28.6, 1.6)), 0.4) + cyl((24.75, *ELB), 'x', EYE_R, 12.3, 96)                              # the elbow: a dark round drum on a short neck, grooved like two rollers
+    eye = rnd(hull(octo(79.0, 18.9, 28.4, 16.2, 26.2, 2.0) + octo(88.0, 18.9, 30.6, 15.8, 28.6, 1.6)), 0.4) + (cyl((24.75, *ELB), 'x', EYE_R, 12.3, 96) ^ M.sphere(9.3, 96).translate([24.75, *ELB]))                              # the elbow: a dark round drum on a short neck, grooved like two rollers
     eye = eye - union([cyl((x, *ELB), 'x', 10.0, w, 96) - cyl((x, *ELB), 'x', EYE_R - 1.0, 2.0, 96) for x, w in ((20.6, 0.7), (24.75, 1.6), (28.9, 0.7))])
     dim = union([M.sphere(0.8, 20).translate([31.0, ELB[0] - 6.0 * np.cos(np.radians(t)), ELB[1] - 6.0 * np.sin(np.radians(t))]) for t in range(0, 91, 15)])
     P.append((eye - cyl((25.0, *ELB), 'x', 3.2 + SC, 20.0, 56) - dim, DARK))
@@ -1389,33 +1389,6 @@ def tank(x0, x1, y0, y1, k=3.0, d=0.0):
     z0, z1 = TK
     return hull([(x, y, z) for y in (y0, y1) for x, z in ((x0, z0 + d), (x1 - k, z0 + d), (x1 - d, z0 + k), (x1 - d, z1 - k), (x1 - k, z1 - d), (x0, z1 - d))])
 
-# ---- the gauntlet: the shield on the front of the forearm. It is drawn in robot coordinates (side A; front = -Y) with the elbow at 15 degrees, and mapped back to the elbow guard's
-GNT_AT = np.array((-36.7, 198.499, 115.95))
-def on_forearm(q):
-    c, s = np.cos(np.radians(75.0)), np.sin(np.radians(75.0)); R = np.array([(-1.0, 0.0, 0.0), (0.0, -c, -s), (0.0, -s, c)])
-    return q.transform(np.column_stack([R, -R @ GNT_AT]).tolist())
-
-def gauntlet():
-    """One wide faceted shield under the elbow, swelling below it and drawn in at the wrist, its upper outer corner flared out, a grooved waist, a bolted grey bar across it and a grey cuff.
-    A closed armour plate. Everything is where nothing else passes in any step or pose."""
-    def sec(z, x0, x1, yf, yr, yb=138.0):
-        rx = (x0 + x1) / 2 - 1.0
-        return [(x0, yb, z), (x0, yr, z), (x0 + 2.2, yf + 0.9, z), (rx - 1.4, yf, z), (rx + 1.4, yf, z), (x1 - 1.6, yf + 1.2, z), (x1, yr + 0.4, z), (x1, yb, z)]
-    hp = lambda pts: M.hull_points(np.array(pts, float))
-    S = [sec(-7.0, -82.2, -75.2, 134.0, 135.6), sec(-2.0, -83.0, -74.9, 132.4, 134.6), sec(11.0, -83.0, -74.9, 130.8, 133.4), sec(13.0, -86.4, -74.9, 130.4, 133.2), sec(24.0, -86.4, -74.9, 129.4, 132.6), sec(30.0, -86.4, -75.2, 129.8, 133.0), sec(34.0, -85.6, -76.0, 132.4, 134.8)]
-    body = union([hp(a + b) for a, b in zip(S, S[1:])]) - box(-95.0, -60.0, 115.0, 133.8, 8.8, 12.6)
-    fin = hp([(x, y, z) for x, z in ((-86.4, 24.0), (-77.0, 31.0), (-79.0, 37.5), (-86.4, 40.0)) for y in (136.3, 139.6)]) + hp([(x, y, z) for x, z in ((-86.4, 24.0), (-77.0, 31.0), (-86.4, 34.0)) for y in (133.4, 139.6)])      # its upper outer corner flares, blunt
-    cuff = hp([(x, y, z) for x, y in ((-83.0, 137.0), (-83.0, 133.4), (-81.0, 131.6), (-76.8, 131.6), (-74.9, 133.4), (-74.9, 137.0)) for z in (-8.6, -3.4)])
-    line = lambda a, b, w=0.8: hp([(x + dx, y, z + dz) for x, z in (a, b) for dx in (-w / 2, w / 2) for dz in (-w / 2, w / 2) for y in (110.0, 145.0)])
-    skin = body - body.translate([0.0, 0.7, 0.0])
-    ink = skin ^ union([line((-83.6, 31.0), (-80.2, 25.0)), line((-80.2, 25.0), (-80.2, 14.0)), line((-77.6, 31.0), (-77.6, 22.0)), line((-77.6, 22.0), (-76.4, 19.0)), line((-80.2, 6.0), (-78.0, 0.0))])
-    zone = hp([(x, y, z) for x, z in ((-90.0, 16.4), (-70.0, 11.6), (-70.0, 15.8), (-90.0, 20.6)) for y in (110.0, 145.0)])
-    bar = (body.translate([0.0, -0.8, 0.0]) ^ zone) - body
-    dots = union([M.sphere(0.6, 16).translate([x, y, z]) for x, y, z in ((-83.6, 130.6, 18.0), (-76.8, 130.9, 16.2))])
-    lamp = M.sphere(1.1, 20).translate([-79.0, 132.3, 3.0]) - box(-90.0, -60.0, 132.6, 150.0, -10.0, 20.0)
-    P = [(body - ink, ORANGE), (ink, BLACK), (bar, GREY_L), (dots - bar, GREY_D), (fin - body, ORANGE), (cuff - body, GREY_L), (lamp - body, AMB)]
-    return [(on_forearm(q), c) for q, c in P]
-
 def elbow_guard():
     """Side A elbow guard, the root of the forearm: the orange block behind the front tank's face with the mudguard's rear leg, split by a dark notch into the two points beside the elbow; the
     rear tank; a light grey collar low behind the elbow. It turns on the elbow pin and carries the lower door (the forearm's inner half) and the front tank's face."""
@@ -1450,8 +1423,7 @@ def elbow_guard():
     ins = box(30.0, 35.5, 75.4, 98.0, 9.0, 30.4); P = [(q - ins, c) for q, c in P[:2 + n0]] + [(union([q for q, _ in P[:2 + n0]]) ^ ins, DARK)] + P[2 + n0:]                 # its side towards the elbow is dark
     hole = cyl((36.9, y, zh), 'x', 2.0 + SC, 8.8, 48) + cyl((40.6, y, zh), 'x', 2.9 + SC, 1.9, 48) + union([M.sphere(0.7, 16).translate([34.6, y, zh + d]) for d in (2.6, -2.6)])
     hole = hole + box(30.0, 35.4, 110.4, 124.6, 9.0, 30.6) + door_lip(0.3) + union([q for q, _ in turned([(door_lip(0.3), 0)])])
-    G = gauntlet(); skirt = union([q for q, _ in G])
-    return keep([(q - hole - skirt, c) for q, c in P] + [(q - hole, c) for q, c in G])
+    return keep([(q - hole, c) for q, c in P])
 
 def door_lip(c=0.0):
     """A lip on the door's lower outer edge (a small sill in the truck): on the robot it lies over the seam between the two halves of the forearm."""
@@ -1552,15 +1524,18 @@ def door_armour(cab_pieces):
 def fist():
     """Side A fist, in one piece, as it lies in the door: knuckles forwards, thumb down (on the robot: thumb to the front, back of the hand outwards, palm to the body). It is closed and holds nothing."""
     x0, x1, z0, z1 = GAR[0] + 0.3, GAR[1] - 0.3, GAR[2] + 0.3, GAR[3] - 0.3; P = []
-    P.append((rbox(22.0, 30.6, 80.4, 93.2, z0 + 0.4, z1 - 0.4, 0.6), DARK))                                   # palm
-    P.append((rhull([(x, y, z) for x, e in ((28.6, 0.0), (31.2, 0.0), (x1, 0.9)) for y, z in ((81.6 + e, z0 + 1.0 + e), (81.6 + e, z1 - 1.0 - e), (92.4 - e, z1 - 1.0 - e), (92.4 - e, z0 + 1.0 + e))], 0.3), GREY_L))      # back of the hand
-    for k in range(4):                                                                                  # fingers
-        a = z0 + 0.05 + 5.25 * k; b = a + 4.95; d = (0.7, 0.0, 0.3, 1.1)[k]
+    P.append((rbox(22.0, 30.6, 80.4, 93.2, z0 + 0.4, z1 - 0.4, 0.6), BLACK))                                  # palm
+    P.append((rhull([(x, y, z) for x, e in ((28.6, 0.0), (30.6, 0.0), (x1 - 0.5, 0.9)) for y, z in ((82.4 + e, z0 + 1.0 + e), (82.4 + e, z1 - 1.0 - e), (92.4 - e, z1 - 1.0 - e), (92.4 - e, z0 + 1.0 + e))], 0.3), DARK))      # back of the hand
+    P.append((rhull([(x, y, z) for x, e in ((x1 - 0.9, 0.0), (x1, 0.7)) for y, z in ((84.4 + e, z0 + 3.4 + e), (84.4 + e, z1 - 3.4 - e), (90.6 - e, z1 - 5.0 - e), (90.6 - e, z0 + 5.0 + e))], 0.15), GREY_D))      # its armour plate
+    for k in range(4):                                                                                  # four curled fingers, each in three joints
+        a = z0 + 0.05 + 5.25 * k; b = a + 4.75; d = (0.7, 0.0, 0.3, 1.1)[k]
         seg = lambda pts, rr=0.55: rnd(hull([(x, y, z) for x, y in pts for z in (a, b)]), rr)
-        P.append((seg([(25.0, 82.4), (30.4, 82.4), (31.5, 80.8), (30.6, 76.6 + d), (28.6, 75.2 + d), (25.4, 77.4 + d)]), GREY_D))
-        P.append((seg([(28.4, 77.8 + d), (28.4, 75.0 + d), (26.8, 74.9 + d), (20.4, 74.9 + d), (19.0, 76.2 + d), (20.0, 78.6 + d), (25.0, 79.0 + d)]), DARK))
-        P.append((seg([(20.8, 76.2 + d), (18.8, 76.0 + d), (x0, 77.8 + d), (x0, 83.6), (18.8, 85.0), (21.6, 84.4), (22.6, 80.0)]), GREY_D))
-    P.append((rhull([(x, y, z) for x, y in ((x0, 92.0), (22.8, 92.6), (22.8, 87.6), (20.6, 85.4), (x0, 86.0)) for z in (z0 + 0.2, z0 + 7.0)], 0.6), GREY))                # thumb
+        P.append((seg([(25.0, 82.0), (30.2, 82.0), (31.3, 80.8), (30.6, 77.6 + d), (25.4, 79.6 + d)]), DARK))
+        P.append((seg([(30.2, 77.0 + d), (28.6, 75.2 + d), (20.4, 74.9 + d), (19.0, 76.2 + d), (20.0, 78.6 + d), (27.0, 79.4 + d)]), BLACK))
+        P.append((seg([(20.4, 76.6 + d), (18.8, 76.0 + d), (x0, 77.8 + d), (x0, 83.6), (18.8, 85.0), (21.6, 84.4), (22.6, 80.0)]), DARK))
+        P.append((rhull([(x, y, z) for x, e in ((30.2, 0.0), (x1 - 0.1, 0.55)) for y, z in ((77.4 + d + e, a + 0.45 + e), (77.4 + d + e, b - 0.45 - e), (81.4 - e, b - 0.45 - e), (81.4 - e, a + 0.45 + e))], 0.12), GREY_D))      # knuckle plate
+    P.append((rhull([(x, y, z) for x, y in ((x0, 92.0), (22.8, 92.6), (22.8, 87.6), (20.6, 85.4), (x0, 86.0)) for z in (z0 + 0.2, z0 + 7.0)], 0.6), DARK))                # thumb
+    P.append((rhull([(x, y, z) for x, y in ((x0, 86.6), (21.4, 85.0), (21.4, 80.8), (19.4, 79.4), (x0, 81.0)) for z in (z0 + 0.2, z0 + 4.6)], 0.6), BLACK))              # its tip, over the fingers
     env = hull(octo(60.0, x0, x1, z0, z1, FC) + octo(120.0, x0, x1, z0, z1, FC))
     P = [(q ^ env, c) for q, c in P]
     P.append((hull(octo(92.4, x0, x1, z0, z1, FC) + octo(93.4, x0, x1, z0, z1, FC)), DARK)); P.append((box(20.8, 29.2, 93.0, 97.0, 47.4, z1), DARK)); P.append((box(x0, x1, 95.7, 99.3, 46.5, z1), DARK))      # wrist, neck, flange

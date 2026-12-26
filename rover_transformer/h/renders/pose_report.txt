@@ -97,7 +97,7 @@ crown_A   cab        0.28 /  3.00
 wing_A    lamp_A     0.51 /  3.00
 vent_A    lamp_A     0.79 /  3.00
 bump_A    lamp_A     0.20 /  3.00
-farm_A    shell_A    0.16 /  0.07
+farm_A    shell_A    0.16 /  0.16
 farm_A    fwh_A      1.03 /  0.53
 farm_A    crown_A    0.65 /  3.00
 hood      wing_A     0.22 /  3.00
@@ -130,8 +130,8 @@ fender_A  farm_A     0.29 /  0.28
 farm_A    door_A     0.29 /  0.30
 door_A    fist_A     0.24 /  0.24
 door_A    fplate_A   0.24 /  0.24
-farm_A    shell_A    0.16 /  0.07
-fender_A  door_A     2.31 /  0.60
+farm_A    shell_A    0.16 /  0.16
+fender_A  door_A     2.53 /  0.60
 stack_A   sleeve_A   0.20 /  0.09
 cab       door_A     0.25 /  3.00
 fender_A  fwh_A      0.40 /  0.40
@@ -195,16 +195,16 @@ shang   one solid  1670
 sskirt  one solid  3545
 sblade  one solid  1148
 slink   one solid  4443
-fender  one solid  28905
+fender  one solid  28814
 wing    one solid  9325
 bump    one solid  8692
 crown   one solid  4995
 vent    one solid  9107
 shell   one solid  1322
 lamp    one solid  2099
-farm    one solid  17356
+farm    one solid  14849
 door    one solid  4029
-fist    one solid  4935
+fist    one solid  4772
 stack   one solid  2002
 pipe    one solid  1035
 hipj    one solid  3318
@@ -304,7 +304,7 @@ exhaust pipe pushed 1.5 mm past its end in the truck 6.7 mm^3 (BLOCKED), on the 
 exhaust pipe turned 8 deg in its shield: BLOCKED (at least 2.6 mm^3)
 tank face opened up to 20 deg from the truck / from the robot: its click ride-over 0.01 / 0.01 mm^3 (free to flip)
 lower section of the heat shield pushed 1.5 mm past its end in the truck 0.4 mm^3 (BLOCKED), on the robot 3.2 (BLOCKED); its click ride-over 0.02 / 0.02
-fist pushed 1.5 mm past its end in the truck 335.1 mm^3 (BLOCKED), on the robot 5.0 (BLOCKED); its click ride-over 0.10 / 0.10
+fist pushed 1.5 mm past its end in the truck 334.2 mm^3 (BLOCKED), on the robot 5.0 (BLOCKED); its click ride-over 0.10 / 0.10
 helmet fin pushed 1.5 mm past its end in the truck 5.0 mm^3 (BLOCKED), on the robot 5.0 (BLOCKED); its click ride-over 0.02 / 0.02
 side pushed 4 mm back in along the shoulder pin: 0.0 mm^3 before the link swings (free), 182.1 after, 111.4 with the arm down (BLOCKED)
 upper cab in the truck, forced 5 deg either way: BLOCKED (361.7 / 361.7 mm^3)
@@ -338,4 +338,4 @@ legs all min       {('rbody_A', 'rbody_B'): 4154.98, ('rbody_A', 'knee_B'): 164.
 twist in, leg out  clear   lowest point z -126.8
 arms max           clear   lowest point z -144.3
 == 6. balance
-centre of mass (solid) x 0.0, y 141.2; the feet reach from y 93.7 to 170.7: stands
+centre of mass (solid) x 0.0, y 141.3; the feet reach from y 93.7 to 170.7: stands
