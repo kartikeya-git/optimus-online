@@ -623,17 +623,19 @@ def wheel_on_axle(wy, wx=WX, w=WW):
     return [(s - bore, c) for s, c in rover_wheel((wx, wy, WR), r=WR, w=w)]
 
 # The front wheel rides on an arm: pivot and knuckle both on print-in-place pins along Z. On the robot the arm swings 90 degrees out and the wheel stands high on the outer side of the shoulder.
-WPIVOT, WKNUCK = (29.5, 28.5), (29.0, 48.0)                   # (X, Y) of the arm's pivot in the shoulder and of the knuckle at its end
-WARM_Z = (24.2, 27.2)                                          # the arm is a flat link above the shoulder pin's line
-KN = (27.4, 31.4, 46.0, 50.0, 19.0, 23.9)                      # the knuckle block under the arm's end: it holds the axle
+WPIVOT, WKNUCK = (29.5, 28.5), (28.6, 48.0)                   # (X, Y) of the arm's pivot in the shoulder and of the knuckle at its end
+WARM_Z = (23.3, 28.0)                                          # the arm is a flat link, 4.7 mm thick, above the shoulder pin's line
+KN = (27.0, 31.0, 46.0, 50.0, 19.0, 23.0)                      # the knuckle block under the arm's end: it holds the axle
 WPATH = [(0.0, 0.0), (30.0, 11.0), (60.0, 30.0), (90.0, -8.0)]     # (arm swing, wheel's yaw) at the ends of the three steps
+WHEAD = (19.2, 20.4, 2.2)                                      # the head on the foot of the pivot pin (z0, z1, radius): it can't lift out
+WCLICK = (-2.1, 0.9)                                           # the arm's click, from the pivot, in the truck; it rides under the arm
 
 def warm_bar(c=0.0):
-    return hull([(x + (r + c) * np.cos(a), y + (r + c) * np.sin(a), z) for (x, y), r in ((WPIVOT, 2.2), (WKNUCK, 2.6)) for a in np.linspace(0, 2 * np.pi, 33)[:-1] for z in (WARM_Z[0] - c, WARM_Z[1] + c)])
+    return hull([(x + (r + c) * np.cos(a), y + (r + c) * np.sin(a), z) for (x, y), r in ((WPIVOT, 3.0), (WKNUCK, 2.8)) for a in np.linspace(0, 2 * np.pi, 33)[:-1] for z in (WARM_Z[0] - c, WARM_Z[1] + c)])
 
 def pin_flange(c=0.0):
     """The wall that holds the outer end of the shoulder pin, under the wheel arm."""
-    return box(24.9 - c, 31.0 + c, 42.0 - c, 54.0 + c, 13.0 - c, 23.8 + c)
+    return box(24.9 - c, 31.0 + c, 42.0 - c, 54.0 + c, 13.0 - c, 23.0 + c)
 
 def wpose(th, ph):
     """Truck pose -> arm swung th degrees, wheel yawed ph degrees: 3x4 for the knuckle, the arm's own 3x4."""
@@ -644,24 +646,26 @@ def wheel_room():
     """Everything the arm and the knuckle pass through on the way out: cut from the shoulder."""
     stations = [(a0 + (a1 - a0) * t, b0 + (b1 - b0) * t) for (a0, b0), (a1, b1) in zip(WPATH, WPATH[1:]) for t in np.linspace(0, 1, 11)]
     x0, x1, y0, y1, z0, z1 = KN
-    knuck = box(x0 - 0.35, x1 + 0.35, y0 - 0.35, y1 + 0.35, z0 - 0.35, z1 + 0.3) + cyl((*WKNUCK, 28.0), 'z', 2.65, 2.0, 48) + cyl((30.5, WKNUCK[1], WR), 'x', AXLE_R + 0.4, 3.0, 40)
+    knuck = box(x0 - 0.35, x1 + 0.35, y0 - 0.35, y1 + 0.35, z0 - 0.35, z1 + 0.3) + cyl((*WKNUCK, 28.8), 'z', 2.65, 2.2, 48) + cyl((30.5, WKNUCK[1], WR), 'x', AXLE_R + 0.4, 3.0, 40)
     out = []
     for th, ph in stations:
         N, A = wpose(th, ph); out += [warm_bar(0.3).transform(A), knuck.transform(N)]
-    hole = cyl((*WPIVOT, 24.9), 'z', 1.7, 7.4, 48)
-    dimples = union([M.sphere(0.62, 16).translate([x, y, WARM_Z[1]]) for x, y in ((WPIVOT[0] - 1.8, WPIVOT[1] + 0.5), (WPIVOT[0] + 0.5, WPIVOT[1] + 1.8))])
+    hz0, hz1, hr = WHEAD
+    hole = cyl((*WPIVOT, (hz1 + WARM_Z[0]) / 2), 'z', 1.7, WARM_Z[0] - hz1 + 0.2, 48) + cyl((*WPIVOT, (hz0 + hz1) / 2), 'z', hr + 0.3, hz1 - hz0 + 0.6, 48)
+    dx, dy = WCLICK; dimples = union([M.sphere(0.82, 20).translate([WPIVOT[0] + u, WPIVOT[1] + v, WARM_Z[0]]) for u, v in ((dx, dy), (dy, -dx))])
     return union(out) + hole + dimples
 
 def wheel_arm():
-    bar = warm_bar() - cyl((*WKNUCK, 25.7), 'z', 1.7, 4.0, 48)
-    pins = cyl((*WPIVOT, 24.9), 'z', 1.4, 6.8, 48)
-    click = M.sphere(0.52, 16).translate([WPIVOT[0] - 1.8, WPIVOT[1] + 0.5, WARM_Z[1]])
-    return [(bar + pins + click - box(31.2, 40.0, 0.0, 60.0, 20.0, 30.0), BLACK)]      # flat beside the tyre
+    hz0, hz1, hr = WHEAD
+    bar = warm_bar() - cyl((*WKNUCK, 25.6), 'z', 1.7, 8.0, 48)
+    pin = cyl((*WPIVOT, (hz0 + WARM_Z[0] + 0.3) / 2), 'z', 1.4, WARM_Z[0] + 0.3 - hz0, 48) + cyl((*WPIVOT, (hz0 + hz1) / 2), 'z', hr, hz1 - hz0, 48)
+    click = M.sphere(0.52, 20).translate([WPIVOT[0] + WCLICK[0], WPIVOT[1] + WCLICK[1], WARM_Z[0]])
+    return [(bar + pin + click - box(31.2, 40.0, 0.0, 60.0, 15.0, 32.0), BLACK)]      # flat beside the tyre
 
 def wheel_knuckle():
-    a = axle(WKNUCK[1], x0=29.0)
-    x0, x1, y0, y1, z0, z1 = KN
-    block = box(x0, x1, y0, y1, z0, z1) + cyl((*WKNUCK, (z1 + 27.6) / 2), 'z', 1.4, 27.6 - z1 + 0.2, 48) + cyl((*WKNUCK, 28.0), 'z', 2.2, 1.0, 48)
+    a = axle(WKNUCK[1], x0=WKNUCK[0])
+    x0, x1, y0, y1, z0, z1 = KN; top = WARM_Z[1] + 0.3
+    block = box(x0, x1, y0, y1, z0, z1) + cyl((*WKNUCK, (z1 - 0.2 + top + 0.1) / 2), 'z', 1.4, top + 0.1 - z1 + 0.2, 48) + cyl((*WKNUCK, top + 0.5), 'z', 2.2, 1.0, 48)
     return [(block - a[0][0], DARK)] + a
 
 def front_wheel():
@@ -3153,7 +3157,7 @@ def build():
     m.add('spine', 'chest', spine(), 'hood')
     nc = nose_cuts(); m.add('hood', 'spine', keep([(q - nc, c) for q, c in nose_centre()]) + [(both_solid(cyl((8.65, *GRL), 'x', 0.75, 6.7, 40)), SILVER)], 'hood')
     m.add('grille', 'hood', keep([(q - knuckle_room() - cyl((0.0, *GRL), 'x', 1.0, 24.5, 40), c) for q, c in soft(grille())]) + [((grille_lug() + both_solid(M.sphere(0.4, 16).translate([H3_G[0] + 0.1, GRL[0], GRL[1] + 1.35]))) - cyl((0.0, *GRL), 'x', 1.0, 40.0, 40), SILVER)] + grille_wings(), 'grille')
-    m.side('slink_', 'cab', [(q - warm_bar(0.3) - pin_flange(0.3) - cyl((*WKNUCK, 28.0), 'z', 2.6, 2.6, 48), c) for q, c in shoulder_link()], 'arm')      # notched where the wheel arm and the pin's flange lie against it
+    m.side('slink_', 'cab', [(q - warm_bar(0.3) - pin_flange(0.3) - cyl((*WKNUCK, 28.8), 'z', 2.6, 2.4, 48), c) for q, c in shoulder_link()], 'arm')      # notched where the wheel arm and the pin's flange lie against it
     door = door_armour(full)
     near = seam([q for q, _ in keep(cabp) + chest_boss() + keep(chestp) + door]) + box(30.0, 34.6, 73.0, 75.6, 33.9, 37.4) + box(29.9, 33.0, 74.9, 77.2, 32.6, 34.2) + box(33.0, 34.3, 73.0, 91.0, 33.2, 51.5) + \
         box(30.0, 34.3, 55.6, 58.5, 44.05, 46.0)       # 0.25 mm seam all round: the fender is a moving part
