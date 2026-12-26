@@ -1,4 +1,4 @@
-"""Sculpting tools for model H: rounded (filleted) solids, panel-line grooves, revolved parts and the off-road wheel.
+"""Sculpting tools for model H: rounded (filleted) solids, panel-line grooves, revolved parts and the wheel.
 
 Everything returns manifold3d solids in the truck frame (mm, X lateral, Y rearward, Z up)."""
 import sys
@@ -131,66 +131,44 @@ def _cyl_pts(cx, cy, cz, pts):
     """(axial x, radius, angle) -> world points around the axle through (cx, cy, cz)."""
     return [(cx + x, cy + rr * np.cos(t), cz + rr * np.sin(t)) for x, rr, t in pts]
 
-def rover_wheel(c, r=19.5, w=14.0, n=12):
-    """Off-road toy wheel (truck sheet 'wheel & fender'), axle along X, outer face +X.
-    Tyre: a revolved carcass with a tall, bulged sidewall, a bead ring and round shoulders, wrapped in 2n big filleted
-    tread blocks in two staggered rows; each block runs over the shoulder and down the sidewall as a lug and has a sipe
-    cut across it. Rim (about half the tyre radius, like the sheet): bright rolled lip, deep gunmetal dish with ten
-    spokes over a dark well, a stepped silver hub with eight lug nuts and a dark centre cap."""
+def rover_wheel(c, r=19.5, w=14.0, n=26):
+    """Road wheel (truck sheet 'Wheel & Fender', robot sheet side view), axle along X, outer face +X.
+    Tyre: one revolved body with a flat crown, crisp shoulders and a low sidewall; three grooves round it and n thin cuts across make four rows of flat, square blocks, the cuts of the inner and
+    the outer rows half a block apart; short cuts run down over the shoulders. Rim 62 % of the tyre's diameter: a bright rolled lip, a light grey dish with ten round-cornered windows over a dark
+    well, and a stepped hub with eight nuts and a dark cap."""
     cx, cy, cz = c
     h = w / 2
-    rr = r * 0.53                                   # rim lip radius
-    td = 3.0                                        # tread depth
-    rc = r - td                                     # carcass crown radius
-    sw = []                                         # sidewall, bead to shoulder, bulging outwards at mid height
-    for s in np.linspace(0.0, 1.0, 9):
-        sw.append((rr + 1.4 + (rc - 2.6 - rr - 1.4) * s, h - 0.8 + 0.8 * (1 - (2 * s - 1) ** 2)))
-    sh = [(rc - 2.6 + 2.6 * np.sin(t), h - 3.4 + 2.6 * np.cos(t)) for t in np.radians(np.linspace(8, 90, 8))]
-    half = [(rr - 0.6, h - 1.6), (rr + 0.4, h - 1.6), (rr + 1.0, h - 1.1)] + sw + sh
-    carcass = half + [(rad, -a) for rad, a in half[::-1]]
-    P = [(revolve_x(carcass, c, 160), TYRE)]
-    P.append((revolve_x([(rr + 1.2, h - 1.2), (rr + 2.6, h - 1.0), (rr + 2.9, h - 0.55), (rr + 2.4, h - 0.3), (rr + 1.3, h - 0.6)],
-                        c, 160), TYRE))                                                        # bead ring on the sidewall
-    pitch = 2 * np.pi / n
+    rr = r * 0.62                                   # rim lip radius
+    td = 1.3                                        # tread depth
+    half = [(rr - 0.6, h - 1.6), (rr + 0.4, h - 1.6), (rr + 1.0, h - 1.1), (rr + 1.4, h - 0.5), (rr + 2.2, h + 0.1), (rr + 3.2, h + 0.4), (r - 3.6, h + 0.5), (r - 2.6, h + 0.3), (r - 1.4, h - 0.3), (r - 0.5, h - 1.0), (r, h - 1.7)]
+    body = revolve_x(half + [(rad, -a) for rad, a in half[::-1]], c, 160)
+    x1 = h * 0.50; ring = lambda a, g: revolve_x([(r - td, a - g / 2), (r - td, a + g / 2), (r + 1.0, a + g / 2 + 0.15), (r + 1.0, a - g / 2 - 0.15)], c, 160)
+    cuts = [ring(0.0, 1.0)] + [ring(s * x1, 0.9) for s in (1, -1)]; pitch = 2 * np.pi / n; g = 0.45 / r
     for j in range(n):
-        for side in (1, -1):
-            t0 = pitch * (j + (0.0 if side > 0 else 0.5))
-            a = pitch * 0.30
-            pts = []
-            for x, rad, k in ((-0.9, r, 1.0), (h - 2.5, r, 1.0), (h - 0.2, r - 1.5, 0.98), (h + 0.7, r - 4.0, 0.90),
-                              (h + 0.6, r - 6.4, 0.84), (-0.9, rc - 0.7, 1.0), (h - 3.2, rc - 0.7, 1.0), (h - 1.7, rc - 1.0, 0.95),
-                              (h - 1.3, r - 7.2, 0.84)):
-                ang = a * k * (rad / r) ** -0.2
-                pts += [(side * x, rad, t0 - ang), (side * x, rad, t0 + ang)]
-            blk = rhull(_cyl_pts(cx, cy, cz, pts), 0.7)
-            q = t0 + a * 0.18 * side                                                            # sipe across the block
-            sp = _cyl_pts(cx, cy, cz, [(side * x, rad, q + d) for x in (0.6, h - 1.6) for rad in (r + 0.5, r - 1.1)
-                                       for d in (-0.022, 0.022)])
-            P.append((blk - hull(sp), TYRE))
+        for s in (1, -1):
+            t = pitch * (j + (0.0 if s > 0 else 0.25)); u = t + pitch / 2
+            cuts.append(hull(_cyl_pts(cx, cy, cz, [(s * x, rad, t + d) for x in (0.2, x1) for rad in (r + 1.0, r - td) for d in (-g, g)])))
+            cuts.append(hull(_cyl_pts(cx, cy, cz, [(s * x, rad, u + d) for x, rad in ((x1, r + 1.0), (x1, r - td), (h + 1.2, r + 1.0), (h - 0.6, r - td), (h - 0.1, r - 3.4), (h + 1.2, r - 3.4)) for d in (-1.25 * g, 1.25 * g)])))
+    P = [(body - union(cuts), TYRE)]
+    P.append((revolve_x([(rr + 1.3, h - 0.9), (rr + 2.4, h - 0.2), (rr + 2.7, h + 0.25), (rr + 2.1, h + 0.35), (rr + 1.4, h - 0.2)], c, 160), TYRE))      # bead ring on the sidewall
     o = h - 1.0                                                                                 # rim face plane
-    dish = [(0.0, -h + 2.0), (rr - 0.4, -h + 2.0), (rr - 0.4, o - 1.4), (rr - 1.6, o - 1.6), (r * 0.40, o - 4.0),
-            (r * 0.40, o - 4.6), (0.0, o - 4.6)]
-    P.append((revolve_x(dish, c, 96), RIM))                                                     # deep gunmetal dish
-    lip = [(rr - 1.8, o - 1.9), (rr - 0.6, o - 2.2), (rr + 0.35, o - 1.6), (rr + 0.45, o - 0.6), (rr + 0.1, o - 0.15),
-           (rr - 0.6, o - 0.2), (rr - 1.4, o - 0.9)]
+    dish = [(0.0, -h + 2.0), (rr - 0.4, -h + 2.0), (rr - 0.4, o - 1.4), (rr - 1.4, o - 1.6), (r * 0.52, o - 3.4), (r * 0.52, o - 4.6), (0.0, o - 4.6)]
+    P.append((revolve_x(dish, c, 96), GREY_L))
+    lip = [(rr - 1.7, o - 1.9), (rr - 0.6, o - 2.2), (rr + 0.35, o - 1.6), (rr + 0.45, o - 0.6), (rr + 0.1, o - 0.15), (rr - 0.6, o - 0.2), (rr - 1.4, o - 0.9)]
     P.append((revolve_x(lip, c, 128), SILVER))                                                  # bright rolled lip
-    web = revolve_x([(r * 0.21, o - 4.2), (r * 0.42, o - 4.2), (r * 0.42, o - 2.9), (r * 0.37, o - 2.4), (r * 0.21, o - 2.4)], c, 96)
-    wins = []
+    web = revolve_x([(r * 0.23, o - 4.2), (r * 0.53, o - 4.2), (r * 0.53, o - 3.0), (r * 0.47, o - 2.2), (r * 0.36, o - 1.7), (r * 0.23, o - 1.7)], c, 96); wins = []
     for j in range(10):
         t = 2 * np.pi * (j + 0.5) / 10
-        poly = [(cy + R * np.cos(t + s * da), cz + R * np.sin(t + s * da))
-                for R, da, s in ((r * 0.245, np.radians(8.5), -1), (r * 0.245, np.radians(8.5), 1),
-                                 (r * 0.395, np.radians(12.5), 1), (r * 0.395, np.radians(12.5), -1))]
-        wins.append(rounded_poly_x(cx + o - 5.0, cx + o - 1.5, poly, 0.55))
-    P.append((web - union(wins), RIM))                                                          # ten spokes
-    P.append((cyl((cx + o - 4.45, cy, cz), 'x', r * 0.41, 0.3, 64), BLACK))                     # dark well behind the spokes
-    hub = [(0.0, o - 3.2), (r * 0.235, o - 3.2), (r * 0.235, o - 2.1), (r * 0.215, o - 1.8), (r * 0.17, o - 1.75),
-           (r * 0.155, o - 1.2), (r * 0.12, o - 0.85), (0.0, o - 0.8)]
-    P.append((revolve_x(hub, c, 64), SILVER))                                                   # stepped silver hub
-    P.append((revolve_x([(0.0, o - 1.0), (r * 0.105, o - 1.0), (r * 0.10, o - 0.4), (r * 0.07, o - 0.05), (0.0, o + 0.0)], c, 48), GREY_D))
+        poly = [(cy + R * np.cos(t + s * da), cz + R * np.sin(t + s * da)) for R, da, s in ((r * 0.345, np.radians(8.0), -1), (r * 0.345, np.radians(8.0), 1), (r * 0.475, np.radians(10.0), 1), (r * 0.475, np.radians(10.0), -1))]
+        wins.append(rounded_poly_x(cx + o - 5.0, cx + o - 1.2, poly, 0.75))
+    P.append((web - union(wins), GREY_L))                                                       # the disc with its ten windows
+    P.append((cyl((cx + o - 4.45, cy, cz), 'x', r * 0.51, 0.3, 64), BLACK))                     # dark well behind them
+    hub = [(0.0, o - 3.2), (r * 0.285, o - 3.2), (r * 0.285, o - 1.6), (r * 0.265, o - 1.3), (r * 0.19, o - 1.3), (r * 0.175, o - 0.8), (r * 0.14, o - 0.5), (0.0, o - 0.45)]
+    P.append((revolve_x(hub, c, 64), SILVER))                                                   # stepped hub
+    P.append((revolve_x([(0.0, o - 1.0), (r * 0.12, o - 1.0), (r * 0.115, o - 0.2), (r * 0.08, o + 0.1), (0.0, o + 0.15)], c, 48), GREY_D))
     nuts = []
     for t in np.linspace(0, 2 * np.pi, 9)[:-1] + np.pi / 8:
-        nuts.append(cyl((cx + o - 1.6, cy + np.cos(t) * r * 0.195, cz + np.sin(t) * r * 0.195), 'x', 0.42, 0.7, 6))
-        nuts.append(M.sphere(0.27, 12).translate([cx + o - 1.25, cy + np.cos(t) * r * 0.195, cz + np.sin(t) * r * 0.195]))
+        nuts.append(cyl((cx + o - 1.15, cy + np.cos(t) * r * 0.228, cz + np.sin(t) * r * 0.228), 'x', 0.45, 0.7, 6))
+        nuts.append(M.sphere(0.28, 12).translate([cx + o - 0.8, cy + np.cos(t) * r * 0.228, cz + np.sin(t) * r * 0.228]))
     P.append((union(nuts), GREY_D))
     return P
