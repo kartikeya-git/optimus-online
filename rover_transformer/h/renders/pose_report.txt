@@ -37,24 +37,25 @@ stroke 35: clear  bumper: each half folds 180 degrees round and lies flat behind
 stroke 36: clear  shoulder tops: the vent housing slides 20 mm up out of each shoulder on its T 
 stroke 37: clear  mudguards: the top of each slides 17 mm in on its tongue; the wheel is bare, a
 stroke 38: clear  front wheels: swing each wheel arm a third of the way out, so the wheel leaves
-stroke 39: {('fender_A', 'fwh_A'): 0.36, ('fender_B', 'fwh_B'): 0.36}  front wheels: swing each arm on to two thirds, the wheel turned out so it pass
+stroke 39: clear  front wheels: swing each arm on to two thirds, the wheel turned out so it pass
 stroke 40: clear  front wheels: swing each arm right out, to its click: the wheel stands high on
-stroke 41: clear  shoulder plates: lift each one (the hood's side piece) 2.0 mm forward on its p
-stroke 42: clear  shoulder plates: turn each one 112 degrees outwards: it covers the whole front
-stroke 43: clear  plate lock: press each one 2.0 mm back in; the key under it drops into the sec
-stroke 44: clear  elbow guards: the silver face of each front tank folds 180 degrees back on its
-stroke 45: clear  forearms: each lower cab door turns 180 degrees on the hinge at its lower edge
-stroke 46: clear  forearm plates: slide the orange plate on the front of each forearm 9 mm up ov
-stroke 47: clear  fists: each fist slides 19 mm out of the end of the forearm
-stroke 48: clear  side skirts: flare out 10 degrees
-stroke 49: clear  side skirts: a lower plate slides 17 mm down out of each
-stroke 50: clear  centre plate: its green tip slides 11 mm down
-stroke 51: clear  arms: bend each elbow 30 degrees, clear of the legs
-stroke 52: clear  stance: swing each leg 11 degrees to the side and roll its foot 11 degrees in,
-stroke 53: clear  roof: the middle of the cab roof and fairing opens 180 degrees back on its hin
-stroke 54: clear  head: it swings 90 degrees up out of the cab with its collar, until the collar
-stroke 55: clear  head: it is pulled 4 mm up on its neck post, until it clicks
-stroke 56: clear  head: the two fins of the helmet slide 9 mm up and back out of its sides
+stroke 41: clear  wheel arches: swing the top skin of each shoulder cap up and right over, to it
+stroke 42: clear  shoulder plates: lift each one (the hood's side piece) 2.0 mm forward on its p
+stroke 43: clear  shoulder plates: turn each one 112 degrees outwards: it covers the whole front
+stroke 44: clear  plate lock: press each one 2.0 mm back in; the key under it drops into the sec
+stroke 45: clear  elbow guards: the silver face of each front tank folds 180 degrees back on its
+stroke 46: clear  forearms: each lower cab door turns 180 degrees on the hinge at its lower edge
+stroke 47: clear  forearm plates: slide the orange plate on the front of each forearm 9 mm up ov
+stroke 48: clear  fists: each fist slides 19 mm out of the end of the forearm
+stroke 49: clear  side skirts: flare out 10 degrees
+stroke 50: clear  side skirts: a lower plate slides 17 mm down out of each
+stroke 51: clear  centre plate: its green tip slides 11 mm down
+stroke 52: clear  arms: bend each elbow 30 degrees, clear of the legs
+stroke 53: clear  stance: swing each leg 11 degrees to the side and roll its foot 11 degrees in,
+stroke 54: clear  roof: the middle of the cab roof and fairing opens 180 degrees back on its hin
+stroke 55: clear  head: it swings 90 degrees up out of the cab with its collar, until the collar
+stroke 56: clear  head: it is pulled 4 mm up on its neck post, until it clicks
+stroke 57: clear  head: the two fins of the helmet slide 9 mm up and back out of its sides
 == 2. joint gaps (mm), truck / robot
 bshelf_A  waist      0.14 /  0.25
 bskirt_A  bshelf_A   0.25 /  0.25
@@ -94,11 +95,11 @@ fender_A  bump_A     0.19 /  0.19
 fender_A  crown_A    0.19 /  0.30
 fender_A  vent_A     0.19 /  0.30
 wing_A    crown_A    0.30 /  0.30
-wing_A    vent_A     0.30 /  1.90
+wing_A    vent_A     0.76 /  1.90
 crown_A   fwh_A      0.40 /  3.00
 crown_A   cab        0.28 /  3.00
 wing_A    lamp_A     0.51 /  3.00
-vent_A    lamp_A     0.79 /  3.00
+vent_A    lamp_A     0.45 /  3.00
 bump_A    lamp_A     0.20 /  3.00
 farm_A    shell_A    0.16 /  0.16
 farm_A    fwh_A      1.03 /  3.00
@@ -137,10 +138,12 @@ farm_A    shell_A    0.16 /  0.16
 fender_A  door_A     2.53 /  0.60
 stack_A   sleeve_A   0.20 /  0.09
 cab       door_A     0.25 /  3.00
-fender_A  fwh_A      0.70 /  0.24
-fender_A  warm_A     0.10 /  0.10
+fender_A  fwh_A      0.70 /  0.58
+fender_A  warm_A     0.29 /  0.29
 warm_A    wknk_A     0.30 /  0.30
 wknk_A    fwh_A      0.40 /  0.40
+vent_A    arch_A     0.29 /  0.29
+arch_A    fwh_A      3.00 /  1.34
 cab       fender_A   0.24 /  2.28
 cab       sarm_A     3.00 /  3.00
 cab       grille     3.00 /  0.20
@@ -176,7 +179,7 @@ cheek_A   toe_A      0.90 /  0.60
 cheek_A   pod_A      3.00 /  3.00
 rwh1_A    pod_A      0.30 /  0.30
 rwh2_A    pod_A      0.36 /  0.36
-truck mode, moving neighbours closer than 0.17 mm: waist/bshelf_A 0.14, waist/latch 0.12, chest/pec_A 0.11, fender_A/warm_A 0.10, warm_A/vent_A 0.10, farm_A/shell_A 0.16
+truck mode, moving neighbours closer than 0.17 mm: waist/bshelf_A 0.14, waist/latch 0.12, chest/pec_A 0.11, farm_A/shell_A 0.16
 == 3. connectivity (volume, mm^3)
 mirr    one solid  329
 bshelf  one solid  661
@@ -200,14 +203,15 @@ ctip    one solid  446
 shang   one solid  1670
 sskirt  one solid  3545
 sblade  one solid  1148
-slink   one solid  4301
-fender  one solid  28369
+slink   one solid  4294
+fender  one solid  28050
 wing    one solid  9814
 bump    one solid  8692
 crown   one solid  4995
-vent    one solid  9107
-warm    one solid  303
-wknk    one solid  266
+vent    one solid  7850
+warm    one solid  568
+wknk    one solid  267
+arch    one solid  594
 shell   one solid  1322
 lamp    one solid  2066
 farm    one solid  14849
@@ -314,8 +318,8 @@ tank face opened up to 20 deg from the truck / from the robot: its click ride-ov
 lower section of the heat shield pushed 1.5 mm past its end in the truck 0.4 mm^3 (BLOCKED), on the robot 3.2 (BLOCKED); its click ride-over 0.02 / 0.02
 fist pushed 1.5 mm past its end in the truck 334.2 mm^3 (BLOCKED), on the robot 5.0 (BLOCKED); its click ride-over 0.10 / 0.10
 helmet fin pushed 1.5 mm past its end in the truck 5.0 mm^3 (BLOCKED), on the robot 5.0 (BLOCKED); its click ride-over 0.02 / 0.02
-side pushed 4 mm back in along the shoulder pin: 0.0 mm^3 before the link swings (free), 179.4 after, 108.5 with the arm down (BLOCKED)
-upper cab in the truck, forced 5 deg either way: BLOCKED (361.7 / 361.7 mm^3)
+side pushed 4 mm back in along the shoulder pin: 0.0 mm^3 before the link swings (free), 175.2 after, 103.2 with the arm down (BLOCKED)
+upper cab in the truck, forced 5 deg either way: BLOCKED (360.7 / 360.7 mm^3)
 upper cab turned, before the nose swings down, forced 5 deg either way: BLOCKED (12.2 / 12.2 mm^3)
 upper cab on the robot, forced 5 deg either way: BLOCKED (212.6 / 212.6 mm^3)
 whole torso on the skirt in the truck, forced 5 deg either way: BLOCKED (109.7 / 109.7 mm^3)
@@ -346,4 +350,4 @@ legs all min       {('rbody_A', 'rbody_B'): 4154.98, ('rbody_A', 'knee_B'): 164.
 twist in, leg out  clear   lowest point z -126.8
 arms max           clear   lowest point z -144.3
 == 6. balance
-centre of mass (solid) x 0.0, y 141.2; the feet reach from y 93.7 to 170.7: stands
+centre of mass (solid) x 0.0, y 141.3; the feet reach from y 93.7 to 170.7: stands
