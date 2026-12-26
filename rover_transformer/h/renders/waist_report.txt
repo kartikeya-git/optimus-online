@@ -1,4 +1,4 @@
-torso with arms: 4.4 N, balance point y 149.0 z 78.9; whole robot 9.1 N, y 141.8 z 11.0
+torso with arms: 4.4 N, balance point y 149.0 z 78.9; whole robot 9.1 N, y 141.8 z 11.1
 the torso settles 0.30 mm; then it stands on:
    chassis on waist: x -14.0..-6.2, y 116.5..125.6, z 51.3
    chassis on waist: x -2.2..2.2, y 117.2..126.4, z 51.3

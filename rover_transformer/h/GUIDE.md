@@ -2,7 +2,7 @@
 
 This is the living reference for model H, the print-in-place Rover Mk II truck that transforms into the robot. Update it every time a joint, part or step changes; section 11 is the change log.
 
-**The target is the two new sheets of 2026-12-25**, one for the truck and one for the robot (the top rows of `renders/truck_front.jpg` and `renders/robot_step17.jpg`). They replace all older sheets. The model is brought to them in stages. Done: the truck's front with the chest, abs, shoulders and exhausts (stage 1); the truck's rear body, the legs, the skirt and the feet (stage 2). Next: the arms and the head. Section 1.4 lists what still differs.
+**The target is the two new sheets of 2026-12-25**, one for the truck and one for the robot (the top rows of `renders/truck_front.jpg` and `renders/robot_step18.jpg`). They replace all older sheets. The model is brought to them in stages. Done: the truck's front with the chest, abs, shoulders and exhausts (stage 1); the truck's rear body, the legs, the skirt and the feet (stage 2); the leg sides, the arms and the head (stage 3). Section 1.4 lists what still differs.
 
 **Contents**
 1. Overview and status
@@ -31,29 +31,37 @@ The toy prints as **one closed truck** (256 × 102 mm; 92 mm high to the roof, 1
 | Legs (step 2) | done | After the two new sheets: slim, flat-faced light grey thighs with one long recessed panel; a dark ribbed knee between two orange bars, with the arms of a wide light grey V on either side; under it a square panel, an amber lamp, silver ribs and a square plate; shins that taper at the knee and the ankle, with angled green facets; the wheels stand free on the outer side and show from the front; dark grey feet with light grey toe blocks and a short orange stripe under a stepped ankle. 13 transformation strokes, then 6 posable click joints per leg, with locks on the hip and knee. The wheel pod with its two wheels turns 180°, so the wheels are at the back of the leg, and the truck's mudguard folds in as the shin's green outer side (`renders/legs.jpg`, `renders/feet.jpg`, `renders/leg_steps.jpg`, `locks_section.png`) |
 | Skirt | done | The structural core of the robot, between the torso and the legs (section 1.2): the torso stands and locks on it, it carries both hips, and the front, side and back skirts hang on it. After the new robot sheet: green front flaps whose upper half is a light grey facet, meeting a light grey centre plate with an amber lamp and a green tip with two orange bars; one long green slab on each side, with a dark raised panel, that hangs at an angle and hides the side of the hip (`renders/waist.jpg`; how it folds: `renders/skirt.jpg`, `renders/leg_steps.jpg`) |
 | Shoulders | done | After the new robot sheet: a large solid orange plate (the hood's side piece) with a light grey diagonal band and two round bolts that falls towards the chest, a vent housing with black louvres in an orange frame on top, an orange body that tapers to the arm (the mudguard's front with its top slid in), the wheel behind and below. The bumper half lies flat behind the shoulder and closes its back (`renders/shoulders.jpg`) |
-| Arms | done | Each whole side of the front of the truck is one arm. Slim light grey upper arm that tapers to a black elbow with round covers, behind the orange shoulder. The panel behind the wheel and the step box are the pointed orange elbow guard. The elbows stand bent 30°. The next stages make them less boxy. The forearm is the cab side with its door, the side panel and the stack boxes; the outer face of the side tank flips over them as an orange shell with light grey plates; the inner side is dark green (`renders/arms.jpg`) |
-| Fists | done | To the robot sheet's size. Each fist is folded in two inside the door: it slides out, its outer half swings round beside the inner half, and a push back in locks it (`renders/fists.jpg`) |
-| Exhausts | done | One plain polished pipe a side with a slanted top in an upright perforated heat shield. On the robot they stand upright either side of the head, and the pipes sink 18 mm into their shields (`renders/stacks.jpg`). The new sheet has no chimneys; **they stay up all the same, that is decided** (section 1.4) |
+| Arms | done | Each whole side of the front of the truck is one arm. In plain words: a light grey upper arm that narrows to a round dark elbow, and a forearm of closed armour plates with louvres. The panel behind the front wheel with the first silver tank's back is the orange elbow guard with its two points; the rear tank runs on to the wrist beside it. The lower half of the cab door turns under the elbow and is the inner half of the forearm; the front tank's silver face folds back and is the light grey louvred plate outside. Elbows bent 15° (`renders/arms.jpg`, `renders/arm_steps.jpg`) |
+| Fists | done | One solid fist a side, closed and empty: four fingers in a row and the thumb across. It lies in the lower door and slides 18.6 mm out (`renders/arms.jpg`) |
+| Exhausts | done | One plain polished pipe a side with a slanted top in an upright perforated heat shield of two sections; the lower one slides up over the upper one first. On the robot they stand upright either side of the head, and the pipes sink 18 mm into their shields (`renders/stacks.jpg`). The new sheet has no chimneys; **they stay up all the same, that is decided** (section 1.4) |
 | Chest | done | After the new robot sheet: two large dark windows, each in its own thick orange frame, a light grey brow with two bolts above, the whole grille below as the abs, two amber headlights a side close beside it, a dark stepped waist (`renders/chest.jpg`, `renders/chest_steps.jpg`; section 1.1) |
 | Back | done | After the new robot sheet: a louvred rack behind the cab, between the stacks: two orange-framed panels with light grey bezels and dark louvres, a light grey spine plate in an orange frame between them. Under it, on the lower cab, dark stepped plates with light grey vertebra plates down the middle. The open roof hatch lies flat behind the head (`renders/back.jpg`) |
-| Head and roof | done | The robot's own head, after the robot sheet's helmet, sculpted in depth: the face is a prow with its middle 4 to 5 mm ahead of its cheeks, the eyes sit deep under the brow, the crest leans back over a faceted helmet. It lies face down inside the cab. The middle of the cab roof opens back like a hatch, the head swings up on a collar, and it turns left and right (`renders/head.jpg`) |
+| Head and roof | done | After the new robot sheet: a tall narrow helmet with a raised crest and an amber lamp, a V-shaped brow, pale blue eyes, a light grey face plate, round orange ear discs, and two long fins that slide 9 mm up and back out of the helmet's sides. The head lies face down inside the cab. The middle of the cab roof opens back like a hatch, the head swings up on a collar, is pulled 4 mm up on its post, and turns left and right (`renders/head.jpg`) |
 | Back skirt | done | Two green flaps in a V behind the hips, each with a slanted amber lamp, and a light grey plate between them. Their brackets carry the back of the torso |
 
-Robot: 176.8 mm wide, 112.5 mm deep, 278.4 mm tall to the tips of the head's fins and 285.9 mm to the top of the exhausts. It stands with its legs 11° out and its toes straight ahead, as on the sheet. Width against height (to the fins) is 0.635; on the robot sheet 0.64.
+Robot: 175.8 mm wide, 100.6 mm deep, 289.4 mm tall to the tips of the head's fins; the exhausts end lower. It stands with its legs 11° out and its toes straight ahead, as on the sheet. Width against height (to the fins) is 0.61; on the robot sheet 0.64 (the head and its fins grew 11 mm).
 
 | Head, mm | Ours | Robot sheet, at our size |
 |---|---|---|
-| Chin to the top of the helmet | 21 | about 21 |
-| Width over the ears | 24 | about 24 |
-| Top of the helmet above the shoulder blocks | 5 | about 4.5 |
-| Fins above the helmet | 5 | 5 to 7 |
+| Height of the helmet | 25 (was 22) | about 30 |
+| Width over the ears | 26 | about 31 |
+| Fins above the crest | 7 | about 8 |
 
-| Front view, mm | Before | Now | Robot sheet, at our size |
+The head is about 17 % smaller than the sheet's: it has to fit the well in the cab.
+
+| Arm heights from the ground, in % of the height to the fins | First version of stage 3 | Now | Robot sheet |
 |---|---|---|---|
-| Width over the shoulders | 196 | 177 | about 177 |
-| Forearm with its armour | 33 | 37 | about 38 |
-| Fist, across the knuckles | 23 | 23 | about 24 |
-| Fist, height below the forearm | 20 | 20 | about 20 |
+| Points of the elbow guard | 69.0 | 69.0 | 68.6 |
+| Elbow's axis | 62.6 | 62.6 | 66.3 |
+| Wrist | 46.0 | 49.1 | 51.1 |
+| Lower end of the elbow guard | 43.8 | 45.1 | 48.9 |
+| Lower end of the fist | 40.3 | 43.5 | 42.9 |
+
+| Front view, mm | Now | Robot sheet, at our size |
+|---|---|---|
+| Width over the shoulders | 176 | about 185 |
+| Forearm with its armour | 35 | about 40 |
+| Fist, across the knuckles | 21 | about 25 |
 
 ### 1.1 The chest, after the new robot sheet
 
@@ -80,7 +88,7 @@ There are no loose slats, no flank plates, no lamps under the windows and no gra
 
 **Why the chest isn't wider:** the shoulders stand beside it and the arms swing past it. The upper cab behind the windows stays 65 mm wide, because the doors lie beside it in the truck.
 
-**How it folds:** as before. The nose folds up, turns with the cab, lets the grille hang and swings down; the window halves tilt 38° forward on three lugs at the foot of the glass. New: the headlights no longer fold round the belly. They slide in on slanting rails behind the grille right at the start (stroke 3), so the nose folds up as one narrow block.
+**How it folds:** as before. The nose folds up, turns with the cab, lets the grille hang and swings down; the window halves tilt 38° forward on three lugs at the foot of the glass. New: the headlights no longer fold round the belly. They slide in on slanting rails behind the grille right at the start (stroke 4), so the nose folds up as one narrow block.
 
 **Exhausts:** they stay on the back of the upper cab and always upright. On the outer shoulders they would tip forward with the arms.
 
@@ -89,7 +97,7 @@ There are no loose slats, no flank plates, no lamps under the windows and no gra
 The skirt is the part between the torso and the legs, and every load goes through it:
 
 1. **Torso:** the back of the lower cab stands on a wide web (28 mm). At its foot are a rib and two feet, which stand in sockets in the skirt's waist block.
-2. **Back of the torso:** the torso's balance point lies behind the waist block, so its back needs a support of its own. The two arms of the back skirt reach 11 mm out behind the block and carry the cab's floor. Each arm is a shelf bracket: a pin on the block's rear edge holds it, and its lower edge leans on the block.
+2. **Back of the torso:** the torso's balance point lies behind the waist block, so its back needs a support of its own. The two arms of the back skirt reach 14 mm out behind the block and carry the cab's floor. Each arm is a shelf bracket: a pin on the block's rear edge holds it, and its lower edge leans on the block.
 3. **Holding down:** the grille's foot stands in the front of the skirt, with a tab on each side. At the back the waist latch hooks over a bar under the cab's floor.
 4. **Hips:** the block passes the load through lugs on both sides of each hip into the hip pins, over the middle of the thighs, and the hip lock's dogs.
 5. **Legs:** thigh, knee lock, shin, ankle, sole.
@@ -108,9 +116,9 @@ The skirt is the part between the torso and the legs, and every load goes throug
 
 | | Before (commit 8121702) | Now |
 |---|---|---|
-| What the torso stands on | one key, 4.0 mm wide and 5.2 mm deep | 28.0 mm wide, 34.3 mm front to back |
-| Torso's balance point | 16 mm **behind** the key; only the post in its bore stopped it tipping | inside the support, 6 mm from its rear edge |
-| How far the torso can lean before it tips, if nothing held it | 7° sideways, none backwards | 36° sideways, 21° back, 55° forward |
+| What the torso stands on | one key, 4.0 mm wide and 5.2 mm deep | 28.0 mm wide, 37.1 mm front to back |
+| Torso's balance point | 16 mm **behind** the key; only the post in its bore stopped it tipping | inside the support, 4.6 mm from its rear edge |
+| How far the torso can lean before it tips, if nothing held it | 7° sideways, none backwards | 27° sideways, 10° back, 50° forward. It was 21° back before the new arms: they hang further back and the head is taller. The latch holds the torso down in any case |
 | Neck between the torso's foot and the cab | 7.2 × 12.1 mm, 61 mm² | 28.0 × 4.5 mm, 76 mm² (the folded hood needs 1 mm of the web's front) |
 | Stress in it: own weight (5 N) | 0.1 MPa | 0.1 MPa |
 | 10 N sideways | 12 MPa | 2 MPa |
@@ -118,7 +126,7 @@ The skirt is the part between the torso and the legs, and every load goes throug
 | Hip pin, standing on one leg | 6 MPa; 19 MPa with 20 N pressed down | 3 MPa; 11 MPa |
 | Picked up by the torso | the post's flange | the latch: 4 MPa in its hook |
 | Play at the waist, each way | turning 7.8°, sideways 1.3°, back 0.8°, forward 2.0° | turning 1.3°, sideways 1.5°, back 1.0°, forward 1.3° |
-| Whole robot on its feet, before it tips | 17° forward, 11° back, 20° sideways | 16° forward, 11° back, 23° sideways: the feet and the stance decide this, not the skirt. It was 14° back and 29° sideways before the legs grew longer and stood closer (section 1.4) |
+| Whole robot on its feet, before it tips | 17° forward, 11° back, 20° sideways | 17° forward, 11° back, 23° sideways: the feet and the stance decide this, not the skirt. It was 14° back and 29° sideways before the legs grew longer and stood closer (section 1.4) |
 
 ### 1.3 The truck's front and proportions
 
@@ -169,10 +177,16 @@ The truck is 256 × 102 × 107 mm with the pipes, 92 mm to the roof.
 
 ### 1.4 What still differs from the two new sheets
 
-**For the next stage:**
+**Arms and head: only the nearest shape, and why:**
 
-- **Arms:** less boxy, tapered forearms. The elbows are bent 30° for now, so the forearms look high.
-- **Head:** taller, narrower helmet with longer fins. The eyes are pale blue already.
+- **Forearm in several plates:** guard, tanks, door and louvred plate lie side by side with seams between them; the sheet's forearm is one shell round the arm. Each plate is a piece of the truck's side.
+- **Elbow's axis** 3.7 % of the height lower than on the sheet: it has to clear the front wheel, which stands behind the shoulder.
+- **Arms hang straight down**; the sheet's are held about 15° out from the body. The shoulder has no joint for that.
+- **The points of the elbow guard** run out thinner than 0.6 mm at their very ends.
+- **Head** about 17 % smaller than on the sheet, for the well in the cab.
+- **Fist** 21 mm wide instead of about 25: it is one solid piece that has to fit into the door.
+- **Truck side:** the rear tank ends 20 mm in front of the rear wheels, the lower door is a little narrower than the window above it (a dark strip shows behind it), and the vent on the lower cab side is gone.
+- **Red lamps** lie under the soles on the robot. The step in the heel is dressed, not gone.
 
 **Front, chest and shoulders: only the nearest shape, and why:**
 
@@ -188,9 +202,9 @@ The truck is 256 × 102 × 107 mm with the pipes, 92 mm to the roof.
 
 **Rear of the truck: only the nearest shape, and why:**
 
-- **Mudguards:** straight, with a cut-off front corner; the sheet's arches also run down in front of the first wheel. That lower part would stand out in front of the shin on the robot.
+- **Mudguards:** straight, with a cut-off front corner that comes down in front of the first wheel, lower part dark. The sheet's arches run further down there; that would stand out as a fin beside the ankle on the robot.
 - **Deck plates:** lighter grey than on the sheet, because they are the light plates on the back of the robot's legs.
-- **Silver boxes and side tanks:** they belong to the arms and wait for the next stage. The sheet has two large silver tanks there.
+- **Side tanks:** two silver tanks a side as on the sheet, but shorter and closer together: they are the elbow guard and the outer forearm.
 
 **The legs in numbers**, in % of the height to the fins (heights from the ground):
 
@@ -210,16 +224,15 @@ Where the lower body is only the nearest shape, and why:
 
 - **Knee height:** the shin holds two wheels one behind the other and is as long as the truck's bed. The bed grew 8 mm, so the shin did too, and the knee sits 15 mm higher than on the sheet. The thigh kept its length (54 mm from the hip joint to the knee joint).
 - **Wheels only a little higher:** 1 mm. The whole leg grew by 10 mm, but most of that is above the wheels.
-- **Ankle:** seen from the side the neck between shin and foot is a plain dark block, and a gap stays between the foot and its heel block. The sheet has a round joint there.
+- **Ankle:** a round dark disc covers the neck between shin and foot, and a wedge stands behind it; a gap stays between the foot and its heel block.
 - **Thighs:** no flared lower side plates. They have to pass through the hollow in the shin.
-- **Side skirts:** they hang 10 to 14° out, not about 25°, and are thinner from the front than on the sheet. In the truck they lie beside the hips under the doors, in a gap of about 9 mm.
+- **Side skirts:** they hang 10° out, not about 25°: the forearms hang 2 mm beside them. They are up to 11 mm thick; in the truck they lie beside the hips under the doors, and there is no room for more.
 - **Wheel pod:** its dark plate shows behind the wheels, with the four hinge arms of the mudguard and a round pivot, and it ends in a dark arch under the lower wheel.
-- **Balance:** the robot tips at 11° back and 23° sideways (was 14 and 29): it is 10 mm taller, its legs stand closer, and the feet are narrower.
+- **Balance:** the robot tips at 17° forward, 11° back and 23° sideways. The new arms hang behind the middle; hollows in the arms and a longer heel (13 mm, with a lip) brought it back to that.
 - **Knee key:** the small yellow tab of the knee lock stays visible at the knee's outer side: you push it to unlock the knee.
 
 Where the arms and the back are only the nearest shape, and why:
 
-- **Arm length:** the forearm is the cab side with its 45 mm deep door, which unfolds right behind the wheel arch; there is no room for a shorter arm that telescopes.
 - **Back panels:** 24.8 mm wide and 26 mm high (sheet: 28 × 30). The exhausts stand beside them in the truck, and the rack has to turn past the doors with the cab.
 
 **Decided difference: the chimneys stay up.** The sheet has none, but ours keep standing upright beside the head (the user's decision, 2026-12-25). Their pipes sink 18 mm into the heat shields on the robot. This is not an open item.
@@ -230,7 +243,7 @@ Where the arms and the back are only the nearest shape, and why:
 
 | Item | Qty | Spec | Where |
 |---|---|---|---|
-| Filament | about 490 g plus supports (solid volume 798 cm³) | PLA or PLA+ (PETG works with clearance tuning, see 3) | the truck, in one print |
+| Filament | about 460 g plus supports (solid volume 751 cm³) | PLA or PLA+ (PETG works with clearance tuning, see 3) | the truck, in one print |
 | Disc magnets | **6** | 6 mm Ø × 2 mm, neodymium N35 or stronger | 3 per leg, inner faces of the rear body (2 shin, 1 foot) |
 | Glue (optional) | a drop each | thin CA, only if a magnet is loose in its pocket | magnet pockets |
 
@@ -277,12 +290,12 @@ The model was checked in software only; no physical test print yet. Treat the se
 | Torso post in its bore | 0.3 mm | skirt |
 | Torso feet, back skirt arms, waist latch | 0.25 to 0.3 mm (0.12 and 0.14 at the click bumps) | skirt |
 | Shoulder shaft, link eye, door hinge, shoulder plate's post, bumper hinge | 0.2 to 0.3 mm | arms |
-| Vent housing's rail, mudguard top's tongues, forearm shell's hinge | 0.2 to 0.3 mm | arms |
+| Vent housing's rail, mudguard top's tongues, tank face's hinge, forearm plate, fist | 0.2 to 0.3 mm | arms |
 | Chest turntable, hood hinges, grille hinge, headlight rails, windshield hinges | 0.3 to 0.35 mm | chest |
 | Rear mudguard: hinge pins and knuckles | 0.3 mm (0.6 to the shin beside it in the truck) | wheel pod |
-| Roof hatch, collar and head: hinge pins, neck post, seams | 0.3 mm (0.2 at the click bumps) | roof, head |
+| Roof hatch, collar and head: hinge pins, neck post, helmet fins, seams | 0.3 mm (0.2 at the click bumps) | roof, head |
 | Upper cab to lower cab | 0.4 mm | the seam at the hood line, round the whole cab |
-| Exhaust rails and arms, pipe in its shield | 0.25 to 0.3 mm (0.1 to 0.2 at the click bumps) | exhausts |
+| Exhaust rails and arms, the shield's lower section, pipe in its shield | 0.25 to 0.3 mm (0.1 to 0.2 at the click bumps) | exhausts |
 | Fender seam | 0.17 to 0.25 mm | fender against the cab, hood, bumper and door, and the shoulder plate in its bed: the tightest seams in the print, with the two click bumps in the skirt above |
 | Lock key in its channel and slot | 0.3 mm | knee lock key (bar, tooth, slots) |
 | Stance dogs in their sockets | 0.32 mm | hip lock |
@@ -299,14 +312,13 @@ If your printer fuses 0.3 mm gaps, the scale-up fix is not to enlarge the whole 
    2. hips: rock gently a few degrees each way until the pawl clicks freely;
    3. twist, abduction, knee, ankle tilt and roll: work each a few clicks;
    4. slides: shin on the thigh, ankle, toe, heel and knee piece, a little at a time; then fold the boot's side up on its hinge;
-   5. exhausts: slide each heat shield up and down its rail, then push the pipe down into it and pull it up again. Swing the arms only once the sides are out;
-   6. arms: slide each side all the way out (both stages, 39.2 mm) before trying to swing it, then work the elbow, the door and the bumper half. Then the shoulder: push the vent housing up, slide the mudguard's top in and out, and work the shoulder plate (lift, turn, press in). Flip the forearm shell a few degrees at a time. Slide the fist right out before you open its outer half: inside the door it can't turn;
+   5. exhausts: slide the lower section of each heat shield up over the upper one and back, then the whole shield up and down its rail, then push the pipe down into it and pull it up again. Swing the arms only once the sides are out;
+   6. arms: slide each side all the way out (both stages, 39.2 mm) before trying to swing it, then work the elbow, the door and the bumper half. Then the shoulder: push the vent housing up, slide the mudguard's top in and out, and work the shoulder plate (lift, turn, press in). Fold the tank's silver face back a few degrees at a time, then turn the lower door, slide the forearm plate and at last the fist;
    7. skirt: slide the side skirts out **before** you lift the torso: their bars hold it down. Work the back skirt's two plates up out of the deck, then their flaps, then the waist latch with a fingertip in its two slots. Last the side skirts' lower plates and the green tip of the centre plate;
    8. chest: with both sides pulled out, lift the nose on its hinge at the foot of the windshield, a little at a time, then work the second hinge across the hood. Turn the upper cab a little each way, then all the way round. Free the grille's hinge. Slide the two headlight blocks in and out behind the grille while the nose is still down. Last the two windshield halves: push each one's upper edge forward, a few degrees at a time;
-   9. roof and head: lift the hatch with a fingernail in the slot behind the black roof bar, a little at a time, until it lies flat back. Take out the supports round the head, then swing the head up by its collar and turn it a few clicks each way;
+   9. roof and head: lift the hatch with a fingernail in the slot behind the black roof bar, a little at a time, until it lies flat back. Take out the supports round the head, then swing the head up by its collar, pull it 4 mm up on its post, turn it a few clicks each way, and slide the two fins out of the helmet with a fingernail;
    10. wheel pods: pull each one 3 mm out before you turn it, a little each way first, then all the way round. Then fold its mudguard in and out on its two small hinges, a few degrees at a time;
-   11. cover plates: with the doors open, slide the two forearm plates;
-   12. knee lock keys: push each in and out a few times (inner end to unlock, outer stud to lock) until it clicks cleanly at both ends.
+   11. knee lock keys: push each in and out a few times (inner end to unlock, outer stud to lock) until it clicks cleanly at both ends.
 3. If a joint is stiff, **work it back and forth**; don't force it to the end in one go. A slide that is fused can be freed with a thin blade along the seam (0.3 mm).
 4. **Fit the magnets** (see 2 for polarity): press each into its pocket flush or slightly below; add a drop of CA only if it is loose.
 5. Close the truck and check the two leg halves pull together along the centre line.
@@ -315,63 +327,64 @@ If your printer fuses 0.3 mm gaps, the scale-up fix is not to enlarge the whole 
 
 ## 5. Transformation: truck → robot
 
-Start in truck mode on a table. Do both sides (A and B) at each step. Each stroke ends in a click, a detent or a stop. The legs and the skirt come before the chest, so the robot stands on its feet while you fold its chest. The stance is strokes 48 and 49, the head comes last: 50 and 51. Pictures: `renders/stacks.jpg` (1 and 4), `renders/skirt.jpg` (6 to 19), `renders/chest_steps.jpg` (3 and 13 to 22), `renders/leg_steps.jpg` (5, 9, 23 to 31, 45 to 49), `renders/shoulders.jpg` (33 to 38; its captions count one less).
+Start in truck mode on a table. Do both sides (A and B) at each step. Each stroke ends in a click, a detent or a stop. The legs and the skirt come before the chest, so the robot stands on its feet while you fold its chest. The stance is strokes 47 and 48, the head comes last: 49 to 52. Pictures: `renders/stacks.jpg` (1, 2 and 5), `renders/skirt.jpg` (7 to 20, older parts), `renders/chest_steps.jpg` (4 and 14 to 23), `renders/leg_steps.jpg` (6, 10, 24 to 32, 44 to 48), `renders/shoulders.jpg` (34 to 39), `renders/arm_steps.jpg` (33 to 43 and 47).
 
 | # | Stroke | What moves | How | Ends with |
 |---|---|---|---|---|
-| 1 | Exhausts up | each heat shield with its pipe | slide the shield 27 mm up on its rail; the pipe sinks 18 mm into it | clicks; clear of the sides |
-| 2 | Sides out | each whole side of the front: fender with the hood's side piece, bumper half, wheel, step box, cab side, side panel | pull it 39.2 mm straight out, in two stages: 27.2 on the shoulder shaft, then 12 along the shoulder pin | both stages at their end stops |
-| 3 | Headlights in | each headlight block | push it 13 mm in and up on its slanting rail | click; the two lamps stand close beside the grille, one above the other |
-| 4 | Exhausts in | each one on its arm | swing it 90° in behind the cab | click; it stays upright |
-| 5 | Thighs | shin slides down the thigh and knee block | pull each shin 52 mm down (legs still level) | detent at the end |
-| 6 | Side skirts out | hanger with its skirt | slide it 8.8 mm out on its two flat bars | captive bar ends; they leave the torso's feet: **torso unlocked** |
-| 7 | Torso up | the whole torso | lift it 29 mm off the skirt on its post | the post's flange stops it |
-| 8 | Stance | whole leg | slide 4.4 mm outwards along the hip pin | clear of the other leg, not locked yet |
-| 9 | Hips | each leg | swing down 90° on its hip pin in the skirt | the hip pawl clicks every 15° |
-| 10 | Hip lock | whole leg | push the last 1.6 mm out | the dogs drop into the skirt's sockets: **hip locked** |
-| 11 | Back skirt | the two plates in the deck, each with its flap | swing each one 270° up, back and down behind its hip | click; its light grey arm reaches out behind, ready for the torso |
-| 12 | Latch open | the light grey plate on the skirt's back | pull its lower end 28° out | its hook is out of the way |
-| 13 | Nose up | hood, grille and headlights together | lift the front and fold it 90° up in front of the windshield | click |
-| 14 | Chest turn | the upper cab with the nose on it | turn it 180° | click; the nose faces the robot's front |
-| 15 | Shoulders up | each side, on the hidden shoulder link | swing the link 148° up and back; keep the side level | beside the cab; the link has left its channel, so the 12 mm stage can't slide back |
-| 16 | Shoulder lock | shoulder link | push the side 2.5 mm back in | the wing on the shaft drops into its socket: **shoulder locked** |
-| 17 | Waist turn | the whole torso | turn it 180° on the skirt | it is over the legs, above its seat |
-| 18 | Torso down | the same | let it drop 5 mm | its feet sink into the sockets and its back lands on the back skirt's arms: **it can't turn** |
-| 19 | Latch shut | the light grey plate on the skirt's back | press it back in | click; its hook holds the torso down: **it can't lift** |
-| 20 | Grille | grille with the headlights | fold it 90° on its hinge at the front of the hood | click; it hangs in front of the raised hood |
-| 21 | Nose down | the rear half of the hood swings down, the hood folds shut across its middle | lower the grille below the windshield | its foot slides into the skirt's front, with a tab in a groove each side: **the chest can't turn** |
-| 22 | Windshield | its two halves | tilt each one 38° forward by its upper edge, on its hinge at the foot of the glass | click, against a stop; the windows stand upright, their lower edge fits round the grille's cap: the chest |
-| 23 | Ankles | foot on its tongue | pull the foot 15 mm out of the shin | detent at the end |
-| 24 | Wheel pods out | the plate with the two wheels and their mudguard | pull it 3 mm out on its pivot | click; its pegs have left the shin |
-| 25 | Wheel pods round | the same | turn it 180° | the wheels are at the back of the leg |
-| 26 | Pod lock | the same | press it 3 mm back in | click; two pegs drop into the shin: **pod locked** |
-| 27 | Rear mudguards | the green mudguard on each wheel pod | fold it 118° on its two hinges, in against the shin | click; it is the shin's green outer side, and the wheels stand free beside it |
-| 28 | Toes | the toe, stored inside the foot (the lower rear panel) | slide it 10.4 mm forward | detent; two light grey blocks with black between them |
-| 29 | Heels | the end of the deck | slide it 12 mm back | detent |
-| 30 | Boot sides | the truck's outer tail corner with its red lamp and the mud flap | fold it 90° up on its hinge | click; it stands beside the ankle as the boot's outer side |
-| 31 | Knees | knee piece, behind the point of the V | slide it 22 mm up between the V's arms | click |
-| 32 | Arms down | the whole arm | swing down 90° about the front wheel's axle line | click |
-| 33 | Bumper halves | each half of the front bumper | fold it 180° up and round | click; flat behind the shoulder, it closes the shoulder's back |
-| 34 | Vent housings up | an orange housing with black louvres, stored in the empty engine bay | slide it 14 mm up out of the shoulder | click, against its end stop |
-| 35 | Mudguard tops in | the top of the arch over the wheel | slide it 17 mm in on its two tongues | click; the wheel is bare, and the piece closes the lower end of the orange shoulder |
-| 36 | Shoulder plates up | the hood's side piece | lift it 2 mm forward out of its bed, on its post | click; free to turn |
-| 37 | Shoulder plates round | the same | turn it 112° outwards | click; it covers the whole front of the shoulder, and its light grey band, hidden in the truck, falls towards the chest |
-| 38 | Plate lock | the same | press it 2 mm back in | click; the key under it sits in the second slot: **plate locked** |
-| 39 | Forearms | cab side with door, window and roof edge | unfold 180° at the elbow | lies along the forearm, click; the ribbed drum fills the elbow |
-| 40 | Forearm shells | the outer face of the green side tank with the silver block beside it | flip it 180° forward over the silver boxes | click; an orange shell with light grey plates, more plates where it lay |
-| 41 | Forearm plates | the orange and green plate on the front of the forearm | slide it 13 mm up towards the elbow | click; it covers the hollow in the forearm |
-| 42 | Fists out | fist, folded in two | slide 24.2 mm out of the door's end, as far as it goes | click |
-| 43 | Fists open | outer half: ring and little finger | swing 180° round beside the inner half | lies flush, four fingers in a row |
-| 44 | Fist lock | whole fist | push 4.2 mm back in | click; its peg sits in the door's end, so it can't fold |
-| 45 | Side skirts flare | green side skirts | swing them 10° out | click |
-| 46 | Side skirts' lower plates | the plate inside each side skirt | slide it 17 mm down out of the skirt | captive; friction |
-| 47 | Centre plate | its green tip | slide it 11 mm down | click, against its shoulders |
-| 48 | Arms' pose | both arms | swing each one 15° forward and bend its elbow 30° | clicks; the arms are clear of the legs |
-| 49 | Stance | both legs, one click each | swing each leg 11° out and roll the foot 11° in, so the sole is flat | clicks; the robot stands with its feet apart |
-| 50 | Roof open | the middle strip of the cab roof and fairing | lift its front edge, behind the black roof bar, and open it 180° back | click; it lies flat behind the head |
-| 51 | Head up | the head with its collar | swing it 90° up out of the cab | click; a tab on each side of the collar stops it level across the opening |
+| 1 | Lower shields up | the lower section of each heat shield | slide it 20 mm up over the upper one | click; the arms' tops are free |
+| 2 | Exhausts up | each heat shield with its pipe | slide the shield 27 mm up on its rail; the pipe sinks 18 mm into it | clicks; clear of the sides |
+| 3 | Sides out | each whole side of the front: fender with the hood's side piece, bumper half, wheel, orange panel with the two silver tanks, lower cab door | pull it 39.2 mm straight out, in two stages: 27.2 on the shoulder shaft, then 12 along the shoulder pin | both stages at their end stops |
+| 4 | Headlights in | each headlight block | push it 13 mm in and up on its slanting rail | click; the two lamps stand close beside the grille, one above the other |
+| 5 | Exhausts in | each one on its arm | swing it 90° in behind the cab | click; it stays upright |
+| 6 | Thighs | shin slides down the thigh and knee block | pull each shin 52 mm down (legs still level) | detent at the end |
+| 7 | Side skirts out | hanger with its skirt | slide it 8.8 mm out on its two flat bars | captive bar ends; they leave the torso's feet: **torso unlocked** |
+| 8 | Torso up | the whole torso | lift it 29 mm off the skirt on its post | the post's flange stops it |
+| 9 | Stance | whole leg | slide 4.4 mm outwards along the hip pin | clear of the other leg, not locked yet |
+| 10 | Hips | each leg | swing down 90° on its hip pin in the skirt | the hip pawl clicks every 15° |
+| 11 | Hip lock | whole leg | push the last 1.6 mm out | the dogs drop into the skirt's sockets: **hip locked** |
+| 12 | Back skirt | the two plates in the deck, each with its flap | swing each one 270° up, back and down behind its hip | click; its light grey arm reaches out behind, ready for the torso |
+| 13 | Latch open | the light grey plate on the skirt's back | pull its lower end 28° out | its hook is out of the way |
+| 14 | Nose up | hood, grille and headlights together | lift the front and fold it 90° up in front of the windshield | click |
+| 15 | Chest turn | the upper cab with the nose on it | turn it 180° | click; the nose faces the robot's front |
+| 16 | Shoulders up | each side, on the hidden shoulder link | swing the link 148° up and back; keep the side level | beside the cab; the link has left its channel, so the 12 mm stage can't slide back |
+| 17 | Shoulder lock | shoulder link | push the side 2.5 mm back in | the wing on the shaft drops into its socket: **shoulder locked** |
+| 18 | Waist turn | the whole torso | turn it 180° on the skirt | it is over the legs, above its seat |
+| 19 | Torso down | the same | let it drop 5 mm | its feet sink into the sockets and its back lands on the back skirt's arms: **it can't turn** |
+| 20 | Latch shut | the light grey plate on the skirt's back | press it back in | click; its hook holds the torso down: **it can't lift** |
+| 21 | Grille | grille with the headlights | fold it 90° on its hinge at the front of the hood | click; it hangs in front of the raised hood |
+| 22 | Nose down | the rear half of the hood swings down, the hood folds shut across its middle | lower the grille below the windshield | its foot slides into the skirt's front, with a tab in a groove each side: **the chest can't turn** |
+| 23 | Windshield | its two halves | tilt each one 38° forward by its upper edge, on its hinge at the foot of the glass | click, against a stop; the windows stand upright, their lower edge fits round the grille's cap: the chest |
+| 24 | Ankles | foot on its tongue | pull the foot 15 mm out of the shin | detent at the end |
+| 25 | Wheel pods out | the plate with the two wheels and their mudguard | pull it 3 mm out on its pivot | click; its pegs have left the shin |
+| 26 | Wheel pods round | the same | turn it 180° | the wheels are at the back of the leg |
+| 27 | Pod lock | the same | press it 3 mm back in | click; two pegs drop into the shin: **pod locked** |
+| 28 | Rear mudguards | the green mudguard on each wheel pod | fold it 118° on its two hinges, in against the shin | click; it is the shin's green outer side, and the wheels stand free beside it |
+| 29 | Toes | the toe, stored inside the foot (the lower rear panel) | slide it 10.4 mm forward | detent; two light grey blocks with black between them |
+| 30 | Heels | the end of the deck | slide it 13 mm back | detent |
+| 31 | Boot sides | the truck's outer tail corner with its red lamp and the mud flap | fold it 90° up on its hinge | click; it stands beside the ankle as the boot's outer side |
+| 32 | Knees | knee piece, behind the point of the V | slide it 22 mm up between the V's arms | click |
+| 33 | Arms down | the whole arm | swing down 90° about the front wheel's axle line | click |
+| 34 | Bumper halves | each half of the front bumper | fold it 180° up and round | click; flat behind the shoulder, it closes the shoulder's back |
+| 35 | Vent housings up | an orange housing with black louvres, stored in the empty engine bay | slide it 14 mm up out of the shoulder | click, against its end stop |
+| 36 | Mudguard tops in | the top of the arch over the wheel | slide it 17 mm in on its two tongues | click; the wheel is bare, and the piece closes the lower end of the orange shoulder |
+| 37 | Shoulder plates up | the hood's side piece | lift it 2 mm forward out of its bed, on its post | click; free to turn |
+| 38 | Shoulder plates round | the same | turn it 112° outwards | click; it covers the whole front of the shoulder, and its light grey band, hidden in the truck, falls towards the chest |
+| 39 | Plate lock | the same | press it 2 mm back in | click; the key under it sits in the second slot: **plate locked** |
+| 40 | Elbow guards | the silver face of each front tank | fold it 180° back on its upright hinge onto the rear tank | click; the orange elbow guard under it is bare, and the face's hidden side is the light grey louvred plate on the outside of the forearm |
+| 41 | Forearms | the lower half of each cab door | turn it 180° on the hinge at its lower edge | click; it lies beside the tank, under the elbow: the inner half of the forearm. The window stays on the chest |
+| 42 | Forearm plates | the orange plate on the front of the forearm | slide it 8.6 mm up towards the elbow | click; it covers the hollow under the elbow |
+| 43 | Fists out | the fist, one solid piece | slide it 18.6 mm out of the door's end | click, against its flange |
+| 44 | Side skirts flare | green side skirts | swing them 10° out | click |
+| 45 | Side skirts' lower plates | the plate inside each side skirt | slide it 17 mm down out of the skirt | captive; friction |
+| 46 | Centre plate | its green tip | slide it 11 mm down | click, against its shoulders |
+| 47 | Arms' pose | both elbows | bend each one 15° | click; the arms are clear of the legs |
+| 48 | Stance | both legs, one click each | swing each leg 11° out and roll the foot 11° in, so the sole is flat | clicks; the robot stands with its feet apart |
+| 49 | Roof open | the middle strip of the cab roof and fairing | lift its front edge, behind the black roof bar, and open it 180° back | click; it lies flat behind the head |
+| 50 | Head up | the head with its collar | swing it 90° up out of the cab | click; a tab on each side of the collar stops it level across the opening |
+| 51 | Head out | the head on its neck post | pull it 4 mm up | click; the chin stands clear of the roof bar |
+| 52 | Helmet's fins | the two long fins | slide each one 9 mm up and back out of the helmet's side | click |
 
-Robot mode. The legs stand 11° out with the toes straight ahead, the arms hang 15° forward with their elbows bent 30°, all other joints are at zero; hips and knees are locked (knee keys stay flush through the whole transformation). Now pose (section 8).
+Robot mode. The legs stand 11° out with the toes straight ahead, the arms hang down with their elbows bent 15°, all other joints are at zero; hips and knees are locked (knee keys stay flush through the whole transformation). Now pose (section 8).
 
 ## 6. Transformation: robot → truck
 
@@ -381,9 +394,9 @@ Robot mode. The legs stand 11° out with the toes straight ahead, the arms hang 
    - **knee keys pushed flush** (locked at 0). A key left sticking out hits the shin when it slides back up.
 
    The truck only closes from zero; a leg that is twisted or bent will hit the torso.
-2. Then reverse the strokes, last one first (51 to 1; the arms' pose and the stance, 48 and 49, are already back). The ones that must not be skipped:
-   1. head: turn it to face forward, swing it down into the cab, then shut the roof hatch. The hatch only shuts over the lowered head;
-   2. fists: pull each one 4.2 mm out to unlock it, fold the outer half back on top, then slide it all the way in. Forearm plates back, forearm shells flipped back over the side tanks, then the doors folded shut, the side skirts' lower plates and the centre plate's tip in, all before the arms swing up;
+2. Then reverse the strokes, last one first (52 to 1; the arms' pose and the stance, 47 and 48, are already back). The ones that must not be skipped:
+   1. head: turn it to face forward, **slide the two fins down into the helmet and push the head 4 mm down on its post**, swing it down into the cab, then shut the roof hatch. The hatch only shuts over the lowered head;
+   2. fists: slide each one all the way in. Forearm plates back, then the lower doors turned back up under the windows, then the silver tank faces folded forward again, the side skirts' lower plates and the centre plate's tip in, all before the arms swing up;
    3. shoulders: pull each plate 2 mm out to unlock it, turn it back 112° until it is in line with the hood, then press it down into its bed; it only goes in at its two ends. Slide the mudguard tops back out over the wheels, push the vent housings down into the engine bay, and fold the bumper halves back down;
    4. legs: knee pieces down, boot sides folded flat, heels and toes in; **rear mudguards folded back out over the wheels**; wheel pods 3 mm out, round 180° and pressed back in, so the wheels are at the front of the shin again; feet in;
    5. chest, in this order: windshield halves tilted back until they lie against the cab; lift the grille with the nose, so the hood unfolds and stands up in front of the windshield again; fold the grille up to the hood's line. The headlights stay behind the grille for now. The nose has to be up before the torso can lift or turn: its foot stands in the skirt;
@@ -393,7 +406,7 @@ Robot mode. The legs stand 11° out with the toes straight ahead, the arms hang 
    9. waist latch in, then **the back skirt up into the deck**: the torso can't come down on it otherwise;
    10. legs: each one 1.6 mm in to unlock, up 90°, and 4.4 mm in;
    11. lower the torso onto the skirt, **then** push the side skirts in: their bars lock the torso down. Slide the shins up 52 mm;
-   12. swing the exhausts out over the boxes, slide the headlight blocks back out, push the sides in, both stages, until the seams close, then slide the heat shields down; the pipes rise out of them. The shoulder only slides in along its pin when the link is down and lined up with its channel.
+   12. swing the exhausts out over the boxes, slide the headlight blocks back out, push the sides in, both stages, until the seams close, then slide the heat shields down (the pipes rise out of them) and last their lower sections. The shoulder only slides in along its pin when the link is down and lined up with its channel.
 
 ---
 
@@ -414,8 +427,8 @@ Strength figures are estimates for PLA (E ≈ 3.5 GPa) from the modelled sizes; 
 | **Stance dog clutch** | 3 dog teeth (r 4.9 to 6.1, 20° wide, 1.5 mm proud) on the hip knuckle's outer end; 5 sockets in the skirt's outer lug face (the one at 135° bears the load). The last 1.6 mm of the stance slide engages them | about 0.15 N·m with one tooth bearing (two or three bear at 0°), 2× the current hip load; about 5° free play | hip (−45, 0, +45°) |
 | **Shaft wing** | a 3 mm wide, 2.8 mm deep wing on the shaft's inner end. It runs in a keyway, turns in a chamber and drops into a socket when the side is pushed in 2.5 mm | blocks an 8° forced turn at both ends; strength not yet estimated | shoulder link |
 | **Two slots** | a key under the shoulder plate drops into one of two slots in the shoulder, 112° apart: one for the truck, one for the robot | an 8° forced turn is blocked at both ends; it can only turn when it is lifted 2 mm. Bumps click at every stop, and a round head inside the shoulder keeps the post captive | shoulder plate |
-| **Rail with an end stop** | the vent housing runs on a T rail in the shoulder, the mudguard's top on two tongues, the headlight block on a slanting rail behind the grille, the pipe in its shield; bumps click at both ends | pushed 1.5 mm past their ends: blocked. Only the click holds them in between | vent housing, mudguard top, headlight, exhaust pipe |
-| **Flip with two clicks** | a hinge along one edge, print-in-place, with a bump and dimples at 0 and 180° | light click only, no lock: the part lies flat against what is under it at both ends. Strength not yet estimated | forearm shell |
+| **Rail with an end stop** | the vent housing runs on a T rail in the shoulder, the mudguard's top on two tongues, the headlight block on a slanting rail behind the grille, the pipe in its shield, the shield's lower section on ribs, the fist with a flange behind the door's mouth, the helmet's fins on a T rib; bumps click at both ends | pushed 1.5 mm past their ends: blocked. Only the click holds them in between | vent housing, mudguard top, headlight, exhaust pipe, lower heat shield, fist, helmet fins |
+| **Flip with two clicks** | a hinge along one edge, print-in-place, with a bump and dimples at 0 and 180° | light click only, no lock: the part lies flat against what is under it at both ends. Strength not yet estimated | front tank's face, lower door |
 | **Torso seat** | a rib and two feet at the bottom of the torso's web stand 5 mm deep in sockets in the skirt's waist block, 0.25 mm clearance | blocks a 5° forced turn of the torso; numbers in section 1.2 | waist |
 | **Waist latch** | the light grey plate on the skirt's back turns on a pin; its hook is an arc round that pin and reaches over a bar under the cab's floor. Two finger slots, a click when shut | a torso pulled 1.5 mm up is blocked with the latch shut and free with it open. About 5 MPa in the hook with the whole skirt and legs hanging from it | waist, robot mode |
 | **Side-skirt bars** | with the side skirts in, the ends of their two flat guide bars stand over the torso's feet | the torso can't lift in the truck; free once they are out | waist, truck mode |
@@ -444,7 +457,8 @@ Strength figures are estimates for PLA (E ≈ 3.5 GPa) from the modelled sizes; 
 | **Chest turn** | `chest` upper cab (lower cab) | revolute, captive | Z through (x 0, y 85.5), 180° | boss r 6.5 with a coned flange, 0.35 | bump and dimples at 0 and 180 | two positions | the cab sides hold it |
 | **Roof hatch** | `roof` (upper cab) | hinge | X through (y 105, z 89.5), 180° | pins r 1.5, 0.3 | bumps and dimples at both ends | two positions | shut, click |
 | **Head lift** | `neck` collar (upper cab) | hinge | X through (y 99.5, z 89), 90° | pins r 1.6, 0.3 | bumps and dimples at both ends, stop tabs | two positions | down, under the shut hatch |
-| **Head turn** | `head` (collar) | revolute, captive | Y through (x 0, z 79) in the truck; vertical once the head is up | post r 2.6 with a coned flange r 4.4, 0.3 | two bumps in twelve dimples, every 30° | ±60; no hard stop | facing forward, in its well |
+| **Head turn** | `head` (collar) | revolute, captive | Y through (x 0, z 79) in the truck; vertical once the head is up. It also slides 4 mm along the post, out on the robot | post r 2.6 with a coned flange r 4.4, 0.3 | two bumps in twelve dimples, every 30° | ±60; no hard stop | facing forward, in its well |
+| **Helmet fin** | `fin_` (head) | prismatic | 9 mm up and back, 30° off the head's upright | T rib in a closed groove, 0.3 (0.22 at the click) | bump and dimples at both ends, stops at both ends | two positions | down beside the helmet |
 | **Grille** | `grille` (front half of the hood) | hinge | X through (y 9.2, z 57.6), 90° | pin r 0.8, 0.3 | bumps and dimples at both ends | two positions | hangs down, click |
 | **Headlight slide** | `lamp_` (grille) | prismatic | 12.8 mm, slanting: 11.4 in, 5.9 up | a rail on the back of the grille, 0.23 to 0.3 | bumps and dimples at both ends, stops at both ends | two positions | out, against the fender |
 | **Windshield half** | `pec_` (upper cab) | hinge | X through (y 55.5, z 62.6), 38° | three lugs r 1.6 on a pin r 1.05, 0.3 (0.13 at the click) | bump and dimples at both ends, stops at both ends | two positions | leaning back on the cab, as the windshield |
@@ -454,14 +468,14 @@ Strength figures are estimates for PLA (E ≈ 3.5 GPa) from the modelled sizes; 
 | **Vent housing** | `vent_` (fender) | prismatic | 14 mm, forwards in the truck = up on the robot | T rail, 0.24 to 0.3 | bump and dimples at both ends, end stop | two positions | down, in the engine bay |
 | **Mudguard top** | `crown_` (fender) | prismatic | 17 mm inwards along X | two tongues in grooves, 0.3 | bump and dimples at both ends, stops at both ends | two positions | out, over the wheel |
 | Bumper half | `bump_` (fender) | hinge | X through (y 8.4, z 14.8), 180° | 0.3 | bump on the knuckle, dimples at 0 and 180° | two positions | hangs in front, as the bumper |
-| Elbow | `farm_` (fender) | revolute | X through (y 108.2, z 29.6) | pin r 1.7, 0.3 | face detent at 0, 30, 60 | 0 to 60 | 0° |
-| Door, with the elbow drum | `door_` (forearm) | hinge | X through (y 111, z 44), 180° | pin r 2.0, 0.3 | face detent at both ends | two positions | shut, as the cab side; the drum is the air tank behind the cab |
-| **Forearm shell** | `shell_` (forearm) | hinge | Y through (x 47.6, z 31.9), 180° | barrel r 1.9, 0.25 to 0.3 | bump and dimples at both ends | two positions | shut, as the outer face of the side tank |
-| **Forearm plate** | `fplate_` (door) | prismatic | 13 mm | a tongue and a T rail, 0.3 | bump and dimples at both ends | two positions | in its bed under the door |
-| Fist | `fist_` (door) | prismatic, held in by an ear behind a 3 mm lip | 24.2 mm | 0.3 | a bump on a spring leaf (1.1 thick, 9.5 long, 0.3 mm ride) in dimples in the door | in, locked open (20 mm), all the way out | in, click |
-| **Fist fold** | `fing_` (fist) | hinge | along the forearm through (x 29.1, z 61.3), 180° | pin r 1.25, 0.3; barrel r 2.4 | none; a peg (2.7 × 3.8 × 3 mm) drops into the door's end when the fist is pushed back in | two positions | folded on top of the inner half |
+| Elbow | `farm_` (fender) | revolute | X through (y 88, z 22.5) | pin r 3.2 in the round dark drum, 0.3 | face detent every 15° | 0 to 90 | 0° |
+| **Lower door** | `door_` (elbow guard) | hinge | X through (y 99.3, z 32.6), 180° | pin r 2.0 in a closed housing on the guard, 0.3 | face detent at both ends | two positions | shut, as the lower half of the cab side |
+| **Front tank's face** | `shell_` (elbow guard) | hinge | Z (upright) through (x 47.2, y 108.8), 180° | pin r 0.9, 0.3 (0.16 at the click) | bump and dimples at both ends | two positions | shut, as the silver face of the front tank |
+| **Forearm plate** | `fplate_` (door) | prismatic | 8.6 mm | two tongues in grooves, 0.24 to 0.3 | bump and dimples at both ends | two positions | in its bed under the door |
+| Fist | `fist_` (door) | prismatic, held in by a flange behind the door's mouth | 18.6 mm | 0.3 | bump and dimples at both ends | two positions | in, click |
 | **Exhaust arm** | `sarm_` (upper cab) | hinge | Z through (x 31.6, y 130), 90° | 0.25 | bump and dimples at both ends | two positions | out, behind the cab side |
-| **Heat shield** | `stack_` (arm) | prismatic | 27 mm along the rail | 0.3 | bump and dimples at both ends | up or down | down on the silver boxes |
+| **Heat shield** | `stack_` (arm) | prismatic | 27 mm along the rail | 0.3 | bump and dimples at both ends | up or down | down |
+| **Lower heat shield** | `sleeve_` (heat shield) | prismatic | 20.3 mm up over the upper section | ribs in grooves, 0.3 | bump and dimples at both ends, stops at both ends | two positions | down |
 | **Exhaust pipe** | `pipe_` (shield) | prismatic | 18.4 mm along the shield | 0.25 to 0.3 | bump and dimples at both ends | out or sunk | out |
 | Hip | `hipj_` (skirt) | revolute ratchet | X through (y 135, z 35.5), over the middle of the thigh | silver pin r 2.4 in the knuckle bore, 0.4; knuckle r 6 in a 6.4 housing; outer lug 5.6 mm thick, with a round cover 3 mm further out that closes the waist's side | pawl `hpawl_` every 15° | 0 (truck) to 90 (robot), then ±45 posing | 0° click, plus the magnets |
 | Thigh twist | `tcap_` (hip yoke) | revolute, captive post | Y (robot vertical) through (x 15, z 35.5) | post r 3.0 in a 3.35 bore; head r 5.5 in a 5.9 cavity (captive) | face detent at r 10, every 15° | ±30, hard stop peg | 0° detent; the thigh is inside the shin |
@@ -478,17 +492,17 @@ Strength figures are estimates for PLA (E ≈ 3.5 GPa) from the modelled sizes; 
 | Ankle tilt | `anklb_` (ankle tongue) | revolute | X through (y 231.8, z 28) | pin r 1.5 on the tongue prongs in a 1.85 bore | face detents at r 8.5: −15, 0, 15 | ±15 | 0° |
 | Ankle roll | `tail_` foot (ankle block) | revolute | Z through (x 15, y 237.2) | pin r 1.5 fused to the foot in the block hub bore r 1.85 | face detents at r 10.5: −11, 0, 11 | ±11 | 0° |
 | Toe | `toe_` (foot) | prismatic | 10.4 mm | 0.3 | detents | two positions | inside the foot |
-| Heel | `heel_` (foot) | prismatic | 12 mm | 0.3 | detents | two positions | in |
+| Heel | `heel_` (foot) | prismatic | 13 mm | 0.3 | detents | two positions | in |
 | **Boot side** | `cheek_` (foot) | hinge | Z through (x 31.4, y 247.4), 90° | pin r 1.0, 18 mm long, in a bore r 1.35 | bump and dimples at both ends | two positions | flat, as the outer corner of the tail |
 | Wheels (6) | `rwh1_`, `rwh2_`, front wheels | revolute, free | X | axle r 2.0 with retaining collar, 0.4 | none | free | free |
 
-**What holds the weight.** The path from the torso to the feet, and the estimates for the waist and the hip pins, are in section 1.2. The robot weighs about 490 g printed with 20 to 25 % infill (4.8 N; section 1.2 uses a solid print, 9.7 N, to be on the safe side). The pawls give the 15° clicks but hold only about 0.01 N·m, so the hip and knee carry the weight on their **locks**:
+**What holds the weight.** The path from the torso to the feet, and the estimates for the waist and the hip pins, are in section 1.2. The robot weighs about 460 g printed with 20 to 25 % infill (4.5 N; section 1.2 uses a solid print, 9.1 N, to be on the safe side). The pawls give the 15° clicks but hold only about 0.01 N·m, so the hip and knee carry the weight on their **locks**:
 
 | Pose | Load | Held by |
 |---|---|---|
 | Straight / wide stance | knee 0.006 to 0.03 N·m, pushing the knee into its straight hard stop | the hard stop (self-locking), plus the knee lock at 0 |
 | Bent knee (lunge, kneel, crouch) | up to 0.16 N·m on each bent knee | knee lock (capacity about 0.33 N·m) |
-| Hip, any standing pose | small: the robot's centre of mass is 6 mm from the hip pins, front to back | hip lock (about 0.15 N·m on one tooth) |
+| Hip, any standing pose | small: the robot's centre of mass is 7 mm from the hip pins, front to back | hip lock (about 0.15 N·m on one tooth) |
 | Lifted leg (kick) | about 0.05 N·m on the hip | hip lock at +45 |
 
 Off the lock positions (hip ±15/±30, knee 15/45/75) only the pawl holds: fine for a leg that carries no weight, not for a standing pose.
@@ -497,7 +511,7 @@ Off the lock positions (hip ±15/±30, knee 15/45/75) only the pawl holds: fine 
 
 ## 8. Posing
 
-Values are in degrees, per leg. **The robot stands with twist 0, abd 11, ank_z 11, arm 15 and elbow 30**; a preset that does not name a joint leaves it there. In the viewer, open robot mode and use **Pose the robot**: the sliders snap to the clicks; choose Both sides / Robot left / Robot right and the presets. 🔒 next to a value means that joint is locked there; off a lock position the viewer shows the joint unlocked (leg slid in, knee key out). "Show the hip and knee unlocked" shows the unlocked state at any angle.
+Values are in degrees, per leg. **The robot stands with twist 0, abd 11, ank_z 11, arm 0 and elbow 15**; a preset that does not name a joint leaves it there. In the viewer, open robot mode and use **Pose the robot**: the sliders snap to the clicks; choose Both sides / Robot left / Robot right and the presets. 🔒 next to a value means that joint is locked there; off a lock position the viewer shows the joint unlocked (leg slid in, knee key out). "Show the hip and knee unlocked" shows the unlocked state at any angle.
 
 **How to pose with the locks** (`renders/locks_viewer.jpg`, `renders/locks_section.png`):
 - **Knee:**
@@ -522,8 +536,8 @@ Values are in degrees, per leg. **The robot stands with twist 0, abd 11, ank_z 1
 | bskirt | back skirt up | 0 .. 60 | none; follows the thigh by itself when the leg goes back |
 | sskirt | side skirt out, beyond its 10° flare | 0 .. 10 | at 0, 5 and 10; follows the thigh by itself |
 | arm | arm forward | 0 .. 90 | every 15 |
-| elbow | bend | 0 .. 60 | every 30 |
-| head | turned to the robot's left | −60 .. +60 | every 30; nothing stops it there, but past 60° the ears come close to the open roof (0.16 mm at 90°) and may rub |
+| elbow | bend | 0 .. 90 | every 15 |
+| head | turned to the robot's left | −60 .. +60 | every 30; nothing stops it there, but past 60° the ears come close to the open roof and may rub |
 
 **Presets:**
 
@@ -541,7 +555,7 @@ All presets are collision-checked and the legs sit on lock positions, so the toy
 | Guard | arm 30/60, elbow 60/30, head 30 |
 
 **Posing limits (measured):**
-1. **Arms first.** The fists hang beside the thighs. With the arms hanging straight down the legs can stand 0 or 11° out, but not twist. Swing the arms 30° or more forward before you spread the legs further or twist them.
+1. **Arms first.** The fists hang beside the thighs. With the arms hanging straight down the legs can stand 0 to 22° out, the hips swing over their whole range and the knees bend to 75°, but the legs can't twist. Swing the arms 30° or more forward before you twist a leg or bend a knee right up.
 2. **Toes straight before the legs come together:** with both legs at 0 and the toes turned in, the feet meet.
 3. **Twist needs the legs apart:**
    - legs straight down: one leg twists −20..+30; both together only −10..+10;
@@ -549,7 +563,7 @@ All presets are collision-checked and the legs sit on lock positions, so the toy
    - legs out 22° or more: the full ±30, one or both legs.
 4. **Twist with a hip forward** (legs out 11°): toe-in only with the hip at 0 or back; with the hip forward the thigh hits the skirt's middle. Toe-out goes everywhere. From the robot's stance (toes straight) every leg joint moves freely over its whole range.
 5. **Ankle:** every tilt goes with every roll; all nine clicks are clear.
-6. **Balance:** the centre of mass (y 139.3) is over the feet (y 94 to 168), so the robot stands on its own. It tips at 16° forward, 11° back and 23° sideways.
+6. **Balance:** the centre of mass (y 141.8) is over the feet (y 94 to 171), so the robot stands on its own. It tips at 17° forward, 11° back and 23° sideways.
 7. **Every leg joint at its extreme at once** clashes (the legs cross, or the feet hit the shins).
 8. **Return to zero, knee keys flush, before folding back to truck** (section 6).
 
@@ -572,28 +586,29 @@ waist        skirt: waist block, both hip pins, post bore, sockets for the torso
 │       ├── chest        upper cab with the louvred rack = the robot's back; roof edges with the black lamp bar (turns 180°)
 │       │   ├── roof         roof hatch: middle of the roof and fairing (hinge)
 │       │   ├── neck         collar with the neck post (hinge)
-│       │   │   └── head         head (turns on the post)
+│       │   │   └── head         head (turns on the post, slides 4 mm up on it)
+│       │   │       └── fin_         long fin of the helmet (slides 9 mm up and back)
 │       │   ├── pec_         windshield half = one side of the chest: window, frame, brow and chin in one block (hinge, 38°)
 │       │   ├── sarm_        arm of one exhaust (hinge, 90°)
-│       │   │   └── stack_       heat shield (slides 27 mm on the arm's rail)
+│       │   │   └── stack_       heat shield, upper section (slides 27 mm on the arm's rail)
+│       │   │       ├── sleeve_      heat shield, lower section (slides 20 mm up over it)
 │       │   │       └── pipe_        exhaust pipe (slides 18 mm in its shield)
 │       │   └── spine        rear half of the hood, the swing arm (hinge at the foot of the windshield)
 │       │       └── hood         front half of the hood (hinge, folds shut behind the grille)
 │       │           └── grille       grille = the abs (hinge, 90°)
 │       │               └── lamp_        headlight block with two lamps (slides 13 mm behind the grille)
 │       └── slink_       shoulder link (slide, swing, lock)
-│           └── fender_      shoulder and upper arm: mudguard, orange shoulder body, grey upper arm, black elbow (12 mm slide, arm swing)
+│           └── fender_      shoulder and upper arm: mudguard, orange shoulder body, grey upper arm, round dark elbow drum (12 mm slide, arm swing)
 │               ├── fwh_         front wheel
 │               ├── wing_        shoulder plate: the hood's side piece (lifts, turns 112°, presses in to lock)
 │               ├── crown_       top of the mudguard (slides 17 mm in)
 │               ├── vent_        vent housing with black louvres (slides 14 mm)
 │               ├── bump_        half of the front bumper (hinge)
-│               └── farm_        forearm core: elbow guard, side panel, side tank, stack boxes (elbow)
-│                   ├── shell_       forearm shell: outer face of the side tank (hinge, 180°)
-│                   └── door_        cab side with door, window, roof edge and the elbow drum (hinge)
-│                       ├── fplate_      forearm plate (slides 13 mm)
-│                       └── fist_        fist, inner half: thumb, index and middle finger (slide)
-│                           └── fing_        fist, outer half: ring and little finger (hinge)
+│               └── farm_        elbow guard with its two points, both silver tanks' bodies, the elbow's pin (elbow)
+│                   ├── shell_       silver face of the front tank = louvred plate outside the forearm (hinge, 180°)
+│                   └── door_        lower half of the cab door = inner half of the forearm (hinge, 180°)
+│                       ├── fplate_      forearm plate (slides 8.6 mm)
+│                       └── fist_        fist, one piece, closed and empty (slides 18.6 mm)
 ├── hpawl_       hip pawl (spring finger)
 └── hipj_        hip yoke: toothed knuckle, plate, twist post
     └── tcap_    twist carrier (turns under the plate)
@@ -624,23 +639,24 @@ Run `python pose_check_h.py` (about 1.5 min with `NP=4` on 4 cores; `--quick` le
 
 | Check | Result |
 |---|---|
-| Transformation sweep (51 strokes, 12 samples each, 0.3 mm³ tolerance) | all clear; once more with 24 samples: only the hip pawls riding over their teeth as intended (0.33 mm³, stroke 9) |
+| Transformation sweep (52 strokes, 12 samples each, 0.3 mm³ tolerance) | all clear; only the hip pawls ride over their teeth as intended (0.33 mm³, stroke 10) |
 | Static overlaps in every stroke pose | none |
-| Joint gaps, truck | torso to skirt 0.21 at the feet; skirt hinges 0.30; centre plate's tip 0.24 at its click; knee piece 0.30; back skirt bracket 0.14 at its click, flap 0.17 at its click, 0.30 elsewhere; waist latch 0.12 at its click, 0.25 to the bar; windshield halves 0.13 at their click (0.12 on the robot), 0.3 elsewhere; hood hinges 0.30 (the folded hood halves lie 0.20 apart on the robot); grille hinge 0.25, its foot in the skirt 0.24; headlight rails 0.22 at their click; exhaust arm 0.25, heat shield 0.19 and pipe 0.18 at their clicks; shoulder link 0.30; shoulder plate, bumper half, mudguard top and vent housing 0.19 each at their clicks; forearm shell 0.25; back rack to the doors 0.25; elbow 0.30; door 0.28; fist 0.20 round its click bump, its fold 0.30; fender to cab 0.24; forearm plate 0.24 at its click bump; roof hatch and collar 0.21 at their click bumps; head on its post 0.29; chest turntable 0.30; hip 0.40; rear mudguard 0.30 at its hinges, 0.60 to the shin in the truck and 0.33 on the robot; all others 0.20 to 0.40 |
-| Seams | the tightest gaps between moving neighbours in truck mode are three click bumps: waist latch 0.12 mm, windshield halves 0.13, back skirt bracket 0.14. In the rear body nothing is closer than 0.18 (the click of the wheel pod). Then come 0.18 to 0.22 mm between the new front pieces: bumper to headlight, shoulder plate in its bed, plate to hood middle. They don't touch, but look there first if a print fuses |
-| Connectivity | all 52 checked parts (one of each left and right pair, 98 in all) are single solids |
+| Joint gaps, truck | torso to skirt 0.21 at the feet; skirt hinges 0.30; centre plate's tip 0.24 at its click; knee piece 0.30; back skirt bracket 0.14 at its click, flap 0.17 at its click, 0.30 elsewhere; waist latch 0.12 at its click, 0.25 to the bar; windshield halves 0.13 at their click (0.12 on the robot), 0.3 elsewhere; hood hinges 0.30 (the folded hood halves lie 0.20 apart on the robot); grille hinge 0.25, its foot in the skirt 0.24; headlight rails 0.22 at their click; exhaust arm 0.25, heat shield 0.19 and pipe 0.18 at their clicks; shoulder link 0.30; shoulder plate, bumper half, mudguard top and vent housing 0.19 each at their clicks; front tank's face 0.16 at its click, 0.25 elsewhere; back rack to the cab side 0.25; elbow 0.29; lower door 0.29; forearm plate 0.24; fist 0.20 round its click bump; helmet fins 0.22 and lower heat shield 0.19 at their clicks; fender to cab 0.24; forearm plate 0.24 at its click bump; roof hatch and collar 0.21 at their click bumps; head on its post 0.29; chest turntable 0.30; hip 0.40; rear mudguard 0.30 at its hinges, 0.60 to the shin in the truck and 0.33 on the robot; all others 0.20 to 0.40 |
+| Seams | the tightest gaps between moving neighbours in truck mode are four click bumps: waist latch 0.12 mm, windshield halves 0.13, back skirt bracket 0.14, front tank's face 0.16. In the rear body nothing is closer than 0.18 (the click of the wheel pod). Then come 0.18 to 0.22 mm between the new front pieces: bumper to headlight, shoulder plate in its bed, plate to hood middle. They don't touch, but look there first if a print fuses |
+| Connectivity | all 52 checked parts (one of each left and right pair, 100 in all) are single solids |
 | Ground clearance, truck | 4.3 mm under the rear body, the feet and the toes |
 | Wall thickness, rear body and legs (rays, 1 mm limit) | a few thin spots are left: knee block 0.7 mm beside its pawl, mudguard 0.75 to 0.95 over its hinge knuckles, front skirt's hinge 0.8, side skirt 0.6 to 0.85 round its hinge and at its lower plate's pocket, edge of the toe's drawer 0.97, wheel hub flange 0.98. All others are at least 1 mm |
+| Wall thickness, everything changed in stage 3 (rays, 0.6 mm limit) | thinner in places, all edges or skins beside a sound wall: ends of the elbow guard's points (138 mm², running out to nothing), back of the front tank's face behind its lines (0.5 to 0.6, 163 mm²), lower door round the forearm plate's groove (49 mm², 0.2 to 0.4), shoulder's hidden corners (139 mm²), heat shield's edge (65 mm², 0.3 to 0.5), foot behind the ankle (0.5, 183 mm²), back skirt bracket (0.5, 138 mm²), roof hatch over the head (min 0.29, 16 mm²), a sliver on the mudguard's yellow corner (24 mm², 0.07). Fist, forearm plate, lower heat shield, helmet fins, heel and lower side skirt plate: nothing under 0.6 |
 | Each joint swept over its range (one side) | hip, leg out, knee, ankle, front, side and back skirts, arm, elbow and head clear; twist: see limit 3. From the stance as well: all clear |
-| Gap to the parent at every click | 0.25 to 0.32 mm; a lifted front skirt passes its small stop bump with 0.06 mm; the elbow keeps at least 0.2 mm all the way from 0 to 60° |
+| Gap to the parent at every click | 0.25 to 0.32 mm; a lifted front skirt passes its small stop bump with 0.06 mm; the elbow keeps 0.28 mm at every click from 0 to 90° |
 | Each joint swept with its neighbours at their ends | clear, except the limits listed in section 8 |
 | Knee lock | locked at 0/30/60/90: 0.30 mm gap, 3° free play, an 8° forced turn is blocked; unlocked, the knee sweeps 0..90 freely |
 | Shoulder lock | an 8° forced turn is blocked in truck and robot mode |
 | Shoulder slide | pushed 4 mm back in along the pin: free while the link lies in its channel, blocked once it has swung, with the arm up and down |
 | Shoulder plate | pressed in, an 8° forced turn is blocked both ways, in truck and in robot mode; lifted, it turns freely, and its captive head stops it. Only its click keeps it pressed in |
 | Vent housing, mudguard top, headlight, exhaust pipe | pushed 1.5 mm past their ends: blocked. Between the ends only their clicks hold them |
-| Forearm shell | held by its clicks only, at both ends |
-| Fist lock | pushed back in, an 8° forced turn of the outer half is blocked both ways; before that it is free to fold back |
+| Front tank's face, lower door | held by their clicks only, at both ends |
+| Fist, lower heat shield, helmet fins | pushed 1.5 mm past their ends: blocked, in the truck and on the robot |
 | Torso on the skirt | seated, a 5° forced turn is blocked both ways, in the truck and on the robot. On the robot, pulled 1.5 mm up: blocked with the latch shut, free with it open. In the truck, lifted 16 mm: blocked with the side skirts in, free with them out |
 | Back skirt | its arm under the torso, forced 5° up or down: blocked |
 | Chest | an upper cab forced 5° round is blocked both ways in the truck and on the robot |
@@ -652,8 +668,8 @@ Run `python pose_check_h.py` (about 1.5 min with `NP=4` on 4 cores; `--quick` le
 | Roof hatch | open, pushed 8° further back: blocked; shut, pushed 4° in: blocked. Clicks hold it open and shut |
 | Hip lock | locked at −45/0/+45: 0.32 mm gap, just under 5° free play (2° forward at +45), an 8° forced turn is blocked; unlocked (leg slid in), the hip sweeps ±45 freely |
 | Presets | all eight clear |
-| Balance (robot) | centre of mass y 139.3, 156 mm up, over the feet (y 93.7 to 168.5); it tips at 16° forward, 11° back, 23° sideways. The torso, held by nothing else, leans 21° back before it tips (was 19) |
-| Truck exterior | 256 × 102 mm, 92 mm high to the roof, 107 mm to the exhaust tops. Marks of the transformation at the front: the seam down the middle of the windshield and the bumper; the fold across the hood in front of its vent field; the outlines of the grille and the headlights; the hood's two long creases; two seams across each mudguard, in the bends of the arch. On the deck: two ribbed plates with a two-fingered grey bar between them. On the sides: a hinge line along the top edge of the green tank. At the back: the seam between the two leg halves, the outer tail corners with the outer lamps and the mud flaps (the boots' sides), the black lower half (the toes), and the round pivot of the wheel pod between the rear wheels |
+| Balance (robot) | centre of mass y 141.8, 155 mm up, over the feet (y 93.7 to 171.1); it tips at 17° forward, 11° back, 23° sideways. The torso, held by nothing else, leans 10° back before it tips (4° in the first version of the new arms, 21° with the older ones) |
+| Truck exterior | 256 × 102 mm, 92 mm high to the roof, 107 mm to the exhaust tops. Marks of the transformation at the front: the seam down the middle of the windshield and the bumper; the fold across the hood in front of its vent field; the outlines of the grille and the headlights; the hood's two long creases; two seams across each mudguard, in the bends of the arch. On the deck: two ribbed plates with a two-fingered grey bar between them. On the sides: the seam between window and lower door, the upright hinge between the two silver tanks, the seam between the two sections of the heat shield. At the back: the seam between the two leg halves, the outer tail corners with the outer lamps and the mud flaps (the boots' sides), the black lower half (the toes), and the round pivot of the wheel pod between the rear wheels |
 
 Renders:
 - `renders/legs.jpg`, `renders/feet.jpg`, `renders/waist.jpg`: the legs, the feet and the waist beside the new robot sheet, before and now;
@@ -666,12 +682,13 @@ Renders:
 - `renders/skirt.jpg`: the skirt beside the robot sheet, before and now, and step by step;
 - `renders/shoulders.jpg`, `renders/arms.jpg`, `renders/back.jpg`: the shoulders, the arms and the back beside the new robot sheet, before and now; `renders/arm_steps.jpg`: the arm folding, step by step;
 - `renders/joints_hidden.jpg`: how the shoulder and elbow joints of the previous arms were covered;
-- `renders/fists.jpg`: the fists, step by step and close up;
+- `renders/fists.jpg`: the older fists that folded in two (now one piece, see `renders/arms.jpg`);
 - `renders/chest.jpg`: the chest beside the new robot sheet, before and now, at the same scale and angles, and from the other side, above and below; `renders/chest_steps.jpg`: the chest folding, step by step;
 - `renders/stacks.jpg`: the stacks from truck to robot;
-- `renders/head.jpg`: the head beside the sheet's helmet, from six sides;
+- `renders/head.jpg`: the head beside the new robot sheet, before and now;
 - `renders/truck_rear.jpg`: the truck's rear beside the new truck sheet, before and now;
-- `renders/robot_step17.jpg`: the robot beside the new robot sheet, before and now;
+- `renders/robot_step18.jpg`: the robot beside the new robot sheet, before (older than both new sheets) and now;
+- `renders/robot_step17.jpg`: the robot before the new arms and head;
 - `renders/robot_step16.jpg`: the robot before the new legs, skirt and feet;
 - `renders/robot_step15.jpg`: the robot before the new truck front and shoulders, beside the sheet of that time;
 - `renders/robot_step14.jpg`: the robot with the new arms and the older legs;
@@ -691,7 +708,7 @@ Renders:
 - `renders/locks_section.png`: cross-sections of both locks, step by step;
 - `renders/locks_viewer.jpg`: the locks in the viewer.
 
-`legs_steps.jpg`, `legs_poses.jpg`, `legs_joints.jpg`, `legs_snaps.jpg`, `legs_expanded.jpg`, `legs_way_round.jpg`, `knee_visible.jpg`, `locks_section.png` and `locks_viewer.jpg` show older legs. The hip, knee, twist, leg-out and ankle joints and both locks in them are still built the same way; thighs, knee caps and feet look different now. `fists.jpg` is from before the grille chest: the fists in it are current, the chest and shoulders are not. `head.jpg` shows an older chest and shoulders beside the current head. `skirt.jpg` shows older parts throughout; the way the skirt folds is still the same. `arms.jpg` has older shoulders and legs. `shoulders.jpg`, `chest.jpg`, `stacks.jpg` and `back.jpg` show the longer legs' forerunners where legs are in the picture.
+`legs_steps.jpg`, `legs_poses.jpg`, `legs_joints.jpg`, `legs_snaps.jpg`, `legs_expanded.jpg`, `legs_way_round.jpg`, `knee_visible.jpg`, `locks_section.png` and `locks_viewer.jpg` show older legs. The hip, knee, twist, leg-out and ankle joints and both locks in them are still built the same way; thighs, knee caps and feet look different now. `fists.jpg` and `joints_hidden.jpg` show older arms. `skirt.jpg` shows older parts throughout; the way the skirt folds is still the same. In the pictures beside the sheets, "Before" is the model as it was before the two new sheets.
 
 ---
 
@@ -699,7 +716,8 @@ Renders:
 
 | Date | Change | Checked |
 |---|---|---|
-| 2026-12-26 | **Two new sheets, second look at arms, shins, skirt and balance.** Same 52 strokes. In plain words: closed armour plates on arms and legs, empty fists.<br>• **upper arm** (`fender_`): light grey, eight-sided, narrower towards the elbow, a sunk grey panel in front and behind, a cuff with bolts; under it a dark round elbow drum, 16.4 mm across;<br>• **mudguard's rear end** runs out to a blunt point that hangs under the wheel as the shoulder's lower edge; the piece that stood out above the elbow is now a sunk black flap (in the truck it is the dark mud flap behind the front wheel, as on the sheet);<br>• **elbow guard** (`farm_`): two orange points with a dark notch between them, the outline runs in to the wrist;<br>• **shorter arms:** the lower door is 8.4 mm shorter and turns about an axis 4.7 mm further forward, the fist slides 18.6 mm (was 19), the rear tank is 4 mm shorter. In % of the height to the fins (289.4 mm): wrist 49.1 (was 46.0, sheet 51.1), end of the guard 45.1 (was 43.8, sheet 48.9), fist's lower end 43.5 (was 40.3, sheet 42.9). The elbow's axis stays at 62.6 (sheet 66.3): it lies under the wheel;<br>• **shin** (`pod_`): the corner in front of the first rear wheel is cut off at an angle, its lowest part is a dark flap, so the shin's outer edge runs in to the ankle instead of ending in a green fin;<br>• **side skirts** (`sskirt_`, `sblade_`): lower half up to 11 mm thick (was 9) with a keel down the front, the lower plate 70 % fuller (1148 mm³, was 670) and tapering to its end; they still flare 10°, there are 2 mm to the forearm;<br>• **torso's rest:** the back skirt's two arms (`bshelf_`) reach 2.8 mm further back under the torso;<br>• the door's belt over the fist's garage was a skin of 0.1 mm: now 0.9 mm; two such skins in the shoulder removed | 52 strokes clear (12 samples each); every part one solid; presets and locks as before; torso by itself leans 10° back before it tips (was 4), 50 forward, 27 sideways; robot 17° forward, 11 back, 22.5 sideways. The wedge ends of the elbow guard's points run out thinner than 0.6 mm (138 mm²) |
+| 2026-12-26 | **Texts, pictures and page for stage 3.** This guide (sections 1, 1.4, 5 to 10), the README, the words on the page and `Truck_to_Rover.html` brought up to the new arms and head: 52 strokes, 100 parts. New or redone pictures: `robot_step18.jpg`, `arms.jpg`, `arm_steps.jpg`, `head.jpg`, `legs.jpg`, `feet.jpg`, `waist.jpg`, `leg_steps.jpg`, `chest.jpg`, `chest_steps.jpg`, `shoulders.jpg`, `back.jpg`, `stacks.jpg`, `truck_front.jpg`, `truck_rear.jpg`, `truck_proportions.jpg` | page: no errors on desktop and phone sizes, 52 strokes, no clashing pairs, all presets there; full pose and waist checks clear; left and right side mirror each other except `bump_`, whose tongue is on side A only |
+| 2026-12-26 | **Two new sheets, second look at arms, shins, skirt and balance.** Same 52 strokes. In plain words: closed armour plates on arms and legs, empty fists.<br>• **upper arm** (`fender_`): light grey, eight-sided, narrower towards the elbow, a sunk grey panel in front and behind, a cuff with bolts; under it a dark round elbow drum, 16.4 mm across;<br>• **mudguard's rear end** runs out to a blunt point that hangs under the wheel as the shoulder's lower edge; the piece that stood out above the elbow is now a sunk black flap (in the truck it is the dark mud flap behind the front wheel, as on the sheet);<br>• **elbow guard** (`farm_`): two orange points with a dark notch between them, the outline runs in to the wrist;<br>• **shorter arms:** the lower door is 8.4 mm shorter and turns about an axis 4.7 mm further forward, the fist slides 18.6 mm (was 19), the rear tank is 4 mm shorter. In % of the height to the fins (289.4 mm): wrist 49.1 (was 46.0, sheet 51.1), end of the guard 45.1 (was 43.8, sheet 48.9), fist's lower end 43.5 (was 40.3, sheet 42.9). The elbow's axis stays at 62.6 (sheet 66.3): it lies under the wheel;<br>• **shin** (`pod_`): the corner in front of the first rear wheel is cut off at an angle, its lowest part is a dark flap, so the shin's outer edge runs in to the ankle instead of ending in a green fin;<br>• **side skirts** (`sskirt_`, `sblade_`): lower half up to 11 mm thick (was 9) with a keel down the front, the lower plate 70 % fuller (1148 mm³, was 670) and tapering to its end; they still flare 10°, there are 2 mm to the forearm;<br>• **torso's rest:** the back skirt's two arms (`bshelf_`) reach 2.8 mm further back under the torso;<br>• the door's belt over the fist's garage was a skin of 0.1 mm: now 0.9 mm; two such skins in the shoulder removed;<br>• rear mudguard: 0.27 mm to the tail's outer corner and 0.28 to the wheel pod's pivot (were 0.05 and 0.10, too tight to print) | 52 strokes clear (12 samples each); every part one solid; presets and locks as before; torso by itself leans 10° back before it tips (was 4), 50 forward, 27 sideways; robot 17° forward, 11 back, 22.5 sideways. The wedge ends of the elbow guard's points run out thinner than 0.6 mm (138 mm²) |
 | 2026-12-25 | **Two new sheets, stage 3 part C: a new head after the robot sheet.** In plain words: a helmeted face with two long fins like ears, nothing else on it.<br>• helmet 25 mm tall (was 22) at the same width of 26 mm over the ears, so it looks narrower; a raised crest with an amber lamp from the point of the brow over the crown; a brow in a wide V; pale blue eyes; a light grey face plate with a keel and a small vent; dark cheek guards; round orange ear discs; a light grey bar down the back;<br>• `fin_` (new part, one each side): the long fins don't fit in the cab upright, so they lie low beside the helmet in the truck and slide 9 mm up and back on a rib in a closed groove (new last stroke); they stand 7 mm over the crest;<br>• the head is pulled 4 mm up on its neck post (new stroke), so the chin clears the light bar;<br>• the roof hatch got two small pockets for the tips of the fins and a round bay behind the head, so the ears clear it when the head turns;<br>• 52 strokes (was 50), 100 parts (was 98) | all 52 strokes swept: clear. Head turns 60° either way: clear; it can't be pulled off its post or the fins out of their grooves in the model. Gaps: fins 0.22 mm, head on its post 0.22 mm, head under the closed roof 0.23 mm. Balance unchanged (17.2 / 10.6 / 22.5) |
 | 2026-12-25 | **Two new sheets, stage 3 part B: arms folded and shaped anew after the robot sheet.** In plain words: a robot arm of closed armour plates, empty fist, nothing that opens or points forward.<br>• the elbow (`farm_`) now sits high, under the wheel: a dark round joint with an orange guard beside it that splits into two points; it carries the rear silver tank, whose top is an orange plate that narrows to the wrist;<br>• only the **lower** cab door (`door_`) becomes the forearm: it turns 180° under the elbow. The window, roof edge and air tank now stay on the chest; the silver stack boxes are gone;<br>• `shell_`: the face of the front silver tank folds 180° back on an upright hinge onto the rear tank; its hidden side is the light grey louvred plate on the outside of the forearm;<br>• `fplate_`: orange plate in the door's underside, slides 13 mm up over the hollow at the elbow; `fist_` is one piece (was two halves, `fing_` is gone), slides 19 mm out;<br>• `sleeve_` (new): the lower section of each exhaust's heat shield, slides 20 mm up over the upper one before the fold;<br>• truck: two large silver tanks between cab and rear wheels and a long perforated heat shield, as on the sheet; a light grey lip across the end of the bed;<br>• stance: upper arm upright, elbow bent 15° (was 30° forward);<br>• the arms hang further back, so the weight did too: closed hollows inside chest, cab and rear tanks, and heels that slide 13 mm (was 12) with a 2 mm lip bring the balance back;<br>• 50 strokes (was 51), 98 parts | all 50 strokes swept: clear. Elbow and arm 0 to 90° clear, all eight poses clear. Hanging arms: hip clear over its whole range, knee to 75° (was 90°; swing the arms forward for more), leg out to 11°. Every part one solid; closest new gaps 0.16 mm (hinge of the tank face), 0.19 mm (heat shield). Balance, solid model: 17.2° forward, 10.6° back, 22.5° sideways (part A with the same script: 16.3 / 10.4 / 22.5). Thin: the tips of the two elbow points run out to nothing over their last 3 mm. Side skirts stay at 10°: their lower end is 2 mm from the forearm |
 | 2026-12-25 | **Two new sheets, stage 3 part A: leg sides and truck rear.** Shapes only, folding unchanged.<br>• **back of the shin = truck bed** (`rbody_`): a light grey spine on each leg, wide at the knee, stepped narrower beside black louvres, wide again at a square plate, between angled green flanks; the ankle end is cut off at an angle;<br>• **rear mudguards** (`guard_`): sunk panels inside a raised rim; their underside, the side of the shin on the robot, is a stepped green panel with an angled lower corner; the corner ahead of the first wheel comes down at an angle and is fixed to the wheel pod;<br>• **wheel pod** (`pod_`): plate and hinges black;<br>• **tail** (`tail_`): sunk dark middle with a hitch plate, raised green frame, the red lamps moved fully onto the body, so on the robot they lie under the sole;<br>• **heel** (`heel_`): a wedge stands up behind the ankle, a louvred plate on top, and the neck is ribbed like a bellows. The step at the heel is dressed, not gone: the 12 mm slide keeps the balance;<br>• **ankle** (`ankle_`) and **boot side** (`cheek_`): round joint covers | all 51 strokes clear; balance 16° forward, 11° back, 23° sideways (unchanged); thinnest walls as before (0.5 mm web between the slots of heel and toe) |
@@ -792,8 +810,8 @@ Renders:
 - [x] Two new sheets, stage 2: lower rear body, slimmer legs, skirt, feet (2026-12-25).
 - [ ] Test print: one wheel pod with its mudguard. Its hinge pins are 2 mm thick and its knuckles 0.8 to 0.95 mm thick: check that both hinges free without breaking and that the click holds the mudguard over the wheels.
 - [ ] Test print: the side skirt with its hanger. Check the click at 10° and the thin wall round its hinge (0.6 mm).
-- [ ] Look at the balance again with the arms and the head of stage 3: the robot tips at 11° back.
-- [ ] Two new sheets, stage 3: arms and head (section 1.4).
+- [x] Balance looked at again with the arms and the head of stage 3: 17° forward, 11° back, 23° sideways (2026-12-26).
+- [x] Two new sheets, stage 3: leg sides, arms and head (2026-12-26). What still differs: section 1.4.
 - [ ] Test print: one boot with its toe, heel and side, and one knee piece. Check that the 18 mm hinge frees cleanly, that the clicks hold the side up, and that the toe slides out of the closed foot.
 - [ ] Test print: the stance. Check that the leg-out click holds the legs at 11° under the robot's weight; it is a light click, not a lock.
 - [ ] Test print: the thin parts of the new chest: the wipers and the lugs of the window hinges (r 1.6).

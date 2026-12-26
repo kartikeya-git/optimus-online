@@ -45,7 +45,7 @@ stroke 43: clear  fists: each fist slides 19 mm out of the end of the forearm
 stroke 44: clear  side skirts: flare out 10 degrees
 stroke 45: clear  side skirts: a lower plate slides 17 mm down out of each
 stroke 46: clear  centre plate: its green tip slides 11 mm down
-stroke 47: clear  arms: swing each one 0 degrees forward and bend its elbow 15 degrees, clear of
+stroke 47: clear  arms: bend each elbow 15 degrees, clear of the legs
 stroke 48: clear  stance: swing each leg 11 degrees to the side and roll its foot 11 degrees in,
 stroke 49: clear  roof: the middle of the cab roof and fairing opens 180 degrees back on its hin
 stroke 50: clear  head: it swings 90 degrees up out of the cab with its collar, until the collar
@@ -151,11 +151,11 @@ rbody_A   kneeb_A    0.30 /  0.30
 rbody_A   thigh_A    0.30 /  3.00
 knee_A    rbody_A    0.30 /  0.30
 pod_A     rbody_A    0.18 /  0.18
-guard_A   pod_A      0.10 /  0.30
+guard_A   pod_A      0.28 /  0.30
 guard_A   rbody_A    0.69 /  0.33
 guard_A   rwh1_A     1.41 /  3.00
 guard_A   rwh2_A     1.06 /  3.00
-guard_A   cheek_A    0.05 /  3.00
+guard_A   cheek_A    0.27 /  3.00
 guard_A   heel_A     0.40 /  3.00
 ankle_A   rbody_A    0.30 /  0.30
 anklb_A   ankle_A    0.30 /  0.30
@@ -168,7 +168,7 @@ cheek_A   toe_A      0.75 /  0.30
 cheek_A   pod_A      3.00 /  3.00
 rwh1_A    pod_A      0.30 /  0.30
 rwh2_A    pod_A      0.40 /  0.40
-truck mode, moving neighbours closer than 0.17 mm: waist/bshelf_A 0.14, waist/latch 0.12, chest/pec_A 0.13, farm_A/shell_A 0.16, pod_A/guard_A 0.10, guard_A/cheek_A 0.05
+truck mode, moving neighbours closer than 0.17 mm: waist/bshelf_A 0.14, waist/latch 0.12, chest/pec_A 0.13, farm_A/shell_A 0.16
 == 3. connectivity (volume, mm^3)
 bshelf  one solid  599
 bskirt  one solid  745
@@ -212,7 +212,7 @@ kneeb   one solid  11805
 kpawl   one solid  71
 klock   one solid  137
 rbody   one solid  55927
-pod     one solid  7871
+pod     one solid  7868
 guard   one solid  6185
 knee    one solid  1627
 ankle   one solid  5813
@@ -220,7 +220,7 @@ anklb   one solid  3404
 tail    one solid  9318
 toe     one solid  4690
 heel    one solid  7623
-cheek   one solid  2654
+cheek   one solid  2640
 sleeve  one solid  931
 fin     one solid  181
 == 4. posing (robot left moves, right stands straight; right is the mirror)
@@ -330,7 +330,7 @@ Kick               clear   lowest point z -146.9
 Legs straight      clear   lowest point z -146.9
 Arms forward       clear   lowest point z -144.3
 Guard              clear   lowest point z -144.3
-legs all max       {('waist', 'thigh_A'): 19.47, ('waist', 'thigh_B'): 19.47, ('kneeb_A', 'rbody_B'): 64.88, ('kneeb_B', 'rbody_A'): 64.88, ('rbody_A', 'rbody_B'): 11904.35, ('rbody_A', 'pod_B'): 593.06, ('rbody_A', 'guard_B'): 811.68, ('rbody_A', 'rwh1_B'): 119.62, ('rbody_A', 'ankle_B'): 1896.98, ('rbody_B', 'pod_A'): 593.06, ('rbody_B', 'guard_A'): 811.68, ('rbody_B', 'rwh1_A'): 119.62, ('rbody_B', 'ankle_A'): 1896.98, ('pod_A', 'pod_B'): 435.66, ('pod_A', 'guard_B'): 4.62, ('pod_A', 'rwh1_B'): 665.53, ('pod_B', 'guard_A'): 4.62, ('pod_B', 'rwh1_A'): 665.53, ('guard_A', 'guard_B'): 131.78, ('guard_A', 'ankle_B'): 290.91, ('guard_B', 'ankle_A'): 290.91, ('rwh1_A', 'rwh1_B'): 3288.02, ('ankle_A', 'ankle_B'): 67.15}   lowest point z -126.9
+legs all max       {('waist', 'thigh_A'): 19.47, ('waist', 'thigh_B'): 19.47, ('kneeb_A', 'rbody_B'): 64.88, ('kneeb_B', 'rbody_A'): 64.88, ('rbody_A', 'rbody_B'): 11904.35, ('rbody_A', 'pod_B'): 590.81, ('rbody_A', 'guard_B'): 811.68, ('rbody_A', 'rwh1_B'): 119.62, ('rbody_A', 'ankle_B'): 1896.98, ('rbody_B', 'pod_A'): 590.81, ('rbody_B', 'guard_A'): 811.68, ('rbody_B', 'rwh1_A'): 119.62, ('rbody_B', 'ankle_A'): 1896.98, ('pod_A', 'pod_B'): 435.66, ('pod_A', 'guard_B'): 4.62, ('pod_A', 'rwh1_B'): 665.53, ('pod_B', 'guard_A'): 4.62, ('pod_B', 'rwh1_A'): 665.53, ('guard_A', 'guard_B'): 131.78, ('guard_A', 'ankle_B'): 290.91, ('guard_B', 'ankle_A'): 290.91, ('rwh1_A', 'rwh1_B'): 3288.02, ('ankle_A', 'ankle_B'): 67.15}   lowest point z -126.9
 legs all min       {('rbody_A', 'rbody_B'): 4154.98, ('rbody_A', 'knee_B'): 164.51, ('rbody_B', 'knee_A'): 164.51, ('tail_A', 'tail_B'): 192.77, ('toe_A', 'toe_B'): 1128.59}   lowest point z -124.1
 twist in, leg out  clear   lowest point z -126.8
 arms max           clear   lowest point z -144.3
