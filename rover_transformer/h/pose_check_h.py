@@ -226,14 +226,14 @@ def j_body_locks():
     out.append(f'back skirt arm under the torso, forced 5 deg up / down: {say(v)}')
     v = [turn(R, 'spine', ('cab', 'chest', 'chassis', 'waist'), (0.0, *mh.NOSE), (1, 0, 0), s * 8.0) for s in (1, -1)]
     out.append(f'nose on the robot, forced 8 deg out / in: {v[0]:.1f} / {v[1]:.1f} mm^3')
-    pv = (0.0, *mh.PEC_H)
+    pv = tuple(mh.PEC_C); pa = tuple(mh.PEC_N)
     for lab, P in (('closed (truck)', poses[0]), ('open (robot)', R)):
-        v = [turn(P, 'pec_A', ('chest',), pv, (1, 0, 0), d) for d in (-6.0, 6.0)]
+        v = [turn(P, 'pec_A', ('chest',), pv, pa, d) for d in (-6.0, 6.0)]
         out.append(f'windshield half {lab}, forced 6 deg back / forward: {v[0]:.1f} / {v[1]:.1f} mm^3')
     v = [push(P, 'stack_A', ('sarm_A',), (0.0, 0.0, d)) for P, d in ((poses[0], -1.5), (R, 1.5))]
     out.append(f'stacks pushed 1.5 mm past their stops, down in the truck / up on the robot: {say(v)}')
     ride = lambda part_, other, p, ax, ds, P: max(turn(P, part_, (other,), p, ax, d) for d in ds)
-    out.append(f'click ride-over: stack arm {ride("sarm_A", "chest", (*mh.SARM, 0.0), (0, 0, 1), (20, 30, 45), R):.2f} mm^3, windshield half {ride("pec_A", "chest", pv, (1, 0, 0), (-4, -8, -12, -19), R):.2f}')
+    out.append(f'click ride-over: stack arm {ride("sarm_A", "chest", (*mh.SARM, 0.0), (0, 0, 1), (20, 30, 45), R):.2f} mm^3, windshield half {ride("pec_A", "chest", pv, pa, (-4, -8, -12, -19), R):.2f}')
     return out
 
 def j_head_locks():

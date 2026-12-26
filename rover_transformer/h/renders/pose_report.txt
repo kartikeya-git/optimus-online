@@ -22,7 +22,7 @@ stroke 20: clear  waist lock: the torso drops 5 mm onto the skirt: its feet sink
 stroke 21: clear  waist latch: press the grey plate back in; its hook closes over the bar under 
 stroke 22: clear  grille: it folds 90 degrees on its hinge at the front of the hood, and hangs i
 stroke 23: clear  nose: the rear half of the hood swings down on its hinge in front of the winds
-stroke 24: clear  windshield: its two halves tilt 38 degrees forward on their hinges at the foot
+stroke 24: clear  windshield: its two halves swing 44 degrees on their slanted hinges at the foo
 stroke 25: clear  ankles: each ankle tongue slides 15 mm out of its shin, taking the foot (deten
 stroke 26: clear  wheel pods: pull each plate with its two wheels and their mudguard 3 mm out of
 stroke 27: clear  wheel pods: turn each one 180 degrees, so the wheels come round to the back of
@@ -62,7 +62,7 @@ bshelf_A  cab        3.00 /  0.25
 bshelf_A  hipj_A     0.35 /  3.00
 bskirt_A  hipj_A     3.00 /  0.57
 chassis   shang_A    1.10 /  3.00
-chest     pec_A      0.13 /  0.12
+chest     pec_A      0.11 /  0.10
 chest     mirr_A     0.21 /  0.21
 hood      cab        3.00 /  0.30
 spine     chassis    3.00 /  0.20
@@ -74,11 +74,11 @@ stack_A   pipe_A     0.18 /  0.18
 sarm_A    pipe_A     1.90 /  1.90
 chest     stack_A    1.37 /  0.30
 chest     pipe_A     3.00 /  2.20
-pec_A     spine      0.30 /  0.31
-pec_A     grille     3.00 /  0.25
+pec_A     spine      0.30 /  0.70
+pec_A     grille     3.00 /  0.26
 pec_A     lamp_A     3.00 /  0.24
-pec_A     wing_A     0.19 /  3.00
-cab       pec_A      0.30 /  3.00
+pec_A     wing_A     0.42 /  3.00
+cab       pec_A      0.30 /  2.89
 cab       chest      0.30 /  0.30
 chest     spine      0.30 /  0.30
 spine     hood       0.30 /  0.20
@@ -170,19 +170,19 @@ cheek_A   toe_A      0.90 /  0.60
 cheek_A   pod_A      3.00 /  3.00
 rwh1_A    pod_A      0.30 /  0.30
 rwh2_A    pod_A      0.36 /  0.36
-truck mode, moving neighbours closer than 0.17 mm: waist/bshelf_A 0.14, waist/latch 0.12, sskirt_A/farm_A 0.15, chest/pec_A 0.13, farm_A/shell_A 0.16
+truck mode, moving neighbours closer than 0.17 mm: waist/bshelf_A 0.14, waist/latch 0.12, sskirt_A/farm_A 0.15, chest/pec_A 0.11, farm_A/shell_A 0.16
 == 3. connectivity (volume, mm^3)
 mirr    one solid  329
 bshelf  one solid  661
 bskirt  one solid  774
 latch   one solid  537
-pec     one solid  11403
+pec     one solid  10415
 fplate  one solid  565
 sarm    one solid  172
 waist   one solid  25094
 chassis one solid  4136
-cab     one solid  39605
-chest   one solid  63883
+cab     one solid  38971
+chest   one solid  63640
 spine   one solid  2134
 roof    one solid  4664
 neck    one solid  1652
@@ -196,12 +196,12 @@ sskirt  one solid  3752
 sblade  one solid  1148
 slink   one solid  4443
 fender  one solid  33979
-wing    one solid  9829
+wing    one solid  9962
 bump    one solid  8692
 crown   one solid  4882
 vent    one solid  5959
 shell   one solid  1322
-lamp    one solid  2066
+lamp    one solid  2099
 farm    one solid  14849
 door    one solid  4029
 fist    one solid  4935
@@ -299,7 +299,7 @@ shoulder plate in robot mode, forced 8 deg either way: BLOCKED (21.9 / 21.8 mm^3
 shoulder plate lifted, turned 8 deg on from either end: 0.0 / 0.0 mm^3 (free to turn); lifted plate pulled 1.5 mm further: 24.2 mm^3 (BLOCKED by its captive head); its click ride-over lifting out in robot mode 0.06 mm^3
 vent housing on the robot, pulled 1.6 mm further up: 10.1 mm^3 (BLOCKED by the end of its groove); its click ride-over going down 0.01 mm^3
 mudguard top pushed 1.5 mm past its end in the truck 13.5 mm^3 (BLOCKED), on the robot 11.3 (BLOCKED); its click ride-over 0.05 / 0.05
-headlight block pushed 1.5 mm past its end in the truck 0.7 mm^3 (BLOCKED), on the robot 56.0 (BLOCKED); its click ride-over 0.05 / 0.05
+headlight block pushed 1.5 mm past its end in the truck 0.7 mm^3 (BLOCKED), on the robot 56.7 (BLOCKED); its click ride-over 0.05 / 0.05
 exhaust pipe pushed 1.5 mm past its end in the truck 6.7 mm^3 (BLOCKED), on the robot 60.2 (BLOCKED); its click ride-over 0.09 / 0.09
 exhaust pipe turned 8 deg in its shield: BLOCKED (at least 2.6 mm^3)
 tank face opened up to 20 deg from the truck / from the robot: its click ride-over 0.01 / 0.01 mm^3 (free to flip)
@@ -307,20 +307,20 @@ lower section of the heat shield pushed 1.5 mm past its end in the truck 0.4 mm^
 fist pushed 1.5 mm past its end in the truck 335.1 mm^3 (BLOCKED), on the robot 5.0 (BLOCKED); its click ride-over 0.10 / 0.10
 helmet fin pushed 1.5 mm past its end in the truck 5.0 mm^3 (BLOCKED), on the robot 5.0 (BLOCKED); its click ride-over 0.02 / 0.02
 side pushed 4 mm back in along the shoulder pin: 0.0 mm^3 before the link swings (free), 182.1 after, 111.4 with the arm down (BLOCKED)
-upper cab in the truck, forced 5 deg either way: BLOCKED (621.6 / 621.6 mm^3)
+upper cab in the truck, forced 5 deg either way: BLOCKED (618.9 / 618.9 mm^3)
 upper cab turned, before the nose swings down, forced 5 deg either way: BLOCKED (12.2 / 12.2 mm^3)
-upper cab on the robot, forced 5 deg either way: BLOCKED (215.0 / 215.0 mm^3)
+upper cab on the robot, forced 5 deg either way: BLOCKED (212.6 / 212.6 mm^3)
 whole torso on the skirt in the truck, forced 5 deg either way: BLOCKED (131.0 / 131.0 mm^3)
 whole torso on the skirt before the nose swings down, forced 5 deg either way: BLOCKED (49.0 / 49.0 mm^3)
 whole torso on the skirt on the robot, forced 5 deg either way: BLOCKED (85.4 / 85.4 mm^3)
 torso pulled 1.5 mm up on the robot: waist latch shut 10.3 mm^3 (BLOCKED), latch open 0.0 (free)
 torso lifted 16 mm in the truck: side skirts in 75.7 mm^3 (BLOCKED by their pins), side skirts out 0.0 (free)
 back skirt arm under the torso, forced 5 deg up / down: BLOCKED (24.8 / 17.9 mm^3)
-nose on the robot, forced 8 deg out / in: 2211.2 / 0.0 mm^3
-windshield half closed (truck), forced 6 deg back / forward: 578.7 / 0.0 mm^3
-windshield half open (robot), forced 6 deg back / forward: 0.0 / 18.9 mm^3
+nose on the robot, forced 8 deg out / in: 2205.0 / 0.0 mm^3
+windshield half closed (truck), forced 6 deg back / forward: 538.0 / 0.0 mm^3
+windshield half open (robot), forced 6 deg back / forward: 0.0 / 33.5 mm^3
 stacks pushed 1.5 mm past their stops, down in the truck / up on the robot: BLOCKED (6.5 / 7.0 mm^3)
-click ride-over: stack arm 0.04 mm^3, windshield half 0.11
+click ride-over: stack arm 0.04 mm^3, windshield half 0.19
 raised head pushed 8 deg further up: 4.1 mm^3 (BLOCKED); its click ride-over folding back 0.17 mm^3, leaving the cab 0.26
 open roof pushed 8 deg further: 94.4 mm^3 (BLOCKED); its click ride-over closing 0.21 mm^3, opening 0.10; closed roof pushed 4 deg in: 54.1 mm^3 (BLOCKED)
 head pulled 1.5 mm off its post: 29.2 mm^3 (held by the flange)
@@ -338,4 +338,4 @@ legs all min       {('rbody_A', 'rbody_B'): 4154.98, ('rbody_A', 'knee_B'): 164.
 twist in, leg out  clear   lowest point z -126.8
 arms max           clear   lowest point z -144.3
 == 6. balance
-centre of mass (solid) x 0.0, y 141.6; the feet reach from y 93.7 to 170.7: stands
+centre of mass (solid) x 0.0, y 141.7; the feet reach from y 93.7 to 170.7: stands
