@@ -1698,12 +1698,16 @@ def grille_socket(c=0.35):
     foot = hull([(s * w(z), y, z) for s in (1, -1) for z in (21.5 - c, 36.0) for y in (-1.5, 3.6 + c)])
     return back(foot) + back(box(-TAB_X - c, TAB_X + c, 1.5 - c, 3.6 + c, z0 - c, z1 + c))
 
-HIP_FL = [(19.4, 45.8), (17.8, 48.4), (18.4, 50.4), (20.4, 55.0), (26.6, 55.0), (28.0, 53.4), (27.6, 50.6), (24.6, 48.6), (21.2, 45.4)]      # the lower flank plate on the skirt's waist block (X, Z)
+HIP_FL = ((45.4, 47.8, 27.6), (48.5, 50.5, 23.8), (51.2, 53.0, 22.0), (53.7, 55.6, 23.6))      # the ribbed flank slats on the skirt's waist block: from Z, to Z, out to X: pinched in the middle
 
 def hip_flanks():
-    """The front of the waist block where the robot's belly meets the skirt: two dark stepped plates each side of the abs, and a grey cap. In the truck they lie in the cab's floor."""
-    st = lambda y, pts: hull([(x, yy, z) for x, z in pts for yy in (y + 0.5, 103.6)] + [(x, y, z) for x, z in offset_in(pts, 0.5)])
-    return both_sides(stacked([(st(101.6, [(18.4, 50.6), (18.9, 55.2), (27.4, 55.2), (28.2, 53.8), (27.8, 50.6)]), GREY_D), (st(101.9, [(17.6, 46.4), (18.2, 50.3), (26.4, 50.3), (24.8, 46.4)]), DARK)]))
+    """The front of the waist block where the robot's belly meets the skirt: on each side of the abs a column of chamfered ribs, pinched in above the hips, over a dark
+    recessed backing, with a grey strut running up and in across them. In the truck they lie in the cab's floor."""
+    rib = lambda z0, z1, x1, y0: rhull([(x, y, z) for x, z in ((17.4, z0), (x1, z0), (x1 - 0.5, z1), (17.4, z1)) for y in (103.6, y0 + 0.7)] + [(x, y0, z) for x, z in offset_in([(17.4, z0), (x1, z0), (x1 - 0.5, z1), (17.4, z1)], 0.55)], 0.15)
+    P = [(union([rib(z0, z1, x1, 101.6) for z0, z1, x1 in HIP_FL[::2]]), GREY_L), (union([rib(z0, z1, x1, 102.2) for z0, z1, x1 in HIP_FL[1::2]]), GREY)]
+    strut = hull([(x + d, y, z) for x, z, w in ((25.6, 46.0, 1.7), (18.8, 55.4, 1.0)) for d in (-w, w) for y in (101.6, 102.9)])
+    back = hull([(x, y, z) for x, z in ((17.4, 45.8), (25.0, 45.8), (20.4, 51.6), (21.6, 55.4), (17.4, 55.4)) for y in (102.8, 103.6)])
+    return both_sides(stacked([(strut, DARK)] + P + [(back, BLACK)]))
 
 def waist():
     """The skirt: a part of its own between the torso and the legs, and the joint for both. Its waist block (hidden in the
@@ -1752,6 +1756,7 @@ def waist():
     C.append((rhull([(s * w, y, z) for s in (1, -1) for y, e, k in ((98.6, 0.9, 0.0), (99.5, 0.0, 0.0), (100.6, 0.0, 0.0), (104.6, 0.0, 1.0)) for w, z in ((9.3 - e - 2.4 * k, 40.6 - e), (8.9 - e - 2.6 * k, 31.0), (7.1 - e - 1.0 * k, 13.0), (6.7 - e - 0.8 * k, 9.9 + e))], 0.35), GREEN_D))      # narrower behind: the thighs swing past it
     C.append((plate_y([(-8.6, 43.4), (8.6, 43.4), (8.2, 36.0), (5.4, 11.6), (-5.4, 11.6), (-8.2, 36.0)], 99.8, 97.0, 1.1, 0.35, [0.6, 0.6, 0.0, 0.9, 0.9, 0.0]), GREY_L))
     C.append((plate_y([(-5.6, 42.6), (5.6, 42.6), (4.5, 35.4), (-4.5, 35.4)], 98.4, 96.7, 0.3, 0.2), BLACK)); C.append((plate_y([(-4.0, 41.2), (4.0, 41.2), (3.4, 37.0), (-3.4, 37.0)], 98.0, 96.35, 0.5, 0.2), AMB))
+    C[1] = (C[1][0] + hull([(0.0, 95.95, 35.2), (0.0, 95.95, 15.6)] + [(u * sx, 97.4, w) for u, w in ((7.0, 36.0), (4.6, 12.6)) for sx in (1, -1)]), GREY_L)
     cl = [slot((s * 6.9, 97.0, 30.4), (s * 5.6, 97.0, 29.4), (0, -1, 0), 0.6, 0.7) for s in (1, -1)]
     P += [(grooves(q, cl) - keys - pk if c == GREY_L else q - keys - pk, c) for q, c in C]
     # its counterpart behind: a light grey plate that runs down and forward under the latch, on the housing of the post, with a green tip
@@ -1763,7 +1768,7 @@ def waist():
     a, z = SKH
     for s in (1, -1):
         X = sorted((s * 17.0, s * 21.8))
-        P.append((union([box(*X, a, 108.4, z - 1.7, z + 0.9), box(*X, 105.8, 108.4, z - 1.7, 46.4), cyl((s * 19.4, a, z), 'x', 1.7, 4.8, 48)]) - keys, DARK)); P.append((cyl((s * 19.45, a, z), 'x', 0.9, 9.7, 32), SILVER))
+        P.append((union([box(*X, a, 109.4, z - 1.7, z + 0.9), box(*X, 107.3, 109.4, z - 1.7, 46.4), cyl((s * 19.4, a, z), 'x', 1.7, 4.8, 48)]) - keys, DARK)); P.append((cyl((s * 19.45, a, z), 'x', 0.9, 9.7, 32), SILVER))
         P.append((M.sphere(0.42, 16).translate([s * 21.68, a + 0.9, z - 0.95]), DARK))
     return P
 
@@ -1777,19 +1782,38 @@ def centre_tip():
     q = q - box(-3.5, 3.5, 100.0, 101.2, 13.2, 20.4)
     return [(q, GREEN_D), (box(-3.4, 3.4, 101.1, 101.6, 13.3, 20.3), BLACK), (M.sphere(0.42, 16).translate([0.0, 103.4, 23.0]), GREEN_D)] + [(rhull([(s * 3.4, y, z + d) for s in (1, -1) for y, d in ((101.3, 0.0), (101.3, 2.4), (100.42, 0.3), (100.42, 2.1))], 0.12), ORANGE) for z in (13.8, 17.4)]
 
+FS_O = [(10.0, 40.6), (16.5, 44.0), (28.4, 44.0), (30.8, 40.8), (30.8, 19.0), (29.6, 13.4), (25.0, 16.2), (13.5, 25.8), (9.6, 30.6)]      # the front skirt's outline (X, Z): its lower edge falls to a point outside the thigh, so that the two flaps and the centre plate make a V
+FS_F = lambda x: 97.5 + 0.17 * (x - 10.0)                   # Y of its broad face: it leans away outwards, round the hip
+FS_B = lambda x: 101.0 + 0.3 * max(x - 22.0, 0.0)            # Y of its back
+
+def fs_slab(pts, lift, e, back=None, k=0.16):
+    """A chiselled plate on the front skirt's leaning face: outline pts (X, Z), standing `lift` mm proud of the face with its edges bevelled by e; behind, it reaches to `back` mm behind the face (None: the skirt's back)."""
+    q = [tuple(p) for p in offset_in(pts, e)]
+    rear = [(x, FS_B(x) if back is None else FS_F(x) + back, z) for x, z in pts]
+    return rhull(rear + [(x, FS_F(x) - lift + e, z) for x, z in pts] + [(x, FS_F(x) - lift, z) for x, z in q], k)
+
 def front_skirt():
-    """Side A front skirt: a green flap, higher outside than at the centre plate, so that the two hang in a V; its upper half is a light grey facet that leans back.
+    """Side A front skirt: a thick green flap that hangs to a point outside the thigh, so that the two and the centre plate make the V of a pelvis; its broad face leans
+    away outwards and is chiselled into facets along a crease, with a light grey belt along its top edge, a dark recessed vent and a lighter keel down to the point.
     Its hinge along X is hidden behind it; it lifts forward with the thigh."""
-    a, z = SKH; o = [(9.9, 38.4), (27.4, 43.3), (29.2, 41.4), (29.2, 28.6), (27.6, 26.6), (12.2, 18.6), (9.9, 20.2)]
+    a, z = SKH
     room = box(16.65, 22.15, 99.7, 112.0, 30.0, 60.0) + cyl((19.4, a, z), 'x', 2.05, 5.5, 48)                              # the arm of the hinge
-    pl = plate_y(o, 100.6, 96.6, 1.2, 0.4, [1.7, 1.7, 1.2, 0.0, 0.0, 0.0, 0.0])
+    door_ = box(29.5, 40.0, 99.0, 110.0, 34.6, 42.0)                # (the cab's door passes here in the truck)
+    ridge = [(12.0, 34.0), (28.2, 28.6), (29.2, 15.8)]
+    pl = fs_slab(FS_O, 0.0, 1.1, None, 0.3) + rhull([(x, FS_F(x) - 1.35, zz) for x, zz in ridge] + [(x, FS_F(x) + 0.3, zz) for x, zz in offset_in(FS_O, 1.1)], 0.16)
     kn = union([box(14.5, 24.4, 98.6, a, z - 2.0, z + 0.9), cyl((19.45, a, z), 'x', 2.0, 9.9, 48)]) - room
-    P = [(pl - room, GREEN), (kn, GREEN)]
-    g = [(11.1, 37.5), (26.9, 41.9), (27.9, 40.8), (27.9, 34.6), (11.1, 28.4)]
-    P.append((plate_y(g, 99.6, 96.25, 0.7, 0.25, [1.7, 1.7, 1.6, 0.0, 0.0]) - room, GREY_L))
-    P[-1] = (grooves(P[-1][0], [slot((24.6, 97.6, 41.6), (24.6, 97.2, 38.6), (0, -1, 0), 0.5, 0.6)]), GREY_L)
+    belt = [(10.8, 39.9), (16.8, 43.2), (28.0, 43.2), (29.9, 40.7), (29.9, 36.6), (19.0, 35.8), (10.8, 36.2)]
+    vent = [(18.6, 26.8), (27.0, 24.0), (27.0, 20.2), (23.8, 21.2)]
+    keel = [(27.4, 31.0), (29.9, 33.4), (29.9, 19.4), (29.0, 15.4), (27.4, 16.2)]
+    g = fs_slab(belt, 1.8, 0.6, 1.2) - slot((20.0, FS_F(20.0) - 1.8, 42.4), (18.0, FS_F(18.0) - 1.8, 36.4), (0, -1, 0), 0.55, 0.6) - slot((25.4, FS_F(25.4) - 1.8, 42.4), (23.4, FS_F(23.4) - 1.8, 36.4), (0, -1, 0), 0.55, 0.6)
+    pit = fs_slab(vent, 3.0, 0.0, 0.0, 0.05)
+    slats = union([fs_slab([(x, 20.0), (x + 1.1, 20.0), (x + 2.3, 28.0), (x + 1.2, 28.0)], -0.45, 0.2, 0.8, 0.05) for x in (19.2, 21.8, 24.4)]) ^ fs_slab(offset_in(vent, 0.2), 3.0, 0.0, 1.0, 0.05)
+    lo = fs_slab(keel, 1.5, 0.5, 1.0)
+    P = [(g - room, GREY_L), (slats - room, GREY_D), (lo - g - pit - room, GREEN_D), (pl - pit - room, GREEN), (kn - pl, GREEN)]
+    floor = (pl ^ fs_slab(vent, 3.0, -0.2, 1.3, 0.05)) - room
+    P = P[:2] + [(floor - pit.translate([0.0, -0.6, 0.0]) - slats, BLACK)] + [(P[2][0], GREEN_D), (P[3][0] - floor, GREEN), P[4]]
     bore = cyl((19.7, a, z), 'x', 0.9 + SC, 40.0, 32); dim = M.sphere(0.65, 16).translate([22.15, a + 0.9, z - 0.95])
-    return [(q - bore - dim, c) for q, c in P]
+    return [(q - bore - dim - door_, c) for q, c in stacked(P)]
 
 def side_hanger():
     """Side A side-skirt hanger: a dark plate that slides out of the waist block on two flat bars and carries the side skirt's hinge near its top: two lugs with the pin between them.
@@ -1802,8 +1826,9 @@ def side_hanger():
     lugs = union([box(27.6, x, a, b, z - 1.7, z + 1.7) + cyl((x, (a + b) / 2, z), 'y', 1.7, b - a, 40) for a, b in SS_LUG])
     clicks = union([M.sphere(0.6, 16).translate([p[0], 126.8, p[1]]) for p in [ss_bump(g) for g in SS_CLICKS]])
     pl = pl - cyl((x, 120.0, z), 'y', 2.05 + SC, 6.6, 40) - clicks
-    P += [(pl + lugs, DARK), (cyl((x, 120.0, z), 'y', 0.9, 11.0, 32), SILVER)]
-    P.append((grooves(rbox(24.9, 28.0, 104.6, 105.6, 40.6, 53.8, 0.3), [slot((24.0, 104.6, zz), (29.0, 104.6, zz), (0, -1, 0), 0.6, 0.5) for zz in (43.8, 47.2, 50.6)]), GREY_D))
+    slope = hull([(x_, y_, z_) for y_ in (100.0, 112.0) for x_, z_ in ((28.6, 41.0), (22.4, 56.0), (32.0, 56.0), (32.0, 41.0))])
+    P += [(pl - slope + lugs, DARK), (cyl((x, 120.0, z), 'y', 0.9, 11.0, 32), SILVER)]
+    P.append((grooves(rbox(24.9, 28.0, 104.6, 105.6, 40.6, 53.8, 0.3), [slot((24.0, 104.6, zz), (29.0, 104.6, zz), (0, -1, 0), 0.6, 0.5) for zz in (43.8, 47.2, 50.6)]) - slope, GREY_D))
     return P
 
 SS_LUG = ((114.4, 116.6), (123.4, 125.6))                    # the hanger's two hinge lugs (Y)
@@ -1827,13 +1852,24 @@ def side_skirt():
     front = front - box(20.0, 29.4, 100.0, 127.4, 36.8, 60.0); pl = pl - bevel_
     pl = ((pl + front) - room) + kn
     fin = hull([(a, b, c) for a in (24.4, 30.0) for b in (127.15, 128.2) for c in (39.9, 42.5)]) + box(28.7, 30.6, 127.15, 128.2, 33.0, 42.5)                                              # it reaches behind the hanger's edge and carries the click bump
-    P = [(pl, GREEN), (fin, GREEN_D), (M.sphere(0.42, 16).translate([25.2, 127.12, 41.2]), GREEN_D)]
-    q = [(117.2, 47.6), (116.4, 27.0), (117.6, 16.6), (122.4, 16.6), (124.0, 27.0), (123.6, 45.0), (121.6, 47.6)]; f = lambda d: (lambda u, v: SK_X(u, v) + d)
-    P.append((ringed(q, [(0, f(-0.6)), (0, f(0.05)), (0.5, f(0.4))], at), DARK)); P.append((ringed([(118.8, 45.4), (118.2, 27.0), (118.8, 19.0), (121.4, 19.0), (122.2, 27.0), (121.8, 45.4)], [(0, f(0.2)), (0, f(0.45)), (0.4, f(0.75))], at), BLACK))
+    ry = lambda z_: 116.6 + (z_ - 12.0) * 0.09                                                  # the crease down the outer face: its Y at Z
+    facet = lambda run, drop: hull([(x_, ry(z_) + d, z_) for z_ in (8.0, 57.0) for x_, d in ((SK_X(0, z_) + 0.02, 0.0), (SK_X(0, z_) - drop, run), (40.0, run), (40.0, 0.0))])      # what the face loses on one side of the crease
+    cut_ = facet(-10.0, 2.7) + facet(10.0, 2.2) + hull([(x_, y_, z_) for y_ in (100.0, 130.0) for x_, z_ in ((34.0, 46.0), (29.6, 57.0), (40.0, 57.0), (40.0, 46.0))])      # ... and its top outer corner: it flares downwards
+    wing = plate_y([(22.8, 33.0), (27.6, 37.4), (31.4, 37.4), (31.4, 10.6), (28.6, 11.4), (22.8, 21.0)], 114.0, 108.4, 1.0, 0.25)          # it reaches in to the front flap: no gap beside the hip
+    pl = (pl - cut_) + (wing - room - pl)
+    P = [(pl, GREEN), (fin - cut_, GREEN_D), (M.sphere(0.42, 16).translate([25.2, 127.12, 41.2]), GREEN_D)]
+    f = lambda d: (lambda u, v: SK_X(u, v) + d)
+    ws = [(24.0, 31.2), (27.6, 34.6), (30.4, 34.6), (30.4, 30.4), (24.0, 25.0)]
+    P.append((plate_y(ws, 108.9, 107.7, 0.45, 0.15) - room, GREY_L))
+    P.append((plate_y([(24.0, 22.0), (29.6, 26.6), (29.6, 24.0), (25.0, 20.2)], 108.9, 107.9, 0.35, 0.12), BLACK))
+    strip = hull([(x_, ry(z_) + d, z_) for z_, w in ((17.0, 0.5), (48.0, 1.0)) for d in (-w, w) for x_ in (SK_X(0, z_) - 0.9, SK_X(0, z_) + (0.25 if z_ < 32 else 0.6))])
+    P.append((strip - hull([(x_, y_, z_) for y_ in (100.0, 130.0) for x_, z_ in ((34.0, 46.0), (29.6, 57.0), (40.0, 57.0), (40.0, 46.0))]), GREY_L))
+    for z_, n_ in ((40.0, 0), (36.4, 1), (32.8, 2)):                                               # three louvres cut into the rear facet
+        P[0] = (P[0][0] - slot((SK_X(0, z_) - 0.7, ry(z_) + 3.0, z_ - 1.2), (SK_X(0, z_) - 1.5, ry(z_) + 7.4, z_ + 0.6), (1, 0, 0), 0.6, 0.8), GREEN)
     e = lambda z0, z1, k: rhull([(a, 113.4 - (0.0 if zz > 36 else (36.0 - zz) * 0.26) + d, zz) for zz in (z0, z1) for a in (30.0, 33.0) for d in (0.5, -k)], 0.15)
     P.append((e(37.0, 46.6, 0.12), GREY_L)); P.append((e(47.4, 52.4, 0.6), AMB))
     a, b, c, d = SK_PL; k = SC; pk = box(a - k, b + k, c - k, d + k, 0.0, 34.0 + k) + box(a - k, b + k, c, d + 1.0 + k, 13.0, 34.0 + k) + union([M.sphere(0.75, 16).translate([a - k, 121.0, zz]) for zz in (31.6, 31.6 - BLADE)])
-    return [(q - pk - cyl((x, 120.0, z), 'y', 0.9 + SC, 11.6, 32) if i < 1 else q, c) for i, (q, c) in enumerate(P)]
+    return [(q - pk - cyl((x, 120.0, z), 'y', 0.9 + SC, 11.6, 32) if i < 1 else q, c) for i, (q, c) in enumerate(stacked(P[::-1])[::-1])]
 
 def ss_bump(g):
     """Where the skirt's click bump is (X, Z) on the hanger's rear edge when the skirt has swung out by g degrees."""
@@ -2148,6 +2184,7 @@ def guard_hinge():
             P.append((cyl((x, (a + b) / 2, z), 'y', GD_KN, b - a, 48) + box(x, x + 2.4, a, b, 44.0, z) + box(POD_X[1], x + 2.4, a, b, 42.0, 46.4) + hull([(u, y, w) for y in (a, b) for u, w in ((x + 1.0, 45.0), (x + 1.0, 50.6), (39.0, 49.4), (39.0, 48.0), (35.6, 44.6))]), BLACK))
             P.append((M.sphere(0.5, 16).translate([x + 1.8 * np.cos(np.radians(-60.0)), ym + s * 3.8 + s * 0.2, z + 1.8 * np.sin(np.radians(-60.0))]), BLACK))
         P.append((cyl((x, ym, z), 'y', GD_PIN, 15.6, 40), SILVER))
+        P.append((rhull([(u, v, w) for v in (ym - 3.0, ym + 3.0) for u, w in ((POD_X[1], 45.6), (32.2, 45.6), (32.2, 47.4), (31.1, 49.31), (POD_X[1], 49.66))], 0.1), BLACK))      # hard stop between the knuckles: the mudguard's inner edge lands on it, so it can't be pushed flat
     return P
 
 def guard_fin():
@@ -2856,7 +2893,7 @@ def carve(m, target, movers, label, ts, c=0.3, spare=None):
     if tools: s = union(tools) - (spare or M()); s.num_tri(); m.parts[target] = kin.Part(p.name, p.parent, whole([(q - s, col) for q, col in p.pieces], 0.15), p.role)
 
 def add_skirt(m):
-    m.side('fskirt_', 'waist', soft(front_skirt()), 'frame')
+    m.side('fskirt_', 'waist', whole(soft(front_skirt()), 0.3), 'frame')
     m.side('shang_', 'waist', side_hanger(), 'frame')
     m.side('sskirt_', 'shang_', soft(side_skirt()), 'frame')
     m.side('sblade_', 'sskirt_', side_blade(), 'frame')
@@ -3129,7 +3166,7 @@ PRESETS = {      # every preset sits on lock positions (hip -45/0/45, knee 0/30/
     'Arms forward': {'arm': (90, 90)},
     'Guard': {'arm': (30, 60), 'elbow': (60, 30), 'head': (30, 30)}}
 
-SKIRT_LIFT = ((0, 15, 30, 45), (0, 0, 5, 20))      # hip forward (deg) -> front skirt lift (deg)
+SKIRT_LIFT = ((0, 15, 30, 45), (0, 0, 5, 26))      # hip forward (deg) -> front skirt lift (deg)
 
 BACK_LIFT = ((0, 15, 30, 45), (0, 20, 45, 60))       # hip back (deg) -> back skirt lift (deg)
 

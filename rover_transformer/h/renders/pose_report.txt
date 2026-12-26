@@ -117,7 +117,7 @@ waist     chassis    0.21 /  0.21
 waist     fskirt_A   0.30 /  0.30
 waist     ctip       0.30 /  0.30
 waist     shang_A    0.30 /  0.30
-shang_A   fskirt_A   1.84 /  3.00
+shang_A   fskirt_A   1.35 /  3.00
 sskirt_A  fskirt_A   3.00 /  3.00
 sskirt_A  thigh_A    3.00 /  3.00
 shang_A   sskirt_A   0.27 /  0.26
@@ -153,7 +153,7 @@ rbody_A   kneeb_A    0.30 /  0.30
 rbody_A   thigh_A    0.30 /  3.00
 knee_A    rbody_A    0.30 /  0.30
 pod_A     rbody_A    0.18 /  0.18
-guard_A   pod_A      0.28 /  0.29
+guard_A   pod_A      0.25 /  0.08
 guard_A   rbody_A    0.69 /  0.34
 guard_A   rwh1_A     1.15 /  3.00
 guard_A   rwh2_A     0.35 /  3.00
@@ -170,7 +170,7 @@ cheek_A   toe_A      0.90 /  0.60
 cheek_A   pod_A      3.00 /  3.00
 rwh1_A    pod_A      0.30 /  0.30
 rwh2_A    pod_A      0.36 /  0.36
-truck mode, moving neighbours closer than 0.17 mm: waist/bshelf_A 0.14, waist/latch 0.12, sskirt_A/farm_A 0.15, chest/pec_A 0.11, farm_A/shell_A 0.16
+truck mode, moving neighbours closer than 0.17 mm: waist/bshelf_A 0.14, waist/latch 0.12, chest/pec_A 0.11, farm_A/shell_A 0.16
 == 3. connectivity (volume, mm^3)
 mirr    one solid  329
 bshelf  one solid  661
@@ -179,7 +179,7 @@ latch   one solid  537
 pec     one solid  10415
 fplate  one solid  565
 sarm    one solid  172
-waist   one solid  25094
+waist   one solid  25221
 chassis one solid  4136
 cab     one solid  38971
 chest   one solid  63640
@@ -189,10 +189,10 @@ neck    one solid  1652
 head    one solid  3958
 hood    one solid  2042
 grille  one solid  6208
-fskirt  one solid  1144
+fskirt  one solid  1584
 ctip    one solid  446
-shang   one solid  1909
-sskirt  one solid  3752
+shang   one solid  1670
+sskirt  one solid  3545
 sblade  one solid  1148
 slink   one solid  4443
 fender  one solid  33979
@@ -215,7 +215,7 @@ kneeb   one solid  11804
 kpawl   one solid  71
 klock   one solid  135
 rbody   one solid  56972
-pod     one solid  7864
+pod     one solid  7916
 guard   one solid  7443
 knee    one solid  1627
 ankle   one solid  5812
@@ -254,7 +254,7 @@ head    -60.. +60 deg: clear
 -- each joint swept with its neighbours at their ends (nothing listed = clear)
 hip swept with twist=-30: {('rbody_A', 'rbody_B'): 4.11, ('toe_A', 'tail_B'): 5.04, ('toe_A', 'heel_B'): 195.6, ('toe_A', 'toe_B'): 228.24, ('thigh_A', 'waist'): 98.82, ('tcap_A', 'waist'): 43.72}
 hip swept with twist=+30: {('heel_A', 'heel_B'): 31.61, ('heel_A', 'tail_B'): 21.65, ('heel_A', 'toe_B'): 143.11}
-twist swept with hip=+45: {('thigh_A', 'waist'): 39.09, ('tcap_A', 'waist'): 30.39}
+twist swept with hip=+45: {('thigh_A', 'waist'): 39.09, ('tcap_A', 'waist'): 31.13}
 twist swept with abd=+0: {('toe_A', 'tail_B'): 0.88, ('toe_A', 'toe_B'): 228.24, ('heel_A', 'heel_B'): 31.61}
 abd swept with twist=-30: {('toe_A', 'tail_B'): 0.88, ('toe_A', 'toe_B'): 228.24}
 abd swept with twist=+30: {('heel_A', 'heel_B'): 31.61, ('rbody_A', 'sblade_A'): 9.57}
@@ -310,7 +310,7 @@ side pushed 4 mm back in along the shoulder pin: 0.0 mm^3 before the link swings
 upper cab in the truck, forced 5 deg either way: BLOCKED (618.9 / 618.9 mm^3)
 upper cab turned, before the nose swings down, forced 5 deg either way: BLOCKED (12.2 / 12.2 mm^3)
 upper cab on the robot, forced 5 deg either way: BLOCKED (212.6 / 212.6 mm^3)
-whole torso on the skirt in the truck, forced 5 deg either way: BLOCKED (131.0 / 131.0 mm^3)
+whole torso on the skirt in the truck, forced 5 deg either way: BLOCKED (109.7 / 109.7 mm^3)
 whole torso on the skirt before the nose swings down, forced 5 deg either way: BLOCKED (49.0 / 49.0 mm^3)
 whole torso on the skirt on the robot, forced 5 deg either way: BLOCKED (85.4 / 85.4 mm^3)
 torso pulled 1.5 mm up on the robot: waist latch shut 10.3 mm^3 (BLOCKED), latch open 0.0 (free)
@@ -333,7 +333,7 @@ Kick               clear   lowest point z -146.9
 Legs straight      clear   lowest point z -146.9
 Arms forward       clear   lowest point z -144.3
 Guard              clear   lowest point z -144.3
-legs all max       {('waist', 'thigh_A'): 19.48, ('waist', 'thigh_B'): 19.47, ('kneeb_A', 'rbody_B'): 64.88, ('kneeb_B', 'rbody_A'): 64.88, ('rbody_A', 'rbody_B'): 11928.94, ('rbody_A', 'pod_B'): 589.02, ('rbody_A', 'guard_B'): 1313.34, ('rbody_A', 'rwh1_B'): 159.02, ('rbody_A', 'ankle_B'): 1896.98, ('rbody_B', 'pod_A'): 589.02, ('rbody_B', 'guard_A'): 1313.34, ('rbody_B', 'rwh1_A'): 159.02, ('rbody_B', 'ankle_A'): 1896.98, ('pod_A', 'pod_B'): 431.82, ('pod_A', 'guard_B'): 1.53, ('pod_A', 'rwh1_B'): 665.78, ('pod_B', 'guard_A'): 1.53, ('pod_B', 'rwh1_A'): 665.78, ('guard_A', 'guard_B'): 180.33, ('rwh1_A', 'rwh1_B'): 3413.36, ('ankle_A', 'ankle_B'): 67.15}   lowest point z -126.9
+legs all max       {('waist', 'thigh_A'): 19.48, ('waist', 'thigh_B'): 19.47, ('kneeb_A', 'rbody_B'): 64.88, ('kneeb_B', 'rbody_A'): 64.88, ('rbody_A', 'rbody_B'): 11928.94, ('rbody_A', 'pod_B'): 593.09, ('rbody_A', 'guard_B'): 1313.34, ('rbody_A', 'rwh1_B'): 159.02, ('rbody_A', 'ankle_B'): 1896.98, ('rbody_B', 'pod_A'): 593.09, ('rbody_B', 'guard_A'): 1313.34, ('rbody_B', 'rwh1_A'): 159.02, ('rbody_B', 'ankle_A'): 1896.98, ('pod_A', 'pod_B'): 440.92, ('pod_A', 'guard_B'): 4.64, ('pod_A', 'rwh1_B'): 665.78, ('pod_B', 'guard_A'): 4.64, ('pod_B', 'rwh1_A'): 665.78, ('guard_A', 'guard_B'): 180.33, ('rwh1_A', 'rwh1_B'): 3413.36, ('ankle_A', 'ankle_B'): 67.15}   lowest point z -126.9
 legs all min       {('rbody_A', 'rbody_B'): 4154.98, ('rbody_A', 'knee_B'): 164.51, ('rbody_B', 'knee_A'): 164.51, ('tail_A', 'tail_B'): 190.86, ('toe_A', 'toe_B'): 1128.59}   lowest point z -124.1
 twist in, leg out  clear   lowest point z -126.8
 arms max           clear   lowest point z -144.3
