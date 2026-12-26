@@ -2133,9 +2133,9 @@ def shin_front():
     slope = lambda u, v: 6.4 + (abs(u) - 6.4) * 0.36; low = lambda u, v: 6.8 + (abs(u) - 8.0) * 0.42
     P.append((on_front([(15.1, 136.6), (16.2, 138.0), (17.4, 150.0), (17.4, 172.0), (14.2, 190.0), (13.2, 198.4), (6.6, 198.4), (6.4, 177.0), (7.2, 166.0), (14.3, 146.6)], slope, 0.8, 11.4), GREEN))
     P.append((on_front([(14.0, 143.0), (14.6, 148.0), (14.6, 172.0), (11.8, 184.6), (8.4, 187.6), (6.6, 187.6), (6.4, 177.0), (7.2, 166.0)], slope, 0.8, 11.4, -1), GREEN))
-    P.append((on_front([(16.4, 160.4), (16.4, 171.6), (13.2, 189.0), (10.2, 189.0), (9.4, 180.0)], lambda u, v: slope(u, v) - 0.7, 0.6, 11.4), GREEN))      # a second layer on it, as on the sheet
+    P.append((on_front([(16.4, 160.4), (16.4, 171.6), (13.2, 189.0), (10.2, 189.0), (9.4, 180.0)], lambda u, v: slope(u, v) - 0.7, 0.6, 11.4), ORANGE))      # a second layer on it, as on the sheet
     P += [(ringed([(15.0 + s * a, b) for a, b in ((11.4, 155.0), (8.0, 165.6), (7.4, 178.0), (5.4, 178.0), (5.4, 165.0), (9.0, 155.0))], [(0, 7.8), (0, 12.0)], lambda u, v, h: (u, v, h)), DARK) for s in (1, -1)]      # the bottom of the joints between them, over the knee piece's slot
-    P.append((on_front([(8.8, 199.4), (13.6, 199.4), (16.6, 205.0), (16.2, 219.0), (12.0, 229.6), (9.4, 229.6), (9.0, 219.8)], low, 0.8, 11.4), GREEN))
+    P.append((on_front([(8.8, 199.4), (13.6, 199.4), (16.6, 205.0), (16.2, 219.0), (12.0, 229.6), (9.4, 229.6), (9.0, 219.8)], low, 0.8, 11.4), ORANGE))
     P.append((on_front([(9.0, 217.6), (12.6, 216.0), (12.4, 222.0), (10.6, 229.6), (9.4, 229.6)], low, 0.6, 11.4, -1), GREEN))
     P.append((rhull([(x, y, z) for y0, y1, x, z in ((188.6, 215.6, 6.3, 6.5), (189.0, 214.6, 5.6, 6.2), (186.0, 213.0, 0.4, 15.6), (186.0, 211.6, 0.4, 22.0), (188.6, 215.6, 6.3, 14.0), (186.0, 211.6, 4.0, 22.0)) for y in (y0, y1)], 0.35), GREY_L))
     at = lambda u, y, h: (6.0 - 0.51 * u - 0.86 * h, y, 6.3 + 0.86 * u - 0.51 * h)                  # on its slanted face: u from the front edge, h above it
@@ -2584,7 +2584,7 @@ def foot():
     # ---- the body: dark grey, the instep's slope in front with the light grey blocks and the orange stripe, the tail panel (its sole) below
     F.append((hull([(x, y, z) for z in (z0 - 0.1, zb) for x, y in ((xa_ + 2.4, top), (xb_ - 2.4, top), (xa_, top + 4.0), (xb_, top + 4.0), (xa_, sole), (xb_, sole))]), GREY_D))
     F.append((zy(xa_, xb_, [(3.2, 236.1), (3.2, lip), (z0 + 0.4, lip), (z0 + 0.4, top + 0.3)], 0.12, 3.0, 25.4), DARK))
-    F += [(on_slope(a, b, 3.1, z0 + 0.6, top, m_, 0.9, 2.3, x0b=c_, x1b=d_), GREY_L) for a, b, c_, d_ in ((1.6, 8.2, 2.4, 8.8), (20.6, 27.0, 19.8, 26.0))]
+    F += [(on_slope(a, b, 3.1, z0 + 0.6, top, m_, 0.9, 2.3, x0b=c_, x1b=d_), ORANGE) for a, b, c_, d_ in ((1.6, 8.2, 2.4, 8.8), (20.6, 27.0, 19.8, 26.0))]
     F.append((on_slope(9.2, 19.6, 3.1, 9.4, top + (z0 - 9.4) * m_, m_, 0.8), ORANGE))
     for xa, xb in ((3.2, 7.6), (20.8, 25.4)):                                                 # light grey shoulders beside the ankle, running on from the blocks
         F.append((rhull([(x, y, z) for x in (xa, xb) for y, z in ((top - 0.3, 17.0), (top + 1.0, 14.4), (top + 1.0, 34.0), (top - 0.3, 32.0))], 0.3), GREY_L))
@@ -2603,7 +2603,7 @@ def foot():
     T += [(rbox(a, b, F_SOLE - 1.4, F_SOLE - 0.35, z, z + 1.5, 0.2), DARK) for z in (12.4, 16.6) for a, b in ((3.2, 13.0), (16.2, 28.2))]
     T.append((zy(xa_, xb_, [(3.5, 242.6), (3.5, 244.3), (zt, 244.3), (zt, tl)], 0.4, 3.4, 25.0), GREY_D))
     T += [(box(xa, xb, tl, 244.2, zt - 1.0, 26.6), GREY_D) for xa, xb in ((xa_, 2.6), (26.3, xb_))]                                                                  # rails either side: they fill the boot's flanks behind the toe
-    T += [(union([on_slope(a, b, 3.4, zt, tl + 0.35, tm, 1.2, x0b=c_, x1b=d_), rhull([(x, y, z) for x in (c_ + 0.1, d_ - 0.1) for y, z in ((242.0, 3.6), (241.6, 5.0), (246.4, 3.1), (246.4, 5.0))], 0.3)]), GREY_L) for a, b, c_, d_ in ((1.4, 8.4, 3.6, 8.8), (20.6, 27.2, 19.8, 25.0))]
+    T += [(union([on_slope(a, b, 3.4, zt, tl + 0.35, tm, 1.2, x0b=c_, x1b=d_), rhull([(x, y, z) for x in (c_ + 0.1, d_ - 0.1) for y, z in ((242.0, 3.6), (241.6, 5.0), (246.4, 3.1), (246.4, 5.0))], 0.3)]), ORANGE) for a, b, c_, d_ in ((1.4, 8.4, 3.6, 8.8), (20.6, 27.2, 19.8, 25.0))]
     T.append((on_slope(9.3, 19.5, 3.3, zt, tl + 0.35, tm, 0.6), BLACK))
     T = [(q ^ (box(-1.0, 60.0, tl - 0.1, 300.0, 0.0, zt) + box(-1.0, 60.0, ts - 0.1, 300.0, 0.0, 30.0) + box(-1.0, 2.6, tl, 300.0, 0.0, 30.0) + box(26.3, 60.0, tl, 300.0, 0.0, 30.0)), c) for q, c in T]
     T = [(q - box(27.9, 40.0, 240.0, 260.0, 0.0, 24.3), c) for q, c in T]                         # (the boot's side reaches down beside it)
