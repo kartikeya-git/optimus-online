@@ -60,7 +60,7 @@ BED_Z = 53.3                               # floor of the bed in the waist block
 LATCH, LATCH_OPEN = (137.4, 47.8), 28.0    # the waist latch's pivot (Y, Z), along X; its lower end pulls this far out (deg) to open it
 SIDE_OUT, FLARE, BLADE = 8.8, 10.0, 17.0 # side skirts: slide out, flare (deg), blade slide
 CTIP = 11.0                              # the centre plate's green tip slides this far down
-STANCE = {'twist': 0, 'abd': 11, 'ank_z': 11, 'arm': 0, 'elbow': 15}   # the robot stands with its legs this far out, soles flat, its arms a little forward and its elbows bent, clear of the legs (deg, one click each): the values these joints have in the final pose
+STANCE = {'twist': 0, 'abd': 11, 'ank_z': 11, 'arm': 0, 'elbow': 30}   # the robot stands with its legs this far out, soles flat, its arms a little forward and its elbows bent, clear of the legs (deg, one click each): the values these joints have in the final pose
 SHP = (55.7, 40.4)                         # shoulder shaft (Y, Z), along X, in the cab side: the shoulder link swings on it
 SHT = (48.0, 21.0)                         # the shoulder joint (Y, Z): the front wheel's axle line; the link's tip carries the whole arm here
 SH_OUT, SH_LOCK, SH_SWING = 27.2, 2.5, 148.0       # the whole side slides out, pushes back in to lock; swing of the link (deg)
@@ -1340,7 +1340,11 @@ def upper_arm(turn, plug):
     dark = box(10.0, 35.0, 74.2, 74.9, 0.0, 40.0) - rnd(hull(octo(73.0, 16.2, 29.2, 13.4, 29.4, 3.4) + octo(76.0, 16.2, 29.2, 13.4, 29.4, 3.4)), 0.2)
     side = rhull([(x, y_, z) for x, e in ((UPPER_X - 0.6, 0.6), (UPPER_X + 0.8, 0.0)) for y_, z in ((56.0 + e, 17.0 + e), (56.0 + e, 25.8 - e), (66.0 - e, 25.0 - e), (66.0 - e, 17.8 + e))], 0.2) - px(0.0, UPPER_X - 0.1, [(50.0, 10.0), (50.0, 35.0), (70.0, 35.0), (70.0, 10.0)])
     room = turn + plug
-    P.append((up - room - cut_ - dark, GREY_L)); P.append(((fill ^ up) - room, GREY)); P.append((side - room, GREY)); P.append(((up ^ dark) - room - rnd(hull(octo(73.0, 16.2, 29.2, 13.4, 29.4, 3.4) + octo(76.0, 16.2, 29.2, 13.4, 29.4, 3.4)), 0.2), DARK))
+    collar = box(0.0, 40.0, 52.6, 57.4, 0.0, 45.0)
+    ribs = union([box(0.0, 40.0, v, v + 0.9, 0.0, 45.0) for v in (59.4, 62.4, 65.4, 68.4)])
+    rams = union([cyl((x, 61.8, z), 'y', 0.85, 20.0, 32) for x in (20.9, 24.5) for z in (f0(0, 61.8, -0.75)[2], b0(0, 61.8, -0.75)[2])])
+    body = up - room - cut_ - dark - rams
+    P.append((body - collar, GREY_L)); P.append((body ^ collar, DARK)); P.append(((fill ^ up) - room - ribs - rams, DARK)); P.append(((rams ^ up) - room, SILVER)); P.append((side - room, GREY)); P.append(((up ^ dark) - room - rnd(hull(octo(73.0, 16.2, 29.2, 13.4, 29.4, 3.4) + octo(76.0, 16.2, 29.2, 13.4, 29.4, 3.4)), 0.2), DARK))
     P.append((union([bolts('z', (30.0 if n > 0 else 12.8), [(18.8, 76.2), (26.6, 76.2)], s=n, r=0.45, h=0.6) for n in (1, -1)]), GREY_D))
     eye = rnd(hull(octo(79.0, 18.9, 28.4, 16.2, 26.2, 2.0) + octo(88.0, 18.9, 30.6, 15.8, 28.6, 1.6)), 0.4) + cyl((24.75, *ELB), 'x', EYE_R, 12.3, 96)                              # the elbow: a dark round drum on a short neck, grooved like two rollers
     eye = eye - union([cyl((x, *ELB), 'x', 10.0, w, 96) - cyl((x, *ELB), 'x', EYE_R - 1.0, 2.0, 96) for x, w in ((20.6, 0.7), (24.75, 1.6), (28.9, 0.7))])
@@ -1385,6 +1389,33 @@ def tank(x0, x1, y0, y1, k=3.0, d=0.0):
     z0, z1 = TK
     return hull([(x, y, z) for y in (y0, y1) for x, z in ((x0, z0 + d), (x1 - k, z0 + d), (x1 - d, z0 + k), (x1 - d, z1 - k), (x1 - k, z1 - d), (x0, z1 - d))])
 
+# ---- the gauntlet: the shield on the front of the forearm. It is drawn in robot coordinates (side A; front = -Y) with the elbow at 15 degrees, and mapped back to the elbow guard's
+GNT_AT = np.array((-36.7, 198.499, 115.95))
+def on_forearm(q):
+    c, s = np.cos(np.radians(75.0)), np.sin(np.radians(75.0)); R = np.array([(-1.0, 0.0, 0.0), (0.0, -c, -s), (0.0, -s, c)])
+    return q.transform(np.column_stack([R, -R @ GNT_AT]).tolist())
+
+def gauntlet():
+    """One wide faceted shield under the elbow, swelling below it and drawn in at the wrist, its upper outer corner flared out, a grooved waist, a bolted grey bar across it and a grey cuff.
+    A closed armour plate. Everything is where nothing else passes in any step or pose."""
+    def sec(z, x0, x1, yf, yr, yb=138.0):
+        rx = (x0 + x1) / 2 - 1.0
+        return [(x0, yb, z), (x0, yr, z), (x0 + 2.2, yf + 0.9, z), (rx - 1.4, yf, z), (rx + 1.4, yf, z), (x1 - 1.6, yf + 1.2, z), (x1, yr + 0.4, z), (x1, yb, z)]
+    hp = lambda pts: M.hull_points(np.array(pts, float))
+    S = [sec(-7.0, -82.2, -75.2, 134.0, 135.6), sec(-2.0, -83.0, -74.9, 132.4, 134.6), sec(11.0, -83.0, -74.9, 130.8, 133.4), sec(13.0, -86.4, -74.9, 130.4, 133.2), sec(24.0, -86.4, -74.9, 129.4, 132.6), sec(30.0, -86.4, -75.2, 129.8, 133.0), sec(34.0, -85.6, -76.0, 132.4, 134.8)]
+    body = union([hp(a + b) for a, b in zip(S, S[1:])]) - box(-95.0, -60.0, 115.0, 133.8, 8.8, 12.6)
+    fin = hp([(x, y, z) for x, z in ((-86.4, 24.0), (-77.0, 31.0), (-79.0, 37.5), (-86.4, 40.0)) for y in (136.3, 139.6)]) + hp([(x, y, z) for x, z in ((-86.4, 24.0), (-77.0, 31.0), (-86.4, 34.0)) for y in (133.4, 139.6)])      # its upper outer corner flares, blunt
+    cuff = hp([(x, y, z) for x, y in ((-83.0, 137.0), (-83.0, 133.4), (-81.0, 131.6), (-76.8, 131.6), (-74.9, 133.4), (-74.9, 137.0)) for z in (-8.6, -3.4)])
+    line = lambda a, b, w=0.8: hp([(x + dx, y, z + dz) for x, z in (a, b) for dx in (-w / 2, w / 2) for dz in (-w / 2, w / 2) for y in (110.0, 145.0)])
+    skin = body - body.translate([0.0, 0.7, 0.0])
+    ink = skin ^ union([line((-83.6, 31.0), (-80.2, 25.0)), line((-80.2, 25.0), (-80.2, 14.0)), line((-77.6, 31.0), (-77.6, 22.0)), line((-77.6, 22.0), (-76.4, 19.0)), line((-80.2, 6.0), (-78.0, 0.0))])
+    zone = hp([(x, y, z) for x, z in ((-90.0, 16.4), (-70.0, 11.6), (-70.0, 15.8), (-90.0, 20.6)) for y in (110.0, 145.0)])
+    bar = (body.translate([0.0, -0.8, 0.0]) ^ zone) - body
+    dots = union([M.sphere(0.6, 16).translate([x, y, z]) for x, y, z in ((-83.6, 130.6, 18.0), (-76.8, 130.9, 16.2))])
+    lamp = M.sphere(1.1, 20).translate([-79.0, 132.3, 3.0]) - box(-90.0, -60.0, 132.6, 150.0, -10.0, 20.0)
+    P = [(body - ink, ORANGE), (ink, BLACK), (bar, GREY_L), (dots - bar, GREY_D), (fin - body, ORANGE), (cuff - body, GREY_L), (lamp - body, AMB)]
+    return [(on_forearm(q), c) for q, c in P]
+
 def elbow_guard():
     """Side A elbow guard, the root of the forearm: the orange block behind the front tank's face with the mudguard's rear leg, split by a dark notch into the two points beside the elbow; the
     rear tank; a light grey collar low behind the elbow. It turns on the elbow pin and carries the lower door (the forearm's inner half) and the front tank's face."""
@@ -1419,7 +1450,8 @@ def elbow_guard():
     ins = box(30.0, 35.5, 75.4, 98.0, 9.0, 30.4); P = [(q - ins, c) for q, c in P[:2 + n0]] + [(union([q for q, _ in P[:2 + n0]]) ^ ins, DARK)] + P[2 + n0:]                 # its side towards the elbow is dark
     hole = cyl((36.9, y, zh), 'x', 2.0 + SC, 8.8, 48) + cyl((40.6, y, zh), 'x', 2.9 + SC, 1.9, 48) + union([M.sphere(0.7, 16).translate([34.6, y, zh + d]) for d in (2.6, -2.6)])
     hole = hole + box(30.0, 35.4, 110.4, 124.6, 9.0, 30.6) + door_lip(0.3) + union([q for q, _ in turned([(door_lip(0.3), 0)])])
-    return keep([(q - hole, c) for q, c in P])
+    G = gauntlet(); skirt = union([q for q, _ in G])
+    return keep([(q - hole - skirt, c) for q, c in P] + [(q - hole, c) for q, c in G])
 
 def door_lip(c=0.0):
     """A lip on the door's lower outer edge (a small sill in the truck): on the robot it lies over the seam between the two halves of the forearm."""
@@ -1480,7 +1512,9 @@ def forearm_plate():
     q = rnd(hull([(x, y, z) for z, e in ((35.3, 0.0), (33.4, 0.0), (32.6, 0.8)) for x, y in ((18.7 + e, y0 + e), (31.0 - e, y0 + e), (31.0 - e, y1 - e), (28.6 - e, y1 - e), (22.6 - e * 0.5, y1 - 5.0 - e * 0.5), (18.7 + e, y1 - 5.0 - e))]), 0.15)
     ln = [inlay(p, 0.7, at) for p in ([(28.6, 77.8), (28.6, 85.4), (26.0, 89.2)],)]; cut_ = union([a for a, _ in ln])
     gr = pz(30.0, 34.3, [(10.0, 84.4), (20.9, 84.4), (23.0, 87.2), (23.0, 100.0), (10.0, 100.0)]); gp = pz(30.0, 34.3, [(10.0, 85.0), (20.6, 85.0), (22.4, 87.4), (22.4, 100.0), (10.0, 100.0)])
-    return keep([(q - cut_ - gr, ORANGE), (q ^ gp, GREY_L), (box(17.2, 32.5, y0, y1 - 5.4, 34.4, 35.3) - q, ORANGE), (box(19.4, 23.4, 84.2, y1 - 5.6, 33.7, 34.5), BLACK), (M.sphere(0.5, 16).translate([24.8, 79.0, 35.05]), ORANGE)] + [(b ^ q, BLACK) for _, b in ln])
+    face = M.hull_points(np.array([(x, y, 32.9) for x, y in ((19.3, 76.6), (30.9, 76.6), (30.9, 92.6), (24.2, 92.6), (23.0, 84.0), (19.3, 84.0))] + [(x, y, 30.0) for x, y in ((21.0, 78.4), (29.0, 78.4), (29.0, 83.6), (25.6, 83.6), (24.6, 81.6), (21.0, 81.6))], float))
+    vee = union([hull([(x + dx, y + dy, z) for x, y in e for dx in (-0.4, 0.4) for dy in (-0.4, 0.4) for z in (28.0, 30.8)]) for e in (((22.2, 79.8), (26.8, 79.8)), ((26.8, 79.8), (27.8, 87.0)))])
+    return keep([(face - vee - q, ORANGE), (face ^ vee - q, BLACK), (q - cut_ - gr, ORANGE), (q ^ gp, GREY_L), (box(17.2, 32.5, y0, y1 - 5.4, 34.4, 35.3) - q, ORANGE), (box(19.4, 23.4, 84.2, y1 - 5.6, 33.7, 34.5), BLACK), (M.sphere(0.5, 16).translate([24.8, 79.0, 35.05]), ORANGE)] + [(b ^ q, BLACK) for _, b in ln])
 
 def forearm_bed():
     """Cut from the door for the forearm plate: its bed, the grooves of its tongues and its two clicks."""

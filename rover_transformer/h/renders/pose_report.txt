@@ -46,7 +46,7 @@ stroke 44: clear  fists: each fist slides 19 mm out of the end of the forearm
 stroke 45: clear  side skirts: flare out 10 degrees
 stroke 46: clear  side skirts: a lower plate slides 17 mm down out of each
 stroke 47: clear  centre plate: its green tip slides 11 mm down
-stroke 48: clear  arms: bend each elbow 15 degrees, clear of the legs
+stroke 48: clear  arms: bend each elbow 30 degrees, clear of the legs
 stroke 49: clear  stance: swing each leg 11 degrees to the side and roll its foot 11 degrees in,
 stroke 50: clear  roof: the middle of the cab roof and fairing opens 180 degrees back on its hin
 stroke 51: clear  head: it swings 90 degrees up out of the cab with its collar, until the collar
@@ -97,7 +97,7 @@ crown_A   cab        0.28 /  3.00
 wing_A    lamp_A     0.51 /  3.00
 vent_A    lamp_A     0.79 /  3.00
 bump_A    lamp_A     0.20 /  3.00
-farm_A    shell_A    0.16 /  0.16
+farm_A    shell_A    0.16 /  0.07
 farm_A    fwh_A      1.03 /  0.53
 farm_A    crown_A    0.65 /  3.00
 hood      wing_A     0.22 /  3.00
@@ -130,7 +130,7 @@ fender_A  farm_A     0.29 /  0.28
 farm_A    door_A     0.29 /  0.30
 door_A    fist_A     0.24 /  0.24
 door_A    fplate_A   0.24 /  0.24
-farm_A    shell_A    0.16 /  0.16
+farm_A    shell_A    0.16 /  0.07
 fender_A  door_A     2.31 /  0.60
 stack_A   sleeve_A   0.20 /  0.09
 cab       door_A     0.25 /  3.00
@@ -177,7 +177,7 @@ bshelf  one solid  661
 bskirt  one solid  774
 latch   one solid  537
 pec     one solid  10415
-fplate  one solid  565
+fplate  one solid  801
 sarm    one solid  172
 waist   one solid  25221
 chassis one solid  4136
@@ -195,14 +195,14 @@ shang   one solid  1670
 sskirt  one solid  3545
 sblade  one solid  1148
 slink   one solid  4443
-fender  one solid  28879
+fender  one solid  28905
 wing    one solid  9325
 bump    one solid  8692
 crown   one solid  4995
 vent    one solid  9107
 shell   one solid  1322
 lamp    one solid  2099
-farm    one solid  14849
+farm    one solid  17356
 door    one solid  4029
 fist    one solid  4935
 stack   one solid  2002
@@ -254,7 +254,7 @@ head    -60.. +60 deg: clear
 -- each joint swept with its neighbours at their ends (nothing listed = clear)
 hip swept with twist=-30: {('rbody_A', 'rbody_B'): 4.11, ('toe_A', 'tail_B'): 5.04, ('toe_A', 'heel_B'): 195.6, ('toe_A', 'toe_B'): 228.24, ('thigh_A', 'waist'): 98.82, ('tcap_A', 'waist'): 43.72}
 hip swept with twist=+30: {('heel_A', 'heel_B'): 31.61, ('heel_A', 'tail_B'): 21.65, ('heel_A', 'toe_B'): 143.11}
-twist swept with hip=+45: {('thigh_A', 'waist'): 39.09, ('tcap_A', 'waist'): 31.13}
+twist swept with hip=+45: {('tcap_A', 'waist'): 31.13, ('thigh_A', 'waist'): 39.09}
 twist swept with abd=+0: {('toe_A', 'tail_B'): 0.88, ('toe_A', 'toe_B'): 228.24, ('heel_A', 'heel_B'): 31.61}
 abd swept with twist=-30: {('toe_A', 'tail_B'): 0.88, ('toe_A', 'toe_B'): 228.24}
 abd swept with twist=+30: {('heel_A', 'heel_B'): 31.61, ('rbody_A', 'sblade_A'): 9.57}
@@ -281,7 +281,7 @@ tilt  +15     .    .    .
 arms hanging: hip clear at [-45, -30, -15, 0, 15, 30, 45]
 arms hanging: abd clear at [0, 11]
 arms hanging: twist clear at [0]
-arms hanging: knee clear at [0, 15, 30, 45, 60, 75]
+arms hanging: knee clear at [0, 15, 30, 45, 60, 75, 90]
 == 5. locks (knee key, hip stance dogs, shoulders, shoulder plates, vents, fists, chest, nose, roof, head)
 knee  locked at  +0: gap 0.30 mm, free play -3.0 / +3.0 deg, forced 8 deg: BLOCKED
 knee  locked at +30: gap 0.30 mm, free play -3.0 / +3.0 deg, forced 8 deg: BLOCKED
@@ -338,4 +338,4 @@ legs all min       {('rbody_A', 'rbody_B'): 4154.98, ('rbody_A', 'knee_B'): 164.
 twist in, leg out  clear   lowest point z -126.8
 arms max           clear   lowest point z -144.3
 == 6. balance
-centre of mass (solid) x 0.0, y 141.6; the feet reach from y 93.7 to 170.7: stands
+centre of mass (solid) x 0.0, y 141.2; the feet reach from y 93.7 to 170.7: stands
