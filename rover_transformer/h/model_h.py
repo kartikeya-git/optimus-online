@@ -763,13 +763,13 @@ def fairing():
     return P
 
 def roof_lamps():
-    """The front of the cab's roof (in its final place), one piece from side to side: an orange header over the windshield, and on it a black bar with four amber lamps. On the robot it is the top edge of the
+    """The front of the cab's roof (in its final place), one piece from side to side: an orange header over the windshield, and on it a black bar with six amber lamps. On the robot it is the top edge of the
     chest."""
     H = lambda pts, r: rnd(hull([(s * x, y, z) for s in (1, -1) for x, y, z in pts]), r)
     head_ = H([(x, y, z) for x, e in ((32.4, 0.0), (34.4, 1.4)) for y, z in ((64.0 + e, 84.0), (64.0 + e, 85.0), (65.2 + e, 85.8), (72.4, 85.8 - e * 0.4), (72.4, 79.0), (68.0, 79.6))] + [(33.4, 76.0, 84.4), (33.4, 76.0, 80.0)], 0.4)
     bar = H([(x, y, z) for x, e in ((29.0, 0.0), (31.6, 1.2)) for y, z in ((66.4 + e, 85.4), (66.8 + e, 87.6 - e * 0.4), (72.2, 87.8 - e * 0.4), (72.2, 85.4))], 0.3)
     P = [(head_, ORANGE), (bar, BLACK)]; Q = []
-    for c, w in ((8.0, 5.6), (24.6, 5.9)):
+    for c, w in ((6.4, 4.3), (16.6, 4.3), (26.8, 4.3)):                  # three lamps over each window
         pod = rnd(hull([(c + k * a, y, z) for k in (1, -1) for a, y, z in ((w, 65.6, 85.5), (w, 65.8, 88.0), (w - 0.9, 66.4, 89.0), (w - 0.9, 71.4, 89.0), (w, 72.2, 88.0), (w, 72.2, 85.5))]), 0.3)
         f = lambda e, y0, y1: hull([(c + k * (w - 1.1 - e), y, z) for k in (1, -1) for y, z in ((y0, 86.0 + e), (y0 + 0.25, 88.2 - e), (y1, 86.0 + e), (y1, 88.2 - e))])
         Q += [(pod - f(0.0, 60.0, 66.5), BLACK), (f(0.02, 66.1, 68.0) - f(0.65, 60.0, 66.6), AMB), (f(0.65, 65.95, 67.0), LAMP_W)]
