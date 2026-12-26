@@ -2105,9 +2105,10 @@ def pod_pegs():
 def peg_holes():
     return union([cyl((29.4, y, z), 'x', 1.6 + 0.25, 3.0, 40) for y, z in POD_PEG])
 
-# ---- the folding mudguard: the truck's angular mudguard over both rear wheels; on the robot, once the pod has turned, it folds in against the shin: its underside is the shin's green side
-GD_AX, GD_TURN = (33.0, 51.0), -118.0                         # its hinge (X, Z), along Y, on the pod's plate; how far it folds (deg about +Y)
+# ---- the folding mudguard: the truck's angular mudguard over both rear wheels; on the robot, once the pod has turned, it folds in beside the shin and stands off it at an angle: its underside is the shin's flared green calf
+GD_AX, GD_TURN = (33.0, 51.0), -72.0                          # its hinge (X, Z), along Y, on the pod's plate; how far it folds (deg about +Y): short of flat, so it flares off the shin as the calf
 GD_Y, GD_AT = (150.6, 249.8), (171.0, 221.0)                  # its length; the middles of its two hinges (Y)
+GD_FIN = ((166.0, 43.4), (184.0, 42.0), (204.0, 37.0), (218.0, 34.0), (238.0, 34.0), (246.5, 40.0))      # its calf fin: the lip outside the tyres, (Y, lower edge Z); deepest below the knee, nothing at the ankle
 GD_OUT, GD_IN = [(31.0, 55.2), (40.5, 52.0), (46.0, 47.4), (47.0, 43.6)], [(44.8, 43.6), (43.9, 46.4), (39.6, 49.8), (31.0, 52.9)]      # its section (X, Z): outer face, inner face
 GD_KN, GD_PIN = 2.3, 1.0                                      # radius of its knuckles and of its pins
 def along_y(poly, y0, y1):
@@ -2149,6 +2150,21 @@ def guard_hinge():
         P.append((cyl((x, ym, z), 'y', GD_PIN, 15.6, 40), SILVER))
     return P
 
+def guard_fin():
+    """The mudguard's calf fin: a chiselled lip outside the tyres along its outer edge, creased along its middle. In the truck it is a fender lip over the tops of the rear wheels; on the
+    robot it is the swelling front edge of the calf, widest below the knee and running out to nothing at the narrow ankle."""
+    def lip(y, zl):
+        zc = (44.6 + zl) / 2
+        return [(x, y, z) for x, z in ((47.15, 47.0), (48.1, 45.4), (49.4, zc), (48.3, zl + 0.9), (47.8, zl), (47.15, zl))]
+    def root(y):                                                                   # on the mudguard's skirt, wholly above the tyres
+        return [(x, y, z) for x, z in ((45.2, 46.6), (46.2, 47.7), (47.6, 46.0), (47.6, 43.8), (45.6, 44.2))]
+    return union([rhull(lip(*a) + lip(*b), 0.2) + rhull(root(a[0]) + root(b[0]), 0.2) for a, b in zip(GD_FIN, GD_FIN[1:])])
+
+def guard_fin_trim():
+    """On the fin's crease: a raised light grey armour strip and an amber marker lamp."""
+    bar = lambda st, w: rhull([(x, y + d * k, z + e) for (y, z), k in ((st[0], 1.0), (st[1], -1.0)) for x, e, d in ((48.6, -w, 0.0), (48.6, w, 0.0), (49.9, -w * 0.45, 1.6), (49.9, w * 0.45, 1.6))], 0.15)
+    return [(bar(((206.0, 40.6), (220.0, 39.3)), 2.0) + bar(((219.0, 39.3), (236.0, 39.3)), 2.0), GREY_L), (bar(((192.0, 41.8), (201.0, 41.0)), 1.2), AMB)]
+
 def guard():
     """Side A mudguard: three broad green faces over both rear wheels, the slope with two sunk panels inside a raised rim; a yellow cap on its rear corner; two knuckles under its
     inner edge. Its underside, over the tyres, is the robot's shin seen from the side: a stepped green panel that is broad at the knee and draws in towards the ankle."""
@@ -2172,7 +2188,8 @@ def guard():
     plates = [(edge - gap_ - taper, GREEN), (big, GREEN)]; pivot_ = cyl((35.4, *POD_AT), 'x', 6.5, 10.8, 64)
     plates = [(q - ends - room - bore - pivot_ - union([cyl((x, ym, z), 'y', GD_KN + 0.5, 17.6, 48) for ym in GD_AT]) - brk, c) for q, c in plates]
     lamp = hull([(u, v, w) for u in (41.0, 43.0) for v in (222.0, 231.0) for w in (zb - 0.35, zb + 1.0)])
-    return keep([(body - room - bore - pits, GREEN), (floor - pits - ends - room - bore, GREEN_D), (kn - bore, GREEN), (cap - room - bore, YEL)] + [(q - lamp, c) for q, c in plates] + [(lamp, AMB)])
+    fin = guard_fin() - room - bore
+    return keep([(body - room - bore - pits, GREEN), (fin - body - union([q for q, _ in guard_fin_trim()]), GREEN),] + [(q - body - room - bore, c) for q, c in guard_fin_trim()] + [ (floor - pits - ends - room - bore, GREEN_D), (kn - bore, GREEN), (cap - room - bore, YEL)] + [(q - lamp, c) for q, c in plates] + [(lamp, AMB)])
 
 def ankle_steps():
     """The light grey stepped plates in front of the ankle, on the tongue: they slide out of the shin with it and show between the shin and the instep."""
@@ -2283,13 +2300,13 @@ def thigh_ring(y, xa, xb, za, zb, cf, cb):
         for z, u, c in ((za, 1, cf), (zb, -1, cb)): out += [(x + s * c, y, z), (x, y, z + u * c)]
     return out
 
-TH_TOP, TH_BOT = (*TH_X, *TH_Z, 4.6, 4.0), (6.4, 23.6, 23.0, 51.5, 3.4, 3.4)          # the thigh's outline where it is widest (Y 151 to 160) and at the knee
+TH_TOP, TH_BOT = (*TH_X, *TH_Z, 4.6, 4.0), (4.2, 25.8, 23.0, 51.5, 3.0, 3.4)          # the thigh's outline where it is widest (Y 151 to 160) and at the knee
 TH_FRONT = lambda y: TH_TOP[2] + max(0.0, y - 160.0) * (TH_BOT[2] - TH_TOP[2]) / 27.0           # Z of its front face at this Y
 
 def thigh_shape():
     """The thigh's outer shape: a slim block with flat faces and cut-off edges, tapering to the knee on both sides and in front; behind, it is cut away over the
     knee joint. All of it lies inside the shin's hollow (truck)."""
-    q = hull(thigh_ring(145.8, 5.0, 25.0, 20.0, 49.0, 3.8, 3.4) + thigh_ring(151.0, *TH_TOP) + thigh_ring(160.0, *TH_TOP) + thigh_ring(KNEE_AX[0], *TH_BOT))
+    q = hull(thigh_ring(145.8, 4.2, 25.8, 20.0, 49.0, 3.6, 3.4) + thigh_ring(151.0, *TH_TOP) + thigh_ring(160.0, *TH_TOP) + thigh_ring(KNEE_AX[0], *TH_BOT))
     return q - hull([(x, y, z) for x in (-1.0, 31.0) for y, z in ((172.0, 51.8), (181.4, 39.1), (190.0, 39.1), (190.0, 60.0), (172.0, 60.0))])
 
 def thigh_body():
@@ -2805,7 +2822,7 @@ def head_well(hd, nk):
 
 GROUPS = dict(          # truck part -> what it is on the sheet (the robot part each becomes is decided as joints are added)
     chest="upper cab: roof edges with the black bar of four amber lamps, the hinges of the two windshield halves. It turns 180 degrees with the nose hanging on it: its front carries the two chest halves. The louvred rack behind it, between the exhausts, is the robot's back: two orange frames with light grey bezels and dark louvres, and a light grey spine plate between them", spine='rear half of the raised middle of the hood, with the black vent field: a swing arm on a hinge at the foot of the windshield; it lowers the front half with the grille below the windows', chassis='torso base: the lift-and-turn post, and a wide web across the back of the cab that stands on a rib and two feet in the skirt', waist="skirt: a part of its own that joins the torso to the legs and carries the load between them. Dark waist block with the post's bore, the sockets for the torso's feet, both hip pins with their round covers, the bed of the back skirt, the light grey centre plate with its amber lamp in front, a second one behind, and dark stepped blocks beside the belly", fskirt_='front skirt: green flap whose upper half is a light grey facet, on a hinge hidden behind it; lifts with the thigh', ctip='green point of the centre plate with two orange bars: slides down out of it', shang_="side skirt hanger: dark plate that slides out on two captive flat bars and carries the side skirt's hinge near its top; hidden behind the skirt on the robot", sskirt_='side skirt: one long green slab beside the hip and the thigh, with a dark raised panel, a light grey strip and an amber marker; flares out', sblade_="side skirt's lower plate, slides down out of it",
-    guard_="mudguard over both rear wheels with the truck's yellow corner cap: folds 118 degrees in against the shin and is its green outer side on the robot",
+    guard_="mudguard over both rear wheels with the truck's yellow corner cap: folds 72 degrees in beside the shin and stands off it at an angle as the flared calf armour on the robot",
     mirr_='side mirror on two arms: folds 90 degrees back against the side window, and stays there on the robot', slink_='shoulder link: hidden behind the front wheel; its shaft slides, turns and locks in the cab side', 
     sleeve_="lower section of the exhaust's heat shield: slides 20 mm up over the upper section, clear of the arm", fin_='long fin on the side of the helmet: lies low beside the head in the cab and slides 9 mm up and back on a rib', farm_='elbow guard and elbow: the orange panel behind the front wheel with its two points, the bodies of both silver tanks, a light grey collar behind the elbow, and the pin in the round dark elbow. In the truck it is the side under the door', fist_='fist in one piece, closed and empty: four fingers in a row and the thumb across them; slides 19 mm out of the end of the lower door',  cab="lower cab: cab floor and door bases; carries the shoulder shafts, the round boss the upper cab turns on, and under its floor the bar the waist latch closes over. Its front wall, under the hood in the truck, is the robot's lower back: dark stepped plates with a row of light grey vertebra plates down the middle", roof="roof hatch: the middle of the cab roof and fairing; opens 180 degrees back and lies behind the robot's head. Its front end, hidden against the light bar, is green: the robot's collar over the spine plate", neck='collar under the head: swings up out of the cab with it', head='the robot\'s head: stored face down in the cab under the roof hatch; turns on its post',
     hood='front half of the raised middle of the hood: carries the grille; folds flat against the rear half, out of sight behind the grille', grille="grille in one piece: a light grey frame with bevelled corners, seven broad slats and a small vent scoop in its cap. It narrows to the bottom: the robot's abs. The headlights slide on its back; its foot stands in a socket in the front of the skirt", door_='lower half of the cab door: turns 180 degrees under the elbow and is the inner half of the forearm, orange and light grey armour on all its hidden sides. The fist lies in it', lamp_='headlight block: light grey cap, a tall amber lamp and a narrow one below it in black, one solid piece. It slides 13 mm in behind the grille, so its two lamps stand close beside the abs', fender_='shoulder and upper arm in one: mudguard in one angular arch, the orange shoulder body hidden under the hood, a light grey eight-sided upper arm that narrows to the elbow, and the round dark elbow drum', crown_='top of the mudguard over the wheel: slides 17 mm in on two tongues, bares the wheel and closes the lower end of the orange shoulder', vent_='vent housing: stored in the empty engine bay; orange with black louvres, closed; slides 14 mm up out of the shoulder', shell_='silver face of the front tank: folds 180 degrees back on an upright hinge onto the rear tank; its hidden side is the light grey louvred armour plate on the outside of the forearm', wing_="shoulder plate: the hood's side piece with its long crease and small black intake, on a hidden post; lifts, turns 112 degrees outwards and drops back in, where a key locks it. It covers the whole front of the shoulder; its light grey band with two round bolts, hidden in the truck, falls towards the chest", bump_='half of the front bumper: large bevelled corner, dark fog-lamp field, half of the number field and a tow hook; folds 180 degrees round, lies flat behind the shoulder and closes its back', fwh_='front wheel', fplate_='forearm plate: orange with a dark double line; lies in the underside of the door in the truck and slides 9 mm up over the hollow under the elbow', pipe_='exhaust pipe: plain polished pipe with a slanted top; sinks 18 mm into its heat shield on the robot', stack_='exhaust: upright perforated heat shield; slides up on the rail of its arm and stands beside the head', thigh_='thigh: slim, light grey, flat faces with cut-off edges that taper to the knee, one long recessed panel; domed top on the abduction pin, dark round knee joint with its toothed knuckle', rbody_="inner half of the green rear body = shin. In the truck its top is the flat dark deck with a long rail, between the rails a grey louvred plate, a ribbed channel and a square plate: the back of the robot's leg. Underneath, hidden in the truck, is the shin's front: a light grey V with a square panel, an amber lamp, silver ribs, a square lower plate and green facets on both sides", pod_='wheel pod: a plate with both rear wheels, the round housing of its pivot and the hinges of the mudguard; pulls out, turns 180 degrees and presses back in, so the wheels are at the back of the leg, outside the shin', rwh1_='first rear wheel', rwh2_='second rear wheel', tail_="half of the truck's rear face with a red tail lamp = the boot's body: dark grey, the instep with light grey blocks and an orange stripe; the rear face is its sole (on the ankle block)",
@@ -2935,7 +2952,7 @@ def add_strokes(m):
     m.stroke('Legs', f'wheel pods: pull each plate with its two wheels and their mudguard {POD_OUT:.0f} mm out of the shin on its pivot', kin.slide_move('pod_', (POD_OUT, 0, 0)))
     m.stroke('Legs', 'wheel pods: turn each one 180 degrees, so the wheels come round to the back of the leg', kin.rot_move('pod_', (0, *POD_AT), (1, 0, 0), 180.0))
     m.stroke('Legs', f'pod lock: press each pod {POD_OUT:.0f} mm back in; its two pegs drop into the shin, so it can\'t turn', kin.slide_move('pod_', (-POD_OUT, 0, 0)))
-    m.stroke('Legs', f'rear mudguards: fold each one {-GD_TURN:.0f} degrees on its two hinges, in against the shin: it is the shin\'s green side now, and the wheels stand free beside it', kin.rot_move('guard_', (GD_AX[0], 0, GD_AX[1]), (0, 1, 0), GD_TURN))
+    m.stroke('Legs', f'rear mudguards: fold each one {-GD_TURN:.0f} degrees on its two hinges, in beside the shin, where it stops at a click, standing off it as the flared calf armour', kin.rot_move('guard_', (GD_AX[0], 0, GD_AX[1]), (0, 1, 0), GD_TURN))
     m.stroke('Legs', f'toes: each toe (the lower rear panel) slides {TOE_SLIDE:.0f} mm forward out of the foot',
              kin.slide_move('toe_', (0, 0, -TOE_SLIDE)))
     m.stroke('Legs', f'heels: each heel (the end of the deck) slides {HEEL_SLIDE:.1f} mm back on a tongue (detents at both ends)',
