@@ -237,6 +237,15 @@ def grille_cap(c=0.0):
     (a, z0), (b, z1) = G_LOW, G_TOP; x = lambda z: b - 4.9 + (z1 - z) * 4.4 / 5.2; zb = 57.0
     return hull([(s_ * (x(zz) - d + c), yy, zz + (c if zz > zb + 1.0 else -c)) for s_ in (1, -1) for yy, zz, d in ((1.0 - c, zb, 0.0), (1.0 - c, z1, 0.0), (5.6 + 0.4 * c, zb, 0.0), (5.6 + 0.4 * c, z1, 0.0), (8.9 + c, z1, 2.6), (9.7 + c, z1 - 0.9, 2.6), (9.7 + c, zb, 2.6))])
 
+BOW, BOW_Z, BOW_Y = 3.8, 55.0, 1.4                         # the grille's face curves in towards its foot: by up to BOW mm below BOW_Z; nothing behind BOW_Y moves
+def abs_curve(q):
+    def f(v):
+        v = np.array(v); y, z = v[:, 1].copy(), v[:, 2]
+        d = BOW * np.clip((BOW_Z - z) / (BOW_Z - G_LOW[1]), 0.0, 1.0) ** 1.6
+        v[:, 1] = y + d * np.clip((BOW_Y - y) / (BOW_Y - G_Y), 0.0, 1.0)
+        return v
+    return q.refine_to_length(1.6).warp_batch(f)
+
 def grille():
     """The grille, the robot's abs: one heavy grey frame with bevelled corners, a little narrower towards the foot, six broad slats that run from side to side in it, and a small
     vent scoop in its top bar, all one solid. Behind it is a hollow each side for the inner ends of the headlight blocks, on the robot; a black panel closes it to the front."""
@@ -256,7 +265,7 @@ def grille():
     tabs = both_solid(rnd(hull([(x, yy, z) for x, e_ in ((12.0, 0.0), (TAB_X, 0.5)) for yy in (1.5 + e_, 3.6 - e_) for z in (TAB_Z[0] + e_, TAB_Z[1] - e_)]), 0.2))      # tabs of its foot
     crown_ = (slab(o, 1.0, 7.0) - slab(grille_outline(3.3), 0.0, 9.0)) ^ box(-30.0, 30.0, 0.0, 5.6, 54.1, 70.0)      # its top is deeper: it closes the front of the hood
     grey = union([frame, crown_, cap, sc - mouth] + slats)
-    return keep([(grey, SILVER), (((core + mid) - grey) + ((mouth ^ box(-9.0, 9.0, y + 1.2, 1.0, 50.0, 62.0)) - lou), BLACK), (lou, GREY_D), (foot - grey, BLACK), (tabs, GREY_D)])
+    return keep([(abs_curve(q), c) for q, c in [(grey, SILVER), (((core + mid) - grey) + ((mouth ^ box(-9.0, 9.0, y + 1.2, 1.0, 50.0, 62.0)) - lou), BLACK), (lou, GREY_D), (foot - grey, BLACK), (tabs, GREY_D)]])
 
 TAB_X, TAB_Z = 16.9, (23.4, 26.0)                           # tabs on the grille's foot: they run into grooves in the skirt, and hold the torso down on it
 # ---- the headlight blocks
@@ -759,7 +768,7 @@ def chest_room():
 # ---- the windshield's two halves
 GL_T = np.array([WS1[0] - WS0[0], WS1[1] + ROOF_UP - WS0[1]]); GL_T = GL_T / np.linalg.norm(GL_T)      # up the glass (Y, Z), once the cab has been made taller
 PEC_H, PEC_TILT, PEC_R = (55.5, 62.6), 38.0, 23.2            # each half's hinge (Y, Z), along X, at the foot of the glass; it tilts forward by the windshield's rake, so on the robot the window stands upright; nothing of it reaches further from the hinge than PEC_R
-PEC_W, PEC_IN, PEC_BACK = 39.0, 32.7, 72.0                  # its outer edge, the outer face of its inner body (beside the fixed cheek), and its back (Y)
+PEC_W, PEC_IN, PEC_BACK = 42.0, 32.7, 72.0                  # its outer edge, the outer face of its inner body (beside the fixed cheek), and its back (Y)
 PEC_FLOOR, PEC_LOW, PANE = RING[1][1] + 0.3, RING[2][1] + 0.3, (0.028, 0.034, 0.042)      # underside of the lips in the truck; the colour of the glass: near black
 PEC_NIB, NIB = np.radians(262.0), 1                              # where the stop nib points (from +Y towards +Z), down into the lip, out of sight; the lug it stands on
 PEC_LUG, PEC_LR, PEC_PIN = ((8.8, 11.8), (13.9, 16.9), (19.0, 22.0)), 1.6, (15.4, 13.2)      # the chest's hinge lugs (X), their radius; their pin's middle and length
@@ -801,7 +810,8 @@ def pec_lugs(c=0.0, nibs=True):
     return union([hull([(x, y + r * np.cos(t), z + r * np.sin(t)) for x in (a - c, b + c) for t in np.linspace(0, 2 * np.pi, 41)[:-1]] + [(x, yy, zz) for x in (a - c, b + c) for yy, zz in ((57.0, 60.3 - c), (63.0, 60.3 - c), (63.0, 61.3 + c))]) for a, b in PEC_LUG] + [nib(*PEC_LUG[NIB]) for _ in (0,) if nibs])
 
 PEC_LIP, PEC_F = -12.75, 5.9                                 # the lower end of the windows' frames beside the grille (mm down the glass), and how far the frames stand out of it
-PROW = 0.04                                                # each window turns back towards its outer end by this much per mm (2.3 deg): a soft prow in the middle, a classic split windshield in the truck
+PROW_X = 26.0                                              # the line (X) at which the turned window lies where the flat one did; inside of it stands forward
+PROW = 0.15                                                # each window turns back towards its outer end by this much per mm (8.5 deg): the chest is a shallow V, and a split V windshield in the truck
 def th(y, z):
     """The inverse of gl(): a point (Y, Z) of the truck in the windshield's own frame (t, h)."""
     a, b = y - WS0[0], z - WS0[1]
@@ -810,7 +820,7 @@ def th(y, z):
 def bent(q):
     """A solid drawn flat in the windshield's frame (X, t, h), put on the truck: turned back by PROW towards its outer end."""
     g = np.array([[1, 0, 0, 0], [0, GL_T[0], -GL_T[1], WS0[0]], [0, GL_T[1], GL_T[0], WS0[1]]], float)
-    k = np.array([[1, 0, 0, 0], [0, 1, 0, 0], [-PROW, 0, 1, 0], [0, 0, 0, 1]], float)
+    k = np.array([[1, 0, 0, 0], [0, 1, 0, 0], [-PROW, 0, 1, PROW * PROW_X], [0, 0, 0, 1]], float)
     return M(q.transform((g @ k).tolist()).to_mesh())
 
 def mitre(poly, d):
@@ -892,6 +902,7 @@ def pec():
     fix = union([pec_lugs(0.3, False), box(-34.9, 34.9, 57.3, 73.0, lo - 0.3, 62.92), box(-41.0, 41.0, 57.3, 73.0, PEC_LOW - 0.6, lo), box(34.0, 41.0, 72.3, 73.6, 60.0, 72.0), lug, cheek(0.3), pec_rib(0.3), cyl((0.0, *NOSE), 'x', KN_R + 0.3, 2 * ARM_X + 0.6, 48), box(-ARM_X - 0.3, ARM_X + 0.3, NOSE[0] + NOSE[1] - HOOD_T - 0.3, 67.0, 48.0, NOSE[1])])
     room = arm_ + nose_tip() + swept_about(fix, PEC_H, 0.0, -PEC_TILT, 2.0) + swept_about(grille_top(0.3), PEC_H, 0.0, PEC_TILT, 3.0) + swept_about(pec_lugs(0.3), PEC_H, 0.0, 3.2 - PEC_TILT, 4.0) + cyl((PEC_PIN[0] + 0.1, y, z), 'x', 1.05 + SC, PEC_PIN[1] + 1.2, 40)
     room = room + union([M.sphere(0.72, 20).translate([PEC_LUG[NIB][1] + 0.12, y + 2.7 * np.cos(t), z + 2.7 * np.sin(t)]) for t in (PEC_NIB, PEC_NIB - np.radians(PEC_TILT))])        # clicks: truck, robot
+    room = room + box(36.0, 45.0, 62.2, 76.0, 56.4, 67.4) + box(36.0, 45.0, 69.4, 76.0, 67.0, 70.8)                                   # the back of the lower outer corner: the shoulder's wing passes it
     return whole([((q ^ lim) - room, c) for q, c in keep(P)], 0.05)
 
 def grille_top(c):
