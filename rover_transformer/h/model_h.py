@@ -1485,7 +1485,7 @@ def elbow_guard():
     P.append((cyl((26.3, ey, ez), 'x', 3.2, 17.4, 56) + cyl((17.6, ey, ez), 'x', 5.6, 1.4, 64) - cyl((16.9, ey, ez), 'x', 3.4, 1.0, 48), GREY))                       # the elbow pin and its round cover on the body side
     P.append((M.sphere(0.55, 16).translate([31.2, ey - 6.0, ez]), GREY_D))                              # its click
     eye = cyl((24.5, ey, ez), 'x', EYE_R + 0.4, 13.4, 96)
-    P.append(((rhull([(x, yy, zz) for x, e in ((17.0, 1.2), (18.4, 0.0), (29.0, 0.0)) for yy, zz in ((87.0 + e, 11.4 + e), (89.4 + e, 9.0 + e), (95.4, 7.4 + e), (97.2, 9.0 + e), (97.2, 18.4), (87.0 + e, 18.4))], 0.4) + rbox(27.6, 36.0, 88.0, 95.0, 9.8, 18.4, 0.4)) - eye, GREY_L))
+    P.append(((rhull([(x, yy, zz) for x, e in ((17.0, 1.2), (18.4, 0.0), (29.0, 0.0)) for yy, zz in ((87.0 + e, 11.4 + e), (89.4 + e, 9.0 + e), (95.4, 7.4 + e), (97.2, 9.0 + e), (97.2, 18.4), (87.0 + e, 18.4))], 0.4) + rbox(27.6, 36.0, 88.0, 95.0, 9.8, 18.4, 0.4)) - eye, ORANGE))
     # ---- the rear tank: silver, eight-cornered, with a sunk panel on its top (the front of the robot's forearm) and a dark seam where the wrist guard begins
     tk = rnd(hull([(x if x < 36 else x - e, y_, min(max(zz, TK[0] + e), TK[1] - e)) for y_, e in ((110.6, 1.6), (112.4, 0.0), (126.0, 0.0), (134.8, 1.7), (136.9, 3.4)) for x, zz in ((34.6, 11.0), (43.6, 11.0), (46.8, 14.2), (46.8, 28.8), (43.6, 32.0), (34.6, 32.0))]), 0.3); top = lambda u, v, h: (u, v, TK[1] + h)
     seam_ = union([tank(30.0, 60.0, a, a + 0.9, 3.2, -2.0) - tank(30.0, 46.1 - d, a - 1.0, a + 2.0, 3.0, 0.7 + d * 0.8) for a, d in ((112.6, 0.0), (126.4, 0.1))])
@@ -1561,7 +1561,7 @@ def forearm_plate():
     gr = pz(30.0, 34.3, [(10.0, 84.4), (20.9, 84.4), (23.0, 87.2), (23.0, 100.0), (10.0, 100.0)]); gp = pz(30.0, 34.3, [(10.0, 85.0), (20.6, 85.0), (22.4, 87.4), (22.4, 100.0), (10.0, 100.0)])
     face = M.hull_points(np.array([(x, y, 32.9) for x, y in ((19.3, 76.6), (30.9, 76.6), (30.9, 92.6), (24.2, 92.6), (23.0, 84.0), (19.3, 84.0))] + [(x, y, 30.0) for x, y in ((21.0, 78.4), (29.0, 78.4), (29.0, 83.6), (25.6, 83.6), (24.6, 81.6), (21.0, 81.6))], float))
     vee = union([hull([(x + dx, y + dy, z) for x, y in e for dx in (-0.4, 0.4) for dy in (-0.4, 0.4) for z in (28.0, 30.8)]) for e in (((22.2, 79.8), (26.8, 79.8)), ((26.8, 79.8), (27.8, 87.0)))])
-    return keep([(face - vee - q, ORANGE), (face ^ vee - q, BLACK), (q - cut_ - gr, ORANGE), (q ^ gp, GREY_L), (box(17.2, 32.5, y0, y1 - 5.4, 34.4, 35.3) - q, ORANGE), (box(19.4, 23.4, 84.2, y1 - 5.6, 33.7, 34.5), BLACK), (M.sphere(0.5, 16).translate([24.8, 79.0, 35.05]), ORANGE)] + [(b ^ q, BLACK) for _, b in ln])
+    return keep([(face - vee - q, ORANGE), (face ^ vee - q, BLACK), (q - cut_ - gr, ORANGE), (q ^ gp, ORANGE), (box(17.2, 32.5, y0, y1 - 5.4, 34.4, 35.3) - q, ORANGE), (box(19.4, 23.4, 84.2, y1 - 5.6, 33.7, 34.5), BLACK), (M.sphere(0.5, 16).translate([24.8, 79.0, 35.05]), ORANGE)] + [(b ^ q, BLACK) for _, b in ln])
 
 def forearm_bed():
     """Cut from the door for the forearm plate: its bed, the grooves of its tongues and its two clicks."""
@@ -1588,7 +1588,7 @@ def door_armour(cab_pieces):
     cuts = fist_garage() + forearm_bed() + edge + pan + side[0] + st + union([a for a, _ in ln]); lamp = rhull([(a, b, c) for a, b in ((20.4, 79.6), (21.4, 78.4), (23.4, 78.4), (24.4, 79.6), (24.4, 81.0), (23.4, 82.2), (21.4, 82.2), (20.4, 81.0)) for c in (35.6, 36.5)], 0.1)
     P = [(q - cuts - lamp, c) for q, c in P]
     lo, up = box(0.0, x + 1.6, 60.0, 86.6, 36.0, 70.0), box(0.0, x + 1.6, 86.6, 120.0, 36.0, 70.0)
-    P = [(q - lo - up, c) for q, c in P] + [(q ^ lo, GREY_D) for q, _ in P] + [(q ^ up, GREY_L) for q, _ in P]
+    P = [(q - lo - up, c) for q, c in P] + [(q ^ lo, ORANGE) for q, _ in P] + [(q ^ up, ORANGE) for q, _ in P]
     end_ = box(15.0, 30.4, 95.4, 102.0, 28.0, 58.6); P = [(q - end_, c) for q, c in P] + [(union([q for q, _ in P]) ^ end_, DARK)]                 # its end at the elbow is dark
     P += [(rbox(x + 0.1, x + 1.2, a, a + 1.2, 40.0, 54.6, 0.2), DARK) for a in (78.4, 80.4, 82.4)] + [(lamp, AMB)] + [(b, BLACK) for _, b in ln]
     P.append((rhull([(a, b, c) for a, e in ((32.2, 0.0), (32.8, 0.0), (33.2, 0.5)) for b in (DOOR_Y + 0.2 + e, 103.6 - e) for c in (50.0 + e, 57.2 - e)], 0.1) - fist_garage(), ORANGE)); P.append((bolts('x', 33.2, [(79.0, 53.4), (97.0, 53.4)], s=1, r=0.5, h=0.6), GREY_D))      # a raised belt over the fist's garage
@@ -1653,8 +1653,9 @@ def tank_face():
     louv = ring([(91.4, 14.8), (102.4, 14.8), (104.4, 16.8), (104.4, 26.2), (102.4, 28.2), (91.4, 28.2)], 1.7, 0.4); gap_ = box(x0 - 1.0, x0 + 1.5, 86.4, 88.0, 12.2, 30.8)
     slope = hull([(a, b, c) for c in (0.0, 60.0) for a, b in ((x0 - 1.0, 87.0), (x0 + 0.3, 87.0), (x0 + 1.8, 79.0), (x0 - 1.0, 79.0))]); nick = box(x0 - 1.0, x0 + 1.7, 82.6, 87.0, 18.4, 24.6)
     inner = full ^ box(0.0, xm, 0.0, 200.0, 0.0, 90.0)
-    P = [(full - inner - lines, SILVER), (inner - louv - gap_ - slope - nick - lines, GREY_L), (box(xm - 0.35, xm + 0.1, 84.0, 104.6, 14.0, 28.4), BLACK)]
-    P += [(rhull([(a, b + d, c) for a, d in ((xm, 0.0), (x0 + 0.45, 1.0)) for b in (yy, yy + 1.2) for c in (15.0, 28.0)], 0.2) ^ box(0.0, xm, 0.0, 200.0, 0.0, 90.0), GREY_D) for yy in (92.4, 95.4, 98.4, 101.0)]
+    P = [(full - inner - lines, SILVER), (inner - louv - gap_ - slope - nick - lines, ORANGE), (box(xm - 0.35, xm + 0.1, 84.0, 104.6, 14.0, 28.4), BLACK)]
+    disc = lambda r, a, b: cyl(((a + b) / 2, 97.6, 21.5), 'x', r, b - a, 64)                       # the round elbow disc of the robot's forearm, sunk flush in the louvre bed
+    P += [(disc(6.3, x0 + 0.1, xm) - disc(4.6, x0 - 1.0, xm - 0.6), SILVER), (disc(4.6, x0 + 0.7, xm - 0.55), BLACK), (disc(2.4, x0 + 0.1, x0 + 0.75), SILVER)]
     bi, bo = [(90.0, 13.6), (90.0, 29.4), (105.8, 13.6), (105.8, 29.4)], [(85.0, 14.2), (85.0, 28.8), (101.8, 14.2), (101.8, 28.8)]; sink = union([cyl((x0, u, v), 'x', 0.75, 0.9, 20) for u, v in bi] + [cyl((47.0, u, v), 'x', 0.7, 0.9, 20) for u, v in bo])
     P = [(q - sink, c) for q, c in P] + [(bolts('x', x0 + 0.45, bi, s=-1, r=0.45, h=0.45), GREY), (bolts('x', 46.55, bo, r=0.42, h=0.45), GREY_D)]                    # (sunk heads: nothing stands out of either face)
     P.append((cyl((SHX, SHY, 21.5), 'z', SH_R, 10.4, 48) + box(45.8, 47.4, 106.6, SHY, 16.35, 26.65), DARK))
