@@ -254,7 +254,7 @@ head    -60.. +60 deg: clear
 -- each joint swept with its neighbours at their ends (nothing listed = clear)
 hip swept with twist=-30: {('rbody_A', 'rbody_B'): 4.11, ('toe_A', 'tail_B'): 5.04, ('toe_A', 'heel_B'): 195.6, ('toe_A', 'toe_B'): 228.24, ('thigh_A', 'waist'): 98.82, ('tcap_A', 'waist'): 43.72}
 hip swept with twist=+30: {('heel_A', 'heel_B'): 31.61, ('heel_A', 'tail_B'): 21.65, ('heel_A', 'toe_B'): 143.11}
-twist swept with hip=+45: {('thigh_A', 'waist'): 39.09, ('tcap_A', 'waist'): 31.13}
+twist swept with hip=+45: {('tcap_A', 'waist'): 31.13, ('thigh_A', 'waist'): 39.09}
 twist swept with abd=+0: {('toe_A', 'tail_B'): 0.88, ('toe_A', 'toe_B'): 228.24, ('heel_A', 'heel_B'): 31.61}
 abd swept with twist=-30: {('toe_A', 'tail_B'): 0.88, ('toe_A', 'toe_B'): 228.24}
 abd swept with twist=+30: {('heel_A', 'heel_B'): 31.61, ('rbody_A', 'sblade_A'): 9.57}

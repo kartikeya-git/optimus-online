@@ -921,7 +921,7 @@ def pec():
     q = lambda d: flat(30.0, 45.0, [(5.0 + d, -1.6 - d), (4.4 + d, -4.6), (10.4 + d, -12.4 + d * 0.6), (18.8 - d, -12.4 + d), (18.8 - d, -1.6 - d)]); win = q(0.0) ^ side_skin(side, 0.7); wd = q(0.0) ^ side_skin(side, 1.6) - win; wl = union([flat(30.0, 45.0, [(t, -1.0), (t + 0.8, -1.0), (t + 0.8, -14.0), (t, -14.0)]) for t in (7.6, 10.8, 14.0)]) ^ q(0.5) ^ side_skin(side, 1.0) - side_skin(side, 0.25)          # a sunk side vent with three ribs
     top = flat(X0, PEC_W, [(20.2, 2.4), (20.2, 1.0), (T1, -3.0), (T1, -1.5)])
     bev = bent(hull([(x, t, h) for t in (-18.0, 30.0) for x, h in ((W(t) - 2.2, F + 1.0), (W(t) + 4.0, F + 1.0), (W(t) + 4.0, F - 4.6))])); lim = lim - bev - box(37.2, 45.0, 40.0, 50.2, 50.0, 60.4) - flat(-1.0, 46.0, [(-40.0, -30.0), (PEC_CUT, -30.0), (PEC_CUT, 12.0), (-40.0, 12.0)])
-    P = stacked([(caps, GREY), (bolts_, GREY_D), (wipe, BLACK), (brow, GREY_L), (glass, PANE), (bz, BLACK), (frame, ORANGE), (chin, ORANGE), (wl, GREY_D), (wd, BLACK), (edge ^ low, BLACK), (edge - win, ORANGE), (back, ORANGE), (top, ORANGE), (core, DARK)])
+    P = stacked([(caps, GREY), (bolts_, GREY_D), (wipe, BLACK), (brow, GREY_L), (glass, PANE), (bz, BLACK), (frame, ORANGE), (chin, ORANGE), (wl, ORANGE), (wd, ORANGE), (edge ^ low, ORANGE), (edge - win, ORANGE), (back, ORANGE), (top, ORANGE), (core, DARK)])
     arm_, lug = pec_nose(); y, z = PEC_H
     fix = union([pec_lugs(0.3, False), box(-34.9, 34.9, 57.3, 73.0, lo - 0.3, 62.92) - pec_rod(PEC_EYE, -8.2, 8.2), box(-41.0, 41.0, 57.3, 73.0, PEC_LOW - 0.6, lo), box(34.0, 41.0, 72.3, 73.6, 60.0, 72.0), lug, cheek(0.3), pec_rib(0.3), cyl((0.0, *NOSE), 'x', KN_R + 0.3, 2 * ARM_X + 0.6, 48), box(-ARM_X - 0.3, ARM_X + 0.3, NOSE[0] + NOSE[1] - HOOD_T - 0.3, 67.0, 48.0, NOSE[1])])
     room = arm_ + nose_tip() + pec_swept(fix, 0.0, -1.0) + pec_swept(grille_seen(0.3), 0.0, 1.0, 3.0) + pec_swept(pec_lugs(0.3), 0.0, -1.0 + 3.2 / PEC_ANG, 3.0) + pec_rod(1.05 + SC, PEC_PIN[0] + 0.1 - PEC_PIN[1] / 2 - 0.6, PEC_PIN[0] + 0.1 + PEC_PIN[1] / 2 + 0.6)
@@ -3098,7 +3098,7 @@ def build():
     room = chest_room() + cyl((0.0, *NOSE), 'x', KN_R + 0.35, 2 * ARM_X + 0.6, 48) + well; front = pec_room()
     full = inner_dark(full)
     hol = box(-31.0, 31.0, 50.0, 74.4, SPLIT[1], 79.4) + box(-40.0, 40.0, 50.0, 75.0, 50.0, SPLIT[1] + 0.1) + both_solid(box(15.2, 30.6, 73.4, 110.9, SPLIT[1], 81.9))                                              # behind the windows, and along their foot, the upper cab is black
-    hz_ = sunk(hatch_zone(0.3)); chestp = [((q ^ high) - room - front, c) for q, c in well_lining(full) + chest_trim() + cab_housing() + [(q - hz_, c) for q, c in roof_lamps()]] + [((q ^ high) - room, c) for q, c in nose_lugs() + [(pec_rib(), BLACK)]]
+    hz_ = sunk(hatch_zone(0.3)); chestp = [((q ^ high) - room - front, c) for q, c in well_lining(full) + chest_trim() + cab_housing() + [(q - hz_, c) for q, c in roof_lamps()]] + [((q ^ high) - room, c) for q, c in nose_lugs() + [(pec_rib(), ORANGE)]]
     m.add('chest', 'cab', _dark_in(hol, chestp) + both_sides(pec_mount()) + both_sides(air_tank()) + both_sides(stack_bracket()) + back_rack() + both_sides([(rbox(29.2, 35.8, 105.2, 118.4, 56.3, 62.0, 0.5), DARK)] + mirror_mount()), 'chest')
     m.side('mirr_', 'chest', mirror(), 'chest')
     pc = pec(); rim_ = union([q for q, _ in pc]) ^ box(34.4, 40.0, 69.3, 72.0, 59.6, 73.0); m.side('pec_', 'chest', pc + [(rim_.translate([0.2, 0.0, 0.0]), BLACK)], 'chest')      # (its rear rim, a little thicker)
@@ -3153,9 +3153,9 @@ def build():
     p = m.parts['cab']; m.parts['cab'] = kin.Part(p.name, p.parent, whole([(q - box(-29.4, 29.4, 109.0, 114.0, 36.0, 62.0) - (box(-40.0, 40.0, 40.0, 60.4, 51.0, 56.0) - cyl((0.0, CHEST_Y, 53.5), 'z', 42.9, 7.0, 160)), c) for q, c in p.pieces]), p.role)      # nothing thin left of its rear wall behind the folded nose; its front corners rounded for the windows, which turn past them
     p = m.parts['chassis']; m.parts['chassis'] = kin.Part(p.name, p.parent, whole([(q - box(-11.0, 11.0, 109.2, 114.9, 32.9, 34.5), c) for q, c in p.pieces]), p.role)      # (the nose swings past here)
     for n, h in hollows().items(): p = m.parts[n]; m.parts[n] = kin.Part(p.name, p.parent, [(q - h, c) for q, c in p.pieces], p.role)
-    # seen on the truck between hood and windshield, and never on the robot: the lower cab's top there is orange like the bonnet, not a dark hole
-    cowl = box(-35.0, 35.0, 40.0, 62.0, 48.0, 61.0); p = m.parts['cab']
-    m.parts['cab'] = kin.Part(p.name, p.parent, keep([x for q, c in p.pieces for x in ([(q - cowl, c), (q ^ cowl, ORANGE)] if c in (DARK, BLACK) else [(q, c)])]), p.role)
+    # seen on the truck between hood, windshield and door, and (almost) never on the robot: those faces are orange like the bonnet, not dark holes
+    for n, reg in (('cab', box(-35.0, 35.0, 40.0, 62.0, 48.0, 61.0) + both_solid(box(31.0, 37.5, 40.0, 76.0, 48.0, 61.0))), ('chest', both_solid(box(29.0, 37.5, 55.0, 76.0, 54.0, 80.0)))):
+        p = m.parts[n]; m.parts[n] = kin.Part(p.name, p.parent, keep([x for q, c in p.pieces for x in ([(q - reg, c), (q ^ reg, ORANGE)] if c in (DARK, BLACK) else [(q, c)])]), p.role)
     for p in m.parts.values(): p.solid = p.solid.as_original(); p.pieces = no_twins(p.pieces)
     trim_skins(m)
     for p in m.parts.values(): p.solid = no_specks(p.solid).as_original()
