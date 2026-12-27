@@ -2139,7 +2139,35 @@ def shin_front():
         P.append((rhull([(x - d, y + e + lean * (16.9 - z) / 8.9, z) for y, x, e, lean in ((y0, x0, 1.4, a), (y1, x1, -1.4, b)) for d, e, z in ((2.6, 0.0, 8.0), (0.9, e, 9.6), (0.0, e, 11.4), (0.0, e, 15.6), (2.6, 0.0, 16.9), (5.0, 0.0, 16.9), (5.0, 0.0, 9.0))], 0.3), GREEN))
     q = [(7.3, 201.0), (8.3, 219.8), (-8.3, 219.8), (-7.3, 201.0)]
     P.append((on_front(q, 4.6, 0.9) - ring_groove([(4.6, 205.0), (5.0, 215.6), (-5.0, 215.6), (-4.6, 205.0)], 4.6), GREY_L))
+    return P + calf_armour()
+
+def calf_armour():
+    """Side A: the chiselled layer that makes the lower leg thick: a silver frame with a dark vented centre, two sloped green cheeks with orange points, a small amber damper each side
+    and a round hub over the ankle. Under the truck it hangs clear of the ground and is not seen."""
+    P = []
+    cheek_ = lambda u, v: 3.0 + 0.42 * (abs(u) - 6.0)
+    for s_ in (1, -1):
+        P.append((on_front([(6.2, 168.0), (9.4, 165.0), (13.6, 176.0), (14.0, 196.0), (11.4, 204.0), (6.2, 199.0)], cheek_, 1.3, 11.6, s_) - ring_groove_side([(8.2, 174.0), (11.4, 180.0), (11.4, 194.0), (8.2, 197.0)], cheek_, s_), GREEN))
+        P.append((on_front([(8.4, 200.0), (12.6, 201.0), (13.4, 210.0), (10.4, 214.0), (8.0, 208.0)], 2.8, 1.0, 11.6, s_), ORANGE))
+        P.append((on_front([(6.6, 152.0), (9.8, 156.0), (11.2, 165.0), (7.4, 166.0)], 3.8, 1.0, 11.6, s_), ORANGE))
+    frame_ = [(-5.8, 184.0), (-3.6, 181.0), (3.6, 181.0), (5.8, 184.0), (5.8, 204.0), (-5.8, 204.0)]
+    bay = [(-3.8, 185.6), (3.8, 185.6), (3.8, 201.6), (-3.8, 201.6)]
+    P.append((on_front(frame_, 2.8, 1.1, 11.6) - on_front(bay, 2.0, 0.0, 4.8), SILVER))
+    P.append((on_front(bay, 4.6, 0.0, 11.6), DARK))
+    P += [(on_front([(-4.0, y_), (4.0, y_), (4.0, y_ + 1.3), (-4.0, y_ + 1.3)], 3.3, 0.4, 5.2), GREY) for y_ in np.arange(186.8, 201.0, 2.7)]
+    for x in (15.0 - 13.1, 15.0 + 13.1):
+        P.append((cyl((x, 150.5, 9.6), 'y', 1.35, 17.0, 32), AMB))
+        P += [(cyl((x, y_, 9.6), 'y', 1.7, 2.0, 32) + box(x - 0.9, x + 0.9, y_ - 0.9, y_ + 0.9, 9.6, 12.4), SILVER) for y_ in (142.6 + 0.9, 159.2)]
+    for x in (15.0 - 9.6, 15.0 + 9.6):
+        hub = lambda r, z0, z1: cyl((x, 219.6, (z0 + z1) / 2), 'z', r, z1 - z0, 8 if r > 3.0 else 32)
+        P.append((hub(4.4, 3.2, 11.6) - hub(2.7, 2.0, 4.6), GREY))
+        P.append((hub(2.7, 4.4, 5.4), DARK)); P.append((hub(1.4, 3.4, 4.6), SILVER))
     return P
+
+def ring_groove_side(poly, zf, s_, d=0.6):
+    """A shallow panel line round poly on the face zf of one side."""
+    at = lambda u, v, h: (15.0 + s_ * u, v, zf(u, v) + h)
+    return ringed(poly, [(0.0, d), (0.0, -1.0)], at) - ringed(poly, [(0.55, d + 0.1), (0.55, -1.1)], at)
 
 def ankle_draw(y):
     """How far the shin's inner side runs in towards the ankle at this Y (truck)."""
@@ -2259,7 +2287,7 @@ def peg_holes():
     return union([cyl((29.4, y, z), 'x', 1.6 + 0.25, 3.0, 40) for y, z in POD_PEG])
 
 # ---- the folding mudguard: the truck's angular mudguard over both rear wheels; on the robot, once the pod has turned, it folds in beside the shin and stands off it at an angle: its underside is the shin's flared green calf
-GD_AX, GD_TURN = (33.0, 51.0), -72.0                          # its hinge (X, Z), along Y, on the pod's plate; how far it folds (deg about +Y): short of flat, so it flares off the shin as the calf
+GD_AX, GD_TURN = (33.0, 51.0), -75.0                          # its hinge (X, Z), along Y, on the pod's plate; how far it folds (deg about +Y): nearly flat, neatly against the shin
 GD_Y, GD_AT = (150.6, 249.8), (171.0, 221.0)                  # its length; the middles of its two hinges (Y)
 GD_FIN = ((166.0, 43.4), (184.0, 42.0), (204.0, 37.0), (218.0, 34.0), (238.0, 34.0), (246.5, 40.0))      # its calf fin: the lip outside the tyres, (Y, lower edge Z); deepest below the knee, nothing at the ankle
 GD_OUT, GD_IN = [(31.0, 55.2), (40.5, 52.0), (46.0, 47.4), (47.0, 43.6)], [(44.8, 43.6), (43.9, 46.4), (39.6, 49.8), (31.0, 52.9)]      # its section (X, Z): outer face, inner face
