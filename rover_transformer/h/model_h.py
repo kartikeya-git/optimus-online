@@ -2480,7 +2480,20 @@ def thigh_body():
     kn = union([neck, cyl(kc, 'x', RATCHET_R, 17.0, 96)])
     cuts = cyl(kc, 'x', 2.0 + 0.35, 30.0, 40) + grooves_on(kc, 'x', GROOVE_C, list(range(0, 91, 15)), 17.0, 'yz') + union([radial_box(kc, KEY_ANG + a, KEY_TOOTH_X[0] - 0.3, 26.0, 4.85, 6.6, 1.7) for a in KNEE_LOCKS])   # bore, teeth, knee lock slots
     lug = union([cyl(((xa + xb) / 2, ky, kz), 'x', KNEE_LUG + 0.4, xb - xa, 64) for xa, xb in ((3.2, 6.5), (23.5, 26.8))])                        # room for the lugs
-    return [(blk - kn - cuts - lug - pit, GREY_L), (kn - cuts - lug, DARK), (fl - bar - fan, GREY), (bar - fan, GREY_L), (cyl((ax, ay, 35.5), 'z', 2.0, 11.0, 32), SILVER)]      # abduction pin (fused to the slot walls)
+    # mechanism, all of it sunk inside the outline: a hydraulic ram in a channel down each front edge, a round hub at the head of the panel, dark ribs across the panel
+    skin = fan + kn + cuts + lug
+    chans, rams, sleeves = [], [], []
+    for x in (6.9, 23.1):
+        ch = [(x - 1.7, 161.0), (x + 1.7, 161.0), (x + 1.7, 178.0), (x - 1.7, 178.0)]
+        chans.append(ringed(ch, [(0.0, 3.3), (0.0, -2.0)], at))
+        rod_ = lambda y0_, y1_, r: hull([(x + r * np.cos(t), y_, f(y_) + 1.75 + r * np.sin(t)) for y_ in (y0_, y1_) for t in np.linspace(0, 2 * np.pi, 17)[:-1]])
+        rams.append(rod_(160.6, 178.4, 0.75)); sleeves.append(rod_(160.6, 169.0, 1.35) + rod_(176.2, 178.4, 1.35))
+    chans, rams, sleeves = union(chans), union(rams), union(sleeves)
+    hub = lambda r, d0, d1: cyl((15.0, 156.0, (TH_FRONT(156.0) * 2 + d0 + d1) / 2), 'z', r, d1 - d0, 48)
+    ring_ = hub(3.6, -1.0, 1.2) - hub(2.4, -2.0, 2.0)
+    ribs = union([box(10.0, 20.0, y_, y_ + 1.1, 0.0, 80.0) for y_ in np.arange(163.0, 177.0, 2.8)]) ^ ringed(pan, [(1.3, 1.9), (1.3, 0.3)], at)
+    return [(blk - kn - cuts - lug - pit - chans - ring_, SILVER), ((rams - sleeves) - skin, CHROME), (sleeves - skin, DARK), (kn - cuts - lug, DARK), (fl - bar - fan - ribs, DARK), (bar - fan - ribs, GREY), (ribs - fan, BLACK),
+            ((hub(2.4, 0.4, 2.2)) - skin, DARK), ((ring_ ^ blk) - skin, GREY), (cyl((ax, ay, 35.5), 'z', 2.0, 11.0, 32), SILVER)]      # abduction pin (fused to the slot walls)
 
 def knee_block():
     """Side A knee block: hangs on the knee pin (silver, fused to its two grey lugs) at the back of the thigh's bottom; its
