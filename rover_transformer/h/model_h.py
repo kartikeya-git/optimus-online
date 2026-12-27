@@ -601,7 +601,8 @@ def crown():
                + box(32.0, 35.4, 62.1, 64.0, 34.4, 37.0) - cyl((40.0, *SHT), 'x', WR + 0.4, 17.9, 160), BLACK))      # its back wall behind the tyre
     dim = M.sphere(0.5, 16).translate([36.6, (t0 + t1) / 2, h0])
     under = box(20.0, CR_LIP[0], 60.0, 90.0, 0.0, CR_B)
-    return [(q - low - under, c) for q, c in stacked(P)] + [(dim, DARK)]
+    plate_at_rest = wing_turned(wing_zone(0.25)).translate([CR_IN, 0.0, 0.0])                        # where the squared shoulder plate comes to lie on the robot
+    return [(q - low - under - plate_at_rest, c) for q, c in stacked(P)] + [(dim, DARK)]
 
 def crown_room():
     """Cut from the fender and the shoulder for the mudguard's top: its place in the truck, its path inwards, the groove of its tongue and the two clicks."""
@@ -981,6 +982,7 @@ def pec():
     room = room + pec_swept(box(-40.0, 0.25, 30.0, 90.0, 40.0, 100.0), 0.0, -1.0)                                        # the two halves never cross the middle
     room = room + union([M.sphere(0.72, 20).translate(list(pec_at(PEC_LUG[NIB][1] + 0.12, 2.7, t))) for t in (PEC_NIB, PEC_NIB - np.radians(PEC_ANG))])        # clicks: truck, robot
     room = room + box(36.0, 45.0, 62.2, 76.0, 56.4, 67.4) + box(36.0, 45.0, 69.4, 76.0, 67.0, 70.8)                                   # the back of the lower outer corner: the shoulder's wing passes it
+    room = room + box(38.6, 45.0, 54.8, 60.6, 60.4, 65.3)                                                                            # and a small nick where the squared plate turns past
     split = pec_split(); hd = pec_header(); hu = union([q for q, _ in hd])
     return whole(hd + [((q ^ lim) - room - split - hu, c) for q, c in keep(P)], 0.05)
 
@@ -1228,7 +1230,7 @@ def shoulder_turn():
                  [M.sphere(0.95, 20).translate([WALL_X, wy + CLICK_R * np.cos(np.radians(t)), wz + CLICK_R * np.sin(np.radians(t))]) for t in a0 + SH_SWING + np.arange(0, 91, 15)])   # arm clicks
 
 # ---- the shoulder plate: the hood's side piece
-WPIV, WPOP, WSWING = (27.0, 27.0), 2.0, -112.0               # its pivot on the shoulder (X, Y), along Z; it lifts this far, turns this far outwards (deg) and drops back
+WPIV, WPOP, WSWING = (27.0, 27.0), 2.0, -90.0               # its pivot on the shoulder (X, Y), along Z; it lifts this far, turns this far outwards (deg) and drops back
 WZ = 47.2                                                  # its underside
 HS_IN = HOOD_W + 0.3                                       # its inner edge beside the hood's centre piece
 STRIP = (5.6, 9.6, 44.4, 53.6)                             # the shelf that reaches on under the centre piece: inner edge (X), ends (Y), top (Z)
@@ -1317,9 +1319,9 @@ def grown2(pts, d):
     return ccw(pts).offset(d, JoinType.Miter, 2.5)
 
 VUP = 20.0                                                 # the vent housing slides this far up out of the shoulder (in the truck: forwards)
-V_OUT = [(43.6, 4.0), (43.6, -5.0), (42.0, -9.6), (40.4, -10.2), (23.0, -5.6), (17.0, -4.2), (10.0, 1.0), (6.8, 4.0), (6.8, 15.4), (31.0, 15.4)]      # its outline on the robot (X, Y as in the truck; robot up is -Y): the roof rises outwards to a high outer corner
-V_CR = [(41.0, 2.8), (41.0, -3.6), (39.8, -7.0), (37.4, -8.2), (23.6, -4.2), (12.0, 2.4), (11.0, 5.6), (33.4, 5.6)]      # the raised plate on its front, one step in
-V_IN = [(39.4, 2.6), (39.2, -3.8), (37.6, -6.2), (35.6, -6.5), (19.0, -1.0), (19.0, 3.6)]             # its louvred mouth: one large trapezoid along the slope
+V_OUT = [(43.6, 4.0), (43.6, -9.0), (42.4, -10.2), (10.0, -10.2), (6.8, -7.0), (6.8, 15.4), (31.0, 15.4)]      # its outline on the robot (X, Y as in the truck; robot up is -Y): a squared shoulder cap, flat top and upright outer face
+V_CR = [(41.0, 2.8), (41.0, -7.0), (39.8, -8.2), (13.0, -8.2), (11.0, -6.2), (11.0, 5.6), (33.4, 5.6)]      # the raised plate on its front, one step in
+V_IN = [(39.4, 2.6), (39.4, -6.4), (19.0, -6.4), (19.0, 3.6)]             # its louvred mouth: one large square panel
 V_BK = [(31.0, 7.2), (27.6, -0.8), (15.4, -0.8), (10.4, 4.8), (10.4, 11.6), (29.6, 11.6)]             # the opening in its back
 VZ = (28.4, 43.0)                                          # its back and front (Z)
 VCZ = 45.3                                                 # the front of the raised plate (Z): just under the hood's side piece
@@ -1338,7 +1340,7 @@ def vent():
     fin = lambda x: hull([(xx, y, z) for y in (-12.0, 8.0) for xx, z in ((x, VCZ - 3.4), (x + 1.6, VCZ - 3.4), (x + 1.1, VCZ - 1.1), (x + 0.3, VCZ - 1.1))])
     P += [(fin(x) ^ mouth, DARK) for x in np.arange(19.8, 39.0, 3.2)]
     P += [(rbox(8.0, 34.0, yy, yy + 1.2, z0 + 0.2, z0 + 1.4, 0.2) ^ H(V_BK, z0, z0 + 2.0), GREY_D) for yy in (0.6, 3.2, 5.8, 8.4)]            # louvres in its back, too
-    edge = [(43.6, 0.6), (43.6, -5.0), (42.0, -9.6), (40.4, -10.2), (33.0, -8.3), (33.0, -6.8), (40.0, -8.4), (42.0, -4.4), (42.0, 0.6)]      # a raised lip round its outer top corner
+    edge = [(43.6, 0.6), (43.6, -9.0), (42.4, -10.2), (33.0, -10.2), (33.0, -8.7), (41.6, -8.7), (42.0, -8.3), (42.0, 0.6)]      # a raised lip round its outer top corner
     P = stacked([(H(edge, z1 - 1.4, z1 + 0.6), ORANGE)] + P)
     (h0, h1), (n0, n1), (y0, y1), (zh0, zh1) = VTAIL
     P += [(box(h0, h1, y0, y1, zh0, zh1 - 1.0), DARK), (box(n0, n1, VNECK, 14.8, zh0, z0 + 1.4) + box(n0, n1, VNECK, y1, zh0, z0 - 0.3), DARK), (M.sphere(0.6, 16).translate([(h0 + h1) / 2, y1 - 2.0, zh0]), DARK)]                      # the T rail

@@ -37,7 +37,7 @@ stroke 35: clear  bumper: each half folds 180 degrees round and lies flat behind
 stroke 36: clear  shoulder tops: the vent housing slides 20 mm up out of each shoulder on its T 
 stroke 37: clear  mudguards: the top of each slides 17 mm in on its tongue; the wheel is bare, a
 stroke 38: clear  shoulder plates: lift each one (the hood's side piece) 2.0 mm forward on its p
-stroke 39: clear  shoulder plates: turn each one 112 degrees outwards: it covers the whole front
+stroke 39: clear  shoulder plates: turn each one 90 degrees outwards: it covers the whole front 
 stroke 40: clear  plate lock: press each one 2.0 mm back in; the key under it drops into the sec
 stroke 41: clear  elbow guards: the silver face of each front tank folds 180 degrees back on its
 stroke 42: clear  forearms: each lower cab door turns 180 degrees on the hinge at its lower edge
@@ -90,12 +90,12 @@ fender_A  wing_A     0.19 /  0.19
 fender_A  bump_A     0.19 /  0.19
 fender_A  crown_A    0.19 /  0.30
 fender_A  vent_A     0.19 /  0.30
-wing_A    crown_A    0.30 /  0.30
-wing_A    vent_A     0.76 /  1.90
+wing_A    crown_A    0.30 /  0.25
+wing_A    vent_A     0.76 /  2.78
 crown_A   fwh_A      0.40 /  1.30
 crown_A   cab        0.28 /  3.00
 wing_A    lamp_A     0.51 /  3.00
-vent_A    lamp_A     0.45 /  3.00
+vent_A    lamp_A     0.40 /  3.00
 bump_A    lamp_A     0.20 /  3.00
 farm_A    shell_A    0.16 /  0.16
 farm_A    fwh_A      1.03 /  0.53
@@ -179,7 +179,7 @@ mirr    one solid  329
 bshelf  one solid  661
 bskirt  one solid  774
 latch   one solid  537
-pec     one solid  12399
+pec     one solid  12361
 fplate  one solid  801
 sarm    one solid  172
 waist   one solid  25386
@@ -198,11 +198,11 @@ shang   one solid  1670
 sskirt  one solid  3545
 sblade  one solid  1148
 slink   one solid  4294
-fender  one solid  28050
+fender  one solid  28070
 wing    one solid  9814
 bump    one solid  8692
-crown   one solid  4995
-vent    one solid  8725
+crown   one solid  4999
+vent    one solid  11331
 warm    one solid  568
 wknk    one solid  267
 shell   one solid  1417
@@ -259,7 +259,7 @@ head    -60.. +60 deg: clear
 -- each joint swept with its neighbours at their ends (nothing listed = clear)
 hip swept with twist=-30: {('rbody_A', 'rbody_B'): 4.11, ('toe_A', 'tail_B'): 5.04, ('toe_A', 'heel_B'): 195.6, ('toe_A', 'toe_B'): 228.24, ('thigh_A', 'waist'): 98.82, ('tcap_A', 'waist'): 43.72}
 hip swept with twist=+30: {('heel_A', 'heel_B'): 31.61, ('heel_A', 'tail_B'): 21.65, ('heel_A', 'toe_B'): 143.11}
-twist swept with hip=+45: {('tcap_A', 'waist'): 31.13, ('thigh_A', 'waist'): 39.09}
+twist swept with hip=+45: {('thigh_A', 'waist'): 39.09, ('tcap_A', 'waist'): 31.13}
 twist swept with abd=+0: {('toe_A', 'tail_B'): 0.88, ('toe_A', 'toe_B'): 228.24, ('heel_A', 'heel_B'): 31.61}
 abd swept with twist=-30: {('toe_A', 'tail_B'): 0.88, ('toe_A', 'toe_B'): 228.24}
 abd swept with twist=+30: {('heel_A', 'heel_B'): 31.61, ('rbody_A', 'sblade_A'): 9.57}
@@ -298,9 +298,9 @@ hip   locked at  +0: gap 0.32 mm, free play -4.75 / +4.75 deg, forced 8 deg: BLO
 hip   locked at +45: gap 0.32 mm, free play -4.75 / +2.75 deg, forced 8 deg: BLOCKED
 hip   unlocked, swept -45..+45 every 2.5 deg: free
 shoulder link in truck mode, forced 8 deg either way: BLOCKED (3.7 / 3.7 mm^3)
-shoulder plate in truck mode, forced 8 deg either way: BLOCKED (22.2 / 23.3 mm^3)
+shoulder plate in truck mode, forced 8 deg either way: BLOCKED (22.3 / 23.5 mm^3)
 shoulder link in robot mode, forced 8 deg either way: BLOCKED (3.7 / 3.7 mm^3)
-shoulder plate in robot mode, forced 8 deg either way: BLOCKED (21.9 / 21.8 mm^3)
+shoulder plate in robot mode, forced 8 deg either way: BLOCKED (18.4 / 22.8 mm^3)
 shoulder plate lifted, turned 8 deg on from either end: 0.0 / 0.0 mm^3 (free to turn); lifted plate pulled 1.5 mm further: 24.2 mm^3 (BLOCKED by its captive head); its click ride-over lifting out in robot mode 0.06 mm^3
 vent housing on the robot, pulled 1.6 mm further up: 10.1 mm^3 (BLOCKED by the end of its groove); its click ride-over going down 0.00 mm^3
 mudguard top pushed 1.5 mm past its end in the truck 13.5 mm^3 (BLOCKED), on the robot 11.3 (BLOCKED); its click ride-over 0.04 / 0.00
@@ -343,4 +343,4 @@ legs all min       {('rbody_A', 'rbody_B'): 4154.98, ('rbody_A', 'knee_B'): 164.
 twist in, leg out  clear   lowest point z -126.8
 arms max           clear   lowest point z -144.3
 == 6. balance
-centre of mass (solid) x 0.0, y 141.2; the feet reach from y 93.7 to 170.7: stands
+centre of mass (solid) x 0.0, y 141.1; the feet reach from y 93.7 to 170.7: stands
