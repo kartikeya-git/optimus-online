@@ -1867,15 +1867,15 @@ def waist():
     P.append((union([M.sphere(0.42, 16).translate([s * x, a, b]) for s in (1, -1) for x, (a, b) in ((31.3, (135.4, 54.9)), (5.95, (127.4, 55.0)), (4.2, latch_pt(5.6, 66.5)))]), GREY_D))      # clicks: back skirt in its bed, latch shut and open
     P += [(px_(-6.5, 6.5, [(101.0, zz), (101.0, zz + 2.6), (103.6, zz + 3.0), (103.6, zz - 0.4)], 0.4, 0.3) ^ box(-7, 7, 102.6, 104, 30, 60) - rib, GREY) for zz in (47.0, 50.0, 53.0)]
     P += [(cyl((s * 14.6, hy, hz), 'x', PIN_R, 27.0, 64), SILVER) for s in (1, -1)]
-    P += [(rhull([(s * x, hy + r * np.cos(a), hz + r * np.sin(a)) for x, r in ((32.6, 3.6), (33.7, 3.6), (34.0, 3.2)) for a in np.radians(np.arange(22.5, 360, 45))], 0.15), GREY) for s in (1, -1)]
+    P += [(rhull([(s * x, hy + r * np.cos(a), hz + r * np.sin(a)) for x, r in ((32.6, 3.6), (33.7, 3.6), (34.0, 3.2)) for a in np.radians(np.arange(22.5, 360, 45))], 0.15), SILVER) for s in (1, -1)]
     # centre plate (robot front): light grey, tapering down, with a large amber lamp at its top, on a green body in which the tip slides
     pk = ctip_room(); C = []
     C.append((rhull([(s * w, y, z) for s in (1, -1) for y, e, k in ((98.6, 0.9, 0.0), (99.5, 0.0, 0.0), (100.6, 0.0, 0.0), (104.6, 0.0, 1.0)) for w, z in ((9.3 - e - 2.4 * k, 40.6 - e), (8.9 - e - 2.6 * k, 31.0), (7.1 - e - 1.0 * k, 13.0), (6.7 - e - 0.8 * k, 9.9 + e))], 0.35), GREEN_D))      # narrower behind: the thighs swing past it
     C.append((plate_y([(-8.6, 43.4), (8.6, 43.4), (8.2, 36.0), (5.4, 11.6), (-5.4, 11.6), (-8.2, 36.0)], 99.8, 97.0, 1.1, 0.35, [0.6, 0.6, 0.0, 0.9, 0.9, 0.0]), GREY_L))
     C.append((plate_y([(-5.6, 42.6), (5.6, 42.6), (4.5, 35.4), (-4.5, 35.4)], 98.4, 96.7, 0.3, 0.2), BLACK)); C.append((plate_y([(-4.0, 41.2), (4.0, 41.2), (3.4, 37.0), (-3.4, 37.0)], 98.0, 96.35, 0.5, 0.2), AMB))
-    C[1] = (C[1][0] + hull([(0.0, 95.95, 35.2), (0.0, 95.95, 15.6)] + [(u * sx, 97.4, w) for u, w in ((7.0, 36.0), (4.6, 12.6)) for sx in (1, -1)]), GREY_L)
+    C[1] = (C[1][0] + hull([(0.0, 95.95, 35.2), (0.0, 95.95, 15.6)] + [(u * sx, 97.4, w) for u, w in ((7.0, 36.0), (4.6, 12.6)) for sx in (1, -1)]), SILVER)      # the silver codpiece
     cl = [slot((s * 6.9, 97.0, 30.4), (s * 5.6, 97.0, 29.4), (0, -1, 0), 0.6, 0.7) for s in (1, -1)]
-    P += [(grooves(q, cl) - keys - pk if c == GREY_L else q - keys - pk, c) for q, c in C]
+    P += [(grooves(q, cl) - keys - pk if c == SILVER else q - keys - pk, c) for q, c in C]
     # its counterpart behind: a light grey plate that runs down and forward under the latch, on the housing of the post, with a green tip
     P.append((hull([(s * w, a, b) for s in (1, -1) for w, a, b in ((2.5, 119.2, 13.0), (2.5, 119.2, 30.0), (2.5, 136.0, 30.0), (2.2, 128.0, 13.0))]) - keys, DARK))
     P.append((rhull([(s * w, a, b) for s in (1, -1) for w, a, b in ((4.8, 133.0, 31.0), (4.8, 136.4, 31.0), (4.2, 137.7, 30.6), (3.5, 132.4, 25.0), (3.7, 135.0, 25.0), (3.2, 136.0, 24.8), (2.5, 129.0, 15.6), (2.6, 130.6, 15.0), (2.0, 132.0, 15.2))], 0.3) - keys, GREY_L))
@@ -1926,7 +1926,7 @@ def front_skirt():
     pit = fs_slab(vent, 3.0, 0.0, 0.0, 0.05)
     slats = union([fs_slab([(x, 20.0), (x + 1.1, 20.0), (x + 2.3, 28.0), (x + 1.2, 28.0)], -0.45, 0.2, 0.8, 0.05) for x in (19.2, 21.8, 24.4)]) ^ fs_slab(offset_in(vent, 0.2), 3.0, 0.0, 1.0, 0.05)
     lo = fs_slab(keel, 1.5, 0.5, 1.0)
-    P = [(g - room, GREY_L), (slats - room, GREY_D), (lo - g - pit - room, GREEN_D), (pl - pit - room, GREEN), (kn - pl, GREEN)]
+    P = [(g - room, SILVER), (slats - room, GREY_D), (lo - g - pit - room, GREEN_D), (pl - pit - room, GREEN), (kn - pl, GREEN)]
     floor = (pl ^ fs_slab(vent, 3.0, -0.2, 1.3, 0.05)) - room
     P = P[:2] + [(floor - pit.translate([0.0, -0.6, 0.0]) - slats, BLACK)] + [(P[2][0], GREEN_D), (P[3][0] - floor, GREEN), P[4]]
     bore = cyl((19.7, a, z), 'x', 0.9 + SC, 40.0, 32); dim = M.sphere(0.65, 16).translate([22.15, a + 0.9, z - 0.95])
@@ -1994,9 +1994,9 @@ def ss_bump(g):
     return x + dx * np.cos(a) - dz * np.sin(a), z + dx * np.sin(a) + dz * np.cos(a)
 
 def side_blade():
-    """Side A lower plate of the side skirt: slides down out of it, stopped by its shoulders, with a click at both ends; it makes the skirt longer, and ends in a blunt corner."""
+    """Side A lower plate of the side skirt: slides down out of it, stopped by its shoulders, with a click at both ends; it makes the skirt longer, and ends in a point."""
     a, b, c, d = SK_PL
-    pl = rhull([(x_, y, z) for x_ in (a, b) for y, z in ((c, 34.0), (c, 19.0), (d, 15.6), (d, 34.0))] + [(x_, y, z) for x_, y, z in ((a + 1.7, c + 3.4, 11.6), (b - 0.6, c + 3.4, 11.0), (b - 0.6, d - 1.6, 10.2), (a + 2.2, d - 1.6, 10.6))], 0.3) + rbox(a, b, c + 3.0, d + 1.0, 31.6, 34.0, 0.3)
+    pl = rhull([(x_, y, z) for x_ in (a, b) for y, z in ((c, 34.0), (c, 19.0), (d, 15.6), (d, 34.0))] + [(x_, y, z) for x_, y, z in ((a + 2.2, c + 5.0, 8.6), (b - 0.8, c + 5.0, 8.4), (b - 0.8, c + 6.2, 8.4), (a + 2.2, c + 6.2, 8.6))], 0.3) + rbox(a, b, c + 3.0, d + 1.0, 31.6, 34.0, 0.3)
     return [(grooves(pl, [slot((b, c + 2.0, 21.0), (b, d - 2.0, 21.0), (1, 0, 0), 0.5, 0.4)]), GREEN), (M.sphere(0.42, 16).translate([a, 121.0, 31.6]), GREEN)]
 
 def _zrev(profile, c, n=64):
