@@ -1929,6 +1929,17 @@ def front_skirt():
     P = [(g - room, SILVER), (slats - room, GREY_D), (lo - g - pit - room, GREEN_D), (pl - pit - room, GREEN), (kn - pl, GREEN)]
     floor = (pl ^ fs_slab(vent, 3.0, -0.2, 1.3, 0.05)) - room
     P = P[:2] + [(floor - pit.translate([0.0, -0.6, 0.0]) - slats, BLACK)] + [(P[2][0], GREEN_D), (P[3][0] - floor, GREEN), P[4]]
+    # ---- carved, not stuck on: a deep channel across the flap splits it into two plates, each face tilting into it; an eight-sided hip hub sunk in the upper one
+    face = lambda x, zz, d: (x, FS_F(x) + d, zz)
+    chan = hull([face(x, zz + dz, d) for x, zz in ((9.0, 37.6), (31.5, 20.6)) for dz, d in ((-1.5, -4.0), (1.5, -4.0), (-0.35, 1.3), (0.35, 1.3))])
+    tilt = hull([face(x, zz, d) for x, zz in ((9.0, 35.6), (31.5, 18.6)) for d in (-4.0, 0.7)] + [face(x, zz, -4.0) for x, zz in ((9.0, 24.0), (31.5, 8.0))])      # the lower plate leans back into the channel
+    hx, hz = 23.6, 33.0
+    disc = lambda r, y0, y1: cyl((hx, (y0 + y1) / 2, hz), 'y', r, y1 - y0, 8)
+    well = disc(5.0, 90.0, FS_F(hx) + 0.3) - disc(3.3, 90.0, FS_F(hx) + 0.3)
+    cuts = chan + tilt + well
+    hubc = disc(3.3, 90.0, FS_F(hx) + 0.3); eye = disc(1.5, 90.0, FS_F(hx) - 0.2)
+    P = [(q - cuts - hubc, c) for q, c in P] + [(union([q for q, _ in P]) ^ (hubc - eye), GREY), (union([q for q, _ in P]) ^ eye - eye.translate([0.0, -1.6, 0.0]), DARK)]
+    P = keep(P)
     bore = cyl((19.7, a, z), 'x', 0.9 + SC, 40.0, 32); dim = M.sphere(0.65, 16).translate([22.15, a + 0.9, z - 0.95])
     return [(q - bore - dim - door_, c) for q, c in stacked(P)]
 
@@ -2223,6 +2234,88 @@ def heel_wedge(c=0.0):
     (y0, z0), (y1, z1) = CHAM; k = c * 0.414
     return [(y0 + c, z0 + k), (y1 + k + 0.6, z1 + c - 0.6), (y1 + k + 0.6, 70.0), (y0 + c, 70.0)]
 
+# ---- the calf shells: on each shin two sculpted armour masses that lie in its front (the truck's hidden underside) and swing 180 degrees out and forward on the robot
+CALF_Z = 2.5                                               # Z of both hinges (along Y), at the shin's front corners
+CALF = {'o': (30.3, 1), 'i': (2.6, -1)}                    # outer and inner: hinge X, and the side it opens to
+CALF_KN = ((165.6, 171.0), (171.4, 213.4), (213.8, 219.2))  # knuckles along Y: the shin's, the shell's, the shin's
+CALF_R, CALF_PIN = 2.2, 1.0
+CALF_SEC = ((167.0, 2.4, 2.6), (177.0, 4.2, 5.0), (188.0, 8.4, 9.0), (199.0, 12.6, 12.4), (209.0, 13.4, 11.0), (217.0, 11.8, 10.8), (223.0, 8.0, 8.4))   # Y, width out from the hinge, depth forward of it (opened)
+
+def calf_at(k, u, y, d):
+    """A point of an opened shell: u out from its hinge, d forward of it."""
+    x, s = CALF[k]
+    return (x + s * u * (0.68 if k == 'i' else 1.0), y, CALF_Z - d)      # the inner one is narrower, so the two clear each other with the legs straight
+
+def calf_loft(k, secs, poly):
+    R = [[calf_at(k, u, y, d) for u, d in poly(w, t)] for y, w, t in secs]
+    return union([hull(a + b) for a, b in zip(R, R[1:])])
+
+def calf_body(k):
+    return calf_loft(k, CALF_SEC, lambda w, t: [(0.15, 0.1), (0.15, t * 0.5), (w * 0.34, t * 0.9), (w * 0.52, t), (w * 0.68, t * 0.93), (w * 0.8, t * 0.6), (w, t * 0.34), (w, 0.1)])
+
+def calf_shell_open(k):
+    """Side A, as on the robot: a mass of lower-leg armour that flares from the knee to the ankle. A faceted green body with a ridge down its crest, a silver blade along its outer edge standing
+    off a deep channel, slanted louvres, an orange chevron over the ankle and an amber hydraulic damper in the channel."""
+    body = calf_body(k)
+    big = CALF_SEC[1:]
+    channel = calf_loft(k, big, lambda w, t: [(w * 0.74, t * 0.45), (w * 0.95, t * 1.3), (w * 0.62, t * 1.3)])
+    blade = calf_loft(k, big, lambda w, t: [(w * 0.86, 0.1), (w * 0.84, t * 0.62), (w * 0.95, t * 0.74), (w + 0.1, t * 0.4), (w + 0.1, 0.1)]) ^ body.translate([0.0, 0.0, -0.01])
+    ridge = calf_loft(k, CALF_SEC[2:], lambda w, t: [(w * 0.3, t * 0.55), (w * 0.3, t * 0.8), (w * 0.52, t + 0.1), (w * 0.64, t * 0.7)]) ^ body
+    def prism(pts):
+        return hull([calf_at(k, u, y, d) for u, y in pts for d in (-1.0, 14.0)])
+    chev = prism(((-1.0, 208.0), (6.4, 200.0), (14.0, 208.0), (14.0, 213.0), (6.4, 205.5), (-1.0, 213.0)))
+    vents = union([prism(((1.2, y), (5.0, y - 3.4), (5.0, y - 2.1), (1.2, y + 1.3))) for y in (192.0, 195.4, 198.8)]) ^ calf_loft(k, CALF_SEC[1:], lambda w, t: [(0, t * 0.55), (w, t * 0.55), (w, 14), (0, 14)])
+    u_, d_ = 8.6, 5.6
+    rod = cyl(calf_at(k, u_, 205.0, d_), 'y', 1.25, 18.0, 24) ^ body
+    cap = union([cyl(calf_at(k, u_, y, d_), 'y', 1.7, 2.0, 24) for y in (196.4, 214.0)]) ^ body
+    step = prism(((-1.0, 214.6), (20.0, 214.6), (20.0, 215.8), (-1.0, 215.8))) - calf_loft(k, CALF_SEC, lambda w, t: [(0, -1), (w + 2, -1), (w + 2, t * 0.6), (0, t * 0.6)])
+    cuts = channel + vents + step
+    P = [(cap, SILVER), (rod, AMB), ((blade - cuts) - cap - rod, SILVER), ((body ^ chev) - cuts - cap - rod, ORANGE), ((ridge - cuts) - chev - cap, GREY_L), (body - cuts - blade - chev - ridge - cap - rod, GREEN),
+         ]
+    return P
+
+def calf_turn(k, q, deg):
+    """A solid turned about a shell's hinge: 0 = as given, +-180 = the other side."""
+    x, s = CALF[k]
+    return rot_about(q, (x, 0.0, CALF_Z), 'y', -s * deg)
+
+def calf_posts(k, c=0.0):
+    x, s = CALF[k]
+    return union([cyl((x, (a + b) / 2, CALF_Z), 'y', CALF_R + c, b - a + 2 * c, 32) + box(*sorted((x, x - s * (CALF_R + c))), a - c, b + c, CALF_Z, 16.4 + c) for a, b in (CALF_KN[0], CALF_KN[2])])
+
+def calf_room(k, c=0.35):
+    """Cut from the shin: where the shell lies and everything it sweeps through."""
+    q = calf_body(k); g = union([q.translate([dx, dy, dz]) for dx in (-c, c) for dy in (-c, c) for dz in (-c, c)])
+    stow = calf_turn(k, g, -180)
+    x, s = CALF[k]; a, b = CALF_KN[1]
+    return union([calf_turn(k, stow, t) for t in range(0, 91, 3)]) + cyl((x, (a + b) / 2, CALF_Z), 'y', CALF_R + c, b - a + 2 * c, 32)
+
+def calf_part(k):
+    """A shell as it is printed (stowed), with its knuckle and the pin's bore."""
+    x, s = CALF[k]; (a0, a1), (m0, m1), (b0, b1) = CALF_KN
+    bore = cyl((x, (a0 + b1) / 2, CALF_Z), 'y', CALF_PIN + 0.35, b1 - a0 + 2.0, 24)
+    click = union([M.sphere(0.6, 16).translate([x - s * 1.6, y, CALF_Z]) for y in (m0, m1)])
+    cut = calf_posts(k, 0.35) + bore + click
+    P = [(calf_turn(k, q, -180) - cut, c) for q, c in calf_shell_open(k)]
+    kn = cyl((x, (m0 + m1) / 2, CALF_Z), 'y', CALF_R, m1 - m0, 32) - bore - click
+    return keep(P + [(kn, GREEN)])
+
+def calf_pin(k):
+    """The shin's side of a hinge: two knuckles on posts with the pin between them, and the click bumps."""
+    x, s = CALF[k]; (a0, a1), _, (b0, b1) = CALF_KN
+    q = calf_posts(k) + cyl((x, (a0 + b1) / 2, CALF_Z), 'y', CALF_PIN, b1 - a0, 24) + union([M.sphere(0.5, 16).translate([x - s * 1.6, y, CALF_Z]) for y in (CALF_KN[1][0] - 0.3, CALF_KN[1][1] + 0.3)])
+    return [(q, GREEN_D)]
+
+def calf_bay(shin):
+    """Cut the bays the shells lie in out of the shin, and line them: a dark mechanical floor with ribs across it, the same all over."""
+    room = calf_room('o') + calf_room('i'); skin = union([room.translate([0.0, 0.0, dz]) for dz in (0.0, 0.9)])
+    ribs = union([box(-5.0, 40.0, y, y + 1.2, -20.0, 40.0) for y in np.arange(169.0, 222.0, 3.6)]) ^ room.translate([0.0, 0.0, 0.7])
+    out = []
+    for q, c in shin:
+        liner = (q ^ skin) - room - ribs; spine = box(12.4, 20.6, -500.0, 500.0, -50.0, 50.0)      # a lighter strut down the middle of the floor
+        out += [(q - skin - ribs, c), (liner - spine, DARK), (liner ^ spine, GREY)]
+    return keep(out)
+
 def rear_body():
     """Side A half of the dark green rear body. Its core is the robot's shin: hollow for the thigh, the shin's front underneath, the deck on top. Beside it hangs the wheel
     pod: both rear wheels on a plate, with the folding mudguard over them."""
@@ -2246,6 +2339,7 @@ def rear_body():
     front_ = rhull([(x, y, z) for x, y in ((28.6, 137.4), (30.9, 137.4), (31.6, 138.4), (31.6, 144.0), (28.6, 144.0)) for z in (11.2, 50.0)], 0.3) - box(20.0, 40.0, 130.0, 140.6, 30.1, 46.8)
     shin.append((front_ - cut_, GREEN_D))      # a collar round its upper outer corner: it closes the slit behind the rear tank
     shin += [(cyl((0.4 + MAG_D / 2, y, z), 'x', 3.0, MAG_D - 0.2, 48), GREEN) for y, z in mags]      # the magnets, pressed in after printing, their faces painted
+    shin = calf_bay(shin) + calf_pin('o') + calf_pin('i')
     return shin, pod()
 
 # ---- the wheel pod: the outer part of each shin (both rear wheels, their arches and the green side armour)
@@ -2482,14 +2576,80 @@ def thigh_ring(y, xa, xb, za, zb, cf, cb):
         for z, u, c in ((za, 1, cf), (zb, -1, cb)): out += [(x + s * c, y, z), (x, y, z + u * c)]
     return out
 
-TH_TOP, TH_BOT = (*TH_X, *TH_Z, 4.6, 4.0), (4.2, 25.8, 23.0, 51.5, 3.0, 3.4)          # the thigh's outline where it is widest (Y 151 to 160) and at the knee
-TH_FRONT = lambda y: TH_TOP[2] + max(0.0, y - 160.0) * (TH_BOT[2] - TH_TOP[2]) / 27.0           # Z of its front face at this Y
+TH_TOP, TH_BOT = (6.0, 24.0, 21.5, 49.5, 4.0, 3.6), (4.4, 25.6, 21.0, 51.5, 3.0, 3.4)      # the thigh's outline at the hip (narrow) and at the knee
+TH_SWELL = (3.6, 26.4, 17.0, 51.5, 5.0, 4.4)                                                 # ... and at its widest, just above the knee
+TH_FRONT = lambda y: 24.3                                                                    # Z of the floor its two shells lie on: the thigh's front on the robot
 
 def thigh_shape():
-    """The thigh's outer shape: a slim block with flat faces and cut-off edges, tapering to the knee on both sides and in front; behind, it is cut away over the
-    knee joint. All of it lies inside the shin's hollow (truck)."""
-    q = hull(thigh_ring(145.8, 4.2, 25.8, 20.0, 49.0, 3.6, 3.4) + thigh_ring(151.0, *TH_TOP) + thigh_ring(160.0, *TH_TOP) + thigh_ring(KNEE_AX[0], *TH_BOT))
+    """The thigh's outer shape: narrow and waisted at the hip, swelling to its widest just above the knee, then drawn in to the joint, every face cut off at its edges;
+    behind, it is cut away over the knee joint. All of it lies inside the shin's hollow (truck)."""
+    rows = [(145.8, TH_TOP), (156.0, TH_TOP), (163.0, (5.6, 24.4, 20.0, 50.0, 3.0, 3.4)), (173.0, TH_SWELL), (181.0, TH_SWELL), (KNEE_AX[0], TH_BOT)]
+    q = union([hull(thigh_ring(a, *u) + thigh_ring(b_, *v)) for (a, u), (b_, v) in zip(rows, rows[1:])])
     return q - hull([(x, y, z) for x in (-1.0, 31.0) for y, z in ((172.0, 51.8), (181.4, 39.1), (190.0, 39.1), (190.0, 60.0), (172.0, 60.0))])
+
+# ---- the thigh shells: two more sculpted masses that lie in the thigh's front (hidden inside the shin in the truck) and swing 180 degrees out beside it on the robot
+TF_Z = 19.0                                                # Z of both hinges (along Y)
+TF = {'o': (24.6, 1), 'i': (5.4, -1)}                      # outer and inner: hinge X, and the side it opens to
+TF_KN = ((160.6, 163.6), (164.0, 176.0), (176.4, 179.4))   # knuckles along Y: the thigh's, the shell's, the thigh's
+TF_R, TF_PIN = 1.8, 0.8
+TF_SEC = ((161.0, 2.4, 1.0), (167.0, 6.2, 3.0), (173.0, 9.4, 4.8), (178.0, 9.6, 4.9), (181.6, 7.4, 3.4))    # Y, width out from the hinge, depth forward of it (opened)
+
+def tf_loft(k, secs, poly):
+    x, s = TF[k]; n = 0.72 if k == 'i' else 1.0; R = [[(x + s * u * n, y, TF_Z - d) for u, d in poly(w, t)] for y, w, t in secs]
+    return union([hull(a + b) for a, b in zip(R, R[1:])])
+
+def tf_body(k):
+    return tf_loft(k, TF_SEC, lambda w, t: [(0.15, -1.6), (0.15, t * 0.6), (w * 0.4, t), (w * 0.66, t), (w, t * 0.35), (w, -0.6), (w - 1.2, -1.6)])
+
+def tf_open(k):
+    """Side A, as on the robot: a silver armour mass beside the thigh that swells towards the knee, with a ridge down it, a sunk channel, a green lower point and a round hub over the knee."""
+    x, s = TF[k]; body = tf_body(k)
+    channel = tf_loft(k, TF_SEC[1:], lambda w, t: [(w * 0.5, t * 0.45), (w * 0.72, t * 1.5 + 0.2), (w * 0.3, t * 1.5 + 0.2)])
+    ridge = tf_loft(k, TF_SEC[1:4], lambda w, t: [(w * 0.62, t * 0.5), (w * 0.66, t + 0.1), (w * 0.82, t * 0.7)]) ^ body
+    def prism(pts):
+        return hull([(x + s * u, y, TF_Z - d) for u, y in pts for d in (-3.0, 9.0)])
+    point = prism(((-1.0, 176.0), (5.0, 168.0), (12.0, 176.0), (12.0, 190.0), (-1.0, 190.0)))
+    slits = union([prism(((5.6, y), (9.0, y - 2.6), (9.0, y - 1.5), (5.6, y + 1.1))) for y in (167.5, 170.6)]) ^ tf_loft(k, TF_SEC, lambda w, t: [(0, t * 0.55), (w + 1, t * 0.55), (w + 1, 9), (0, 9)])
+    hub = cyl((x + s * 4.0, 176.4, TF_Z - 3.0), 'z', 3.0, 3.6, 8) - cyl((x + s * 4.0, 176.4, TF_Z - 4.8), 'z', 1.8, 1.8, 24)
+    eye = cyl((x + s * 4.0, 176.4, TF_Z - 3.0), 'z', 1.2, 2.6, 24)
+    cuts = channel + slits
+    hub, eye = hub ^ body, eye ^ body
+    return [(eye, DARK), (hub - eye, GREY), (ridge - hub - eye, SILVER), ((body ^ point) - cuts - hub - eye - ridge, GREEN), (body - cuts - point - ridge - hub - eye, SILVER)]
+
+def tf_turn(k, q, deg):
+    x, s = TF[k]
+    return rot_about(q, (x, 0.0, TF_Z), 'y', -s * deg)
+
+def tf_posts(k, c=0.0):
+    x, s = TF[k]
+    return union([cyl((x, (a + b) / 2, TF_Z), 'y', TF_R + c, b - a + 2 * c, 32) + box(x - TF_R - c, x + TF_R + c, a - c, b + c, TF_Z, 27.0 + c) for a, b in (TF_KN[0], TF_KN[2])])
+
+def tf_room(k, c=0.35):
+    q = tf_body(k); g = union([q.translate([dx, dy, dz]) for dx in (-c, c) for dy in (-c, c) for dz in (-c, c)])
+    stow = tf_turn(k, g, -180); x, s = TF[k]; a, b = TF_KN[1]
+    return union([tf_turn(k, stow, t) for t in range(0, 181, 4)]) + cyl((x, (a + b) / 2, TF_Z), 'y', TF_R + c, b - a + 2 * c, 32)
+
+def tf_part(k):
+    x, s = TF[k]; (a0, a1), (m0, m1), (b0, b1) = TF_KN
+    bore = cyl((x, (a0 + b1) / 2, TF_Z), 'y', TF_PIN + 0.35, b1 - a0 + 2.0, 24)
+    click = union([M.sphere(0.55, 16).translate([x - s * 1.3, y, TF_Z]) for y in (m0, m1)])
+    cut = tf_posts(k, 0.35) + tf_turn(k, tf_posts(k, 0.35), 180) + bore + click
+    return keep([(tf_turn(k, q, -180) - cut, c) for q, c in tf_open(k)] + [(cyl((x, (m0 + m1) / 2, TF_Z), 'y', TF_R, m1 - m0, 32) - bore - click, GREY)])
+
+def tf_pin(k):
+    x, s = TF[k]; (a0, a1), _, (b0, b1) = TF_KN
+    q = tf_posts(k) + cyl((x, (a0 + b1) / 2, TF_Z), 'y', TF_PIN, b1 - a0, 24) + union([M.sphere(0.45, 16).translate([x - s * 1.3, y, TF_Z]) for y in (TF_KN[1][0] - 0.25, TF_KN[1][1] + 0.25)])
+    return [(q, GREY_D)]
+
+def tf_bay(P):
+    """Cut the shells' bays out of the thigh or its carrier and line them with dark ribs."""
+    room = tf_room('o') + tf_room('i'); skin = union([room.translate([0.0, 0.0, dz]) for dz in (0.0, 0.8)])
+    ribs = union([box(-5.0, 40.0, y, y + 1.0, 0.0, 30.0) for y in np.arange(162.0, 181.0, 3.2)]) ^ room.translate([0.0, 0.0, 0.6])
+    out = []
+    for q, c in P:
+        out += [(q - skin - ribs, c), ((q ^ skin) - room - ribs, DARK)]
+    whole_ = union([q for q, _ in out]); crumbs = union([p_ for p_ in whole_.decompose() if p_.volume() < 1.0])      # slivers the bay leaves behind
+    return keep([(q - crumbs, c) for q, c in out] if crumbs is not None else out)
 
 def thigh_body():
     """Side A thigh: slim, light grey, flat faces with cut-off edges, one long recessed panel in front, between the carrier and the knee. Domed top (rocks under the carrier
@@ -3064,8 +3224,10 @@ def add_legs(m):
     shin, pod = rear_body()
     m.side('hpawl_', 'waist', hip_pawl(), 'leg')
     m.side('hipj_', 'waist', soft(hip_yoke()), 'leg')
-    m.side('tcap_', 'hipj_', soft(thigh_carrier()), 'leg')
-    m.side('thigh_', 'tcap_', soft(thigh_body()), 'leg')
+    m.side('tcap_', 'hipj_', tf_bay(soft(thigh_carrier())), 'leg')
+    m.side('thigh_', 'tcap_', tf_bay(soft(thigh_body())) + tf_pin('o') + tf_pin('i'), 'leg')
+    for k in TF:
+        m.side(f'thf{k}_', 'thigh_', tf_part(k), 'leg')
     m.side('kneeb_', 'thigh_', soft(knee_block()), 'leg')
     m.side('kpawl_', 'kneeb_', knee_pawl(), 'leg')
     m.side('klock_', 'kneeb_', knee_key(), 'leg')
@@ -3075,6 +3237,8 @@ def add_legs(m):
     m.side('guard_', 'pod_', guard(), 'rear')
     m.side('rwh1_', 'pod_', rear_wheel(1), 'wheel')
     m.side('rwh2_', 'pod_', rear_wheel(2), 'wheel')
+    for k in CALF:
+        m.side(f'calf{k}_', 'rbody_', calf_part(k), 'rear')
     m.side('knee_', 'rbody_', soft(knee_cap()), 'leg')
     m.side('ankle_', 'rbody_', soft(ankle_tongue()), 'leg')
     m.side('anklb_', 'ankle_', soft(ankle_block()), 'leg')
@@ -3153,6 +3317,8 @@ def add_strokes(m):
     m.stroke('Legs', f'heels: each heel (the end of the deck) slides {HEEL_SLIDE:.1f} mm back on a tongue (detents at both ends)',
              kin.slide_move('heel_', (0, 0, HEEL_SLIDE)))
     m.stroke('Legs', 'boots: the outer side of each boot (tail corner with the mud flap) folds 90 degrees up on its hinge and stands beside the ankle', kin.rot_move('cheek_', (*CH_AX, 0), (0, 0, 1), -90.0))
+    for k, (x, sg) in TF.items():
+        m.stroke('Legs', f"thighs: swing the {'outer' if k == 'o' else 'inner'} shell of each thigh out 180 degrees to its click: the thigh swells above the knee", kin.rot_move(f'thf{k}_', (x, 0, TF_Z), (0, 1, 0), -sg * 180))
     m.stroke('Legs', f'knees: each knee piece slides {KN_UP:.0f} mm up from behind the V and stands between its arms', kin.slide_move('knee_', (0, -KN_UP, 0)))
     m.stroke('Arms', 'arms: each side turns 90 degrees down on the shoulder joint: fender on top with the wheel behind it, forearm hanging', kin.rot_move('fender_', (24.0, *SHT), (1, 0, 0), -90.0))
     m.stroke('Arms', 'bumper: each half folds 180 degrees round and lies flat behind its shoulder', kin.rot_move('bump_', (31.0, *BUMP_H), (1, 0, 0), 180.0))
@@ -3172,6 +3338,8 @@ def add_strokes(m):
     m.stroke('Skirt', f'centre plate: its green tip slides {CTIP:.0f} mm down', kin.slide_move('ctip', (0, 0, -CTIP), sides=False))
     m.stroke('Arms', (f"arms: swing each one {STANCE['arm']} degrees forward and bend its" if STANCE['arm'] else 'arms: bend each') + f" elbow {STANCE['elbow']} degrees, clear of the legs", mv('arm'), mv('elbow'))
     m.stroke('Legs', f"stance: swing each leg {STANCE['abd']} degrees to the side and roll its foot {STANCE['ank_z']} degrees in, one click each: the robot stands with its feet apart, soles flat", mv('abd'), mv('ank_z'))
+    for k, (x, sg) in CALF.items():
+        m.stroke('Legs', f"calves: swing the {'outer' if k == 'o' else 'inner'} shell of each shin out 180 degrees to its click: the lower leg flares towards the ankle", kin.rot_move(f'calf{k}_', (x, 0, CALF_Z), (0, 1, 0), -sg * 180))
     m.stroke('Head', 'roof: the middle of the cab roof and fairing opens 180 degrees back on its hinge; it is the top of the backpack',
              kin.rot_move('roof', (0, *HATCH), (1, 0, 0), -180.0, sides=False))
     m.stroke('Head', 'head: it swings 90 degrees up out of the cab with its collar, until the collar clicks level across the opening', kin.rot_move('neck', (0, *NECK), (1, 0, 0), -90.0, sides=False))
