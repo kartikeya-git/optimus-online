@@ -2289,10 +2289,11 @@ def calf_posts(k, c=0.0):
 
 def calf_room(k, c=0.35):
     """Cut from the shin: where the shell lies and everything it sweeps through."""
-    q = calf_body(k); g = union([q.translate([dx, dy, dz]) for dx in (-c, c) for dy in (-c, c) for dz in (-c, c)])
+    q = calf_body(k)
+    g = union([q.translate([dx, dy, dz]) for dx in (-c, c) for dy in (-c, c) for dz in (-c, c)])
     stow = calf_turn(k, g, -180)
     x, s = CALF[k]; a, b = CALF_KN[1]
-    return union([calf_turn(k, stow, t) for t in range(0, 91, 3)]) + cyl((x, (a + b) / 2, CALF_Z), 'y', CALF_R + c, b - a + 2 * c, 32)
+    return union([calf_turn(k, stow, t) for t in range(0, 91, 3)]) + calf_turn(k, q, -180).translate([0.0, 0.0, c]) + cyl((x, (a + b) / 2, CALF_Z), 'y', CALF_R + c, b - a + 2 * c, 32)
 
 def calf_part(k):
     """A shell as it is printed (stowed), with its knuckle and the pin's bore."""
@@ -2302,7 +2303,14 @@ def calf_part(k):
     cut = calf_posts(k, 0.35) + bore + click
     P = [(calf_turn(k, q, -180) - cut, c) for q, c in calf_shell_open(k)]
     kn = cyl((x, (m0 + m1) / 2, CALF_Z), 'y', CALF_R, m1 - m0, 32) - bore - click
-    return keep(P + [(kn, GREEN)])
+    P = P + [(kn, GREEN)]
+    if k == 'o':
+        lc = calf_turn(k, leaf_cut(LEAF['c']), -180); pin = calf_turn(k, leaf_pin(LEAF['c']) ^ calf_body(k), -180)
+        P = [(q - lc, c) for q, c in P] + [(pin - cut, SILVER)]
+    if k == 'i':                                             # with the legs straight the two inner shells would meet: trimmed back
+        trim = box(10.5, 40.0, 195.0, 228.0, -5.0, 30.0)
+        P = [(q - trim, c) for q, c in P]
+    return keep(P)
 
 def calf_pin(k):
     """The shin's side of a hinge: two knuckles on posts with the pin between them, and the click bumps."""
@@ -2630,7 +2638,8 @@ def tf_posts(k, c=0.0):
     return union([cyl((x, (a + b) / 2, TF_Z), 'y', TF_R + c, b - a + 2 * c, 32) + box(x - TF_R - c, x + TF_R + c, a - c, b + c, TF_Z, 27.0 + c) for a, b in (TF_KN[0], TF_KN[2])])
 
 def tf_room(k, c=0.35):
-    q = tf_body(k); g = union([q.translate([dx, dy, dz]) for dx in (-c, c) for dy in (-c, c) for dz in (-c, c)])
+    q = tf_body(k)
+    g = union([q.translate([dx, dy, dz]) for dx in (-c, c) for dy in (-c, c) for dz in (-c, c)])
     stow = tf_turn(k, g, -180); x, s = TF[k]; a, b = TF_KN[1]
     return union([tf_turn(k, stow, t) for t in range(0, 181, 4)]) + cyl((x, (a + b) / 2, TF_Z), 'y', TF_R + c, b - a + 2 * c, 32)
 
@@ -2639,7 +2648,11 @@ def tf_part(k):
     bore = cyl((x, (a0 + b1) / 2, TF_Z), 'y', TF_PIN + 0.35, b1 - a0 + 2.0, 24)
     click = union([M.sphere(0.55, 16).translate([x - s * 1.3, y, TF_Z]) for y in (m0, m1)])
     cut = tf_posts(k, 0.35) + tf_turn(k, tf_posts(k, 0.35), 180) + bore + click
-    return keep([(tf_turn(k, q, -180) - cut, c) for q, c in tf_open(k)] + [(cyl((x, (m0 + m1) / 2, TF_Z), 'y', TF_R, m1 - m0, 32) - bore - click, GREY)])
+    P = [(tf_turn(k, q, -180) - cut, c) for q, c in tf_open(k)] + [(cyl((x, (m0 + m1) / 2, TF_Z), 'y', TF_R, m1 - m0, 32) - bore - click, GREY)]
+    if k == 'i':                                                    # its upper outer corner would meet the waist with the hips swung
+        trim = hull([(x, y, z) for z in (10.0, 30.0) for x, y in ((7.6, 155.0), (20.0, 155.0), (20.0, 174.6), (13.0, 174.6), (7.6, 170.0))])
+        P = [(q - trim, c) for q, c in P]
+    return keep(P)
 
 def tf_pin(k):
     x, s = TF[k]; (a0, a1), _, (b0, b1) = TF_KN
@@ -2655,6 +2668,76 @@ def tf_bay(P):
         out += [(q - skin - ribs, c), ((q ^ skin) - room - ribs, DARK)]
     whole_ = union([q for q, _ in out]); crumbs = union([p_ for p_ in whole_.decompose() if p_.volume() < 1.0])      # slivers the bay leaves behind
     return keep([(q - crumbs, c) for q, c in out] if crumbs is not None else out)
+
+# ---- second stage: the outer calf shell carries a leaf, a slab of the shell's own back that lies against the bay floor and swings out beside it on the robot, so the
+# calf flares further at the ankle without taking any more room in the truck
+LEAF_C = 0.5
+LEAF = {'c': dict(x=CALF['o'][0], Z=CALF_Z, uh=12.0, h=3.0, d0=-1.0, y=(188.0, 227.5), kn=((199.5, 203.2), (203.6, 214.4), (214.8, 218.5)), R=1.5, pin=0.55, shell_R=CALF_R, posts=lambda L: calf_turn('o', calf_posts('o', 0.4), 180))}
+
+def leaf_at(L, u, y, d):
+    """A point in the opened shell's frame (side A, outer shell): u out from the shell's hinge, d forward of it."""
+    return (L['x'] + u, y, L['Z'] - d)
+
+def leaf_prism(L, pts, d0, d1):
+    return hull([leaf_at(L, u, y, d) for u, y in pts for d in (d0, d1)])
+
+def leaf_axle(L, k, r, c=0.0):
+    a, b = L['kn'][k]
+    return cyl(leaf_at(L, L['uh'], (a + b) / 2, L['h']), 'y', r + c, b - a + 2 * c, 32)
+
+def leaf_outline(L, c=0.0):
+    (y0, y1), uh = L['y'], L['uh']
+    return [(uh - 0.3 + c, y0 - c), (uh - 0.3 + c, y1 + c), (uh - 7.0, y1 + c), (L['shell_R'] + 0.8 - c, y1 - 7.0 + c), (L['shell_R'] + 0.8 - c, y0 + 9.0 - c), (uh - 7.0, y0 - c)]
+
+def leaf_shell_hinge(L, c):
+    """Room round the shell's own hinge."""
+    return cyl((L['x'], 198.0, L['Z']), 'y', L['shell_R'] + c, 80.0, 32)
+
+def leaf_bumps(L, r, ys, du):
+    return union([M.sphere(r, 16).translate(list(leaf_at(L, L['uh'] + u, y, L['h']))) for y in ys for u in du])
+
+def leaf_solid(L, body):
+    """The leaf as it lies in the shell (opened shell's frame): the back layer of the shell's outer edge."""
+    q = leaf_prism(L, leaf_outline(L), L['d0'], L['h'] - LEAF_C / 2) ^ body
+    q = q - L['posts'](L)
+    q = q - leaf_axle(L, 0, L['R'], 0.35) - leaf_axle(L, 2, L['R'], 0.35) - leaf_axle(L, 1, L['pin'] + 0.35, 1.0) - leaf_shell_hinge(L, 0.4)
+    return q
+
+def leaf_cut(L):
+    """What the shell gives up to the leaf."""
+    return (leaf_prism(L, leaf_outline(L, LEAF_C), L['d0'] - 1.0, L['h'] + LEAF_C / 2) + leaf_axle(L, 1, L['R'], 0.35)
+            + leaf_prism(L, [(L['uh'], L['y'][0] - LEAF_C), (40.0, L['y'][0] - LEAF_C), (40.0, L['y'][1] + LEAF_C), (L['uh'], L['y'][1] + LEAF_C)], -20.0, 20.0)) - leaf_shell_hinge(L, 0.0)      # nothing of the shell is left beyond the hinge: the leaf lands there
+
+def leaf_pin(L):
+    """The shell's side of the leaf hinge: two knuckles, the pin between them."""
+    (a0, a1), _, (b0, b1) = L['kn']
+    _, (m0, m1), _ = L['kn']
+    return leaf_axle(L, 0, L['R']) + leaf_axle(L, 2, L['R']) + cyl(leaf_at(L, L['uh'], (a0 + b1) / 2, L['h']), 'y', L['pin'], b1 - a0, 24) + leaf_bumps(L, 0.5, (m0 - 0.2, m1 + 0.2), (-0.95,))
+
+def leaf_pieces(key, body):
+    """The leaf's pieces in the frame of the shell as printed (stowed). Its face that lies against the bay floor in the truck is the one seen on the robot: sculpted
+    into a raised blade and a sunk panel."""
+    L = LEAF[key]; (y0, y1), uh, h = L['y'], L['uh'], L['h']
+    q = leaf_solid(L, body)
+    face = lambda pts, t: leaf_prism(L, pts, L['d0'] - 1.0, t)                  # within t of the back face, which turns to the front
+    zmin = 0.1
+    ym = (y0 + y1) / 2
+    blade = [(uh - 9.0, y0 + 8.0), (uh - 6.2, y0 + 3.0), (uh - 3.6, ym), (uh - 5.0, y1 - 3.0), (uh - 7.6, y1 - 9.0)]
+    slot = [(uh - 10.5, ym - 6.0), (uh - 9.0, ym - 7.5), (uh - 7.0, ym + 6.0), (uh - 8.6, ym + 7.5)]
+    tip = [(-2.0, y1 - 9.5), (uh - 2.0, y1 - 2.0), (uh - 2.0, y1 + 2.0), (-2.0, y1 + 2.0)]
+    edge = face([(uh - 2.6, y0 - 1.0), (uh, y0 - 1.0), (uh, y1 + 1.0), (uh - 2.6, y1 + 1.0)], zmin + 0.5)
+    q = q - edge - face(slot, zmin + 1.1)
+    P = [(q ^ face(tip, 20.0), ORANGE), ((q ^ face(blade, zmin + 0.9)) - face(tip, 20.0), SILVER),
+         ((q - face(blade, zmin + 0.9)) - face(tip, 20.0), GREEN)]
+    _, (m0, m1), _ = L['kn']
+    knu = leaf_axle(L, 1, L['R']) - leaf_axle(L, 1, L['pin'] + 0.35, 1.0) - leaf_bumps(L, 0.6, (m0, m1), (-0.95, 0.95))       # one pair of dimples for each end of its turn
+    P.append((knu - leaf_solid(L, body), GREY))
+    return keep([(calf_turn('o', p_, -180), c) for p_, c in P])
+
+def leaf_move(key):
+    """The opening turn, about the hinge in the shell's printed frame."""
+    L = LEAF[key]
+    return kin.rot_move('calfl_', (L['x'] - L['uh'], 0, L['Z'] + L['h']), (0, 1, 0), 180)
 
 def thigh_body():
     """Side A thigh: slim, light grey, flat faces with cut-off edges, one long recessed panel in front, between the carrier and the knee. Domed top (rocks under the carrier
@@ -3244,6 +3327,7 @@ def add_legs(m):
     m.side('rwh2_', 'pod_', rear_wheel(2), 'wheel')
     for k in CALF:
         m.side(f'calf{k}_', 'rbody_', calf_part(k), 'rear')
+    m.side('calfl_', 'calfo_', leaf_pieces('c', calf_body('o')), 'leg')
     m.side('knee_', 'rbody_', soft(knee_cap()), 'leg')
     m.side('ankle_', 'rbody_', soft(ankle_tongue()), 'leg')
     m.side('anklb_', 'ankle_', soft(ankle_block()), 'leg')
@@ -3337,14 +3421,14 @@ def add_strokes(m):
     m.stroke('Arms', 'forearms: each lower cab door turns 180 degrees on the hinge at its lower edge and lies beside the tank, under the elbow: the inner half of the forearm', kin.rot_move('door_', (34.0, *DOOR_H), (1, 0, 0), -180.0))
     m.stroke('Arms', f'forearm plates: slide the orange plate on the front of each forearm {FP_OUT:.0f} mm up over the hollow at the elbow', kin.slide_move('fplate_', (0, FP_OUT, 0)))
     m.stroke('Arms', f'fists: each fist slides {FIST_OUT:.0f} mm out of the end of the forearm', kin.slide_move('fist_', (0, -FIST_OUT, 0)))
-    m.stroke('Skirt', f'side skirts: flare out {FLARE:.0f} degrees', kin.rot_move('sskirt_', (SSH[0], 0, SSH[1]), (0, 1, 0), -FLARE))
-    m.stroke('Skirt', f'side skirts: a lower plate slides {BLADE:.0f} mm down out of each', kin.slide_move('sblade_', (0, 0, -BLADE)))
     at = {q[0]: q for q in POSES}; mv = lambda k: kin.rot_move(at[k][2], at[k][3], at[k][4], at[k][5] * STANCE[k])
+    m.stroke('Skirt', f'side skirts: flare out {FLARE:.0f} degrees, clear of the thigh shells (their lower plates stay in: the thighs show)', kin.rot_move('sskirt_', (SSH[0], 0, SSH[1]), (0, 1, 0), -FLARE))
     m.stroke('Skirt', f'centre plate: its green tip slides {CTIP:.0f} mm down', kin.slide_move('ctip', (0, 0, -CTIP), sides=False))
     m.stroke('Arms', (f"arms: swing each one {STANCE['arm']} degrees forward and bend its" if STANCE['arm'] else 'arms: bend each') + f" elbow {STANCE['elbow']} degrees, clear of the legs", mv('arm'), mv('elbow'))
     m.stroke('Legs', f"stance: swing each leg {STANCE['abd']} degrees to the side and roll its foot {STANCE['ank_z']} degrees in, one click each: the robot stands with its feet apart, soles flat", mv('abd'), mv('ank_z'))
     for k, (x, sg) in CALF.items():
         m.stroke('Legs', f"calves: swing the {'outer' if k == 'o' else 'inner'} shell of each shin out 180 degrees to its click: the lower leg flares towards the ankle", kin.rot_move(f'calf{k}_', (x, 0, CALF_Z), (0, 1, 0), -sg * 180))
+    m.stroke('Legs', 'calves: open the leaf in the outer shell of each shin out 180 degrees: the ankle flares wide', leaf_move('c'))
     m.stroke('Head', 'roof: the middle of the cab roof and fairing opens 180 degrees back on its hinge; it is the top of the backpack',
              kin.rot_move('roof', (0, *HATCH), (1, 0, 0), -180.0, sides=False))
     m.stroke('Head', 'head: it swings 90 degrees up out of the cab with its collar, until the collar clicks level across the opening', kin.rot_move('neck', (0, *NECK), (1, 0, 0), -90.0, sides=False))
