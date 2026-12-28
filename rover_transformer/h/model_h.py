@@ -2169,10 +2169,6 @@ def calf_armour():
     for x in (15.0 - 13.1, 15.0 + 13.1):
         P.append((cyl((x, 150.5, 9.6), 'y', 1.35, 17.0, 32), AMB))
         P += [(cyl((x, y_, 9.6), 'y', 1.7, 2.0, 32) + box(x - 0.9, x + 0.9, y_ - 0.9, y_ + 0.9, 9.6, 12.4), SILVER) for y_ in (142.6 + 0.9, 159.2)]
-    for x in (15.0 - 9.6, 15.0 + 9.6):
-        hub = lambda r, z0, z1: cyl((x, 219.6, (z0 + z1) / 2), 'z', r, z1 - z0, 8 if r > 3.0 else 32)
-        P.append((hub(4.4, 3.2, 11.6) - hub(2.7, 2.0, 4.6), GREY))
-        P.append((hub(2.7, 4.4, 5.4), DARK)); P.append((hub(1.4, 3.4, 4.6), SILVER))
     return P
 
 def ring_groove_side(poly, zf, s_, d=0.6):
@@ -2239,7 +2235,7 @@ CALF_Z = 2.5                                               # Z of both hinges (a
 CALF = {'o': (30.3, 1), 'i': (2.6, -1)}                    # outer and inner: hinge X, and the side it opens to
 CALF_KN = ((165.6, 171.0), (171.4, 213.4), (213.8, 219.2))  # knuckles along Y: the shin's, the shell's, the shin's
 CALF_R, CALF_PIN = 2.2, 1.0
-CALF_SEC = ((167.0, 2.4, 2.6), (177.0, 4.2, 5.0), (188.0, 8.4, 9.0), (199.0, 12.6, 12.4), (209.0, 13.4, 11.0), (217.0, 11.8, 10.8), (223.0, 8.0, 8.4))   # Y, width out from the hinge, depth forward of it (opened)
+CALF_SEC = ((167.0, 2.4, 2.6), (177.0, 4.0, 4.6), (188.0, 8.0, 8.6), (199.0, 12.4, 12.4), (210.0, 13.4, 11.4), (221.0, 13.0, 11.2), (228.6, 9.6, 8.4))   # Y, width out from the hinge, depth forward of it (opened)
 
 def calf_at(k, u, y, d):
     """A point of an opened shell: u out from its hinge, d forward of it."""
@@ -2250,8 +2246,14 @@ def calf_loft(k, secs, poly):
     R = [[calf_at(k, u, y, d) for u, d in poly(w, t)] for y, w, t in secs]
     return union([hull(a + b) for a, b in zip(R, R[1:])])
 
+CALF_KEEL = ((185.0, 4.0), (193.5, 12.0), (198.0, 16.0), (210.0, 16.5), (221.0, 15.5), (228.6, 9.0))      # Y, depth: the massive ankle. In the truck it fills the solid core below the thigh's hollow
+
+def calf_keel(k):
+    w = 5.2 if k == 'o' else 4.6
+    return calf_loft(k, [(y, w, t if k == 'o' else t * 0.86) for y, t in CALF_KEEL], lambda w, t: [(0.15, 0.1), (0.15, t * 0.8), (w * 0.4, t), (w * 0.7, t * 0.94), (w, t * 0.62), (w + 1.2, 0.1)])
+
 def calf_body(k):
-    return calf_loft(k, CALF_SEC, lambda w, t: [(0.15, 0.1), (0.15, t * 0.5), (w * 0.34, t * 0.9), (w * 0.52, t), (w * 0.68, t * 0.93), (w * 0.8, t * 0.6), (w, t * 0.34), (w, 0.1)])
+    return calf_keel(k) + calf_loft(k, CALF_SEC, lambda w, t: [(0.15, 0.1), (0.15, t * 0.5), (w * 0.34, t * 0.9), (w * 0.52, t), (w * 0.68, t * 0.93), (w * 0.8, t * 0.6), (w, t * 0.34), (w, 0.1)])
 
 def calf_shell_open(k):
     """Side A, as on the robot: a mass of lower-leg armour that flares from the knee to the ankle. A faceted green body with a ridge down its crest, a silver blade along its outer edge standing
@@ -2263,13 +2265,15 @@ def calf_shell_open(k):
     ridge = calf_loft(k, CALF_SEC[2:], lambda w, t: [(w * 0.3, t * 0.55), (w * 0.3, t * 0.8), (w * 0.52, t + 0.1), (w * 0.64, t * 0.7)]) ^ body
     def prism(pts):
         return hull([calf_at(k, u, y, d) for u, y in pts for d in (-1.0, 14.0)])
-    chev = prism(((-1.0, 208.0), (6.4, 200.0), (14.0, 208.0), (14.0, 213.0), (6.4, 205.5), (-1.0, 213.0)))
+    chev = prism(((-1.0, 196.0), (2.4, 202.0), (5.6, 214.0), (4.6, 224.0), (-1.0, 228.0)))                    # a long pointed orange guard beside the spine
     vents = union([prism(((1.2, y), (5.0, y - 3.4), (5.0, y - 2.1), (1.2, y + 1.3))) for y in (192.0, 195.4, 198.8)]) ^ calf_loft(k, CALF_SEC[1:], lambda w, t: [(0, t * 0.55), (w, t * 0.55), (w, 14), (0, 14)])
     u_, d_ = 8.6, 5.6
     rod = cyl(calf_at(k, u_, 205.0, d_), 'y', 1.25, 18.0, 24) ^ body
     cap = union([cyl(calf_at(k, u_, y, d_), 'y', 1.7, 2.0, 24) for y in (196.4, 214.0)]) ^ body
     step = prism(((-1.0, 214.6), (20.0, 214.6), (20.0, 215.8), (-1.0, 215.8))) - calf_loft(k, CALF_SEC, lambda w, t: [(0, -1), (w + 2, -1), (w + 2, t * 0.6), (0, t * 0.6)])
-    cuts = channel + vents + step
+    step = step - calf_keel(k)
+    tiers = union([prism(((-1.0, y), (7.0, y - 6.0), (20.0, y + 2.0), (20.0, y + 3.1), (7.0, y - 4.9), (-1.0, y + 1.1))) for y in (188.0, 222.0)]) - calf_loft(k, CALF_SEC, lambda w, t: [(0, -1), (w + 2, -1), (w + 2, t * 0.62), (0, t * 0.62)])
+    cuts = channel + vents + step + tiers
     P = [(cap, SILVER), (rod, AMB), ((blade - cuts) - cap - rod, SILVER), ((body ^ chev) - cuts - cap - rod, ORANGE), ((ridge - cuts) - chev - cap, GREY_L), (body - cuts - blade - chev - ridge - cap - rod, GREEN),
          ]
     return P
@@ -2308,12 +2312,12 @@ def calf_pin(k):
 
 def calf_bay(shin):
     """Cut the bays the shells lie in out of the shin, and line them: a dark mechanical floor with ribs across it, the same all over."""
-    room = calf_room('o') + calf_room('i'); skin = union([room.translate([0.0, 0.0, dz]) for dz in (0.0, 0.9)])
+    room = calf_room('o') + calf_room('i'); skin = union([room.translate([dx, 0.0, dz]) for dx, dz in ((0.0, 0.0), (0.0, 0.9), (-0.7, 0.0), (0.7, 0.0))])
     ribs = union([box(-5.0, 40.0, y, y + 1.2, -20.0, 40.0) for y in np.arange(169.0, 222.0, 3.6)]) ^ room.translate([0.0, 0.0, 0.7])
     out = []
     for q, c in shin:
         liner = (q ^ skin) - room - ribs; spine = box(12.4, 20.6, -500.0, 500.0, -50.0, 50.0)      # a lighter strut down the middle of the floor
-        out += [(q - skin - ribs, c), (liner - spine, DARK), (liner ^ spine, GREY)]
+        out += [(q - skin - ribs, c), (liner - spine, GREEN_D), (liner ^ spine, SILVER)]
     return keep(out)
 
 def rear_body():
@@ -2592,7 +2596,7 @@ TF_Z = 19.0                                                # Z of both hinges (a
 TF = {'o': (24.6, 1), 'i': (5.4, -1)}                      # outer and inner: hinge X, and the side it opens to
 TF_KN = ((160.6, 163.6), (164.0, 176.0), (176.4, 179.4))   # knuckles along Y: the thigh's, the shell's, the thigh's
 TF_R, TF_PIN = 1.8, 0.8
-TF_SEC = ((161.0, 2.4, 1.0), (167.0, 6.2, 3.0), (173.0, 9.4, 4.8), (178.0, 9.6, 4.9), (181.6, 7.4, 3.4))    # Y, width out from the hinge, depth forward of it (opened)
+TF_SEC = ((161.0, 2.4, 1.4), (167.0, 6.2, 4.6), (173.0, 9.4, 7.8), (178.0, 9.6, 8.2), (181.6, 7.4, 5.6))    # Y, width out from the hinge, depth forward of it (opened)
 
 def tf_loft(k, secs, poly):
     x, s = TF[k]; n = 0.72 if k == 'i' else 1.0; R = [[(x + s * u * n, y, TF_Z - d) for u, d in poly(w, t)] for y, w, t in secs]
@@ -2608,11 +2612,12 @@ def tf_open(k):
     ridge = tf_loft(k, TF_SEC[1:4], lambda w, t: [(w * 0.62, t * 0.5), (w * 0.66, t + 0.1), (w * 0.82, t * 0.7)]) ^ body
     def prism(pts):
         return hull([(x + s * u, y, TF_Z - d) for u, y in pts for d in (-3.0, 9.0)])
-    point = prism(((-1.0, 176.0), (5.0, 168.0), (12.0, 176.0), (12.0, 190.0), (-1.0, 190.0)))
+    point = prism(((-1.0, 180.0), (5.0, 176.6), (12.0, 180.0), (12.0, 190.0), (-1.0, 190.0)))
     slits = union([prism(((5.6, y), (9.0, y - 2.6), (9.0, y - 1.5), (5.6, y + 1.1))) for y in (167.5, 170.6)]) ^ tf_loft(k, TF_SEC, lambda w, t: [(0, t * 0.55), (w + 1, t * 0.55), (w + 1, 9), (0, 9)])
     hub = cyl((x + s * 4.0, 176.4, TF_Z - 3.0), 'z', 3.0, 3.6, 8) - cyl((x + s * 4.0, 176.4, TF_Z - 4.8), 'z', 1.8, 1.8, 24)
     eye = cyl((x + s * 4.0, 176.4, TF_Z - 3.0), 'z', 1.2, 2.6, 24)
-    cuts = channel + slits
+    lap = prism(((-1.0, 171.0), (5.0, 176.0), (12.0, 170.0), (12.0, 171.3), (5.0, 177.3), (-1.0, 172.3))) - tf_loft(k, TF_SEC, lambda w, t: [(0, -3), (w + 2, -3), (w + 2, t * 0.5), (0, t * 0.5)])
+    cuts = channel + slits + lap
     hub, eye = hub ^ body, eye ^ body
     return [(eye, DARK), (hub - eye, GREY), (ridge - hub - eye, SILVER), ((body ^ point) - cuts - hub - eye - ridge, GREEN), (body - cuts - point - ridge - hub - eye, SILVER)]
 
