@@ -3,6 +3,7 @@ not printable parts and not wired into model_h).  Run from this folder:
     PYTHONPATH=../d:../f:. python concept_leg.py out.png
 Robot faces -Y, Z up, mm.  Legs are built upright (x = outward from the leg's own centre line)
 and then sheared into the stance."""
+import os
 import sys
 import numpy as np
 import manifold3d as m3d
@@ -292,57 +293,45 @@ def shin():
     hub(P, (-13.6, -5, 118), 4.2, (-0.75, -0.65, 0), gold=True)
     hub(P, (10.5, -2, 119), 7, (1, -0.15, 0))
 
-    # ankle: the big octagonal hub, inner side, turned to the front
-    hub(P, (-20.5, -14, 27), 17, (-0.55, -0.83, 0), sides=8)
-    hub(P, (22, 2, 24), 9, (1, -0.2, 0), sides=8)
+    # ankle: a slim flush pad on the inner side, where the two legs can snap together in truck form
+    pad = lambda y, z: -interp(z, [(22, 20.0), (48, 19.0)])
+    P.append((slab('-x', [(-10, 24), (4, 22), (7, 40), (-3, 48), (-11, 42)], pad, 6, 1.2), STEEL))
+    P.append((slab('-x', [(-6, 29), (0, 28), (1.5, 37), (-6, 39)], lambda y, z: pad(y, z) - 1.0, 3, 0.4), DARK))
+    P.append((slab('+x', [(-9, 20), (8, 22), (6, 40), (-6, 44)], lambda y, z: interp(z, [(20, 22), (44, 21)]), 8, 1.6, 0.6), STEEL))
     return P
 
 
+FOOT_PARTS = ('ankle_A', 'anklb_A', 'tail_A', 'toe_A', 'heel_A', 'cheek_A')
+FOOT_NPZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'concept_foot.npz')
+ANKLE_X, ANKLE_Y, SOLE_Z = 44.0, 122.0, -144.3     # where the model's leg A stands in its robot pose
+
+
+def extract_foot():
+    """Cache the current model's side A foot (robot pose) in the concept's frame."""
+    import model_h, kin
+    m = model_h.build()
+    pose = kin.run(m)[-1]
+    D, i = {}, 0
+    for n in FOOT_PARTS:
+        T = pose[n]
+        for s, c in m.parts[n].pieces:
+            mm = s.to_mesh()
+            v = np.asarray(mm.vert_properties)[:, :3] @ T[:3, :3].T + T[:3, 3] - [0, ANKLE_Y, SOLE_Z]
+            if len(mm.tri_verts):
+                D['v%d' % i], D['f%d' % i], D['c%d' % i] = v.astype(np.float32), np.asarray(mm.tri_verts, np.uint32), np.array(c, np.float32)
+                i += 1
+    np.savez_compressed(FOOT_NPZ, **D)
+
+
 def foot():
+    """The model's own foot and toes, already in the stance (side A, x > 0)."""
+    if not os.path.exists(FOOT_NPZ):
+        extract_foot()
+    D = np.load(FOOT_NPZ)
     P = []
-    ankle = chain([(10, -15, 15, -20, 20), (22, -14, 14, -19, 18), (34, -9, 9, -14, 10)])
-    P.append((ankle, DARK))
-    # silver-steel instep dome running down to the toes
-    dome = hull([(x, y, z) for x, y, z in (
-        (-8, -16, 34), (8, -16, 34), (-12, -22, 27), (12, -22, 27), (-13, -30, 17), (13, -30, 17),
-        (-8, -38, 8), (8, -38, 8), (-15, -14, 14), (15, -14, 14), (0, -29, 26), (0, -42, 10),
-        (-11, -30, 5), (11, -30, 5), (-14, -10, 24), (14, -10, 24))])
-    P.append((dome, STEEL))
-    for s in (-1, 1):
-        P.append((slab('+x' if s > 0 else '-x', [(-24, 8), (-4, 4), (4, 26), (-14, 30)],
-                       lambda y, z, s=s: s * (17.5 - (z - 8) * .28), 6, 2.0, 0.8), GREEN))
-    # claw toes: knuckle drum, humped upper claw, pointed tip, sole pad
-    def toe(root, ang, length, wid):
-        parts = []
-        u = np.array([np.sin(ang), -np.cos(ang), 0.0])
-        v = np.array([np.cos(ang), np.sin(ang), 0.0])
-        o = np.array(root, float)
-
-        def pt(l, s, z):
-            return o + u * l + v * s + np.array([0, 0, z])
-
-        def seg(a, b):
-            return hull([pt(l, s * k, z) for l, hw, lo, hi in (a, b)
-                         for s in (-1, 1) for k, z in ((hw, lo + 1.2), (hw * .55, hi), (hw * .8, lo))])
-        parts.append((seg((0, wid * .50, 4, 13), (length * .34, wid * .46, 6, 17)), ORANGE))
-        parts.append((seg((length * .34, wid * .40, 5, 16), (length * .62, wid * .36, 2, 9)), SILVER))
-        parts.append((seg((length * .66, wid * .48, 0, 9.5), (length, wid * .20, 0, 3.2)), ORANGE))
-        parts.append((rod(pt(length * .65, -wid * .55, 4.6), pt(length * .65, wid * .55, 4.6), 4.0, 16), ORANGE))
-        parts.append((rod(pt(length * .65, -wid * .62, 4.6), pt(length * .65, wid * .62, 4.6), 1.8, 10), STEEL))
-        parts.append((hull([pt(l, s * wid * .3, z) for l in (-1, length * .6) for s in (-1, 1) for z in (0, 5)]), DARK))
-        return parts
-    P += toe((-10, -23, 0), np.radians(-26), 34, 13.5)
-    P += toe((9, -24, 0), np.radians(14), 36, 14)
-    P += toe((16, -8, 0), np.radians(72), 26, 11)
-    for s in (-1, 1):   # raised orange instep plates
-        P.append((hull([(s * 2, -18, 33), (s * 9, -17, 31), (s * 3, -34, 21), (s * 12, -30, 18),
-                        (s * 2, -18, 28), (s * 9, -17, 26), (s * 3, -32, 17), (s * 11, -28, 14), (s * 6, -28, 26.5)]), ORANGE))
-    # heel: two angled steel blocks and toe-side chocks
-    for x, y, w, h, c in ((-11, 24, 9, 17, STEEL), (10, 25, 9, 19, STEEL), (-18, 3, 6, 11, STEEL),
-                          (19, 7, 6, 12, STEEL), (0, 31, 7, 12, DARK)):
-        P.append((hull([(x + sx * w, y + sy * w * .9, 0) for sx in (-1, 1) for sy in (-1, 1)] +
-                       [(x + sx * w * .55, y + sy * w * .5 - 2, h) for sx in (-1, 1) for sy in (-1, 1)]), c))
-        P.append((rod((x, y - 2, h - 3), (x * .6, y * .3, h + 8), 2.4), DARK))
+    for i in range(len(D.files) // 3):
+        m = M(m3d.Mesh(vert_properties=D['v%d' % i], tri_verts=D['f%d' % i]))
+        P.append((m, tuple(float(a) for a in D['c%d' % i])))
     return P
 
 
@@ -353,23 +342,24 @@ def thigh():
     for z in np.arange(120, 166, 4.2):
         core -= M.cube([50, 50, 1.4], True).translate([0, -25, z])
     P.append((core, DARK))
-    # front armour: one long plate from hip to knee, broad and proud low down, ridge to outside
-    front = lambda x, z: interp(z, [(126, -14.5), (137, -18.5), (150, -17), (170, -10.5)]) + abs(x - 7) * .28
-    plate = slab('-y', [(-1, 141), (4, 128), (13, 127), (19, 139), (15, 160), (9, 172), (0, 169)],
-                 front, 8, 2.4, 1.4)
-    plate -= hull([(x, y, z) for x, z in ((9, 142), (13, 143), (11.6, 156), (8.6, 155)) for y in (-30, -14)])
-    plate -= M.cube([60, 60, 1.1], True).rotate([0, 24, 0]).translate([8, 0, 137])
+    # front armour: one long plate from the hip down into the knee cradle, a single ridge
+    front = lambda x, z: interp(z, [(126, -14.0), (138, -18.5), (152, -17), (170, -10.5)]) + abs(x - 4) * .30
+    plate = slab('-y', [(-5, 140), (3, 130), (13, 134), (18, 147), (13, 167), (6, 174), (-2, 168)],
+                 front, 8, 2.6, 1.8)
+    plate -= hull([(x, y, z) for x, z in ((8.6, 143), (12.2, 145), (10.8, 157), (8.0, 155)) for y in (-30, -14.5)])
     P.append((plate, SILVER))
-    for z in (146, 149, 152):
-        P.append((slab('-y', [(9, z), (12.4, z), (12.4, z + 1.3), (9, z + 1.3)], lambda x, z: -15, 3, 0.3), DARK))
-    P.append((slab('+x', [(-13, 140), (-4, 127), (8, 130), (9, 152), (-3, 170), (-9, 164)],
-                   lambda y, z: interp(z, [(127, 14.5), (139, 18), (152, 16.5), (170, 10)]), 9, 2.4, 0.8), SILVER))
-    # knee yoke: a V cradle wrapping the lower thigh from inner side to outer
-    for poly in ([(-14, 133), (-8, 126), (2, 124), (3, 132), (-9, 141)],
-                 [(2, 124), (11, 125), (17, 133), (12, 136), (3, 132)]):
-        P.append((slab('-y', poly, lambda x, z: -17.5 + abs(x - 2) * .3, 11, 1.8, 0.6), SILVER))
-    P.append((slab('-x', [(-11, 127), (5, 126), (7, 140), (-6, 143)],
-                   lambda y, z: -13.5, 7, 1.8), STEEL))
+    for z in (146, 149.5, 153):
+        P.append((slab('-y', [(8, z), (12, z), (12, z + 1.4), (8, z + 1.4)], lambda x, z: -14.6, 3, 0.3), DARK))
+    P.append((slab('+x', [(-10, 140), (0, 132), (10, 140), (9, 156), (-2, 172), (-8, 162)],
+                   lambda y, z: interp(z, [(132, 14.5), (142, 17.5), (156, 15.5), (172, 9)]), 9, 2.4, 1.0), SILVER))
+    # knee cradle: a V lip across the front and a pointed cheek down each side of the knee
+    for sg in (-1, 1):
+        P.append((slab('-y', [(sg * 1.2, 126), (sg * 14, 137), (sg * 14, 144), (sg * 1.2, 135)],
+                       lambda x, z: -18.2 + abs(x) * .28, 9, 1.8, 0.8), SILVER))
+        cheek = slab('+x' if sg > 0 else '-x', [(-14, 138), (-9, 118), (-3, 108), (4, 118), (10, 138), (0, 144)],
+                     lambda y, z, sg=sg: sg * interp(z, [(108, 13.0), (124, 16.0), (144, 15.0)]), 4.5, 2.0, 0.8)
+        cheek -= cylx(-20, 20, -1.5, 119, 7.6)
+        P.append((cheek, SILVER))
     # back of the thigh: split hamstring plates, a sunk spine and two rams
     back = lambda x, z: interp(z, [(126, 10), (140, 17), (152, 15.5), (168, 9.5)]) - abs(x) * .3
     for sg in (-1, 1):
@@ -386,7 +376,7 @@ def thigh():
     P.append((rod((-9.5, -9, 142), (-5, -9, 163), 1.2), STEEL))
     P.append((cylx(-9, 9, 0, 170, 6.5), DARK))
     hub(P, (9.5, 0, 170), 6, (1, -0.2, 0))
-    return P
+    return [(m.scale([1.0, 1.2, 1.0]), c) for m, c in P]      # deeper in side view
 
 
 # ---------------------------------------------------------------- hips
@@ -418,24 +408,20 @@ def hips():
         P.append((slab('-y', [(s * 12, 181), (s * 18, 181), (s * 18, 183), (s * 12, 183)], lambda x, z: -13.6, 3, 0.3), DARK))
         hub(P, (s * 20, -14.5, 188), 2.6, (s * .2, -1, 0))
         piston(P, (s * 7, -9, 168), (s * 17, -7, 180), 1.8)
-        # skirts: two layered green blades each side, curving down and out, with a silver rim
+        # skirt: one slim pointed leaf hugging each thigh, a silver edge, nothing that squares off the hips
         fc = '+x' if s > 0 else '-x'
-        blade1 = [(s * 22, 196), (s * 31, 192), (s * 40, 172), (s * 41, 150), (s * 33, 160), (s * 25, 178)]
-        P.append((slab('-y', blade1, lambda x, z: -13 + (abs(x) - 22) * .55, 6, 2.0, 1.2), GREEN))
-        blade2 = [(s * 19, 195), (s * 27, 196), (s * 34, 178), (s * 30, 165), (s * 24, 180)]
-        P.append((slab('-y', blade2, lambda x, z: -17 + (abs(x) - 19) * .5, 4, 1.4), GREEN2))
-        P.append((slab('-y', [(s * 29, 193), (s * 33, 191), (s * 42, 170), (s * 42.5, 157), (s * 39, 168)],
-                       lambda x, z: -11 + (abs(x) - 22) * .55, 5, 0.9), SILVER))
-        P.append((slab(fc, [(-7, 196), (8, 195), (13, 168), (3, 146), (-6, 170)],
-                       lambda y, z, s=s: s * interp(z, [(146, 41), (170, 38), (196, 26)]), 4, 1.8, 0.8), GREEN))
-        P.append((slab(fc, [(-2, 190), (10, 189), (11, 176), (2, 168)],
-                       lambda y, z, s=s: s * interp(z, [(146, 43), (170, 40.5), (196, 28.5)]), 3, 1.0), GREEN2))
-        P.append((rod((s * 18, 0, 188), (s * 33, 0, 178), 2.6), DARK))
-        # back skirt plates with amber lamps
-        P.append((slab('+y', [(s * 3, 196), (s * 20, 197), (s * 24, 172), (s * 12, 158), (s * 5, 170)],
-                       lambda x, z: 12 + (196 - z) * .16, 5, 2.0, 1.0), GREEN))
-        P.append((slab('+y', [(s * 9, 186), (s * 17, 188), (s * 17, 183), (s * 9, 182)],
-                       lambda x, z: 15.5 + (196 - z) * .16, 3, 0.6), AMBER))
+        leaf = [(s * 21, 195), (s * 27, 193), (s * 34, 176), (s * 35, 155), (s * 29, 166), (s * 23, 182)]
+        P.append((slab('-y', leaf, lambda x, z: -13 + (abs(x) - 21) * .5, 5, 1.8, 1.2), GREEN))
+        P.append((slab('-y', [(s * 27.5, 190), (s * 30, 188), (s * 35.6, 172), (s * 35.8, 160), (s * 33.4, 174)],
+                       lambda x, z: -11.5 + (abs(x) - 21) * .5, 4, 0.7), SILVER))
+        P.append((slab(fc, [(-6, 195), (6, 194), (7, 172), (1, 157), (-4, 176)],
+                       lambda y, z, s=s: s * interp(z, [(157, 34), (176, 32), (195, 25)]), 4, 1.6, 0.8), GREEN2))
+        P.append((rod((s * 18, 0, 188), (s * 28, 0, 180), 2.6), DARK))
+        # back skirt: short pointed plates with amber lamps
+        P.append((slab('+y', [(s * 3, 196), (s * 17, 196), (s * 19, 180), (s * 9, 166), (s * 4, 178)],
+                       lambda x, z: 12 + (196 - z) * .14, 5, 1.8, 1.0), GREEN))
+        P.append((slab('+y', [(s * 8, 186), (s * 15, 188), (s * 15, 183), (s * 8, 182)],
+                       lambda x, z: 15.2 + (196 - z) * .14, 3, 0.6), AMBER))
     P.append((slab('+y', [(-5, 160), (5, 160), (7, 192), (-7, 192)], lambda x, z: 14, 6, 2.0, 1.0), STEEL))
     # waist stack, chrome pipe bar
     P.append((chain([(196, -12, 12, -9, 9), (204, -9, 9, -8, 8), (210, -13, 13, -10, 10)]), DARK))
@@ -452,19 +438,23 @@ def whole_leg():
     """One upright leg (x>0 outward), sheared into the stance, wheels added."""
     def stance(x_of_z):
         return lambda p: [p[0] + x_of_z(p[2]), p[1], p[2]]
-    low, up = shin() + foot(), thigh()
-    KX = 30.0
-    AX = 38.0
+    low, up = shin(), thigh()
+    KX = 31.0
+    AX = ANKLE_X
     out = []
     for m, c in low:
         out.append((m.warp(stance(lambda z: float(np.interp(z, [25, 119], [AX, KX])))), c))
     for m, c in up:
         out.append((m.warp(stance(lambda z: float(np.interp(z, [119, 170], [KX, HIPX])))), c))
-    # outboard wheels, tucked behind the shin, with their stub arms
-    for x, y, z in ((60, 14, 96), (65, 17, 50)):
-        out += tyre(x, y, z, 22, 17)
-        out.append((rod((x - 6, y, z), (x - 24, y - 6, z), 4.5), DARK))
-        out.append((rod((x - 10, y, z), (x - 22, y - 8, z + 14), 2.4), STEEL))
+    out += foot()
+    # wheels as on the model: stacked behind the shin, the lower one further out, on a tapered pod
+    pod = hull([(x, y, z) for x, y, z in (
+        (38, 14, 118), (46, 14, 118), (36, 24, 100), (50, 24, 100), (38, 30, 44), (56, 28, 44),
+        (42, 16, 32), (54, 16, 32), (42, 36, 96), (46, 36, 58), (50, 28, 104))])
+    out.append((pod, GREEN2))
+    for x, y, z in ((55, 40, 99), (63, 40, 56)):
+        out += tyre(x, y, z, 21.5, 19)
+        out.append((rod((x - 6, y, z), (x - 18, y - 12, z), 5.0), DARK))
     return out
 
 
@@ -494,7 +484,6 @@ def scene(parts):
 
 
 def main(out):
-    import os
     sys.path.insert(0, os.environ.get('RV', '.'))
     from rv import shot
     from PIL import Image, ImageDraw
