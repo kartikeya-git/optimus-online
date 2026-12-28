@@ -156,7 +156,7 @@ rbody_A   thigh_A    0.20 /  3.00
 knee_A    rbody_A    0.30 /  0.30
 pod_A     rbody_A    0.18 /  0.18
 guard_A   pod_A      0.25 /  0.00
-guard_A   rbody_A    0.69 /  0.34
+guard_A   rbody_A    0.67 /  0.34
 guard_A   rwh1_A     1.15 /  3.00
 guard_A   rwh2_A     0.35 /  3.00
 guard_A   cheek_A    0.27 /  3.00
@@ -214,17 +214,17 @@ pipe    one solid  1092
 hipj    one solid  3318
 hpawl   one solid  111
 tcap    one solid  3542
-thigh   one solid  10994
+thigh   one solid  11883
 kneeb   one solid  10905
 kpawl   one solid  71
 klock   one solid  135
-rbody   one solid  56138
+rbody   one solid  55349
 pod     one solid  7916
-guard   one solid  7443
+guard   one solid  7853
 knee    one solid  1184
 ankle   one solid  5812
 anklb   one solid  3404
-tail    one solid  9192
+tail    one solid  9181
 toe     one solid  4585
 heel    one solid  6717
 cheek   one solid  2837
@@ -238,7 +238,7 @@ twist   -30.. +30 deg: {('toe_A', 'tail_B'): 0.88, ('toe_A', 'toe_B'): 228.24, (
 abd      +0.. +33 deg: clear
         gap to its parent at each click {0: 0.3, 11: 0.3, 22: 0.3, 33: 0.3}
 knee     +0.. +90 deg: clear  (click ride-over 0.33)
-        gap to its parent at each click {0: 0.3, 15: 0.3, 30: 0.3, 45: 0.3, 60: 0.3, 75: 0.3, 90: 0.0}
+        gap to its parent at each click {0: 0.3, 15: 0.3, 30: 0.3, 45: 0.3, 60: 0.3, 75: 0.3, 90: 0.27}
 ank_x   -15.. +15 deg: clear
         gap to its parent at each click {-15: 0.3, 0: 0.3, 15: 0.3}
 ank_z   -11.. +11 deg: clear
@@ -256,7 +256,7 @@ elbow    +0.. +90 deg: clear
 head    -60.. +60 deg: clear
         gap to its parent at each click {-60: 0.22, -30: 0.22, 0: 0.22, 30: 0.22, 60: 0.22}
 -- each joint swept with its neighbours at their ends (nothing listed = clear)
-hip swept with twist=-30: {('rbody_A', 'rbody_B'): 183.82, ('toe_A', 'tail_B'): 5.04, ('toe_A', 'heel_B'): 195.6, ('toe_A', 'toe_B'): 228.24, ('thigh_A', 'waist'): 228.39}
+hip swept with twist=-30: {('rbody_A', 'rbody_B'): 162.3, ('toe_A', 'tail_B'): 5.04, ('toe_A', 'heel_B'): 195.6, ('toe_A', 'toe_B'): 228.24, ('thigh_A', 'waist'): 228.39}
 hip swept with twist=+30: {('heel_A', 'heel_B'): 31.61, ('heel_A', 'tail_B'): 21.65, ('heel_A', 'toe_B'): 143.11}
 twist swept with hip=+45: {('thigh_A', 'waist'): 228.39}
 twist swept with abd=+0: {('toe_A', 'tail_B'): 0.88, ('toe_A', 'toe_B'): 228.24, ('rbody_A', 'rbody_B'): 8.46, ('heel_A', 'heel_B'): 31.61}
@@ -339,9 +339,9 @@ Kick               clear   lowest point z -146.9
 Legs straight      clear   lowest point z -146.9
 Arms forward       clear   lowest point z -144.3
 Guard              clear   lowest point z -144.3
-legs all max       {('hipj_A', 'rwh2_A'): 12.39, ('hipj_B', 'rwh2_B'): 12.39, ('tcap_A', 'rbody_A'): 0.73, ('tcap_B', 'rbody_B'): 0.73, ('kneeb_A', 'kneeb_B'): 1.93, ('kneeb_A', 'rbody_B'): 101.96, ('kneeb_B', 'rbody_A'): 101.96, ('rbody_A', 'rbody_B'): 10917.94, ('rbody_A', 'pod_B'): 588.45, ('rbody_A', 'guard_B'): 1304.41, ('rbody_A', 'rwh1_B'): 131.37, ('rbody_A', 'ankle_B'): 2088.56, ('rbody_A', 'anklb_B'): 0.41, ('rbody_B', 'pod_A'): 588.45, ('rbody_B', 'guard_A'): 1304.41, ('rbody_B', 'rwh1_A'): 131.37, ('rbody_B', 'ankle_A'): 2088.56, ('rbody_B', 'anklb_A'): 0.41, ('pod_A', 'pod_B'): 418.26, ('pod_A', 'guard_B'): 10.53, ('pod_A', 'rwh1_B'): 671.1, ('pod_B', 'guard_A'): 10.53, ('pod_B', 'rwh1_A'): 671.1, ('guard_A', 'guard_B'): 211.3, ('rwh1_A', 'rwh1_B'): 3411.52, ('ankle_A', 'ankle_B'): 37.93}   lowest point z -105.1
+legs all max       {('waist', 'thigh_A'): 1.66, ('waist', 'thigh_B'): 1.66, ('hipj_A', 'rwh2_A'): 12.39, ('hipj_B', 'rwh2_B'): 12.39, ('tcap_A', 'rbody_A'): 0.73, ('tcap_B', 'rbody_B'): 0.73, ('kneeb_A', 'kneeb_B'): 1.93, ('kneeb_A', 'rbody_B'): 113.05, ('kneeb_B', 'rbody_A'): 113.05, ('rbody_A', 'rbody_B'): 10611.63, ('rbody_A', 'pod_B'): 584.2, ('rbody_A', 'guard_B'): 1313.09, ('rbody_A', 'rwh1_B'): 129.25, ('rbody_A', 'ankle_B'): 2088.56, ('rbody_A', 'anklb_B'): 0.41, ('rbody_B', 'pod_A'): 584.2, ('rbody_B', 'guard_A'): 1313.09, ('rbody_B', 'rwh1_A'): 129.25, ('rbody_B', 'ankle_A'): 2088.56, ('rbody_B', 'anklb_A'): 0.41, ('pod_A', 'pod_B'): 418.26, ('pod_A', 'guard_B'): 10.54, ('pod_A', 'rwh1_B'): 671.1, ('pod_B', 'guard_A'): 10.54, ('pod_B', 'rwh1_A'): 671.1, ('guard_A', 'guard_B'): 325.23, ('rwh1_A', 'rwh1_B'): 3411.52, ('ankle_A', 'ankle_B'): 37.93}   lowest point z -105.1
 legs all min       {('rbody_A', 'rbody_B'): 6862.62, ('rbody_A', 'knee_B'): 208.73, ('rbody_B', 'knee_A'): 208.73, ('tail_A', 'tail_B'): 190.86, ('toe_A', 'toe_B'): 1128.59}   lowest point z -124.1
 twist in, leg out  {('klock_A', 'rbody_A'): 2.73, ('klock_B', 'rbody_B'): 2.73}   lowest point z -117.4
 arms max           clear   lowest point z -144.3
 == 6. balance
-centre of mass (solid) x 0.0, y 140.9; the feet reach from y 93.7 to 170.7: stands
+centre of mass (solid) x 0.0, y 140.8; the feet reach from y 93.7 to 170.7: stands
