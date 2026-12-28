@@ -30,6 +30,7 @@ GREEN = (0.13, 0.29, 0.235)
 GREEN_D = (0.07, 0.17, 0.14)
 YEL = (0.98, 0.76, 0.14)
 AMB = (1.0, 0.70, 0.26)
+BRASS = (0.72, 0.53, 0.22)
 GLASS_K = (0.05, 0.06, 0.075)
 LAMP_W = (1.0, 0.93, 0.52)              # the white-hot core of a lit lamp (the shader makes it glow)
 EYE = (0.66, 0.88, 1.0)                  # pale blue, for the robot's eyes (no other part has it)
@@ -94,7 +95,7 @@ TWIST_AX = (15.0, 35.5)                 # thigh twist axis (along Y) at this X, 
 CARRIER_Y0 = 145.9                      # top of the twist carrier (0.3 below the plate)
 ABD_PIV = (15.0, 165.3)                 # abduction pin (along Z) at this X, Y
 ABD_R = 13.5                            # radius of the thigh's domed top (the carrier's concave bottom is 0.3 bigger)
-KNEE_AX = (187.0, 45.5)                 # knee pin (along X) at this Y, Z: at the back of the thigh's bottom face
+KNEE_AX = (186.0, 30.0)                 # knee pin (along X) at this Y, Z: in the drum at the bottom of the thigh, behind the knee guard
 THIGH_SLIDE = 52.4                      # the shin slides down until its top is 13.4 mm under the knee pin: the knee block shows as the knee
 ANK_A = (231.8, 28.0)                   # ankle pin for toe up / down (along X) at this Y, Z (foot frame)
 ANK_B = (15.0, 237.2)                   # ankle pin for rolling the foot (along Z) at this X, Y
@@ -2198,13 +2199,20 @@ def knee_slot(c=0.0):
     return f(0.0) if c == 0.0 else f(60.0)
 
 def knee_cap():
-    """Side A knee piece: in the truck it lies in a slot behind the V's stem; on the robot it slides KN_UP mm up and stands between the V's arms: dark, ribbed, between two
-    orange bars."""
+    """Side A knee guard: the joint's own armour. In the truck it lies in a slot behind the V's stem; on the robot it slides KN_UP mm up and stands on the yoke in
+    front of the knee drum: two horns that reach up either side of it, and under them a slot with a brass ram in it."""
     y0, y1 = KN_Y; w = KN_X; P = []
-    P.append((hull([(15.0 + s * x, y, z) for s in (1, -1) for x, y, z in ((w - 1.2, y0, 13.2), (w, y0 + 2.0, 13.2), (w, y1, 13.2), (w - 1.2, y0, 10.6), (w, y0 + 2.0, 9.4), (w, y1, 9.4))]) + box(15.0 - w - 1.6, 15.0 + w + 1.6, y0 + 4.0, y1, 10.2, 13.2), DARK))
-    P += [(rhull([(15.0 + s * x, y, z) for s in (1, -1) for x, y, z in ((3.6, y0 + 0.6, 10.2), (3.6, y1, 9.2), (3.6, y0 + 0.6, 12.4), (3.6, y1, 12.4))], 0.2), BLACK)]
-    P += [(rhull([(15.0 + s * x, y + d, z) for s in (1, -1) for x, d, z in ((3.7, 0.0, 9.9), (3.7, 2.7, 9.9), (3.4, 0.5, 8.0), (3.4, 2.2, 8.0))], 0.25), GREY_D) for y in np.arange(y0 + 1.8, y1 - 2.0, 3.6)]
-    for s in (1, -1): P.append((rhull([(15.0 + s * x, y, z) for x in (3.9, w) for y, z in ((y0 + 0.4, 12.6), (y0 + 0.4, 10.6), (y0 + 3.0, 8.0), (y1, 8.0), (y1, 12.6))], 0.35), ORANGE))
+    body = hull([(15.0 + s * x, y, z) for s in (1, -1) for x, y, z in ((w - 1.2, y0, 13.2), (w, y0 + 2.0, 13.2), (w, y1, 13.2), (w - 1.2, y0, 11.0), (w, y0 + 6.0, 8.6), (w, y1, 8.6))]) + box(15.0 - w - 1.6, 15.0 + w + 1.6, y0 + 5.0, y1, 10.2, 13.2)
+    notch = hull([(x, y, z) for z in (0.0, 30.0) for x, y in ((10.6, y0 - 1.0), (19.4, y0 - 1.0), (17.6, y0 + 8.0), (12.4, y0 + 8.0))])      # between the horns: the drum
+    bay = hull([(x, y, z) for z in (5.0, 11.8) for x, y in ((12.6, y0 + 9.6), (17.4, y0 + 9.6), (17.4, y1 - 3.0), (16.0, y1 - 1.4), (14.0, y1 - 1.4), (12.6, y1 - 3.0))])
+    body = body - notch - bay
+    horns = union([rhull([(15.0 + s * x, y, z) for x, y, z in ((4.4, y0 + 0.2, 11.0), (w, y0 + 0.2, 11.0), (w + 1.4, y0 + 7.0, 10.0), (w, y0 + 10.0, 8.0), (4.6, y0 + 8.0, 8.0),
+                                                                 (4.4, y0 + 0.2, 13.2), (w, y0 + 0.2, 13.2), (w + 1.4, y0 + 7.0, 13.2), (4.6, y0 + 9.0, 13.2))], 0.3) for s in (1, -1)])
+    rod_ = cyl((15.0, (y0 + 9.6 + y1 - 1.4) / 2, 10.9), 'y', 0.95, y1 - 1.4 - y0 - 9.6 + 0.8, 24)
+    collar = union([cyl((15.0, y, 10.9), 'y', 1.45, h, 24) for y, h in ((y0 + 13.0, 6.0), (y1 - 3.4, 1.4))])
+    ribs = union([box(x0, x1, y, y + 0.9, 8.0, 9.3) for x0, x1 in ((15.0 - w + 0.6, 12.2), (17.8, 15.0 + w - 0.6)) for y in np.arange(y0 + 12.0, y1 - 3.0, 2.6)])
+    P.append(((horns ^ knee_slot()) - notch, SILVER))
+    P.append((body - horns - ribs, GREY)); P.append(((rod_ + collar) - horns, BRASS))
     P.append((M.sphere(0.5, 16).translate([15.0, y1 - 3.0, 13.1]), DARK))                        # slide detent
     return P
 
@@ -2492,9 +2500,10 @@ def guard_bed():
     """Cut from the shin: the bed in its outer side that the folded mudguard lies in (robot), 0.3 mm round it, and the room its inner edge swings through."""
     return along_y([(60.0, 38.0), (30.3, 38.0), (28.7, 36.0), (28.05, 34.2), (28.05, 32.0), (28.25, 27.0), (29.7, 19.5), (32.2, 17.1), (60.0, 17.1)], 139.0, 260.0)
 
-KNEE_LUG = 6.0                                                 # radius of the knee's two round joint covers
-THIGH_SLEEVE = (3.3, 26.7, RB_Y0 - 1.0, 192.3, 16.7, 51.8)     # the hollow in the shin (0.3 mm clearance round the thigh stack)
+KNEE_LUG = 7.2                                                 # radius of the knee's two drum caps
+THIGH_SLEEVE = (3.3, 26.7, RB_Y0 - 1.0, 198.2, 14.6, 51.8)     # the hollow in the shin (0.3 mm clearance round the thigh stack)
 SLEEVE_EXT = (3.7, 26.7, 192.0, 219.3, 34.5, 51.8)            # its deeper back half, for the knee block's tail
+KB_TAIL_Y = 200.0                                              # the knee block's tail is full width from here; above it, narrow, so that the thigh's sides stay
 KB_BUMP_X, KB_BUMP_Y = 23.6, 214.0                            # the shin-slide detent bump on the knee block (dimples at this Y and THIGH_SLIDE above)
 TH_X = (3.6, 26.4); TH_Z = (17.0, 51.5)                       # the thigh stack's cross-section (fits the sleeve with 0.3 mm)
 
@@ -2577,9 +2586,15 @@ def thigh_carrier():
                          for g in range(-30, 31, 3)])                                                 # stop groove (+-30 deg)
     tongue = union([box(10.6, 19.4, 150.0, ay, 31.5, 39.5), cyl((ax, ay, 35.5), 'z', 4.4, 8.0, 48)])
     body = union([body, tongue]) - cyl((ax, ay, 35.5), 'z', 2.0 + 0.35, 12.0, 32)
-    P = [(body, GREY_L),
+    def oval(y, a, b):                                                                            # a turntable: rounded, with three ring grooves
+        t = np.linspace(0, 2 * np.pi, 28, endpoint=False)
+        return [(15.0 + a * np.sign(np.cos(u)) * abs(np.cos(u)) ** (2 / 2.6), y, 35.6 + b * np.sign(np.sin(u)) * abs(np.sin(u)) ** (2 / 2.6)) for u in t]
+    body = body ^ hull(oval(140.0, 10.8, 14.6) + oval(165.0, 10.8, 14.6))
+    body = body - union([box(0.0, 30.0, y, y + 1.1, 0.0, 60.0) - hull(oval(y - 0.1, 9.9, 13.7) + oval(y + 1.2, 9.9, 13.7)) for y in (149.6, 153.2, 156.8)])
+    P = [(body, GREY),
          (union([M.sphere(0.45, 16).translate([ax, ay - FACE_DET['abd'], 39.42]), box(ax - 0.5, ax + 0.5, ay - FACE_DET['abd'] - 0.5, ay - FACE_DET['abd'] + 0.5, 39.0, 39.4)]), GREY_D)]   # abduction detent bump
-    return P
+    room = deck_sweep()                                                                             # the deck's upper end swings up to here as the knee nears 90
+    return keep([(q - room, c) for q, c in P])
 
 def thigh_ring(y, xa, xb, za, zb, cf, cb):
     """Points of the thigh's outline at Y = y: a box with its front (low Z) edges cut off by cf, its back ones by cb."""
@@ -2589,8 +2604,7 @@ def thigh_ring(y, xa, xb, za, zb, cf, cb):
     return out
 
 TH_TOP, TH_BOT = (6.0, 24.0, 21.5, 49.5, 4.0, 3.6), (4.4, 25.6, 21.0, 51.5, 3.0, 3.4)      # the thigh's outline at the hip (narrow) and at the knee
-TH_SQ = (3.6, 26.4, 19.2, 51.5, 1.6, 3.0)                                                   # the squared armour's section
-TH_FACE, TH_PANEL = 19.2, 17.0                                                              # Z of the armour's face and of the raised panel's (front = low Z)
+TH_SQ = (3.6, 26.4, 19.2, 51.5, 1.6, 3.0)                                                   # the section of the twist carrier above the thigh
 
 def thigh_shape():
     """The thigh's outer shape: waisted under the hip yoke, then a squared block down to the knee; behind, it is cut away over the knee joint. All of it lies inside
@@ -2599,102 +2613,158 @@ def thigh_shape():
     q = union([hull(thigh_ring(a, *u) + thigh_ring(b_, *v)) for (a, u), (b_, v) in zip(rows, rows[1:])])
     return q - hull([(x, y, z) for x in (-1.0, 31.0) for y, z in ((172.0, 51.8), (181.4, 39.1), (190.0, 39.1), (190.0, 60.0), (172.0, 60.0))])
 
-def th_plate(poly, z_face, z_foot, c=0.8):
-    """A chamfered plate on the thigh's front: outline (X, Y), face at z_face, foot at z_foot (behind it)."""
-    return ringed(poly, [(0.0, z_foot), (0.0, z_face + c), (c, z_face)], lambda u, v, h: (u, v, h))
+# ------------------------------------------------------------------ thigh: rounded shells wrapped round a ringed mechanical core
+TH_CURVE = (   # Y (hip -> knee), half width, front Z, back Z, centre X
+    (145.8, 8.6, 22.0, 49.0, 15.0), (153.0, 9.8, 20.0, 50.6, 15.1), (157.0, 11.0, 17.6, 51.5, 15.2), (161.0, 11.35, 15.8, 51.3, 15.05), (166.0, 10.8, 15.1, 49.0, 14.8),
+    (171.0, 9.6, 16.2, 44.6, 14.7), (175.0, 8.6, 18.6, 40.6, 14.8), (178.0, 8.3, 20.8, 38.2, 15.0), (181.5, 9.0, 22.0, 37.0, 15.0), (186.0, 9.4, 23.0, 36.8, 15.0))
 
-def th_prism(poly, z0, z1):
-    """Prism along Z of the outline (X, Y)."""
-    return ringed(poly, [(0.0, z1), (0.0, z0)], lambda u, v, h: (u, v, h))
+def th_at(y):
+    """Half width, front and back Z of the thigh at Y: a smooth curve through TH_CURVE."""
+    ys = [r[0] for r in TH_CURVE]; out = []
+    for k in (1, 2, 3, 4):
+        v = [r[k] for r in TH_CURVE]
+        m = [(v[min(i + 1, len(v) - 1)] - v[max(i - 1, 0)]) / (ys[min(i + 1, len(v) - 1)] - ys[max(i - 1, 0)]) for i in range(len(v))]
+        i = int(np.clip(np.searchsorted(ys, y) - 1, 0, len(ys) - 2)); h = ys[i + 1] - ys[i]; t = float(np.clip((y - ys[i]) / h, 0, 1))
+        out.append((2 * t**3 - 3 * t**2 + 1) * v[i] + (t**3 - 2 * t**2 + t) * h * m[i] + (-2 * t**3 + 3 * t**2) * v[i + 1] + (t**3 - t**2) * h * m[i + 1])
+    a, zf, zb, cx = out
+    return min(a, 11.4, cx - 3.6, 26.4 - cx), zf, min(zb, 51.5), cx
 
-def th_wedge(pts_xz, y0, y1):
-    """Prism along Y of the outline (X, Z)."""
-    return hull([(x, y, z) for x, z in pts_xz for y in (y0, y1)])
+def th_ring(y, grow=0.0, n=2.7, m=40):
+    """A rounded (superellipse) section of the thigh at Y, grown by `grow`."""
+    a, zf, zb, cx = th_at(y); zc, b = (zf + zb) / 2, (zb - zf) / 2
+    pts = []
+    for t in np.linspace(0, 2 * np.pi, m, endpoint=False):
+        c, s = np.cos(t), np.sin(t)
+        pts.append((cx + (a + grow) * np.sign(c) * abs(c) ** (2 / n), y, zc + (b + grow) * np.sign(s) * abs(s) ** (2 / n)))
+    return pts
+
+def th_loft(grow=0.0, y0=145.8, y1=KNEE_AX[0] + 1.0):
+    ys = list(np.arange(y0, y1, 1.6)) + [y1]
+    return union([hull(th_ring(a, grow) + th_ring(b, grow)) for a, b in zip(ys, ys[1:])])
+
+def th_band(pts, w, z0=0.0, z1=60.0):
+    """A strip w wide along the curve pts (X, Y), through Z: a seam or an edge, seen from the front."""
+    return union([hull([(x + dx, y + dy, z) for x, y in (p, q) for dx, dy in ((w / 2, 0), (-w / 2, 0), (0, w / 2), (0, -w / 2)) for z in (z0, z1)]) for p, q in zip(pts, pts[1:])])
+
+def th_side(pts, x0, x1):
+    """A region given in side view (Y, Z), through X."""
+    return hull([(x, y, z) for x in (x0, x1) for y, z in pts])
+
+def th_sideband(pts, w, x0, x1):
+    return union([hull([(x, y + dy, z + dz) for x in (x0, x1) for y, z in (p, q) for dy, dz in ((w / 2, 0), (-w / 2, 0), (0, w / 2), (0, -w / 2))]) for p, q in zip(pts, pts[1:])])
 
 def th_tube(pts, r, n=16):
     return union([hull([tuple(np.add(a, (r * d[0], r * d[1], r * d[2]))) for d in _BALL for a in (p, q)]) for p, q in zip(pts, pts[1:])])
 
 _BALL = [(np.cos(t) * np.cos(p), np.sin(t) * np.cos(p), np.sin(p)) for t in np.linspace(0, 2 * np.pi, 13)[:-1] for p in np.linspace(-np.pi / 2, np.pi / 2, 7)]
 
-def thigh_armour(domain):
-    """The thigh's armour as coloured pieces: a squared silver block with one creased raised plate under a slanted top edge, an upright slot and louvres, a
-    sloping lip over the knee, chamfered flanks with sunk side panels, copper rams, a hose and a cable in an open channel down the inner side, and the round hip joint at the top."""
-    blk = thigh_shape() ^ domain
-    # ---- one long raised plate, creased down its middle, with a slanted top edge; under it the sloping lip over the knee
-    crease = lambda u, v: TH_PANEL + 0.13 * abs(u - 19.0)
-    out_ = [(12.2, 164.2), (24.6, 157.4), (26.4, 159.2), (26.4, 174.6), (23.6, 177.6), (14.0, 175.4), (11.4, 171.8)]
-    panel = ringed(out_, [(0.0, 22.0), (0.0, lambda u, v: crease(u, v) + 1.3), (1.3, crease)], lambda u, v, h: (u, v, h))
-    lip = th_plate([(10.6, 176.0), (13.2, 176.6), (23.8, 179.2), (26.4, 176.6), (26.4, 182.0), (23.0, 184.0), (10.6, 180.4)], TH_PANEL + 0.5, 22.0, 1.0)
-    body = union([blk, panel ^ whole_blk_full(domain), lip ^ whole_blk_full(domain)])
-    # ---- the upright slot with its two bars, the square of louvres below it, the notches under the top edge, the panel line
-    slot_ = th_prism([(17.4, 165.6), (18.4, 164.6), (21.0, 164.6), (21.0, 169.8), (20.0, 170.8), (17.4, 170.8)], 15.0, TH_PANEL + 1.8)
-    bars = union([th_plate([(x, 165.8), (x + 0.8, 165.8), (x + 0.8, 169.6), (x, 169.6)], TH_PANEL + 0.5, TH_PANEL + 2.0, 0.25) for x in (18.2, 19.9)])
-    louv = union([th_prism([(16.0, y), (22.6, y), (22.6, y + 0.8), (16.0, y + 0.8)], 15.0, TH_PANEL + 1.5) for y in (172.2, 173.8, 175.4)])
-    notches = union([th_prism([(x, 165.4 - (x - 12.2) * 0.55), (x + 1.3, 165.4 - (x + 1.3 - 12.2) * 0.55), (x + 1.3, 167.0 - (x + 1.3 - 12.2) * 0.55), (x, 167.0 - (x - 12.2) * 0.55)], 15.0, TH_PANEL + 2.0)
-                     for x in (13.6, 15.6)])
-    seam_ = th_prism([(10.6, 174.4), (13.6, 176.0), (23.8, 178.4), (26.6, 175.6), (26.6, 176.4), (24.0, 179.0), (13.4, 176.7), (10.6, 175.1)], 15.0, 20.0)
-    under = hull([(x, y, z) for x in (-1.0, 31.0) for y, z in ((180.4, 16.0), (188.0, 16.0), (188.0, 24.0))])      # below the lip the face slopes back to the knee
-    # ---- chamfered front corners
-    ch_o = th_wedge([(23.6, 15.0), (30.0, 15.0), (30.0, 23.0), (26.4, 21.6)], 150.0, 190.0)
-    segs = union([th_wedge([(23.0, 15.0), (30.0, 15.0), (30.0, 25.5), (25.9, 22.4)], y, y + 0.8) for y in np.arange(163.4, 176.0, 2.2)])      # the outer front edge in segments
-    # ---- the open channel down the inner front corner
-    chan = union([hull([(x, y, z) for x, z in ((0.0, 10.0), (10.2, 10.0), (10.2, 23.0), (8.0, 27.0), (0.0, 27.0)) for y in (164.6, 180.4)]
-                       + [(x, y, z) for x, z in ((0.0, 10.0), (9.0, 10.0), (0.0, 22.0)) for y in (163.0, 182.4)])])
-    # ---- the outer flank: a sunk panel with ribs, and a lower vent
-    flank = hull([(x, y, z) for x in (25.0, 30.0) for y, z in ((164.0, 26.0), (178.0, 26.0), (181.0, 29.0), (181.0, 36.0), (175.0, 42.0), (164.0, 42.0), (161.0, 39.0), (161.0, 29.0))])
-    ribs = union([box(24.6, 25.9, y, y + 1.4, 28.0, 40.0) for y in (167.0, 170.4, 173.8)])
-    notch = union([box(25.4, 30.0, y, y + 1.0, 44.5, 50.0) for y in (164.0, 167.0, 170.0)])
-    # ---- the inner flank behind the channel: two sunk slits
-    inner = union([box(0.0, 4.8, y, y + 1.4, 29.0, 34.0) for y in (168.0, 172.0)])
-    # ---- the round hip joint: a sunk ring round a raised hub
-    jx, jy = 8.6, 158.4
-    disc = lambda r, z0, z1: cyl((jx, jy, (z0 + z1) / 2), 'z', r, z1 - z0, 56)
-    jring = (disc(4.6, TH_PANEL + 0.4, 21.0) - disc(3.0, 10.0, 30.0)) ^ whole_blk_full(domain)
-    jsink = disc(3.0, 10.0, 20.2)
-    jhub = (disc(2.0, TH_PANEL + 0.2, 20.2) - disc(0.8, 10.0, TH_PANEL + 1.2)) ^ whole_blk_full(domain)
-    body = union([body - jsink, jring, jhub])
-    bevel = hull([(x, y, z) for x, y, zt in ((17.8, 175.1, 18.0), (21.2, 173.2, 18.2), (25.6, 172.0, 18.6), (25.6, 175.8, 19.4), (24.0, 180.6, 20.2), (21.6, 180.0, 19.9)) for z in (10.0, zt)])      # the lip's outer end, bevelled where the front skirt comes down on it
-    heel_ = hull([(x, y, z) for y in (150.0, 160.8) for x, z in ((0.0, 41.8), (4.0, 41.8), (6.4, 46.0), (6.4, 55.0), (0.0, 55.0))])      # the back inner corner, out of the waist's way
-    cuts = union([slot_, louv, notches, seam_, under, ch_o, segs, chan, flank, notch, inner, bevel, heel_])
-    body = union([body - cuts, bars ^ slot_])
-    flank_ribs = ribs ^ flank ^ blk
-    body = union([body, flank_ribs])
-    # ---- what shows inside the recesses
-    dark = union([body ^ slot_.translate([0, 0, 0.7]) - bars, body ^ notches.translate([0, 0, 0.7]), body ^ louv.translate([0, 0, 0.7]), body ^ chan.translate([0.7, 0, 0.7]), body ^ flank.translate([-0.7, 0, 0]),
-                  body ^ jsink.translate([0, 0, 0.7]), body ^ segs.translate([-0.5, 0, 0.5])])
-    dark = dark - jring - jhub - flank_ribs
-    # ---- the rams and cables in the channel; their ends are buried in the armour
-    def ram(x0, z0, x1, z1, y0, y1, r):
-        p = lambda t: (x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, z0 + (z1 - z0) * t)
-        rod_ = th_tube([p(0.0), p(1.0)], r)
-        sleeve = th_tube([p(0.0), p(0.52)], r + 0.55)
-        collar = th_tube([p(0.80), p(0.86)], r + 0.45)
-        return rod_, sleeve, collar
-    r1 = ram(6.9, 24.2, 7.6, 24.2, 161.6, 184.0, 1.15)
-    r2 = ram(9.4, 22.0, 9.8, 22.0, 162.0, 183.4, 0.85)
-    cable = th_tube([(9.8, 162.0, 25.0), (6.4, 167.0, 20.0), (5.6, 172.0, 19.4), (6.0, 177.0, 21.0), (8.6, 182.0, 25.6)], 0.8)
-    hose = th_tube([(7.4, 163.2, 25.4), (5.3, 167.0, 21.6), (5.2, 171.5, 19.6), (6.2, 175.8, 19.0), (8.6, 178.6, 19.4), (11.4, 179.8, 21.2)], 1.3)
-    trim = whole_blk_full(domain)
-    rods = union([r1[0], r2[0]]) ^ trim
-    sleeves = union([r1[1], r2[1], r1[2], r2[2]]) ^ trim
-    cable = cable ^ trim
-    hose = (hose ^ trim) - union([rods, sleeves])
-    cable = cable - hose
-    webs = union([box(6.3, 7.5, 162.0, 183.6, 24.2, 27.4), box(9.0, 10.2, 163.0, 183.0, 22.0, 25.5), box(4.8, 6.8, 170.4, 172.6, 19.8, 27.4), box(7.6, 9.6, 177.4, 179.2, 19.6, 27.4)]) ^ trim      # no rod or hose bridges free: each is backed to the channel's floor
-    webs = webs - union([rods, sleeves, cable, hose, body])
-    mech = union([rods, sleeves, cable, hose, webs])
-    body = body - mech; dark = dark - mech
-    sleeves_ = sleeves - cable; rods = rods - sleeves - cable
-    joint_c = (jring + jhub) ^ body
-    step = body ^ box(9.0, 30.0, 150.0, 190.0, TH_FACE - 0.05, TH_FACE + 0.7)        # the main face, a shade darker, so that the raised plates read
-    silver = body - dark - joint_c - step
-    return [(silver, SILVER), (step - dark - joint_c, GREY_L), (dark - joint_c, DARK), (jring ^ body, GREY), (jhub ^ body, CHROME),
-            (rods, CHROME), (sleeves_ - hose, ORANGE_D), (cable, BLACK), (hose, GREY), (webs, DARK)]
+def knee_sweep_room(body=None):
+    """What the shin and the knee block pass through as the knee bends 0..90 about its pin, grown by the clearance: cut out of the back of the thigh."""
+    ky, kz = KNEE_AX
+    body = body or [box(3.5, 26.5, 193.6, 232.0, 51.6, 60.0), box(3.3, 26.7, KB_TAIL_Y, 222.0, 34.5, 52.1), box(9.0 - SC, 21.0 + SC, ky + 5.0, KB_TAIL_Y + 0.5, 34.5, 52.1)]
+    out = []
+    for q in body:
+        b = q.bounding_box()
+        P = [(x, y, z) for x in (b[0], b[3]) for y in (b[1], b[4]) for z in (b[2], b[5])]
+        def turned(a, pts=P):
+            c, s = np.cos(a), np.sin(a)
+            return [(x, ky + (y - ky) * c - (z - kz) * s, kz + (y - ky) * s + (z - kz) * c) for x, y, z in pts]
+        angs = np.radians(np.linspace(0, 92, 17))
+        out += [hull(turned(a) + turned(b_)) for a, b_ in zip(angs, angs[1:])]
+    return union(out)
 
-def whole_blk_full(domain):
-    """The section the raised plates are trimmed to: out to the panel's face, inside the hollow of the shin."""
-    q = union([hull(thigh_ring(y0, 3.6, 26.4, TH_PANEL, 51.5, 1.2, 3.0) + thigh_ring(y1, 3.6, 26.4, TH_PANEL, 51.5, 1.2, 3.0)) for y0, y1 in ((150.0, 187.0),)])
-    return q ^ domain
+def deck_sweep():
+    """The path of the deck's upper end as the knee bends (with the clearance): the thigh and the twist block above it make room, so the knee can reach 90."""
+    return knee_sweep_room([box(3.5 - SC, 26.5 + SC, 193.6 - SC, 232.0, 51.6 - SC, 57.0 + SC)])
+
+def thigh_armour(domain):
+    """The thigh as coloured pieces. A dark ringed core; round it three curved silver shells (a front shield with a pointed lower edge, an outer flank and a back)
+    parted by seams that show the core; windows in the flank and down the inner side with a disc, rams and hoses in them."""
+    ky, kz = KNEE_AX
+    outer = th_loft(0.0) ^ domain
+    core = th_loft(-2.3) ^ domain
+    skin = outer - core
+    # ---- long gaps that part the shells, running down the thigh: between them the core, with rams and rings in it
+    def surf(x, y, d):
+        """A point d under the thigh's front skin."""
+        a, zf, zb, cx = th_at(y); zc, bb = (zf + zb) / 2, (zb - zf) / 2
+        return (x, y, zc - bb * max(0.0, 1 - min(1.0, abs(x - cx) / a) ** 2.7) ** (1 / 2.7) + d)
+    G_IN = [(11.6, 150.0), (10.0, 157.0), (9.0, 164.0), (9.6, 171.0), (12.0, 177.0), (13.4, 182.0)]
+    G_OUT = [(19.6, 150.0), (21.8, 157.0), (23.0, 164.0), (22.0, 171.0), (19.0, 177.0), (17.0, 182.0)]
+    s_in = th_band(G_IN, 3.0, 0.0, 31.0); s_out = th_band(G_OUT, 1.5, 0.0, 31.0)
+    s_low = th_band([(2.0, 168.0), (9.0, 174.5)], 1.4, 0.0, 34.0) + th_band([(22.0, 171.0), (28.0, 163.0)], 1.4, 0.0, 34.0) + th_band([(10.0, 176.4), (15.0, 177.6), (20.0, 176.4)], 0.9, 0.0, 31.0)
+    s_side = th_sideband([(148.0, 31.0), (156.0, 27.5), (166.0, 26.0), (174.0, 30.0), (182.0, 34.5)], 1.6, 0.0, 30.0)
+    s_back = th_sideband([(148.0, 44.0), (156.0, 40.5), (164.0, 43.0), (172.0, 41.0), (180.0, 31.0)], 1.4, 0.0, 30.0)
+    seams = union([s_in, s_out, s_low, s_side, s_back])
+    # ---- windows into the core: the outer flank (round a drum), the inner side (rams), the back
+    oval = [(169.0 + 8.0 * np.cos(t), 36.0 + 6.2 * np.sin(t) + 0.2 * 8.0 * np.cos(t)) for t in np.linspace(0, 2 * np.pi, 25)[:-1]]
+    w_out = th_side(oval, 19.0, 30.0)
+    w_in = th_side([(156.0, 25.0), (161.0, 20.5), (170.0, 21.0), (177.0, 27.0), (175.0, 37.0), (167.0, 42.5), (159.0, 37.0)], 0.0, 10.0)
+    w_back = hull([(x, y, z) for x, y in ((12.0, 154.0), (18.0, 154.0), (19.0, 168.0), (15.0, 176.0), (11.0, 168.0)) for z in (40.0, 60.0)])
+    windows = union([w_out, w_in, w_back])
+    core = core - w_in.translate([-0.0, 0, 0])
+    core = core + (th_loft(-2.3) ^ domain ^ th_side([(150.0, 15.0), (184.0, 15.0), (184.0, 55.0), (150.0, 55.0)], 9.6, 11.0))      # the floor of the inner window
+    shells = skin - seams - windows
+    # ---- the front shield: a long tapered plate standing proud between the two gaps, pointed over the knee, with a ridge down it
+    shield_poly = hull([(x, y, z) for x, y in ((11.6, 154.0), (19.6, 153.0), (21.2, 162.0), (20.4, 169.0), (16.0, 175.6), (12.4, 171.0), (10.8, 163.0)) for z in (0.0, 27.0)])
+    shield = ((th_loft(0.9) ^ domain ^ shield_poly) - core - s_in - s_out) ^ box(3.6, 26.4, 140.0, 190.0, 14.3, 60.0)
+    ridge = ((th_loft(1.5) ^ domain ^ th_band([(16.2, 155.0), (16.8, 163.0), (16.2, 171.0)], 2.4, 0.0, 25.0)) - th_loft(0.4)) ^ box(3.6, 26.4, 140.0, 190.0, 14.3, 60.0)
+    shield = shield + ridge
+    slot_ = union([th_band([(12.7 + dx, 160.8), (13.2 + dx, 167.0)], 0.9, 0.0, 19.0) for dx in (0.0, 1.8)])
+    cut_line = th_band([(10.0, 157.4), (13.0, 158.8), (18.0, 157.0), (23.0, 158.4)], 0.6, 0.0, 19.6)
+    louv = union([th_band([(19.0, y), (25.0, y - 2.0)], 0.75, 0.0, 22.0) for y in (168.4, 170.6, 172.8)] + [th_band([(4.0, y - 1.6), (9.0, y)], 0.75, 0.0, 22.0) for y in (156.0, 158.2)])
+    shield = shield - slot_ - cut_line
+    shells = union([shells - louv, shield])
+    # a second, overlapping plate on the outer flank, pointed over the knee
+    wing_poly = th_side([(155.0, 24.0), (160.0, 20.5), (172.0, 24.0), (178.5, 31.0), (168.0, 29.0), (157.0, 29.5)], 17.0, 30.0)
+    wing = ((th_loft(0.75) ^ domain ^ wing_poly) - core - s_out - w_out) ^ box(3.6, 26.4, 140.0, 190.0, 14.3, 60.0)
+    shells = union([shells, wing])
+    trims = shield ^ (ridge + th_band(G_OUT, 3.4, 0.0, 31.0))                                             # the ridge and the outer edge, a shade darker
+    # ---- the core: dark, with rings round it (they show in the gaps and windows)
+    rings = (union([(th_loft(-1.4) ^ box(0.0, 30.0, y, y + 1.1, 0.0, 60.0)) for y in np.arange(155.0, 184.0, 3.6)]) ^ domain) - w_in
+    core = core + (rings - shield)
+    # ---- in the wide inner gap: a ram down the front of the thigh
+    path = [surf(x, y, 1.7) for x, y in ((11.0, 154.0), (9.2, 160.0), (9.0, 166.0), (9.8, 171.5), (11.8, 176.5))]
+    fram = th_tube(path, 0.75)
+    fcol = th_tube(path[:2], 1.3) + th_tube([path[2], tuple(np.add(path[2], np.multiply(np.subtract(path[3], path[2]), 0.25)))], 1.25) + th_tube([path[3], path[4]], 1.1)
+    # ---- the drum in the flank window, with a ram beside it
+    dc = (169.0, 36.0); disc = lambda r, x0, x1: cyl(((x0 + x1) / 2, dc[0], dc[1]), 'x', r, x1 - x0, 56)
+    drum = (disc(5.2, 18.0, 25.4) - disc(3.6, 23.8, 27.0)) + disc(2.4, 22.0, 25.8)
+    hub = disc(1.1, 24.0, 26.4)
+    bolts = union([cyl((25.0, dc[0] + 4.4 * np.cos(t), dc[1] + 4.4 * np.sin(t)), 'x', 0.55, 1.4, 12) for t in np.linspace(0, 2 * np.pi, 9)[:-1]])
+    drum = (drum + bolts) ^ (th_loft(0.0) ^ domain); hub = hub ^ (th_loft(0.0) ^ domain)
+    ram_o = th_tube([(23.6, 159.0, 29.6), (24.2, 176.0, 33.0)], 0.8) + th_tube([(23.6, 159.0, 29.6), (23.9, 167.0, 31.2)], 1.3)
+    # ---- inner side: two rams, two hoses and a small drum lying in the window
+    def ram(p0, p1, r):
+        p = lambda t: tuple(np.add(p0, np.multiply(np.subtract(p1, p0), t)))
+        return th_tube([p0, p1], r), th_tube([p0, p(0.45)], r + 0.6) + th_tube([p(0.82), p(0.90)], r + 0.55)
+    r1, c1 = ram((8.6, 155.0, 26.0), (8.6, 178.0, 30.0), 0.95)
+    r2, c2 = ram((8.8, 158.0, 35.0), (9.0, 176.0, 33.6), 0.8)
+    h1 = th_tube([(10.0, 156.0, 23.0), (6.4, 161.0, 22.4), (5.6, 167.0, 23.6), (6.6, 172.0, 26.0), (10.0, 176.0, 28.0)], 1.0)
+    h2 = th_tube([(10.0, 157.0, 39.0), (6.2, 163.0, 40.4), (6.0, 169.0, 38.0), (10.0, 175.0, 33.0)], 0.85)
+    d_in = cyl((8.6, 165.6, 30.6), 'x', 3.0, 3.2, 40) - cyl((7.0, 165.6, 30.6), 'x', 1.9, 1.2, 40)
+    d_hub = cyl((7.8, 165.6, 30.6), 'x', 1.0, 2.4, 24)
+    wh = th_loft(0.2) ^ domain
+    rods = (r1 + r2 + ram_o + fram) ^ wh; collars = (c1 + c2 + fcol) ^ wh; hoses = (h1 + h2) ^ wh
+    silver_ = union([rods, hub, d_hub ^ wh]); gold = collars; black = hoses
+    drum = drum + (d_in ^ wh)
+    # ---- the hip joint boss on the front, at the top
+    jx, jy = 20.8, 159.0; 
+    d2 = lambda r, z0, z1: cyl((jx, jy, (z0 + z1) / 2), 'z', r, z1 - z0, 56)
+    jr = (d2(3.9, 17.2, 26.0) - d2(2.6, 10.0, 30.0)) ^ (th_loft(0.9) ^ domain); jh = (d2(1.8, 17.4, 26.0) - d2(0.7, 10.0, 18.6)) ^ (th_loft(0.9) ^ domain)
+    shells = shells - d2(4.3, 10.0, 22.0)
+    core = core + (d2(4.3, 21.0, 26.0) ^ core.hull())
+    # ---- assemble, then clear the knee and the shin's sweep
+    kroom = cyl((15.0, ky, kz), 'x', KNEE_LUG + 0.55, 40.0, 72) + box(-5.0, 35.0, ky - 2.0, ky + 20.0, -5.0, kz + 3.0)
+    kroom = kroom + hull([(x, y, z) for x, y in ((6.0, ky - 6.0), (10.5, ky - 8.6), (19.5, ky - 8.6), (24.0, ky - 6.0), (24.0, ky + 2.0), (6.0, ky + 2.0)) for z in (-5.0, kz - 0.5)])      # the front of the drum is bare
+    room = union([kroom, knee_sweep_room()])
+    out, done = [], M()
+    black = black ^ (th_loft(0.5) ^ domain)
+    for q, c in [(jh, CHROME), (jr, GREY), (silver_, CHROME), (gold, BRASS), (black, BLACK), (drum, GREY), (trims, GREY_L), (shells, SILVER), (core, DARK)]:
+        q = q - done - room
+        done = done + q
+        out.append((q, c))
+    return out
 
 # ---- second stage: the outer calf shell carries a leaf, a slab of the shell's own back that lies against the bay floor and swings out beside it on the robot, so the
 # calf flares further at the ankle without taking any more room in the truck
@@ -2767,36 +2837,59 @@ def leaf_move(key):
     return kin.rot_move('calfl_', (L['x'] - L['uh'], 0, L['Z'] + L['h']), (0, 1, 0), 180)
 
 def thigh_body():
-    """Side A thigh: a squared, sculpted silver armour block with copper rams down its inner side and a round hip joint. Domed top (rocks under the carrier
-    for the abduction hinge: silver pin along Z through the carrier's tongue, which turns in a fan-shaped slot, clicks at ABD_CLICKS); the dark, toothed knee knuckle at the
-    back of its bottom face (the knee pawl clicks into it every 15 deg)."""
+    """Side A thigh: curved silver shells round a ringed core, with rams, hoses and a drum showing between them. Domed top (rocks under the carrier for the
+    abduction hinge: silver pin along Z through the carrier's tongue, which turns in a fan-shaped slot, clicks at ABD_CLICKS). Its lower end curves round the knee:
+    the dark toothed knee knuckle hangs there, in full view, between the two drum caps of the knee block (the knee pawl clicks into it every 15 deg)."""
     ax, ay = ABD_PIV; ky, kz = KNEE_AX; hi = ABD_CLICKS[-1]
     domain = union([cyl((ax, ay, 35.5), 'z', ABD_R, 60.0, 160), box(-10.0, 50.0, ay, 300.0, 0.0, 80.0)]) ^ box(0.0, 30.0, 150.0, ky, 0.0, 80.0)   # domed top
     tong = union([box(10.6 - SC, 19.4 + SC, 147.0, ay, 31.5 - SC, 39.5 + SC), cyl((ax, ay, 35.5), 'z', 4.4 + SC, 8.6, 48)])
     fan = union([rot_about(tong, (ax, ay, 35.5), 'z', a) for a in np.linspace(-1.5, hi + 1.5, 13)])          # fan slot for the tongue
-    kc = (15.0, ky, kz)                                                                        # knee knuckle: toothed, at the back of the bottom face, between the knee block's lugs
-    neck = hull([(x, y, z) for x in (7.4, 22.6) for y, z in ((179.6, 41.5), (ky, 39.7), (ky, 45.1), (182.4, 45.1), (179.6, 42.5))]) ^ box(0.0, 30.0, 170.0, ky, 0.0, 80.0)
+    kc = (15.0, ky, kz)
+    neck = hull([(x, y, z) for x in (7.0, 23.0) for y, z in ((174.0, kz - 3.0), (ky, kz - 3.6), (ky, kz + 2.6), (174.0, kz + 6.0))])
     kn = union([neck, cyl(kc, 'x', RATCHET_R, 17.0, 96)])
     cuts = cyl(kc, 'x', 2.0 + 0.35, 30.0, 40) + grooves_on(kc, 'x', GROOVE_C, list(range(0, 91, 15)), 17.0, 'yz') + union([radial_box(kc, KEY_ANG + a, KEY_TOOTH_X[0] - 0.3, 26.0, 4.85, 6.6, 1.7) for a in KNEE_LOCKS])   # bore, teeth, knee lock slots
-    lug = union([cyl(((xa + xb) / 2, ky, kz), 'x', KNEE_LUG + 0.4, xb - xa, 64) for xa, xb in ((3.2, 6.5), (23.5, 26.8))])                        # room for the lugs
+    tube = lambda x0, x1, r, r2: cyl(((x0 + x1) / 2, ky, kz), 'x', r, x1 - x0, 72) - cyl(((x0 + x1) / 2, ky, kz), 'x', r2, x1 - x0 + 1.0, 72)
+    bands = tube(8.6, 9.8, 6.1, 5.2) + tube(10.8, 12.0, 6.1, 5.2) + tube(18.0, 19.2, 6.1, 5.2) + tube(20.2, 21.4, 6.1, 5.2)      # bright rings on the drum
+    lug = union([cyl(((xa + xb) / 2, ky, kz), 'x', KNEE_LUG + 0.4, xb - xa, 64) for xa, xb in ((3.2, 6.5), (23.5, 26.8))])                        # room for the drum caps
     holes = union([fan, kn, cuts, lug, dimple_ring([(ax + FACE_DET['abd'] * np.sin(np.radians(g)), ay - FACE_DET['abd'] * np.cos(np.radians(g)), 39.5 + SC) for g in ABD_CLICKS], 0.75)])
-    P = [(q - holes, c) for q, c in thigh_armour(domain)]
-    return keep(P + [(kn - cuts - lug, DARK), (cyl((ax, ay, 35.5), 'z', 2.0, 11.0, 32), SILVER)])      # knuckle; abduction pin (fused to the slot walls)
+    P = [(q - holes - box(-5.0, 35.0, 140.0, ky, -5.0, 14.95), c) for q, c in thigh_armour(domain)]        # (the front stays 1.1 mm behind the shin's guard slot)
+    knu = kn - cuts - lug
+    mid = knu ^ box(13.2, 16.8, ky - 20.0, ky + 20.0, kz - 20.0, kz + 20.0)
+    P = P + [(knu - bands - mid, GREY), (knu ^ bands, CHROME), (mid - bands, BRASS), (cyl((ax, ay, 35.5), 'z', 2.0, 11.0, 32), SILVER)]      # knuckle; abduction pin (fused to the slot walls)
+    room = deck_sweep(); P = keep([(q - room, c) for q, c in P])
+    loose = [d for d in union([q for q, c in P]).decompose() if d.volume() < 20.0]      # crumbs the cuts left hanging on nothing
+    return keep([(q - union(loose), c) for q, c in P]) if loose else P
 
 def knee_block():
-    """Side A knee block: hangs on the knee pin (silver, fused to its two grey lugs) at the back of the thigh's bottom; its
-    body and back tail slide in the shin's hollow (the shin-slide detent bump is on its back). The knee bends back
-    0..90 deg; at 0 the thigh's bottom face rests on it (no hyperextension)."""
+    """Side A knee block: the shin's half of the knee joint. Two big drum caps (rim, sunk face, bolt heads, hub) on the knee pin, one either side of the thigh's
+    toothed drum, joined below it by a yoke that carries the lock key, the pawl and two brass rams; behind, the tail that slides in the shin's hollow (the shin-slide
+    detent bump is on its back). The knee bends back 0..90 deg."""
     ky, kz = KNEE_AX
-    kb = union([rbox(TH_X[0], TH_X[1], ky + 0.3, 192.0, 33.6, TH_Z[1], 0.8), rnd(hull(thigh_ring(ky + 0.3, 5.4, 24.6, 22.4, 38.0, 3.4, 0.5) + thigh_ring(192.0, 6.0, 24.0, 23.2, 38.0, 3.4, 0.5)), 0.5), rbox(4.0, 26.4, 191.0, 219.0, 34.8, TH_Z[1], 0.6)])
-    kb = kb - cyl((15.0, ky, kz), 'x', RATCHET_R + 0.4, 17.8, 96) - box(1.5, 28.5, ky - 1.0, ky + 6.4, kz, 56.0) - union([cyl((x, ky, kz), 'x', KNEE_LUG, 3.0, 72) for x in (4.9, 25.1)])
+    yoke = rnd(hull([(x, y, z) for x in (TH_X[0], TH_X[1]) for y, z in ((ky + 1.2, kz - 9.3), (ky + 1.2, kz - 3.0), (ky + 7.0, kz - 11.2), (ky + 10.6, kz - 11.2), (ky + 10.6, kz + 4.0), (ky + 6.4, kz + 6.0))]), 0.5)
+    back = hull([(x, y, z) for x in (9.0, 21.0) for y, z in ((ky + 6.4, kz + 3.0), (KB_TAIL_Y + 1.0, 36.0), (KB_TAIL_Y + 1.0, TH_Z[1]), (ky + 9.0, TH_Z[1] - 6.0))])
+    tail = rbox(4.0, TH_X[1], KB_TAIL_Y, 219.0, 34.8, TH_Z[1], 0.6) + box(9.0, 21.0, KB_TAIL_Y - 2.0, KB_TAIL_Y + 1.0, 36.0, TH_Z[1])
+    kb = union([yoke, back, tail])
+    kb = kb - cyl((15.0, ky, kz), 'x', RATCHET_R + 0.4, 17.8, 96) - union([cyl((x, ky, kz), 'x', KNEE_LUG, 3.0, 72) for x in (4.9, 25.1)])
     kb = kb - box(12.0, 18.0, ky + 5.9, ky + 8.15, kz - 9.9, kz + 1.0)                                 # slot for the knee pawl
+    for x in (7.4, 22.6):                                                                              # a panel either side of the pawl, sunk in the yoke's face
+        kb = kb - box(x - 1.7, x + 1.7, ky + 7.2, ky + 12.0, kz - 13.0, kz - 10.4)
     kb = kb - key_channel()
     P = [(kb, DARK)]
+    for x in (7.4, 22.6):                                                                              # the rams in them: rod and collar
+        rod_ = cyl((x, ky + 9.0, kz - 9.9), 'y', 0.8, 5.0, 20) - key_channel()
+        P.append((rod_, AMB)); P.append((cyl((x, ky + 10.2, kz - 9.9), 'y', 1.15, 1.4, 20) - key_channel(), SILVER))
+    P.append((cyl((15.0, ky + 2.6, kz - 8.6), 'x', 2.1, 9.0, 32) - key_channel() - cyl((15.0, ky, kz), 'x', RATCHET_R + 0.4, 17.8, 96), SILVER))      # a bright sleeve across the yoke
     for xa, xb in ((TH_X[0], 6.2), (23.8, TH_X[1])):
-        lug = union([cyl(((xa + xb) / 2, ky, kz), 'x', KNEE_LUG, xb - xa, 72), box(xa, xb, ky + 0.3, 192.0, kz - 6.5, kz - 0.4)]) - key_channel(); xf, sg = (xa, 1) if xa < 15.0 else (xb, -1)
-        lug = lug - (cyl((xf, ky, kz), 'x', 4.9, 1.2, 64) - cyl((xf, ky, kz), 'x', 4.2, 2.0, 64))                          # the round joint cover: a rim, a groove, a hub
-        P.append((lug - box(0.0, 30.0, 192.0, 200.0, 30.0, 60.0), GREY_D)); P.append((cyl((xf + sg * 0.5, ky, kz), 'x', 2.6, 0.9, 48) - cyl((xf, ky, kz), 'x', 1.3, 0.8, 32), GREY))
+        xf, sg = (xa, 1) if xa < 15.0 else (xb, -1)
+        lug = union([cyl(((xa + xb) / 2, ky, kz), 'x', KNEE_LUG, xb - xa, 72), box(xa, xb, ky + 0.3, ky + 8.0, kz - 5.0, kz + 2.0)]) - key_channel()
+        ring = lambda r0, r1, d: cyl((xf, ky, kz), 'x', r1, 2 * d, 64) - cyl((xf, ky, kz), 'x', r0, 2 * d + 1.0, 64)
+        lug = lug - ring(3.0, 5.4, 0.8)                                                                # a sunk face inside the rim
+        heads = union([cyl((xf + sg * 0.55, ky + 4.15 * np.cos(t), kz + 4.15 * np.sin(t)), 'x', 0.55, 0.7, 12) for t in np.radians([15, 75, 135, 195, 255, 315])])
+        face = cyl((xf + sg * 0.5, ky, kz), 'x', 3.0, 0.9, 48) - cyl((xf, ky, kz), 'x', 1.7, 1.1, 32)
+        sunk = cyl((xf, ky, kz), 'x', 5.4, 3.0, 64) - cyl((xf, ky, kz), 'x', 3.0, 4.0, 64)
+        sunk = (lug ^ sunk) - heads
+        hub = cyl((xf + sg * 0.5, ky, kz), 'x', 1.4, 1.0, 32) - cyl((xf, ky, kz), 'x', 0.5, 0.6, 16)
+        P.append((lug - hub - face - heads - sunk, GREY_L)); P.append((sunk - key_channel(), DARK)); P.append((heads - key_channel(), CHROME)); P.append((face - key_channel(), BRASS)); P.append((hub - key_channel(), CHROME))
     P.append((cyl((15.0, ky, kz), 'x', 2.0, 22.4, 40), SILVER))                                         # knee pin
     P.append((union([M.sphere(0.55, 16).translate([KB_BUMP_X, KB_BUMP_Y, TH_Z[1] - 0.15]), box(KB_BUMP_X - 0.6, KB_BUMP_X + 0.6, KB_BUMP_Y - 0.6, KB_BUMP_Y + 0.6, TH_Z[1] - 0.5, TH_Z[1] - 0.1)]), GREY_D))
     return P
@@ -3280,10 +3373,10 @@ GROUPS = dict(          # truck part -> what it is on the sheet (the robot part 
     guard_="mudguard over both rear wheels with the truck's yellow corner cap: folds 72 degrees in beside the shin and stands off it at an angle as the flared calf armour on the robot",
     mirr_='side mirror on two arms: folds 90 degrees back against the side window, and stays there on the robot', slink_='shoulder link: hidden behind the front wheel; its shaft slides, turns and locks in the cab side', 
     sleeve_="lower section of the exhaust's heat shield: slides 20 mm up over the upper section, clear of the arm", fin_='long fin on the side of the helmet: lies low beside the head in the cab and slides 9 mm up and back on a rib', farm_='elbow guard and elbow: the orange panel behind the front wheel with its two points, the bodies of both silver tanks, a light grey collar behind the elbow, and the pin in the round dark elbow. In the truck it is the side under the door', fist_='fist in one piece, closed and empty: four fingers in a row and the thumb across them; slides 19 mm out of the end of the lower door',  cab="lower cab: cab floor and door bases; carries the shoulder shafts, the round boss the upper cab turns on, and under its floor the bar the waist latch closes over. Its front wall, under the hood in the truck, is the robot's lower back: dark stepped plates with a row of light grey vertebra plates down the middle", roof="roof hatch: the middle of the cab roof and fairing; opens 180 degrees back and lies behind the robot's head. Its front end, hidden against the light bar, is green: the robot's collar over the spine plate", neck='collar under the head: swings up out of the cab with it', head='the robot\'s head: stored face down in the cab under the roof hatch; turns on its post',
-    hood='front half of the raised middle of the hood: carries the grille; folds flat against the rear half, out of sight behind the grille', grille="grille in one piece: a light grey frame with bevelled corners, seven broad slats and a small vent scoop in its cap. It narrows to the bottom: the robot's abs. The headlights slide on its back; its foot stands in a socket in the front of the skirt", door_='lower half of the cab door: turns 180 degrees under the elbow and is the inner half of the forearm, orange and light grey armour on all its hidden sides. The fist lies in it', lamp_='headlight block: light grey cap, a tall amber lamp and a narrow one below it in black, one solid piece. It slides 13 mm in behind the grille, so its two lamps stand close beside the abs', fender_='shoulder and upper arm in one: mudguard in one angular arch, the orange shoulder body hidden under the hood, a light grey eight-sided upper arm that narrows to the elbow, and the round dark elbow drum', crown_='top of the mudguard over the wheel: slides 17 mm in on two tongues, bares the wheel and closes the lower end of the orange shoulder; it carries the end of the hood\'s side piece beside the windshield', vent_='shoulder cap: stored in the empty engine bay; a swept orange housing with a raised plate, closed black louvres and a raised lip; slides 20 mm up out of the shoulder', shell_='silver face of the front tank: folds 180 degrees back on an upright hinge onto the rear tank; its hidden side is the light grey louvred armour plate on the outside of the forearm', wing_="shoulder plate: the hood's side piece with its long crease and small black intake, on a hidden post; lifts, turns 112 degrees outwards and drops back in, where a key locks it. It covers the whole front of the shoulder; its green trim band, hidden in the truck, runs along the lower edge of the shoulder", bump_='half of the front bumper: large bevelled corner, dark fog-lamp field, half of the number field and a tow hook; folds 180 degrees round, lies flat behind the shoulder and closes its back', fwh_='front wheel', warm_='wheel arm: a short link on two pins in the shoulder, hidden behind the front wheel; swings 90 degrees out to a click and carries the wheel to the outer upper side of the shoulder', wknk_='knuckle on two pins at the end of the wheel arm, with the axle the wheel turns on; keeps the wheel upright while the arm swings', fplate_='forearm plate: orange with a dark double line; lies in the underside of the door in the truck and slides 9 mm up over the hollow under the elbow', pipe_='exhaust pipe: plain polished pipe with a slanted top; sinks 18 mm into its heat shield on the robot', stack_='exhaust: upright perforated heat shield; slides up on the rail of its arm and stands beside the head', thigh_='thigh: squared silver armour with a creased raised plate under a slanted top edge, an upright slot, louvres, a sloping lip over the knee, copper rams and a hose down the inner side and a round hip joint; domed top on the abduction pin, dark round knee joint with its toothed knuckle', rbody_="inner half of the green rear body = shin. In the truck its top is the flat dark deck with a long rail, between the rails a grey louvred plate, a ribbed channel and a square plate: the back of the robot's leg. Underneath, hidden in the truck, is the shin's front: a light grey V with a square panel, an amber lamp, silver ribs, a square lower plate and green facets on both sides", pod_='wheel pod: a plate with both rear wheels, the round housing of its pivot and the hinges of the mudguard; pulls out, turns 180 degrees and presses back in, so the wheels are at the back of the leg, outside the shin', rwh1_='first rear wheel', rwh2_='second rear wheel', tail_="half of the truck's rear face with a red tail lamp = the boot's body: dark grey, the instep with light grey blocks and an orange stripe; the rear face is its sole (on the ankle block)",
+    hood='front half of the raised middle of the hood: carries the grille; folds flat against the rear half, out of sight behind the grille', grille="grille in one piece: a light grey frame with bevelled corners, seven broad slats and a small vent scoop in its cap. It narrows to the bottom: the robot's abs. The headlights slide on its back; its foot stands in a socket in the front of the skirt", door_='lower half of the cab door: turns 180 degrees under the elbow and is the inner half of the forearm, orange and light grey armour on all its hidden sides. The fist lies in it', lamp_='headlight block: light grey cap, a tall amber lamp and a narrow one below it in black, one solid piece. It slides 13 mm in behind the grille, so its two lamps stand close beside the abs', fender_='shoulder and upper arm in one: mudguard in one angular arch, the orange shoulder body hidden under the hood, a light grey eight-sided upper arm that narrows to the elbow, and the round dark elbow drum', crown_='top of the mudguard over the wheel: slides 17 mm in on two tongues, bares the wheel and closes the lower end of the orange shoulder; it carries the end of the hood\'s side piece beside the windshield', vent_='shoulder cap: stored in the empty engine bay; a swept orange housing with a raised plate, closed black louvres and a raised lip; slides 20 mm up out of the shoulder', shell_='silver face of the front tank: folds 180 degrees back on an upright hinge onto the rear tank; its hidden side is the light grey louvred armour plate on the outside of the forearm', wing_="shoulder plate: the hood's side piece with its long crease and small black intake, on a hidden post; lifts, turns 112 degrees outwards and drops back in, where a key locks it. It covers the whole front of the shoulder; its green trim band, hidden in the truck, runs along the lower edge of the shoulder", bump_='half of the front bumper: large bevelled corner, dark fog-lamp field, half of the number field and a tow hook; folds 180 degrees round, lies flat behind the shoulder and closes its back', fwh_='front wheel', warm_='wheel arm: a short link on two pins in the shoulder, hidden behind the front wheel; swings 90 degrees out to a click and carries the wheel to the outer upper side of the shoulder', wknk_='knuckle on two pins at the end of the wheel arm, with the axle the wheel turns on; keeps the wheel upright while the arm swings', fplate_='forearm plate: orange with a dark double line; lies in the underside of the door in the truck and slides 9 mm up over the hollow under the elbow', pipe_='exhaust pipe: plain polished pipe with a slanted top; sinks 18 mm into its heat shield on the robot', stack_='exhaust: upright perforated heat shield; slides up on the rail of its arm and stands beside the head', thigh_='thigh: curved silver shells round a dark ringed core, parted by long gaps; brass rams, hoses and a drum show between them; a round hip joint at the top and the toothed knee drum at the bottom; domed top on the abduction pin', rbody_="inner half of the green rear body = shin. In the truck its top is the flat dark deck with a long rail, between the rails a grey louvred plate, a ribbed channel and a square plate: the back of the robot's leg. Underneath, hidden in the truck, is the shin's front: a light grey V with a square panel, an amber lamp, silver ribs, a square lower plate and green facets on both sides", pod_='wheel pod: a plate with both rear wheels, the round housing of its pivot and the hinges of the mudguard; pulls out, turns 180 degrees and presses back in, so the wheels are at the back of the leg, outside the shin', rwh1_='first rear wheel', rwh2_='second rear wheel', tail_="half of the truck's rear face with a red tail lamp = the boot's body: dark grey, the instep with light grey blocks and an orange stripe; the rear face is its sole (on the ankle block)",
     pec_='half of the windshield, one solid block: a large dark window with a wiper in a thick orange frame with bevelled corners, a light grey brow plate with two bolts along its top (flat under the roof bar in the truck) and a dark chin. It swings 44 degrees on one slanted print-in-place hinge at the foot of the glass, so the raked window stands upright and its outer end goes 22 degrees back: one side of the V of the chest. Closed in the truck the two halves are flat', sarm_='exhaust arm: on a pin on the back of the upper cab, with the rail the heat shield slides on; swings 90 degrees in',
     bshelf_='back skirt bracket: lies in the truck\'s deck; swings 270 degrees up, back and down behind the hip. The arm on its back carries the back of the torso, its lower edge leans on the skirt', bskirt_='back skirt flap: green plate with a slanted amber lamp, hinged on the bracket; lifts when the thigh swings back', latch='waist latch: the light grey plate with the amber tongue on the skirt\'s back is a lever; pressed in, its hook holds the torso down on the skirt',
-    hpawl_='hip pawl: spring finger in the skirt that clicks into the hip knuckle', hipj_='hip yoke: toothed hip knuckle, plate over the thigh, twist post', tcap_='twist carrier: turns under the hip plate, rocks on the thigh dome', kneeb_='knee block: hangs on the knee pin, slides in the shin', kpawl_='knee pawl: spring finger in the knee block', klock_='yellow knee lock key: push-push bar through the knee block, its tooth locks the knee at 0/30/60/90 deg', ankle_='ankle tongue with its fork and the light grey steps in front of it (slides out of the shin)', anklb_='ankle block with the grey tongue over the instep: gimbal between the ankle tongue and the foot', heel_="end of the truck's deck = the boot's heel block (slides back)", toe_="lower rear panel half = the boot's toe: two light grey blocks with black between them on a black sole, stored inside the foot (slides forward)", knee_='knee piece: dark ribs between two orange bars; slides up out of the slot behind the V', cheek_="outer side of the boot: the truck's tail corner with the second red lamp and the mud flap, folds up on a hinge")
+    hpawl_='hip pawl: spring finger in the skirt that clicks into the hip knuckle', hipj_='hip yoke: toothed hip knuckle, plate over the thigh, twist post', tcap_='twist carrier: turns under the hip plate, rocks on the thigh dome', kneeb_='knee block: the two drum caps on the knee pin and the yoke under them (lock key, pawl, rams); its tail slides in the shin', kpawl_='knee pawl: spring finger in the knee block', klock_='yellow knee lock key: push-push bar through the knee block, its tooth locks the knee at 0/30/60/90 deg', ankle_='ankle tongue with its fork and the light grey steps in front of it (slides out of the shin)', anklb_='ankle block with the grey tongue over the instep: gimbal between the ankle tongue and the foot', heel_="end of the truck's deck = the boot's heel block (slides back)", toe_="lower rear panel half = the boot's toe: two light grey blocks with black between them on a black sole, stored inside the foot (slides forward)", knee_='knee guard: two silver horns and a slot with a brass ram; slides up out of the slot behind the V and stands in front of the knee drum', cheek_="outer side of the boot: the truck's tail corner with the second red lamp and the mud flap, folds up on a hinge")
 
 def _dark_in(reg, P, c=BLACK):
     """The pieces, with everything inside a region in one dark piece."""
@@ -3416,7 +3509,7 @@ def add_strokes(m):
     m.stroke('Legs', f'heels: each heel (the end of the deck) slides {HEEL_SLIDE:.1f} mm back on a tongue (detents at both ends)',
              kin.slide_move('heel_', (0, 0, HEEL_SLIDE)))
     m.stroke('Legs', 'boots: the outer side of each boot (tail corner with the mud flap) folds 90 degrees up on its hinge and stands beside the ankle', kin.rot_move('cheek_', (*CH_AX, 0), (0, 0, 1), -90.0))
-    m.stroke('Legs', f'knees: each knee piece slides {KN_UP:.0f} mm up from behind the V and stands between its arms', kin.slide_move('knee_', (0, -KN_UP, 0)))
+    m.stroke('Legs', f'knees: each knee guard slides {KN_UP:.0f} mm up from behind the V and stands between its arms, in front of the knee drum', kin.slide_move('knee_', (0, -KN_UP, 0)))
     m.stroke('Arms', 'arms: each side turns 90 degrees down on the shoulder joint: fender on top with the wheel behind it, forearm hanging', kin.rot_move('fender_', (24.0, *SHT), (1, 0, 0), -90.0))
     m.stroke('Arms', 'bumper: each half folds 180 degrees round and lies flat behind its shoulder', kin.rot_move('bump_', (31.0, *BUMP_H), (1, 0, 0), 180.0))
     m.stroke('Arms', f'shoulder tops: the vent housing slides {VUP:.0f} mm up out of each shoulder on its T rail', kin.slide_move('vent_', (0, -VUP, 0)))
@@ -3454,7 +3547,6 @@ SKINS = {
     'crown_': [(48.0, 49.3, 68.0, 71.0, 28.9, 32.2)], 'bshelf_': [(12.5, 15.8, 134.3, 135.3, 54.1, 55.3)], 'farm_': [(39.4, 40.5, 95.7, 102.9, 29.1, 36.1), (42.8, 47.2, 78.6, 80.1, 20.0, 23.3), (37.8, 38.9, 81.2, 84.0, 31.9, 32.9, 0.5), (37.8, 38.9, 121.6, 124.0, 31.3, 32.3, 0.5)],
     'door_': [(33.3, 34.5, 87.6, 97.0, 40.2, 47.6), (15.9, 18.7, 75.3, 80.3, 33.4, 36.0), (16.2, 17.3, 85.8, 87.4, 33.8, 35.9), (31.7, 34.4, 74.4, 76.7, 33.4, 39.8)],
     'stack_': [(39.8, 48.3, 122.9, 128.5, 82.0, 83.7), (40.1, 45.8, 118.8, 120.9, 57.4, 80.4), (40.1, 45.8, 130.4, 132.6, 57.4, 80.4)],
-    'kneeb_': [(11.5, 18.5, 192.1, 193.8, 41.5, 47.1), (3.4, 4.6, 191.3, 192.2, 43.0, 48.0), (25.4, 26.6, 187.6, 192.2, 40.3, 48.0)],
     'rbody_': [(28.2, 29.5, 138.7, 141.7, 21.7, 25.6), (1.0, 1.9, 203.2, 207.7, 48.3, 50.3)], 'guard_': [(30.6, 31.6, 234.3, 249.2, 53.7, 55.4)], 'ankle_': [(8.8, 21.2, 223.3, 224.4, 31.0, 32.3)],
     'tail_': [(7.9, 9.4, 230.1, 231.2, 32.7, 38.7), (20.6, 22.1, 230.1, 231.2, 32.7, 38.7), (24.2, 26.4, 233.1, 240.4, 21.5, 38.7), (29.6, 31.1, 249.2, 250.2, 28.7, 38.9), (7.9, 23.0, 234.7, 236.7, 4.5, 5.4)],
     'cheek_': [(32.2, 40.2, 249.1, 250.2, 23.8, 29.7), (32.2, 33.4, 249.1, 250.2, 37.7, 42.7)]}
@@ -3601,15 +3693,15 @@ POSES = [
 # named poses (values on the clicks): {key: (side A, side B)}; checked by pose_check_h.py, offered in the viewer
 PRESETS = {      # every preset sits on lock positions (hip -45/0/45, knee 0/30/60/90), so the toy holds it; the arms are swung clear of the legs
     'Wide stance': {'abd': (22, 22), 'ank_z': (11, 11), 'twist': (15, 15), 'arm': (45, 45), 'elbow': (30, 30)},
-    'Lunge': {'abd': (0, 0), 'twist': (0, 0), 'ank_z': (0, 0), 'hip': (45, 0), 'knee': (90, 0), 'ank_x': (0, -15), 'arm': (60, 45), 'elbow': (0, 30)},
-    'Kneel': {'abd': (0, 0), 'twist': (0, 0), 'ank_z': (0, 0), 'hip': (45, 0), 'knee': (90, 0), 'ank_x': (15, 0), 'arm': (60, 30), 'elbow': (0, 60)},
-    'Deep crouch': {'abd': (0, 0), 'twist': (0, 0), 'ank_z': (0, 0), 'hip': (45, 45), 'knee': (90, 90), 'ank_x': (15, 15), 'arm': (75, 75)},
+    'Lunge': {'abd': (11, 0), 'twist': (0, 0), 'sskirt': (10, 0), 'ank_z': (11, 0), 'hip': (45, 0), 'knee': (90, 0), 'ank_x': (0, -15), 'arm': (60, 45), 'elbow': (0, 30)},
+    'Kneel': {'abd': (11, 0), 'twist': (0, 0), 'sskirt': (10, 0), 'ank_z': (11, 0), 'hip': (45, 0), 'knee': (90, 0), 'ank_x': (15, 0), 'arm': (60, 30), 'elbow': (0, 60)},
+    'Deep crouch': {'abd': (11, 11), 'twist': (0, 0), 'sskirt': (10, 10), 'ank_z': (11, 11), 'hip': (45, 45), 'knee': (90, 90), 'ank_x': (15, 15), 'arm': (75, 75)},
     'Kick': {'abd': (0, 0), 'twist': (0, 0), 'ank_z': (0, 0), 'hip': (45, 0), 'knee': (0, 0), 'ank_x': (-15, 0), 'arm': (60, 45), 'elbow': (0, 30)},
     'Legs straight': {'abd': (0, 0), 'twist': (0, 0), 'ank_z': (0, 0), 'arm': (0, 0)},
     'Arms forward': {'arm': (90, 90)},
     'Guard': {'arm': (30, 60), 'elbow': (60, 30), 'head': (30, 30)}}
 
-SKIRT_LIFT = ((0, 15, 30, 45), (0, 0, 5, 26))      # hip forward (deg) -> front skirt lift (deg)
+SKIRT_LIFT = ((0, 15, 30, 45), (0, 0, 5, 35))      # hip forward (deg) -> front skirt lift (deg)
 
 BACK_LIFT = ((0, 15, 30, 45), (0, 20, 45, 60))       # hip back (deg) -> back skirt lift (deg)
 
