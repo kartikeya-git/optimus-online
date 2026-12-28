@@ -2741,7 +2741,13 @@ def th_back_room():
     mid = [(158.0, 80.0), (160.3, 80.0), (160.6, 38.8), (163.0, 37.5), (165.0, 39.7), (167.0, 41.7), (170.0, 40.0), (173.0, 38.0), (177.0, 37.3), (181.0, 35.5), (183.6, 35.2), (184.4, 27.8), (188.0, 27.8), (200.0, 27.8), (200.0, 80.0)]
     side = [(158.0, 80.0), (160.3, 80.0), (160.6, 38.8), (163.0, 37.5), (165.0, 39.7), (167.0, 43.0), (171.0, 43.7), (178.0, 43.7), (178.6, 28.0), (182.0, 25.6), (188.0, 22.6), (200.0, 22.6), (200.0, 80.0)]
     pr = lambda q, x0, x1: M.extrude(ccw(q), x1 - x0).transform([[0, 0, 1, x0], [1, 0, 0, 0], [0, 1, 0, 0]])
-    return union([pr(mid, 9.4, 20.6), pr(side, -5.0, 9.4), pr(side, 20.6, 35.0)])
+    # the knee block's tail, turned through the bend (its hull, 0.4 bigger): it is wider than the outline above between x 9 and 11.4
+    ky, kz = KNEE_AX
+    tail_ = union([q for q, c in knee_block()]) ^ box(8.0, 22.0, ky + 4.0, ky + 60.0, kz - 2.0, 80.0)
+    v = np.asarray(tail_.hull().to_mesh().vert_properties)[:, :3]
+    fat = M.hull_points(np.concatenate([v + np.array(d) for d in ((0.4, 0, 0), (-0.4, 0, 0), (0, 0.4, 0), (0, -0.4, 0), (0, 0, 0.4), (0, 0, -0.4))]).astype(np.float32))
+    swept = union([rot_about(fat, (15.0, ky, kz), 'x', float(a)) for a in np.arange(0.0, 90.1, 3.0)]) ^ box(-5.0, 35.0, 150.0, ky - 6.0, 31.0, 80.0)
+    return union([pr(mid, 9.4, 20.6), pr(side, -5.0, 9.4), pr(side, 20.6, 35.0), swept])
 
 def deck_sweep():
     """The path of the deck's upper end as the knee bends (with the clearance): the thigh and the twist block above it make room, so the knee can reach 90."""
