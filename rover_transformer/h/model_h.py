@@ -2229,13 +2229,34 @@ def ankle_draw(y):
 def inner_side():
     """The leg's inner side: three large green plates with bevelled edges over a dark ground, a black vent and a small amber marker. In the truck it lies against the other half."""
     P = []; bed = [(142.0, 18.4), (142.0, 50.6), (229.2, 50.6), (229.2, 18.4)]
-    at = lambda u, v, h: (h + float(ankle_draw(u)), u, v); pl = lambda q, c, e=0.9, x=0.32, f=2.4: (ringed(q, [(0, f), (0, x + e), (e, x)], at), c)
-    P.append(pl([(142.4, 19.0), (142.4, 50.0), (165.6, 50.0), (180.4, 35.4), (180.4, 26.0), (174.0, 19.0)], GREEN))
-    v = [(190.0, 30.0), (200.4, 30.0), (203.0, 32.6), (203.0, 40.0), (190.0, 40.0)]
-    g = pl([(183.0, 36.4), (169.4, 50.0), (206.0, 50.0), (209.6, 46.4), (209.6, 24.4), (206.4, 21.0), (183.0, 23.6)], GREEN)
-    P.append((g[0] - ringed(v, [(0, 5.0), (0, -3.0)], at), GREEN)); P.append((ringed(v, [(0.05, 3.0), (0.05, 1.5)], at), BLACK)); P += [(ringed([(190.8, z), (202.0, z), (202.0, z + 1.3), (190.8, z + 1.3)], [(0, 2.0), (0, 1.1), (0.4, 0.8)], at), GREY_D) for z in (31.6, 34.4, 37.2)]
-    P.append(pl([(212.0, 22.0), (212.0, 50.0), (222.0, 50.0), (228.8, 42.0), (228.8, 24.0), (225.0, 19.4), (214.0, 19.4)], GREEN))
-    a = [(149.0, 41.6), (156.4, 41.6), (156.4, 44.4), (149.0, 44.4)]; P[0] = (P[0][0] - ringed(a, [(0, 1.1), (0, -3.0)], at), GREEN); P.append((ringed(a, [(0.05, 1.4), (0.05, 0.5)], at), AMB))
+    at = lambda u, v, h: (h + float(ankle_draw(u)), u, v); pl = lambda q, c, e=0.8, x=0.32, f=2.4: (ringed(q, [(0, f), (0, x + e), (e, x)], at), c)
+    def plate_(q, x=0.32, c=GREEN, e=0.8, n=5): return pl(curve(q, n), c, e, x)
+    # a long back shell, a sweeping middle one, a front one and a pointed one over the ankle; the dark channel that parts them holds two rams and ribs
+    back_ = plate_([(142.6, 38.0), (142.6, 50.2), (142.6, 50.2), (176.0, 50.2), (190.0, 47.6), (184.0, 42.4), (170.0, 41.4), (156.0, 36.6)], 0.32)
+    lap = plate_([(143.4, 42.0), (156.0, 41.0), (170.0, 45.0), (178.0, 48.8), (160.0, 49.0), (143.4, 49.0)], 0.32)
+    mid = plate_([(142.6, 19.0), (142.6, 19.0), (168.0, 19.2), (190.0, 25.0), (204.0, 36.0), (217.0, 45.0), (222.0, 50.2), (222.0, 50.2), (210.0, 50.2), (198.0, 43.0), (184.0, 33.0), (164.0, 29.4), (142.6, 31.0), (142.6, 31.0)], 0.75)
+    top = plate_([(150.0, 21.0), (168.0, 21.6), (188.0, 28.0), (199.0, 36.6), (186.0, 31.0), (168.0, 26.6), (150.0, 27.4)], 0.32, GREEN, 0.45)
+    front = plate_([(188.0, 19.2), (188.0, 19.2), (214.0, 19.2), (226.0, 20.0), (228.8, 26.0), (228.8, 26.0), (216.0, 32.0), (204.0, 28.4)], 0.55)
+    ank = plate_([(208.0, 34.6), (220.0, 36.0), (228.8, 30.0), (228.8, 30.0), (228.8, 42.0), (222.0, 47.6), (214.0, 40.4)], 0.32)
+    mid = (mid[0] - bent_line([(146.0, 24.6), (170.0, 23.4), (188.0, 30.0), (202.0, 41.0), (214.0, 51.0)], 0.9, at, -0.6, -3.0), mid[1])
+    a = curve([(149.0, 44.0), (157.0, 44.6), (157.0, 46.6), (149.0, 46.4)], 2)
+    lap = (lap[0] - ringed(a, [(0, 0.6), (0, -3.0)], at), lap[1])
+    P += [(ringed(a, [(0.05, 1.0), (0.05, 0.45)], at), AMB), top, lap, (mid[0] - top[0], mid[1]), (back_[0] - lap[0], back_[1]), front, ank]
+    ramline = lambda pts, r, col: P.append((bead([at(u, v, 0.32 + r) for u, v in pts], r), col))
+    for pts, r, col in (([(146.0, 35.0), (162.0, 35.6)], 0.8, BRASS), ([(158.0, 35.4), (172.0, 37.0)], 0.6, CHROME), ([(186.0, 37.6), (204.0, 49.0)], 0.8, BRASS), ([(196.0, 44.0), (208.0, 51.0)], 0.6, CHROME),
+                        ([(176.0, 36.4), (196.0, 45.6)], 0.5, GREY_D)):
+        ramline(pts, r, col)
+    for y_, z_ in ((148.0, 33.0), (152.6, 33.2), (176.0, 38.6), (180.4, 40.4)):
+        P.append((ringed([(y_, z_), (y_ + 1.8, z_), (y_ + 1.8, z_ + 5.0), (y_, z_ + 5.0)], [(0, 1.2), (0, 0.34)], at), GREY_D))
+    zone = union([ringed(curve(q, 4), [(0, 3.2), (0, -1.0)], at) for q in ([(152.0, 32.0), (174.0, 32.6), (196.0, 43.0), (206.0, 50.0), (194.0, 49.0), (173.0, 40.0), (152.0, 36.0)], [(196.0, 20.0), (214.0, 31.0), (222.0, 42.0), (208.0, 38.0), (192.0, 25.0)])])
+    ribs_ = union([ringed([(y, 16.0), (y + 1.4, 16.0), (y + 8.4, 53.0), (y + 7.0, 53.0)], [(0, 2.3), (0, 0.34)], at) for y in np.arange(140.0, 222.0, 4.2)]) ^ zone
+    P.append((ribs_, GREY_D))
+    for y0_, y1_, f in ((143.0, 194.0, 0.6), (194.0, 206.0, 2.05)):          # the dark ground: over the thigh's hollow (to Y 194) only a shade below the plates, so the wall stays 1.2 mm
+        P.append((ringed([(y0_, 19.4), (y1_, 19.4), (y1_, 50.0), (y0_, 50.0)], [(0, 3.35 if f > 1.0 else 1.85), (0, f)], at), DARK))
+    done, out = M(), []
+    for q, c in P:
+        out.append((q - done, c)); done = done + q; done.num_tri()
+    P = out
     return P, hull([(x, y, z) for y in (141.0, 206.0) for x in (-2.0, 1.5) for z in (18.4, 50.6)]) + hull([(x + float(ankle_draw(y)) * (x > 0), y, z) for y in (206.0, 230.0) for x in (-2.0, 1.5) for z in (18.4, 50.6)])
 
 def knee_slot(c=0.0):
@@ -2261,6 +2282,17 @@ def knee_cap():
     P.append((M.sphere(0.5, 16).translate([15.0, y1 - 3.0, 13.1]), DARK))                        # slide detent
     return P
 
+def curve_band(pts, w):
+    """A smooth band w wide along the line pts (X, Y), as one outline."""
+    P = [np.array(q, float) for q in pts]; P = [2 * P[0] - P[1]] + P + [2 * P[-1] - P[-2]]; line = []
+    for p0, p1, p2, p3 in zip(P, P[1:], P[2:], P[3:]):
+        line += [0.5 * (2 * p1 + (p2 - p0) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (3 * p1 - p0 - 3 * p2 + p3) * t ** 3) for t in np.linspace(0.0, 1.0, 7)[:-1]]
+    line.append(P[-2]); L, R = [], []
+    for i, p in enumerate(line):
+        d = line[min(i + 1, len(line) - 1)] - line[max(i - 1, 0)]; n = np.array([-d[1], d[0]]) / np.linalg.norm(d)
+        L.append(tuple(p + n * w / 2)); R.append(tuple(p - n * w / 2))
+    return L + R[::-1]
+
 def deck():
     """The top of side A's rear body = the back of the robot's leg: a light grey spine in the middle of the leg, broad at the knee, stepped in beside a louvred channel, broad again
     at the square plate; angled green facets fall away from it to both edges. In the truck the two spines are the bed's two raised tracks."""
@@ -2275,13 +2307,63 @@ def deck():
     P.append((ringed(sq, [(0, 52.6), (0, DECK - 1.0), (1.0, DECK - 0.1)], f) - (ringed(g, [(0, DECK - 0.7), (0, 60.0)], f) - ringed(g, [(0.6, DECK - 1.6), (0.6, 61.0)], f)), GREY_L))
     P += [(flank(xm + 9.6, 55.6, 30.1, 51.6, 142.4, 163.4), GREEN), (flank(xm + 7.5, 55.4, 30.1, 51.0, 164.6, 203.2), GREEN), (flank(xm + 8.9, 55.6, 30.1, 51.4, 204.6, 221.0), GREEN)]
     P += [(flank(xm - 9.6, 55.6, 0.4, 53.4, 142.4, 160.0), GREEN), (flank(xm - 7.5, 55.4, 0.4, 53.2, 161.2, 203.2), GREEN), (flank(xm - 8.9, 55.6, 0.4, 53.4, 204.6, 221.0), GREEN)]
-    P.append((hull([(x, y, z) for x in (xm + 9.0, xm + 13.0) for y, z in ((178.0, 53.0), (192.0, 53.0))] + [(x, y, 54.9 - (x - 24.0) * 0.58) for x in (xm + 9.0, xm + 12.6) for y in (179.0, 191.0)]), GREEN))      # a second layer on the long facet
-    return P
+    return deck_sculpt(P)
+
+def deck_sculpt(P):
+    """Curved seams and two tapered channels a side carved into the green flanks (ribs and a ram lie in each): the back of the leg reads as lapping curved shells. Only cut into,
+    and never below Z 53.1 (the wall over the thigh's hollow)."""
+    green = [q for q, c in P if c == GREEN]; G = union(green)
+    skin = lambda d: (G - G.translate([0.0, 0.0, -d])) ^ box(-5.0, 35.0, 100.0, 260.0, 53.1, 70.0)
+    pz_ = lambda q: M.extrude(ccw(q), 30.0).translate([0.0, 0.0, 45.0])
+    mir = lambda q: [(30.0 - x, y) for x, y in q]
+    seam_at = lambda u, v, h: (u, v, 60.0 + h)
+    cuts, chans, adds = [], [], []
+    for side in (lambda q: q, mir):
+        big = curve([(22.6, 168.0), (22.6, 168.0), (26.6, 176.0), (28.4, 192.0), (27.6, 201.0), (27.6, 201.0), (23.6, 196.0), (22.4, 183.0)], 5)
+        chans.append(pz_(side(big)))
+        for q in ([(31.0, 146.0), (26.0, 160.0), (22.4, 174.0), (22.6, 194.0), (25.2, 208.0), (31.0, 217.0)], [(21.0, 149.0), (26.0, 156.0), (31.0, 158.0)], [(21.4, 212.0), (25.6, 218.0), (31.0, 228.0)], [(27.8, 167.0), (31.0, 178.0)]):
+            cuts.append(pz_(side(curve_band(q, 0.9))))
+    C = skin(1.8) ^ union(chans); S = skin(0.9) ^ union(cuts)
+    ribs = C ^ union([box(-5.0, 35.0, y, y + 1.2, 40.0, 70.0) for y in np.arange(171.0, 200.0, 3.3)]) ^ G.translate([0.0, 0.0, -0.8])
+    for side in (1.0, -1.0):
+        x = lambda u: 15.0 + side * u
+        ram_ = union([bead([(x(9.4), 171.0, 53.6), (x(11.4), 197.0, 52.6)], 0.7)]) ^ G
+        adds += [(ram_, BRASS)]
+    R = union([q for q, _ in adds])
+    cut_all = ((C - ribs - R) + S) - (G - G.translate([0.0, 0.0, 1.25]))             # and never within 1.25 mm of an underside
+    return [(q - cut_all, c) for q, c in P] + [((ribs - R) ^ G, GREY_D), (R, BRASS), ((G - G.translate([0.0, 0.0, -0.01]) if False else (C.translate([0.0, 0.0, -0.35]) - C)) ^ G, DARK)]
 
 def heel_wedge(c=0.0):
     """The corner between the shin's cut-off lower end and the heel (Y, Z), c clear of the shin: in the truck the heel fills it, so the bed is whole."""
     (y0, z0), (y1, z1) = CHAM; k = c * 0.414
     return [(y0 + c, z0 + k), (y1 + k + 0.6, z1 + c - 0.6), (y1 + k + 0.6, 70.0), (y0 + c, 70.0)]
+
+def outer_side(P, voids):
+    """The shin's outer side (under the mudguard in the truck, bare on the robot): green shells lapping down the calf, parted by two tapered channels with ribs and a ram in each and by
+    curved seams. Carved only; nothing comes within 1.25 mm of a hollow behind it."""
+    at = lambda u, v, h: (30.1 + h, u, v)
+    body = union([q for q, _ in P])
+    reg = lambda q, d: ringed(q, [(0, -d), (0, 1.0)], at)
+    near = voids ^ box(24.0, 30.0, 140.0, 210.0, 14.0, 53.0)
+    under = union([near.translate([d, 0.0, 0.0]) for d in (0.45, 0.85, 1.25)])
+    chans = [curve(q, 5) for q in ([(149.0, 37.0), (162.0, 34.6), (180.0, 36.4), (196.0, 41.0), (204.5, 46.0), (204.5, 46.0), (192.0, 46.4), (174.0, 43.4), (158.0, 43.0), (149.0, 45.0), (149.0, 45.0)],
+                                   [(166.0, 20.0), (166.0, 20.0), (180.0, 23.0), (194.0, 30.0), (204.0, 40.0), (204.0, 40.0), (193.0, 36.6), (180.0, 31.0), (170.0, 28.0)])]
+    tiers = [curve(q, 5) for q in ([(147.0, 20.0), (158.0, 21.0), (168.0, 27.0), (176.0, 33.0), (162.0, 31.6), (147.0, 32.0), (147.0, 32.0)], [(181.0, 19.0), (181.0, 19.0), (204.5, 19.0), (204.5, 34.0), (196.0, 26.0)])]
+    seams = union([bent_line(q, 0.9, at, 0.9, 1.0) for q in ([(147.0, 47.0), (166.0, 46.0), (186.0, 48.6), (204.0, 49.0)], [(158.0, 48.0), (162.0, 43.0)], [(188.0, 46.4), (192.0, 48.6)], [(150.0, 24.0), (157.0, 30.6)])])
+    boss = cyl((28.0, *POD_AT), 'x', 6.2, 10.0, 48)                                             # the pod's pivot boss stays whole
+    cut = union([reg(q, 1.7) for q in chans] + [reg(q, 0.9) for q in tiers] + [seams]) - under - boss
+    after = body - cut
+    skin = after ^ box(29.75, 30.6, 146.0, 205.0, 18.0, 49.6)                                                  # the paint on what is left facing outwards
+    flo = lambda qs, d, col: (union([ringed(q, [(0.02, -d - 0.4), (0.02, -d + 0.02)], at) for q in qs]) ^ after, col)
+    paint = [flo(chans, 1.7, DARK), flo(tiers, 0.9, GREEN_D)]
+    rest = union([q for q, _ in paint])
+    paint.append((skin - rest - union([reg(q, 2.2) for q in chans]), GREEN))
+    ribs = union([ringed([(y, 16.0), (y + 1.3, 16.0), (y + 7.3, 52.0), (y + 6.0, 52.0)], [(0, -1.9), (0, -0.55)], at) for y in np.arange(142.0, 204.0, 3.5)]) ^ union([reg(q, 1.7) for q in chans]) ^ body
+    rams = union([bead([at(u, v, -1.3) for u, v in q], 0.75) for q in ([(153.0, 40.8), (176.0, 40.0), (199.0, 44.4)], [(172.0, 24.4), (188.0, 30.0), (200.0, 38.0)])]) ^ body
+    cols = union([bead([at(u, v, -1.3) for u, v in q], 1.05) for q in ([(160.0, 40.5), (165.0, 40.3)], [(186.0, 29.2), (189.6, 31.0)])]) ^ body
+    relief = [(cols, CHROME), (rams - cols, BRASS), (ribs - rams - cols, GREY_D)]
+    used = union([q for q, _ in relief + paint])
+    return [(q - cut - used, c) for q, c in P] + relief + [(q - union([r for r, _ in relief]), c) for q, c in paint]
 
 def rear_body():
     """Side A half of the dark green rear body. Its core is the robot's shin: hollow for the thigh, the shin's front underneath, the deck on top. Beside it hangs the wheel
@@ -2304,6 +2386,7 @@ def rear_body():
     cut_ = cut_ + union([cyl((0.3 + MAG_D / 2 - 0.5, y, z), 'x', MAG_R, MAG_D + 1.0, 48) for y, z in mags])
     zone = box(-1.0, POD_X[0], 100.0, FOOT_CUT - SC, -5.0, 90.0) + box(-1.0, 32.7, 100.0, FOOT_CUT - SC, -5.0, 17.1)
     shin = keep([((q ^ zone) - cut_, c) for q, c in soft(P, 0.6) + inner]) + pod_boss()
+    shin = keep(outer_side(shin, cut_))
     front_ = rhull([(x, y, z) for x, y in ((28.6, 137.4), (30.9, 137.4), (31.6, 138.4), (31.6, 144.0), (28.6, 144.0)) for z in (11.2, 50.0)], 0.3) - box(20.0, 40.0, 130.0, 140.6, 30.1, 46.8)
     shin.append((front_ - cut_, GREEN_D))      # a collar round its upper outer corner: it closes the slit behind the rear tank
     shin += [(cyl((0.4 + MAG_D / 2, y, z), 'x', 3.0, MAG_D - 0.2, 48), GREEN) for y, z in mags]      # the magnets, pressed in after printing, their faces painted
@@ -2408,6 +2491,42 @@ def guard_fin_trim():
     bar = lambda st, w: rhull([(x, y + d * k, z + e) for (y, z), k in ((st[0], 1.0), (st[1], -1.0)) for x, e, d in ((48.6, -w, 0.0), (48.6, w, 0.0), (49.9, -w * 0.45, 1.6), (49.9, w * 0.45, 1.6))], 0.15)
     return [(bar(((206.0, 40.6), (220.0, 39.3)), 2.0) + bar(((219.0, 39.3), (236.0, 39.3)), 2.0), GREEN), (bar(((192.0, 41.8), (201.0, 41.0)), 1.2), AMB)]
 
+def guard_sculpt():
+    """The mudguard's carving, one (cutter, relief, normal of the face) per face. Long curved plates are parted by recesses one step down (painted darker): on the slope, the face you
+    see on the robot's front, a tapered channel towards the knee with ribs and a ram in it and sweeping lower tiers towards the ankle. Nothing stands above the old faces (same
+    outline) and no wall is cut under 1.2 mm (guard() holds every cutter that far off the underside)."""
+    out = []
+    for k in (0, 1):          # (the skirt is covered by the side fin, which is left as it is: a cut behind it would be a closed pocket)
+        at = guard_face(k); (xa, za), (xb, zb) = GD_OUT[k], GD_OUT[k + 1]; e = np.array([xb - xa, zb - za]) / np.hypot(xb - xa, zb - za); nrm = (-e[1], 0.0, e[0])
+        if nrm[0] < 0: nrm = (-nrm[0], 0.0, -nrm[2])
+        onface = hull([at(u, y, h) for u in (-0.4 - 2.0 * (k == 0), np.hypot(xb - xa, zb - za) + 0.3) for y in (140.0, 260.0) for h in (-3.0, 2.0)])       # a face's carving stays on that face
+        reg = lambda q, d: ringed(q, [(0, -d), (0, 1.6)], at) ^ onface
+        cuts, adds = [], []
+        def tier(q, d=0.9, col=GREEN_D, n=5):
+            q = curve(q, n); cuts.append(reg(q, d)); adds.append((ringed(q, [(0.02, -d - 0.4), (0.02, -d)], at), col))
+        def channel(q, d, ys, ux):
+            q = curve(q, 5); cuts.append(reg(q, d))
+            adds.append((ringed(q, [(0.02, -d - 0.45), (0.02, -d)], at), DARK))
+            adds.append((union([hull([at(u, y + v, h) for u in (-2.0, 14.0) for v in (0.0, 1.3) for h in (-d - 0.2, -0.45)]) for y in ys]) ^ reg(q, d), GREY_D))
+            (u0, y0_), (u1, y1_) = ux
+            line = lambda t, h: at(u0 + (u1 - u0) * t, y0_ + (y1_ - y0_) * t, h)
+            adds.append((bead([line(0.0, -d), line(1.0, -d)], 0.62), BRASS)); adds.append((bead([line(0.55, -d), line(0.75, -d)], 0.85), SILVER))
+        def seam(q, w=1.0, d=0.9):
+            cuts.append(bent_line(q, w, at, d) ^ onface)
+        if k == 1:        # the slope (u 0..7.1 from its upper edge, y: 250 = knee, 150 = ankle)
+            channel([(2.4, 195.0), (2.4, 195.0), (4.6, 212.0), (6.0, 233.0), (6.0, 233.0), (1.1, 233.0), (1.1, 233.0), (1.2, 214.0)], 1.5, np.arange(206.0, 232.0, 3.6), ((2.8, 204.0), (3.5, 231.5)))
+            tier([(-1.5, 160.0), (2.0, 170.0), (3.2, 184.0), (1.6, 196.0), (-1.5, 203.0)], 1.0)                                     # the step along the upper edge
+            tier([(9.0, 165.0), (5.0, 176.0), (4.2, 192.0), (6.0, 210.0), (9.0, 222.0)], 0.9)                                        # and along the lower one: a long plate stays between them
+            tier([(2.6, 236.0), (2.6, 236.0), (6.4, 240.0), (9.0, 249.0), (1.0, 246.0)], 0.9, n=3)
+            for q in ([(1.0, 171.0), (3.6, 160.0), (8.0, 154.0)], [(2.4, 195.0), (4.4, 186.0), (7.6, 180.0)], [(0.0, 228.0), (1.0, 236.0), (0.2, 243.0)]): seam(q)
+        elif k == 0:      # the broad top (u 0..10)
+            channel([(5.0, 197.0), (5.0, 197.0), (8.2, 208.0), (8.8, 231.0), (8.8, 231.0), (4.2, 231.0), (4.2, 231.0), (3.4, 213.0)], 1.5, np.arange(207.0, 230.0, 3.6), ((5.2, 205.0), (6.4, 229.0)))
+            tier([(12.0, 150.0), (7.6, 164.0), (7.0, 180.0), (8.8, 194.0), (12.0, 204.0)], 0.9)
+            tier([(-2.0, 170.0), (1.6, 182.0), (2.0, 196.0), (0.6, 208.0), (-2.0, 214.0)], 0.9)
+            for q in ([(0.6, 238.0), (2.2, 214.0), (3.6, 196.0), (6.0, 180.0), (7.2, 170.0)], [(1.2, 182.0), (4.0, 176.0), (4.8, 164.0), (6.4, 155.0)], [(3.4, 213.0), (0.4, 220.0)], [(2.0, 236.0), (7.0, 242.0), (11.0, 244.0)]): seam(q)
+        out.append((union(cuts), adds, nrm))
+    return out
+
 def guard():
     """Side A mudguard: three broad green faces over both rear wheels, the slope with two sunk panels inside a raised rim; a yellow cap on its rear corner; two knuckles under its
     inner edge. Its underside, over the tyres, is the robot's shin seen from the side: a stepped green panel that is broad at the knee and draws in towards the ankle."""
@@ -2419,9 +2538,16 @@ def guard():
     cap = cap.translate([0.0, 0.0, -0.75]).translate([-0.2, 0.0, 0.0]); body = body - bed
     kn = union([cyl((x, ym, z), 'y', GD_KN, 7.2, 48) + (box(x - 2.0, x + 2.5, ym - 3.6, ym + 3.6, z, 54.0) ^ along_y([(31.0, z), (31.0, 55.0), (36.0, 53.3), (36.0, z)], 100.0, 300.0)) for ym in GD_AT])
     bore = union([cyl((x, ym, z), 'y', GD_PIN + 0.35, 17.0, 40) for ym in GD_AT]) + union([M.sphere(0.7, 16).translate([x + 1.8 * np.cos(np.radians(a)), ym + s * 3.6, z + 1.8 * np.sin(np.radians(a))]) for ym in GD_AT for s in (1, -1) for a in (-60.0, -60.0 + GD_TURN)])
-    s_, t_ = guard_face(1), guard_face(0)
-    sunk_ = [([(1.4, 167.0), (1.4, 195.6), (5.6, 192.6), (5.6, 169.8)], s_), ([(1.4, 199.0), (1.4, 232.6), (5.6, 230.0), (5.6, 196.2)], s_), ([(4.4, 160.6), (4.4, 193.0), (8.2, 195.8), (8.2, 163.4)], t_), ([(4.4, 197.0), (4.4, 233.0), (8.2, 233.0), (8.2, 199.8)], t_)]
-    pits = union([ringed(q, [(0.6, -0.75), (0.0, 0.05), (0.0, 1.5)], at) for q, at in sunk_]); floor = union([ringed(q, [(0.65, -1.2), (0.65, -0.55)], at) for q, at in sunk_])
+    carve = guard_sculpt()
+    thick = along_y([(44.6, 43.7), (46.0, 45.6), (44.0, 49.2), (40.4, 51.9), (33.4, 54.2), (33.4, 50.2), (38.8, 47.8), (42.8, 45.0)], y0 + 2.0, y1 - 1.6) - ends
+    thick = thick - union([box(30.0, 40.6, ym - 8.8, ym + 8.8, 40.0, 51.2) for ym in GD_AT]) - cyl((35.4, *POD_AT), 'x', 6.9, 12.4, 64)
+    body = body + thick
+    base = (body + guard_fin()) - room - bore                                                                   # the wall as it will be, hollows and all
+    under = union([base - base.translate([d * n[0], 0.0, d * n[2]]) for _, _, n in carve for d in (0.45, 0.85, 1.25)])
+    held = [(c - under, a, n) for c, a, n in carve]                                                             # no cutter comes within 1.25 mm of the underside
+    cuts_ = union([c for c, _, _ in held]) - guard_fin()
+    full, body = body, body - cuts_
+    adds = [(q ^ (body if col in (DARK, GREEN_D) else full), col) for _, a, _ in held for q, col in a]           # paint lies under the carved face; reliefs stand on it
     # ---- the side of the shin: a thick front edge, and behind it three raised plates between the brackets of the hinges and the housing of the pivot
     zb = 43.15; edge = along_y([(39.9, 50.2), (39.9, zb + 0.9), (40.8, zb), (44.2, zb), (44.95, 43.7), (44.1, 46.8), (41.6, 49.4)], y0, y1)
     taper = hull([(a, y, b) for a in (30.0, 60.0) for y, b in ((y0 - 5.0, 40.0), (y0 - 5.0, 53.0), (y0 + 7.4, 53.0), (y0 + 9.4, 46.0), (y0 + 15.0, 40.0))])      # its lower corner is cut off at an angle, as on the sheet
@@ -2432,7 +2558,9 @@ def guard():
     plates = [(q - ends - room - bore - pivot_ - union([cyl((x, ym, z), 'y', GD_KN + 0.5, 17.6, 48) for ym in GD_AT]) - brk, c) for q, c in plates]
     lamp = hull([(u, v, w) for u in (41.0, 43.0) for v in (222.0, 231.0) for w in (zb - 0.35, zb + 1.0)])
     fin = guard_fin() - room - bore
-    return keep([(body - room - bore - pits, GREEN), (fin - body - union([q for q, _ in guard_fin_trim()]), GREEN),] + [(q - body - room - bore, c) for q, c in guard_fin_trim()] + [ (floor - pits - ends - room - bore, GREEN_D), (kn - bore, GREEN), (cap - room - bore, YEL)] + [(q - lamp, c) for q, c in plates] + [(lamp, AMB)])
+    adds = [(q - ends - room - bore, c) for q, c in adds]
+    extra = union([q for q, _ in adds])
+    return keep(adds + [(body - room - bore - extra, GREEN), (fin - body - union([q for q, _ in guard_fin_trim()]), GREEN),] + [(q - body - room - bore, c) for q, c in guard_fin_trim()] + [(kn - bore, GREEN), (cap - room - bore, YEL)] + [(q - lamp, c) for q, c in plates] + [(lamp, AMB)])
 
 def ankle_steps():
     """The light grey stepped plates in front of the ankle, on the tongue: they slide out of the shin with it and show between the shin and the instep."""
@@ -2607,6 +2735,14 @@ def knee_sweep_room(body=None):
         out += [hull(turned(a) + turned(b_)) for a, b_ in zip(angs, angs[1:])]
     return union(out)
 
+def th_back_room():
+    """What the shin and the knee block pass through behind the thigh (knee 0..90), with 0.4 mm clearance: the part of the thigh's back that must stay away. The outline is
+    taken from the true sweep of both, so the back is solid right up to it (middle: under the knee block's neck; sides: beside it)."""
+    mid = [(158.0, 80.0), (160.3, 80.0), (160.6, 38.8), (163.0, 37.5), (165.0, 39.7), (167.0, 41.7), (170.0, 40.0), (173.0, 38.0), (177.0, 37.3), (181.0, 35.5), (183.6, 35.2), (184.4, 27.8), (188.0, 27.8), (200.0, 27.8), (200.0, 80.0)]
+    side = [(158.0, 80.0), (160.3, 80.0), (160.6, 38.8), (163.0, 37.5), (165.0, 39.7), (167.0, 43.0), (171.0, 43.7), (178.0, 43.7), (178.6, 28.0), (182.0, 25.6), (188.0, 22.6), (200.0, 22.6), (200.0, 80.0)]
+    pr = lambda q, x0, x1: M.extrude(ccw(q), x1 - x0).transform([[0, 0, 1, x0], [1, 0, 0, 0], [0, 1, 0, 0]])
+    return union([pr(mid, 9.4, 20.6), pr(side, -5.0, 9.4), pr(side, 20.6, 35.0)])
+
 def deck_sweep():
     """The path of the deck's upper end as the knee bends (with the clearance): the thigh and the twist block above it make room, so the knee can reach 90."""
     return knee_sweep_room([box(3.5 - SC, 26.5 + SC, 193.6 - SC, 232.0, 51.6 - SC, 57.0 + SC)])
@@ -2642,9 +2778,26 @@ def thigh_armour(domain):
     out_c = plate_side([(151.0, 38.6), (168.0, 38.0), (178.0, 36.0), (172.0, 46.0), (163.0, 52.0), (152.0, 52.0)], 20.0, 40.0, 0.0)
     in_a = plate_side([(150.5, 17.0), (164.0, 15.0), (174.0, 20.0), (170.0, 23.4), (158.0, 23.0), (150.5, 27.0)], -5.0, 10.0, 0.0)
     in_b = plate_side([(151.0, 40.0), (166.0, 40.4), (176.0, 36.0), (172.0, 45.0), (163.0, 52.0), (152.0, 52.0)], -5.0, 10.0, 0.0)
-    back = (env ^ hull([(x, y, z) for x, y in ((8.0, 150.0), (22.0, 150.0), (23.0, 164.0), (17.0, 178.0), (13.0, 178.0), (7.0, 164.0)) for z in (33.0, 60.0)])) - core - out_c - in_b
-    back = back - union([box(11.0, 19.0, y, y + 0.9, 46.0, 60.0) for y in (158.0, 160.6, 163.2)])
-    plates = union([a_, b_, ridge, out_a, out_b, out_c, in_a, in_b, back])
+    plates = union([a_, b_, ridge, out_a, out_b, out_c, in_a, in_b])
+    # ---- the back, packed solid up to the path of the shin: two hamstring plates a side, between them a channel with ribs and two rams
+    clear = th_back_room()
+    packed = (th_body(0.3, 0.2) ^ domain ^ box(3.6, 26.4, 150.0, ky, 31.0, 60.0)) - clear
+    skin = lambda d: packed - packed.translate([0.0, 0.0, -d])                     # its back face, d deep
+    chan = skin(1.7) ^ px(11.3, 18.7, [(152.5, 30.0), (180.0, 30.0), (180.0, 60.0), (152.5, 60.0)])
+    ribs_ = (chan ^ union([box(10.0, 20.0, y, y + 1.3, 0.0, 70.0) for y in np.arange(154.0, 179.0, 3.4)]) ^ packed.translate([0.0, 0.0, -0.75]))
+    ham = []
+    for q in ([(4.2, 152.2), (10.4, 152.2), (10.6, 158.6), (7.6, 162.6), (4.2, 159.6)], [(4.2, 162.0), (7.8, 165.0), (10.6, 161.4), (10.6, 172.0), (8.6, 179.0), (5.0, 176.0)]):
+        for k in (q, [(30.0 - x, y) for x, y in q][::-1]):
+            ham.append(skin(1.0) ^ th_front(k, 70.0))
+    groove = skin(0.7) ^ union([th_front(q, 70.0) for q in ([(3.0, 160.8), (7.6, 164.4), (11.2, 160.0), (11.2, 161.4), (7.6, 165.8), (3.0, 162.2)], [(27.0, 160.8), (22.4, 164.4), (18.8, 160.0), (18.8, 161.4), (22.4, 165.8), (27.0, 162.2)])])
+    ham = union(ham) - groove
+    top = ([165.0, 167.0, 169.0, 173.0, 177.0, 179.5], [38.3, 41.7, 40.6, 38.1, 37.3, 36.2])               # the packed face along the channel
+    zb = lambda y: float(np.interp(y, *top)) - 1.35
+    pist, coll = [], []
+    for x in (13.3, 16.7):
+        pist.append(th_tube([(x, y, zb(y)) for y in (165.6, 167.0, 169.0, 173.0, 177.0, 179.5)], 0.9) - clear)
+        coll += [th_tube([(x, y, zb(y)), (x, y + 2.0, zb(y + 2.0))], 1.35) - clear for y in (167.0, 175.0)]
+    back_ = [(union(coll), CHROME), (union(pist), BRASS), (ribs_ - union(pist), GREY_L), (ham - chan, SILVER), (groove, DARK), ((skin(2.1) - skin(1.7)) ^ px(11.3, 18.7, [(152.5, 30.0), (180.0, 30.0), (180.0, 60.0), (152.5, 60.0)]), DARK), (packed - chan - groove, GREY)]
     # ---- reliefs on the sides, fused to the body
     def ram(y0, y1, z0, z1, x_of, r, colr):
         p0, p1 = (x_of(y0), y0, z0), (x_of(y1), y1, z1); at = lambda t: tuple(np.add(p0, np.multiply(np.subtract(p1, p0), t)))
@@ -2663,10 +2816,10 @@ def thigh_armour(domain):
     kroom = cyl((15.0, ky, kz), 'x', KNEE_LUG + 0.55, 40.0, 72) + box(-5.0, 35.0, ky - 2.0, ky + 20.0, -5.0, kz + 3.0)
     kroom = kroom + box(-5.0, 35.0, ky - 8.6, ky + 2.0, -5.0, kz - 0.5)                                    # the front of the drum is bare
     kroom = kroom + box(-5.0, 3.5, 152.0, 172.0, 37.5, 60.0) + box(25.0, 35.0, 156.0, 162.0, 36.0, 60.0)      # no thin fins left beside the shin's sweep
-    room = union([kroom, knee_sweep_room()])
+    room = union([kroom, clear])
     body = core
     out, done = [], M()
-    for q, c in [(boss, CHROME), (fill, CHROME), (cols, BRASS), (ends, GREY), (tip, ORANGE), (b_, SILVER), (ridge, GREY_L), (a_, SILVER), (plates - a_ - b_, SILVER), (body, GREY)]:
+    for q, c in [(boss, CHROME), (fill, CHROME), (cols, BRASS), (ends, GREY), (tip, ORANGE), (b_, SILVER), (ridge, GREY_L), (a_, SILVER)] + back_[:4] + [(plates - a_ - b_, SILVER)] + back_[4:] + [(body - chan, GREY)]:
         out.append((q - done - room, c))
         done = done + q; done.num_tri()
     return out
@@ -2764,6 +2917,26 @@ def knee_pawl():
     f = box(12.4, 17.6, ky + 6.35, ky + 7.6, kz - 10.3, kz + 0.4)
     t = cyl((15.0, ky + TOOTH_C, kz), 'x', TOOTH_R, 5.2, 24)
     return [(f + t, GREY_D)]
+
+def curve(pts, n=6):
+    """A smooth closed outline through pts (Catmull-Rom); a point given twice stays a sharp corner."""
+    out = []; m = len(pts)
+    for i in range(m):
+        p0, p1, p2, p3 = (np.array(pts[(i + k - 1) % m], float) for k in range(4))
+        if np.allclose(p1, p2): continue
+        if np.allclose(p0, p1): p0 = p1
+        if np.allclose(p2, p3): p3 = p2
+        for t in np.linspace(0.0, 1.0, n + 1)[:-1]:
+            out.append(tuple(0.5 * (2 * p1 + (p2 - p0) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (3 * p1 - p0 - 3 * p2 + p3) * t ** 3)))
+    return [q for i, q in enumerate(out) if np.hypot(*np.subtract(q, out[i - 1])) > 0.35]
+
+def bent_line(pts, w, at, d, up=1.5, n=8):
+    """Cutter for a curved panel groove, w wide and d deep, along the smooth line pts (u, v) on the face at(u, v, h)."""
+    P = [np.array(q, float) for q in pts]; P = [2 * P[0] - P[1]] + P + [2 * P[-1] - P[-2]]; line = []
+    for p0, p1, p2, p3 in zip(P, P[1:], P[2:], P[3:]):
+        line += [0.5 * (2 * p1 + (p2 - p0) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (3 * p1 - p0 - 3 * p2 + p3) * t ** 3) for t in np.linspace(0.0, 1.0, n + 1)[:-1]]
+    line.append(P[-2])
+    return union([hull([at(q[0] + a, q[1] + b, h) for q in (p, p_) for a, b in ((w / 2, 0), (-w / 2, 0), (0, w / 2), (0, -w / 2)) for h in (-d, up)]) for p, p_ in zip(line, line[1:])])
 
 def rear_wheel(k):
     return wheel_on_axle(AXLES[k], RWX, RWW)
@@ -3393,7 +3566,7 @@ def trim_skins(m):
     for n, B in SKINS.items():
         for p, s in ([(m.parts[n + 'A'], 1), (m.parts[n + 'B'], -1)] if n.endswith('_') else [(m.parts[n], 0)]):
             B_ = [b if s >= 0 else (-b[1], -b[0], *b[2:]) for b in B] + ([(-b[1], -b[0], *b[2:]) for b in B] if s == 0 else [])
-            p.solid.num_tri(); cut = union([thin_bits(p.solid, b, *b[6:]) for b in B_]); rest = p.solid - cut; loose = [d for d in rest.decompose() if d.volume() < 1.0]; cut = union([cut] + loose) if loose else cut      # (and what hangs on nothing then)
+            p.solid.num_tri(); cut = union([thin_bits(p.solid, b, *b[6:]) for b in B_]); rest = p.solid - cut; loose = [d for d in rest.decompose() if d.volume() < 1.0]; cut = union([cut] + [box(b[0] - 0.02, b[3] + 0.02, b[1] - 0.02, b[4] + 0.02, b[2] - 0.02, b[5] + 0.02) for b in (d.bounding_box() for d in loose)]) if loose else cut      # (and what hangs on nothing then, taken as boxes: stacked specks would choke the cut)
             p.pieces = keep([(q - cut, c) for q, c in p.pieces]); p.solid = p.solid - cut; p.solid.num_tri()
 
 def no_specks(q):
