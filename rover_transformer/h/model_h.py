@@ -2156,15 +2156,21 @@ def shin_front():
     """Side A shin front (robot mode; the truck's hidden underside), solid from the knee to the ankle: a light grey V yoke over the knee joint, below it a long raised vented
     spine in a silver frame with a silver foot plate, layered green armour stepping away to both sides and swelling towards the ankle, an amber canister on the outer side and two
     rams on the inner side (all reliefs of the shin itself), orange points over the ankle."""
-    P = []; fz = lambda u, v: 4.6 + (176.0 - v) * 0.055
+    P = []; fz = lambda u, v: 4.6 + (176.0 - v) * 0.074
     P.append((hull([(x, y, z) for z in (11.0, 18.0) for x, y in ((0.4, RB_Y0), (29.9, RB_Y0), (29.9, 206.0), (0.4, 206.0), (27.4, 229.6), (2.6, 229.6))]), GREEN_D))
     P.append((shin_base(), GREEN_D))
+    # ---- the ankle: a heavy stepped block on each side of the spine's foot, under the plates that lap onto it
+    for u0, u1, s in ((8.6, 16.6, 1), (8.0, 14.6, -1)):      # (the inner one stops at the truck's middle)
+        m_ = lambda q: [(s * a, b) for a, b in q]
+        z_ = lin(206.0, 3.6, 229.0, 2.6)
+        P.append((on_face(m_([(u0, 208.0), (u1 - 4.6, 196.0), (u1, 203.0), (u1, 224.0), (u1 - 3.0, 229.6), (u0 + 0.6, 229.6), (u0 - 1.0, 220.0)]), z_, 1.6, 11.0), GREEN))
+        P.append((on_face(m_([(u0 + 1.4, 212.4), (u1 - 2.4, 207.0), (u1 - 0.6, 211.0), (u1 - 0.6, 221.0), (u1 - 3.6, 226.4), (u0 + 1.4, 224.0)]), lambda u, v: z_(u, v) - 1.8, 1.2, 4.0), GREEN))
     # ---- the V yoke over the knee
     V = [(12.6, 130.6), (14.6, 132.6), (14.7, 136.0), (13.8, 146.0), (7.6, 165.6), (7.0, 178.0), (4.6, 180.6)]; I = [(10.0, 130.6), (2.6, 152.8)]
     v_ = on_front(V + [(-x, y) for x, y in V[::-1]] + [(-x, y) for x, y in I] + I[::-1], fz, 0.9, 11.4) - ring_groove([(2.9, 157.0), (2.6, 170.6), (-2.6, 170.6), (-2.9, 157.0)], fz)
     P.append((v_ - union([slot((15.0 + s * 9.2, 140.6, fz(0, 140.6)), (15.0 + s * 14.6, 143.4, fz(0, 143.4)), (0, 0, -1), 0.55, 0.6) for s in (1, -1)]), GREY_L))
     for s in (1, -1):                                                                              # a dark silver cheek lapping each arm of the yoke
-        P.append((on_face([(s * a, b) for a, b in ((9.4, 146.0), (13.4, 140.0), (13.2, 150.0), (8.6, 166.0), (8.0, 160.0))], lin(140.0, 4.7, 166.0, 3.9, 0.1, 8.0), 0.55, 4.0), GREY))
+        P.append((on_face([(s * a, b) for a, b in ((9.4, 146.0), (13.4, 140.0), (13.2, 150.0), (8.6, 166.0), (8.0, 160.0))], lin(140.0, 6.6, 166.0, 4.6, 0.1, 8.0), 0.55, 4.0), GREY))
     P.append((on_front([(-2.0, 156.4), (2.0, 156.4), (2.0, 158.8), (-2.0, 158.8)], lambda u, v: fz(u, v) - 0.8, 0.4, 8.0) + on_front([(-2.0, 171.0), (2.0, 171.0), (2.0, 173.4), (-2.0, 173.4)], lambda u, v: fz(u, v) - 0.8, 0.4, 8.0), GREY))
     ram_ = bead([(15.0, 157.8, fz(0, 157.8) - 0.1), (15.0, 172.4, fz(0, 172.4) - 0.1)], 0.9) + union([cyl((15.0, y, fz(0, y) - 0.1), 'y', r, t, 32) for y, r, t in ((159.4, 1.35, 1.4), (163.0, 1.35, 1.0), (168.4, 1.2, 6.0), (171.2, 1.45, 1.0))])
     P.append((ram_, BRASS))      # a hydraulic ram with its collars, both ends in the lugs
@@ -2458,7 +2464,8 @@ def peg_holes():
 # ---- the folding mudguard: the truck's angular mudguard over both rear wheels; on the robot, once the pod has turned, it folds in beside the shin and stands off it at an angle: its underside is the shin's flared green calf
 GD_AX, GD_TURN = (33.0, 51.0), -75.0                          # its hinge (X, Z), along Y, on the pod's plate; how far it folds (deg about +Y): nearly flat, neatly against the shin
 GD_Y, GD_AT = (150.6, 249.8), (171.0, 221.0)                  # its length; the middles of its two hinges (Y)
-GD_FIN = ((166.0, 43.4), (184.0, 42.0), (204.0, 37.0), (218.0, 34.0), (238.0, 34.0), (246.5, 40.0))      # its calf fin: the lip outside the tyres, (Y, lower edge Z); deepest below the knee, nothing at the ankle
+GD_FIN = ((157.0, 43.0), (162.0, 43.0), (165.5, 33.0), (192.0, 33.0), (210.0, 38.0), (222.0, 43.6))      # its calf fin: the lip outside the tyres, (Y, lower edge Z); deepest at the ankle (truck front), gone before the knee (truck tail)
+GD_TAIL = ((188.0, 36.0), (204.0, 38.0), (214.0, 40.0), (232.0, 44.0), (252.0, 45.5))
 GD_OUT, GD_IN = [(31.0, 55.2), (40.5, 52.0), (46.0, 47.4), (47.0, 43.6)], [(44.8, 43.6), (43.9, 46.4), (39.6, 49.8), (31.0, 52.9)]      # its section (X, Z): outer face, inner face
 GD_KN, GD_PIN = 2.3, 1.0                                      # radius of its knuckles and of its pins
 def along_y(poly, y0, y1):
@@ -2505,8 +2512,8 @@ def guard_fin():
     """The mudguard's calf fin: a chiselled lip outside the tyres along its outer edge, creased along its middle. In the truck it is a fender lip over the tops of the rear wheels; on the
     robot it is the swelling front edge of the calf, widest below the knee and running out to nothing at the narrow ankle."""
     def lip(y, zl):
-        zc = (44.6 + zl) / 2
-        return [(x, y, z) for x, z in ((47.15, 47.0), (48.1, 45.4), (49.4, zc), (48.3, zl + 0.9), (47.8, zl), (47.15, zl))]
+        zc = min(zl + 5.0, 43.4)
+        return [(x, y, z) for x, z in ((47.15, 47.0), (48.4, 45.6), (50.0, zc), (50.0, zl + 1.6), (48.6, zl), (47.15, zl))]
     def root(y):                                                                   # on the mudguard's skirt, wholly above the tyres
         return [(x, y, z) for x, z in ((45.2, 46.6), (46.2, 47.7), (47.6, 46.0), (47.6, 43.8), (45.6, 44.2))]
     return union([rhull(lip(*a) + lip(*b), 0.2) + rhull(root(a[0]) + root(b[0]), 0.2) for a, b in zip(GD_FIN, GD_FIN[1:])])
@@ -2514,7 +2521,7 @@ def guard_fin():
 def guard_fin_trim():
     """On the fin's crease: a raised armour strip in the fender's own green (on the truck it reads as one fender) and a small amber marker lamp."""
     bar = lambda st, w: rhull([(x, y + d * k, z + e) for (y, z), k in ((st[0], 1.0), (st[1], -1.0)) for x, e, d in ((48.6, -w, 0.0), (48.6, w, 0.0), (49.9, -w * 0.45, 1.6), (49.9, w * 0.45, 1.6))], 0.15)
-    return [(bar(((206.0, 40.6), (220.0, 39.3)), 2.0) + bar(((219.0, 39.3), (236.0, 39.3)), 2.0), GREEN), (bar(((192.0, 41.8), (201.0, 41.0)), 1.2), AMB)]
+    return [(bar(((169.0, 39.0), (178.0, 37.6)), 2.0) + bar(((177.0, 37.6), (190.0, 38.2)), 2.0), GREEN), (bar(((193.0, 40.2), (199.0, 41.4)), 1.1), AMB)]
 
 def guard_sculpt():
     """The mudguard's carving, one (cutter, relief, normal of the face) per face. Long curved plates are parted by shallow recesses (painted darker): on the slope, the face you
@@ -2568,6 +2575,9 @@ def guard():
     held = [(c - under, a, n) for c, a, n in carve]                                                             # no cutter comes within 1.25 mm of the underside
     cuts_ = union([c for c, _, _ in held]) - guard_fin()
     full, body = body, body - cuts_
+    at0 = guard_face(0); step = lambda q, h: ringed(q, [(0, -0.6), (0, h - 0.9), (0.9, h)], at0)      # two thick lapping plates on the broad top, the higher one over the ankle
+    armour = step([(3.6, 165.0), (7.4, 157.6), (9.7, 166.0), (9.7, 190.0), (7.0, 201.0), (3.6, 194.0)], 1.7) + step([(4.4, 203.0), (8.6, 197.0), (9.6, 208.0), (8.4, 222.0), (4.4, 214.0)], 1.0)
+    full, body = full + armour, body + armour
     adds = [(q ^ (body if col in (DARK, GREEN_D) else full), col) for _, a, _ in held for q, col in a]           # paint lies under the carved face; reliefs stand on it
     # ---- the side of the shin: a thick front edge, and behind it three raised plates between the brackets of the hinges and the housing of the pivot
     zb = 43.15; edge = along_y([(39.9, 50.2), (39.9, zb + 0.9), (40.8, zb), (44.2, zb), (44.95, 43.7), (44.1, 46.8), (41.6, 49.4)], y0, y1)
@@ -2581,7 +2591,8 @@ def guard():
     fin = guard_fin() - room - bore
     adds = [(q - ends - room - bore, c) for q, c in adds]
     extra = union([q for q, _ in adds])
-    return keep(adds + [(body - room - bore - extra, GREEN), (fin - body - union([q for q, _ in guard_fin_trim()]), GREEN),] + [(q - body - room - bore, c) for q, c in guard_fin_trim()] + [(kn - bore, GREEN), (cap - room - bore, YEL)] + [(q - lamp, c) for q, c in plates] + [(lamp, AMB)])
+    tail = hull([(x, y, z) for x, dz in ((39.5, -1.0), (60.0, 1.6)) for y, z in [(y_, z_ + dz) for y_, z_ in GD_TAIL] + [(GD_TAIL[-1][0], 28.0), (GD_TAIL[0][0], 28.0)]])
+    return keep([(q - tail, c) for q, c in adds + [(body - room - bore - extra, GREEN), (fin - body - union([q for q, _ in guard_fin_trim()]), GREEN),] + [(q - body - room - bore, c) for q, c in guard_fin_trim()] + [(kn - bore, GREEN), (cap - room - bore, YEL)] + [(q - lamp, c) for q, c in plates] + [(lamp, AMB)]])
 
 def ankle_steps():
     """The light grey stepped plates in front of the ankle, on the tongue: they slide out of the shin with it and show between the shin and the instep."""
@@ -3480,7 +3491,11 @@ def widen_shin(shin):
     cut_ = cut_ + union([M.sphere(0.95, 20).translate([KB_BUMP_X, y, THIGH_SLEEVE[5]]) for y in (KB_BUMP_Y, KB_BUMP_Y - THIGH_SLIDE)])
     cut_ = cut_ + box(0.1, 0.9, 176.2, 178.0, 47.9, 48.8)                   # (a crumb the pocket would leave on the inner wall)
     end = box(9.8, 20.2, DECK_TOP, 158.4, 51.8, 54.2)                       # the deck's front end is closed where the cut goes through its louvre
-    return keep([(q - cut_, c) for q, c in shin] + [(end - union([q for q, _ in shin]), GREY_L)]), keep(cap)
+    bb = end.bounding_box()
+    for q, _ in shin:                                                       # (only the pieces that reach it: a union of the whole shin takes gigabytes)
+        o = q.bounding_box()
+        if all(o[i] < bb[i + 3] and o[i + 3] > bb[i] for i in range(3)): end = end - q
+    return keep([(q - cut_, c) for q, c in shin] + [(end, GREY_L)]), keep(cap)
 
 def add_legs(m):
     global kz_
