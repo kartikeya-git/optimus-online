@@ -2409,7 +2409,9 @@ def rear_body():
     cut_ = cut_ + union([cyl((0.3 + MAG_D / 2 - 0.5, y, z), 'x', MAG_R, MAG_D + 1.0, 48) for y, z in mags])
     zone = box(-1.0, POD_X[0], 100.0, FOOT_CUT - SC, -5.0, 90.0) + box(-1.0, 32.7, 100.0, FOOT_CUT - SC, -5.0, 17.1)
     shin = keep([((q ^ zone) - cut_, c) for q, c in soft(P, 0.6) + inner]) + pod_boss()
-    shin = keep(outer_side(shin, cut_))
+    broad = box(20.0, TH_W[1] + SC - DX, RB_Y0 - 1.0, 194.0, 14.65, 51.8) - along_y([(x - 1.25 if x < 60.0 else 70.0, z) for x, z in GUARD_BED], 120.0, 262.0)
+    broad = broad + box(20.0, TH_W[1] + SC - DX, 190.0, 211.3, 23.7, 51.8)        # the broad thigh's pocket and the calf's room (cut after the widening): nothing is carved near them
+    shin = keep(outer_side(shin, cut_ + broad))
     front_ = rhull([(x, y, z) for x, y in ((28.6, 137.4), (30.9, 137.4), (31.6, 138.4), (31.6, 144.0), (28.6, 144.0)) for z in (11.2, 50.0)], 0.3) - box(20.0, 40.0, 130.0, 140.6, 30.1, 46.8)
     shin.append((front_ - cut_, GREEN_D))      # a collar round its upper outer corner: it closes the slit behind the rear tank
     shin += [(cyl((0.4 + MAG_D / 2, y, z), 'x', 3.0, MAG_D - 0.2, 48), GREEN) for y, z in mags]      # the magnets, pressed in after printing, their faces painted
@@ -2590,11 +2592,17 @@ def ankle_steps():
 
 ANKLE_ROOM = [(206.6, 18.6), (206.6, 13.4), (219.9, 13.4), (221.4, 9.0), (260.0, 9.0), (260.0, 18.6)]      # the slot in the shin's front (Y, Z) that they slide in, open below the lower plate
 
+GUARD_BED = [(60.0, 38.0), (30.3, 38.0), (28.7, 36.0), (28.05, 34.2), (28.05, 32.0), (28.25, 27.0), (29.7, 19.5), (32.2, 17.1), (60.0, 17.1)]
+
 def guard_bed():
     """Cut from the shin: the bed in its outer side that the folded mudguard lies in (robot), 0.3 mm round it, and the room its inner edge swings through."""
-    return along_y([(60.0, 38.0), (30.3, 38.0), (28.7, 36.0), (28.05, 34.2), (28.05, 32.0), (28.25, 27.0), (29.7, 19.5), (32.2, 17.1), (60.0, 17.1)], 139.0, 260.0)
+    return along_y(GUARD_BED, 139.0, 260.0)
 
 KNEE_LUG = 7.2                                                 # radius of the knee's two drum caps
+DX = 5.4                                                       # the rear is this much wider on each side (110.6 mm over the mudguards): room for the broad thigh inside the shin
+DECK_TOP = 155.8                                               # the shin's deck starts here: the piece in front of it rides on the hip yoke, so the deck never sweeps into the back of the thigh
+TH_W = (2.1, 33.7)                                             # the thigh's widest, from its inner to its outer face
+TH_SC = (TH_W[1] - TH_W[0]) / 24.2                             # its plates are drawn on a 24.2 mm wide blank and stretched this much across
 THIGH_SLEEVE = (3.3, 26.7, RB_Y0 - 1.0, 198.2, 14.6, 51.8)     # the hollow in the shin (0.3 mm clearance round the thigh stack)
 SLEEVE_EXT = (3.7, 26.7, 192.0, 219.3, 34.5, 51.8)            # its deeper back half, for the knee block's tail
 KB_TAIL_Y = 200.0                                              # the knee block's tail is full width from here; above it, narrow, so that the thigh's sides stay
@@ -2708,8 +2716,8 @@ def thigh_shape():
     return q - hull([(x, y, z) for x in (-1.0, 31.0) for y, z in ((172.0, 51.8), (181.4, 39.1), (190.0, 39.1), (190.0, 60.0), (172.0, 60.0))])
 
 # ------------------------------------------------------------------ thigh: long overlapping bevelled plates on a solid tapered body
-TH_ST = (   # Y (hip -> knee), inner X, outer X, front Z (on the crease), back Z: widest right under the skirt, then one long straight taper into the knee
-    (151.6, 8.6, 21.4, 19.6, 47.0), (157.5, 2.2, 26.4, 15.3, 51.5), (163.5, 2.2, 26.4, 15.2, 50.8), (182.0, 8.0, 22.0, 20.2, 38.6), (187.0, 8.4, 21.6, 21.0, 37.0))
+TH_ST = (   # on the 24.2 mm blank (see TH_SC): Y (hip -> knee), inner X, outer X, front Z (on the crease), back Z: full from under the skirt nearly to the knee, then tapered
+    (151.6, 5.6, 21.0, 18.6, 47.0), (157.5, 2.2, 25.4, 15.0, 51.5), (164.0, 2.2, 26.4, 14.6, 51.5), (168.0, 2.3, 26.2, 14.7, 51.5), (176.0, 3.0, 25.4, 15.3, 47.0), (182.0, 4.6, 23.6, 16.8, 41.0), (187.0, 5.8, 22.2, 20.0, 34.0))
 
 def th_body(dx=0.0, dz=0.0):
     """The thigh's faceted body, its front creased down the middle; dx, dz shrink it (negative: grow) at the sides and at front and back."""
@@ -2754,23 +2762,9 @@ def knee_sweep_room(body=None):
         out += [hull(turned(a) + turned(b_)) for a, b_ in zip(angs, angs[1:])]
     return union(out)
 
-def th_back_room():
-    """What the shin and the knee block pass through behind the thigh (knee 0..90), with 0.4 mm clearance: the part of the thigh's back that must stay away. The outline is
-    taken from the true sweep of both, so the back is solid right up to it (middle: under the knee block's neck; sides: beside it)."""
-    mid = [(158.0, 80.0), (160.3, 80.0), (160.6, 38.8), (163.0, 37.5), (165.0, 39.7), (167.0, 41.7), (170.0, 40.0), (173.0, 38.0), (177.0, 37.3), (181.0, 35.5), (183.6, 35.2), (184.4, 27.8), (188.0, 27.8), (200.0, 27.8), (200.0, 80.0)]
-    side = [(158.0, 80.0), (160.3, 80.0), (160.6, 38.8), (163.0, 37.5), (165.0, 39.7), (167.0, 43.0), (171.0, 43.7), (178.0, 43.7), (178.6, 28.0), (182.0, 25.6), (188.0, 22.6), (200.0, 22.6), (200.0, 80.0)]
-    pr = lambda q, x0, x1: M.extrude(ccw(q), x1 - x0).transform([[0, 0, 1, x0], [1, 0, 0, 0], [0, 1, 0, 0]])
-    # the knee block's tail, turned through the bend (its hull, 0.4 bigger): it is wider than the outline above between x 9 and 11.4
-    ky, kz = KNEE_AX
-    tail_ = union([q for q, c in knee_block()]) ^ box(8.0, 22.0, ky + 4.0, ky + 60.0, kz - 2.0, 80.0)
-    v = np.asarray(tail_.hull().to_mesh().vert_properties)[:, :3]
-    fat = M.hull_points(np.concatenate([v + np.array(d) for d in ((0.4, 0, 0), (-0.4, 0, 0), (0, 0.4, 0), (0, -0.4, 0), (0, 0, 0.4), (0, 0, -0.4))]).astype(np.float32))
-    swept = union([rot_about(fat, (15.0, ky, kz), 'x', float(a)) for a in np.arange(0.0, 90.1, 3.0)]) ^ box(-5.0, 35.0, 150.0, ky - 6.0, 31.0, 80.0)
-    return union([pr(mid, 9.4, 20.6), pr(side, -5.0, 9.4), pr(side, 20.6, 35.0), swept])
-
 def deck_sweep():
-    """The path of the deck's upper end as the knee bends (with the clearance): the thigh and the twist block above it make room, so the knee can reach 90."""
-    return knee_sweep_room([box(3.5 - SC, 26.5 + SC, 193.6 - SC, 232.0, 51.6 - SC, 57.0 + SC)])
+    """The path of the shin's deck and of the slide guide as the knee bends (with the clearance): the thigh and the twist block above it stay out of it, so the knee reaches 90."""
+    return knee_sweep_room([box(TH_W[0] - SC, TH_W[1] + SC, DECK_TOP + THIGH_SLIDE - 0.4 - SC, 262.0, 51.6 - SC, 57.0 + SC), box(3.7 - SC, 26.7 + SC, 208.0 - SC, 222.0 + SC, 38.8 - SC, TH_Z[1] + 0.6)])
 
 def thigh_armour(domain):
     """The thigh as coloured pieces: a solid tapered body (wide above the middle, narrow into the knee); on it long bevelled plates that lap one another, parted by
@@ -2804,25 +2798,14 @@ def thigh_armour(domain):
     in_a = plate_side([(150.5, 17.0), (164.0, 15.0), (174.0, 20.0), (170.0, 23.4), (158.0, 23.0), (150.5, 27.0)], -5.0, 10.0, 0.0)
     in_b = plate_side([(151.0, 40.0), (166.0, 40.4), (176.0, 36.0), (172.0, 45.0), (163.0, 52.0), (152.0, 52.0)], -5.0, 10.0, 0.0)
     plates = union([a_, b_, ridge, out_a, out_b, out_c, in_a, in_b])
-    # ---- the back, packed solid up to the path of the shin: two hamstring plates a side, between them a channel with ribs and two rams
-    clear = th_back_room()
-    packed = (th_body(0.3, 0.2) ^ domain ^ box(3.6, 26.4, 150.0, ky, 31.0, 60.0)) - clear
-    skin = lambda d: packed - packed.translate([0.0, 0.0, -d])                     # its back face, d deep
-    chan = skin(1.7) ^ px(11.3, 18.7, [(159.5, 30.0), (180.0, 30.0), (180.0, 60.0), (159.5, 60.0)])          # (below the top block, whose lip it would thin)
-    ribs_ = (chan ^ union([box(10.0, 20.0, y, y + 1.3, 0.0, 70.0) for y in np.arange(154.0, 179.0, 3.4)]) ^ packed.translate([0.0, 0.0, -0.75]))
-    ham = []
-    for q in ([(4.2, 152.2), (10.4, 152.2), (10.6, 158.6), (7.6, 162.6), (4.2, 159.6)], [(4.2, 162.0), (7.8, 165.0), (10.6, 161.4), (10.6, 172.0), (8.6, 179.0), (5.0, 176.0)]):
-        for k in (q, [(30.0 - x, y) for x, y in q][::-1]):
-            ham.append(skin(1.0) ^ th_front(k, 70.0))
-    groove = skin(0.7) ^ union([th_front(q, 70.0) for q in ([(3.0, 160.8), (7.6, 164.4), (11.2, 160.0), (11.2, 161.4), (7.6, 165.8), (3.0, 162.2)], [(27.0, 160.8), (22.4, 164.4), (18.8, 160.0), (18.8, 161.4), (22.4, 165.8), (27.0, 162.2)])])
-    ham = union(ham) - groove
-    top = ([165.0, 167.0, 169.0, 173.0, 177.0, 179.5], [38.3, 41.7, 40.6, 38.1, 37.3, 36.2])               # the packed face along the channel
-    zb = lambda y: float(np.interp(y, *top)) - 1.35
-    pist, coll = [], []
-    for x in (13.3, 16.7):
-        pist.append(th_tube([(x, y, zb(y)) for y in (165.6, 167.0, 169.0, 173.0, 177.0, 179.5)], 0.9) - clear)
-        coll += [th_tube([(x, y, zb(y)), (x, y + 2.0, zb(y + 2.0))], 1.35) - clear for y in (169.0, 175.0)]
-    back_ = [(union(coll), CHROME), (union(pist), BRASS), (ribs_ - union(pist), GREY_L), (ham - chan, SILVER), (groove, DARK), ((skin(2.1) - skin(1.7)) ^ px(11.3, 18.7, [(159.5, 30.0), (180.0, 30.0), (180.0, 60.0), (159.5, 60.0)]), DARK), (packed - chan - groove, GREY)]
+    # ---- the back, closed: one solid surface, two long hamstring plates and a spine, parted by nothing deeper than a panel line
+    skin = lambda d: env - env.translate([0.0, 0.0, -d])                          # the back face, d deep
+    rear = skin(2.2) ^ box(-5.0, 35.0, 100.0, 260.0, 33.0, 60.0)
+    lines = union([th_band(list(q), 0.9) for q in (((11.6, 152.0), (12.2, 170.0), (14.3, 181.0)), ((17.0, 152.0), (16.4, 170.0), (14.3, 181.0)),
+                                                   ((2.0, 163.0), (7.0, 167.0), (12.2, 164.0)), ((26.6, 163.0), (21.6, 167.0), (16.4, 164.0)))])
+    groove = (skin(0.45) ^ rear) ^ lines
+    spine_ = rear ^ th_front([(11.6, 150.0), (17.0, 150.0), (16.4, 170.0), (14.3, 181.0), (12.2, 170.0)], 70.0)
+    back_ = [(groove, DARK), (spine_ - groove, GREY_L), (rear - spine_ - groove, SILVER)]
     # ---- reliefs on the sides, fused to the body
     def ram(y0, y1, z0, z1, x_of, r, colr):
         p0, p1 = (x_of(y0), y0, z0), (x_of(y1), y1, z1); at = lambda t: tuple(np.add(p0, np.multiply(np.subtract(p1, p0), t)))
@@ -2837,28 +2820,40 @@ def thigh_armour(domain):
     boss = (cyl((ox - 1.2, 172.0, 31.0), 'x', 3.6, 2.4, 48) - cyl((ox, 172.0, 31.0), 'x', 2.4, 1.2, 48)) + cyl((ox - 0.9, 172.0, 31.0), 'x', 1.2, 1.8, 32)
     inner_side_ = box(2.1, 60.0, 100.0, 260.0, -5.0, 90.0)
     fill = (r1 + r2) ^ inner_side_; cols = (c1 + c2) ^ inner_side_; ends = (e1 + e2) ^ inner_side_
-    # ---- the knee's room and the shin's sweep
-    kroom = cyl((15.0, ky, kz), 'x', KNEE_LUG + 0.55, 40.0, 72) + box(-5.0, 35.0, ky - 2.0, ky + 20.0, -5.0, kz + 3.0)
-    kroom = kroom + box(-5.0, 35.0, ky - 8.6, ky + 2.0, -5.0, kz - 0.5)                                    # the front of the drum is bare
-    kroom = kroom + box(-5.0, 3.5, 152.0, 172.0, 37.5, 60.0) + box(25.0, 35.0, 156.0, 162.0, 36.0, 60.0)      # no thin fins left beside the shin's sweep
-    thin = union([box(*b) for b in ((9.4, 21.0, 163.0, 168.4, 39.65, 41.8), (21.3, 22.5, 168.4, 175.8, 36.0, 44.0), (21.9, 23.6, 175.3, 179.0, 36.9, 41.0), (6.4, 8.05, 175.7, 179.0, 36.6, 40.0))])      # shelves and tips under 1.2 mm
-    room = union([kroom, clear, thin])
     body = core
     out, done = [], M()
-    for q, c in [(boss, CHROME), (fill, CHROME), (cols, BRASS), (ends, GREY), (tip, ORANGE), (b_, SILVER), (ridge, GREY_L), (a_, SILVER)] + back_[:4] + [(plates - a_ - b_, SILVER)] + back_[4:] + [(body - chan, GREY)]:
-        out.append((q - done - room, c))
+    for q, c in [(boss, CHROME), (fill, CHROME), (cols, BRASS), (ends, GREY), (tip, ORANGE), (b_, SILVER), (ridge, GREY_L), (a_, SILVER), (plates - a_ - b_, SILVER)] + back_ + [(body, GREY)]:
+        q = q - back_[0][0] if c != DARK else q
+        out.append((q - done, c))
         done = done + q; done.num_tri()
     return out
+
+def carrier_sweep():
+    """Where the twist carrier stands as the thigh goes out to the side about the abduction pin, seen from the thigh: the thigh's top keeps out of it."""
+    ax, ay = ABD_PIV
+    env_ = box(3.9, 26.1, 100.0, ay, 0.0, 80.0) - cyl((ax, ay, 40.0), 'z', ABD_R, 90.0, 160)
+    return union([rot_about(env_, (ax, ay, 35.5), 'z', float(a)) for a in np.linspace(0.0, ABD_CLICKS[-1], 23)])
+
+def cap_sweep():
+    """Where the piece of deck on the hip yoke stands as the thigh twists and goes out to the side, seen from the thigh."""
+    cap = box(TH_W[0] - SC, TH_W[1] + SC, 141.0, DECK_TOP + SC, 50.1, 59.0); tx, tz = TWIST_AX
+    turned_ = union([rot_about(cap, (tx, 160.0, tz), 'y', float(t)) for t in np.linspace(-30.0, 30.0, 13)])
+    return union([rot_about(turned_, (ABD_PIV[0], ABD_PIV[1], 35.5), 'z', float(a)) for a in ABD_CLICKS])
+
+def thigh_room():
+    """The room in the shin that the thigh stows in (truck), as the thigh's own space: a little inside the pocket, and clear of the folded mudguard's bed."""
+    bed = along_y([(x + DX - 1.55 if x < 60.0 else 70.0, z) for x, z in GUARD_BED], 120.0, 262.0)
+    return box(TH_W[0], TH_W[1], 140.0, 260.0, 14.95, 51.5) - bed - box(-5.0, 45.0, 100.0, DECK_TOP, 50.1, 70.0)
 
 def thigh_body():
     """Side A thigh: curved silver shells round a ringed core, with rams, hoses and a drum showing between them. Domed top (rocks under the carrier for the
     abduction hinge: silver pin along Z through the carrier's tongue, which turns in a fan-shaped slot, clicks at ABD_CLICKS). Its lower end curves round the knee:
     the dark toothed knee knuckle hangs there, in full view, between the two drum caps of the knee block (the knee pawl clicks into it every 15 deg)."""
     ax, ay = ABD_PIV; ky, kz = KNEE_AX; hi = ABD_CLICKS[-1]
-    domain = union([hull([(ax + ABD_R * np.cos(np.radians(22.5 + 45.0 * k)), ay + ABD_R * np.sin(np.radians(22.5 + 45.0 * k)), z) for k in range(8) for z in (5.5, 65.5)]), box(-10.0, 50.0, ay, 300.0, 0.0, 80.0)]) ^ box(0.0, 30.0, 150.0, ky, 0.0, 80.0)   # domed top
-    tx_, tz_ = TWIST_AX                                                                                             # and nothing further from the twist axis than the hip allows
-    domain = domain ^ (cyl((tx_, 160.0, tz_), 'y', 21.0, 40.0, 96) + box(-10.0, 50.0, 179.0, 300.0, 0.0, 80.0))
-    domain = domain - hull([(x, y, z) for x, z in ((18.6, 10.0), (40.0, 10.0), (40.0, 25.0), (27.3, 25.0)) for y in (150.0, 165.0)])      # the outer front corner clears the side skirt
+    dome = [(16.2 + 15.0 * np.cos(np.radians(22.5 + 45.0 * k)), ay + 15.0 * np.sin(np.radians(22.5 + 45.0 * k))) for k in range(8)] + [(TH_W[0], ay + 2.0), (TH_W[1], ay + 2.0)]
+    domain = union([hull([(x, y, z) for x, y in dome for z in (0.0, 80.0)]), box(-10.0, 50.0, ay + 2.0, 300.0, 0.0, 80.0)]) ^ box(-10.0, 50.0, 150.0, ky, 0.0, 80.0)   # domed top, full width below it
+    tx_, tz_ = TWIST_AX                                                                                             # rounded where the twist would swing it into the skirt and waist
+    domain = (domain ^ thigh_room() ^ (cyl((tx_, 160.0, tz_), 'y', 22.0, 40.0, 96) + box(-10.0, 50.0, 179.0, 300.0, 0.0, 80.0))) - carrier_sweep() - cap_sweep()
     tong = union([box(10.6 - SC, 19.4 + SC, 147.0, ay, 31.5 - SC, 39.5 + SC), cyl((ax, ay, 35.5), 'z', 4.4 + SC, 8.6, 48)])
     fan = union([rot_about(tong, (ax, ay, 35.5), 'z', a) for a in np.linspace(-1.5, hi + 1.5, 13)])          # fan slot for the tongue
     kc = (15.0, ky, kz)
@@ -2869,11 +2864,18 @@ def thigh_body():
     bands = tube(8.6, 9.8, 6.1, 5.2) + tube(10.8, 12.0, 6.1, 5.2) + tube(18.0, 19.2, 6.1, 5.2) + tube(20.2, 21.4, 6.1, 5.2)      # bright rings on the drum
     lug = union([cyl(((xa + xb) / 2, ky, kz), 'x', KNEE_LUG + 0.4, xb - xa, 64) for xa, xb in ((3.2, 6.5), (23.5, 26.8))])                        # room for the drum caps
     holes = union([fan, kn, cuts, lug, dimple_ring([(ax + FACE_DET['abd'] * np.sin(np.radians(g)), ay - FACE_DET['abd'] * np.cos(np.radians(g)), 39.5 + SC) for g in ABD_CLICKS], 0.75)])
-    P = [(q - holes - box(-5.0, 35.0, 140.0, ky, -5.0, 14.95), c) for q, c in thigh_armour(domain)]        # (the front stays 1.1 mm behind the shin's guard slot)
+    wide = [[TH_SC, 0.0, 0.0, TH_W[0] - 2.2 * TH_SC], [0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0]]
+    kroom = cyl((15.0, ky, kz), 'x', KNEE_LUG + 0.55, 80.0, 72) + box(-9.0, 45.0, ky - 2.0, ky + 20.0, -5.0, kz + 3.0)
+    kroom = kroom + box(-9.0, 45.0, ky - 8.6, ky + 2.0, -5.0, kz - 0.5)                                    # the front of the drum is bare
+    room = kroom + deck_sweep()
+    room = room + along_y([(-5.0, 10.0), (6.0, 10.0), (6.0, 15.0), (3.0, 24.0), (-5.0, 24.0)], 150.0, 176.0)                    # the inner front corner at the hip, chamfered: it clears the waist as the leg swings
+    room = room + along_y([(21.0, 14.0), (40.0, 14.0), (40.0, 25.5), (33.7, 23.5)], 150.0, 167.0)                        # the outer front corner at the hip, chamfered: it clears the side skirt
+    room = room + along_y([(29.7, 14.0), (40.0, 14.0), (40.0, 34.0), (30.4, 33.0)], 156.6, 165.6)                  # a nick in the outer front edge, where the side blade stands
+    P = [((q.transform(wide) ^ domain) - holes - room, c) for q, c in thigh_armour(box(-5.0, 35.0, 100.0, 200.0, 0.0, 80.0))]
     knu = kn - cuts - lug
     mid = knu ^ box(13.2, 16.8, ky - 20.0, ky + 20.0, kz - 20.0, kz + 20.0)
     P = P + [(knu - bands - mid, GREY), (knu ^ bands, CHROME), (mid - bands, BRASS), (cyl((ax, ay, 35.5), 'z', 2.0, 11.0, 32), SILVER)]      # knuckle; abduction pin (fused to the slot walls)
-    room = deck_sweep(); P = keep([(q - room, c) for q, c in P])
+    P = keep([(q - deck_sweep(), c) for q, c in P])
     loose = [d for d in union([q for q, c in P]).decompose() if d.volume() < 20.0]      # crumbs the cuts left hanging on nothing
     return keep([(q - union(loose), c) for q, c in P]) if loose else P
 
@@ -2882,23 +2884,28 @@ def knee_block():
     toothed drum, joined below it by a yoke that carries the lock key, the pawl and two brass rams; behind, the tail that slides in the shin's hollow (the shin-slide
     detent bump is on its back). The knee bends back 0..90 deg."""
     ky, kz = KNEE_AX
-    yoke = rnd(hull([(x, y, z) for x in (TH_X[0], TH_X[1]) for y, z in ((ky + 1.2, kz - 9.3), (ky + 1.2, kz - 3.0), (ky + 7.0, kz - 11.2), (ky + 10.6, kz - 11.2), (ky + 10.6, kz + 4.0), (ky + 6.4, kz + 6.0))]), 0.5)
-    back = hull([(x, y, z) for x in (9.0, 21.0) for y, z in ((ky + 6.4, kz + 3.0), (KB_TAIL_Y + 1.0, 36.0), (KB_TAIL_Y + 1.0, TH_Z[1]), (ky + 9.0, TH_Z[1] - 6.0))])
-    tail = rbox(4.0, TH_X[1], KB_TAIL_Y, 219.0, 34.8, TH_Z[1], 0.6) + box(9.0, 21.0, KB_TAIL_Y - 2.0, KB_TAIL_Y + 1.0, 36.0, TH_Z[1])
-    kb = union([yoke, back, tail])
+    yoke = rnd(hull([(x, y, z) for x in (TH_X[0], TH_X[1]) for y, z in ((ky + 1.2, kz - 9.3), (ky + 1.2, kz - 3.0), (ky + 7.0, kz - 11.2), (ky + 10.6, kz - 11.2), (ky + 10.6, kz + 0.7), (ky + 5.5, kz + 0.7))]), 0.5)
+    bed = along_y([(x + DX - 1.55 if x < 60.0 else 70.0, z) for x, z in GUARD_BED], 120.0, 262.0)
+    ramp = [(191.8, 24.0), (192.4, 30.0), (195.4, 32.0), (197.8, 34.0), (199.6, 36.0), (203.6, 40.0), (205.8, 44.0), (208.2, 48.0), (208.2, TH_Z[1]), (211.0, TH_Z[1]), (211.0, 38.8), (203.4, 33.0), (203.4, 24.0)]
+    calf = pxs(TH_X[0], TH_W[1] - 0.7, ramp) - bed                     # the calf's top: it ramps up from the knee just outside the thigh's swing, so there is no pit behind the knee
+    prongs = union([box(x0, x1, 200.0, 212.0, 24.0, kz) + box(x0, x1, 208.0, 212.0, 24.0, 41.0) for x0, x1 in ((3.7, 5.8), (24.2, 26.3))])
+    tail = rbox(4.0, TH_X[1], 208.0, 222.0, 38.8, TH_Z[1], 0.6)
+    kb = union([yoke, calf, prongs, tail])
     kb = kb - cyl((15.0, ky, kz), 'x', RATCHET_R + 0.4, 17.8, 96) - union([cyl((x, ky, kz), 'x', KNEE_LUG, 3.0, 72) for x in (4.9, 25.1)])
     kb = kb - box(12.0, 18.0, ky + 5.9, ky + 8.15, kz - 9.9, kz + 1.0)                                 # slot for the knee pawl
     for x in (7.4, 22.6):                                                                              # a panel either side of the pawl, sunk in the yoke's face
         kb = kb - box(x - 1.7, x + 1.7, ky + 7.2, ky + 12.0, kz - 13.0, kz - 10.4)
     kb = kb - key_channel()
-    P = [(kb, DARK)]
+    face = calf - calf.translate([0.0, 1.0, -1.0])                          # the calf's sloping face: green like the shin, with its light spine carried up to the knee
+    spine_ = face ^ box(10.0, 20.0, 100.0, 260.0, 0.0, 80.0); lines = face ^ (box(9.1, 10.0, 100.0, 260.0, 0.0, 80.0) + box(20.0, 20.9, 100.0, 260.0, 0.0, 80.0))
+    P = [(kb - face, DARK), (spine_ ^ kb, GREY_L), ((face - spine_ - lines) ^ kb, GREEN), (lines ^ kb, DARK)]
     for x in (7.4, 22.6):                                                                              # the rams in them: rod and collar
         rod_ = cyl((x, ky + 9.0, kz - 9.9), 'y', 0.8, 5.0, 20) - key_channel()
         P.append((rod_, AMB)); P.append((cyl((x, ky + 10.2, kz - 9.9), 'y', 1.15, 1.4, 20) - key_channel(), SILVER))
     P.append((cyl((15.0, ky + 2.6, kz - 8.6), 'x', 2.1, 9.0, 32) - key_channel() - cyl((15.0, ky, kz), 'x', RATCHET_R + 0.4, 17.8, 96), SILVER))      # a bright sleeve across the yoke
     for xa, xb in ((TH_X[0], 6.2), (23.8, TH_X[1])):
         xf, sg = (xa, 1) if xa < 15.0 else (xb, -1)
-        lug = union([cyl(((xa + xb) / 2, ky, kz), 'x', KNEE_LUG, xb - xa, 72), box(xa, xb, ky + 0.3, ky + 8.0, kz - 5.0, kz + 2.0)]) - key_channel()
+        lug = union([cyl(((xa + xb) / 2, ky, kz), 'x', KNEE_LUG, xb - xa, 72), box(xa, xb, ky + 0.3, ky + 7.2, kz - 5.0, kz + 2.0)]) - key_channel()
         ring = lambda r0, r1, d: cyl((xf, ky, kz), 'x', r1, 2 * d, 64) - cyl((xf, ky, kz), 'x', r0, 2 * d + 1.0, 64)
         lug = lug - ring(3.0, 5.4, 0.8)                                                                # a sunk face inside the rim
         heads = union([cyl((xf + sg * 0.55, ky + 4.15 * np.cos(t), kz + 4.15 * np.sin(t)), 'x', 0.55, 0.7, 12) for t in np.radians([15, 75, 135, 195, 255, 315])])
@@ -3450,10 +3457,40 @@ def add_skirt(m):
     m.side('bskirt_', 'bshelf_', back_flap(), 'frame')
     m.add('latch', 'waist', latch(), 'frame')
 
+def stretch_x(q, xs, d):
+    """Widen a solid by d: cut it at the plane x = xs, move the outer part out, and fill the gap with the cut's own section."""
+    b = q.bounding_box()
+    if b[3] <= xs: return q
+    if b[0] >= xs: return q.translate([d, 0.0, 0.0])
+    a, c = q.split_by_plane((-1.0, 0.0, 0.0), -xs)[0], q.split_by_plane((1.0, 0.0, 0.0), xs)[0]
+    sec = q.transform([[0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0], [1.0, 0.0, 0.0, 0.0]]).slice(xs)
+    parts_ = [a, c.translate([d, 0.0, 0.0])]
+    if not sec.is_empty(): parts_.append(sec.extrude(d).translate([0.0, 0.0, xs]).transform([[0.0, 0.0, 1.0, 0.0], [1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0]]))
+    return union(parts_)
+
+def widen_shin(shin):
+    """The shin 4.8 mm wider, with the broad thigh's pocket in it. Returns it and the piece of the deck in front of DECK_TOP, which goes to the hip yoke."""
+    shin = [(stretch_x(q, 25.9, DX), c) for q, c in shin]
+    cap = [(q ^ box(TH_W[0], TH_W[1], 120.0, DECK_TOP - SC, 50.4, 70.0), c) for q, c in shin]
+    bed = along_y([(x + DX - 1.25 if x < 60.0 else 70.0, z) for x, z in GUARD_BED], 120.0, 262.0)
+    pocket = box(TH_W[0] - SC, TH_W[1] + SC, RB_Y0 - 1.0, 194.0, 14.65, 51.8) - bed
+    cut_ = pocket + box(TH_W[0] - SC, TH_W[1] + SC, 100.0, DECK_TOP, 34.0, 70.0) + box(3.7, 26.7, 192.0, 222.3, 38.5, TH_Z[1] + SC)
+    cut_ = cut_ + (box(TH_X[0] - SC, TH_W[1] + SC, 190.0, 211.3, 23.7, 51.8) - bed)
+    cut_ = cut_ + union([box(x0, x1, 192.0, 212.3, 23.7, 41.3) for x0, x1 in ((3.4, 6.1), (23.9, 26.6))])
+    cut_ = cut_ + union([M.sphere(0.95, 20).translate([KB_BUMP_X, y, THIGH_SLEEVE[5]]) for y in (KB_BUMP_Y, KB_BUMP_Y - THIGH_SLIDE)])
+    cut_ = cut_ + box(0.1, 0.9, 176.2, 178.0, 47.9, 48.8)                   # (a crumb the pocket would leave on the inner wall)
+    end = box(9.8, 20.2, DECK_TOP, 158.4, 51.8, 54.2)                       # the deck's front end is closed where the cut goes through its louvre
+    return keep([(q - cut_, c) for q, c in shin] + [(end - union([q for q, _ in shin]), GREY_L)]), keep(cap)
+
 def add_legs(m):
+    global kz_
+    kz_ = KNEE_AX[1]
     shin, pod = rear_body()
+    shin, cap = widen_shin(shin)
+    out_ = lambda P: [(q.translate([DX, 0.0, 0.0]), c) for q, c in P]
     m.side('hpawl_', 'waist', hip_pawl(), 'leg')
-    m.side('hipj_', 'waist', soft(hip_yoke()), 'leg')
+    cap = cap + [(box(8.0, 22.0, PLATE_Y[0] + 0.3, PLATE_Y[1] - 0.3, 48.0, 52.4), DARK)]          # the deck's front end stands on the hip plate
+    m.side('hipj_', 'waist', soft(hip_yoke()) + cap, 'leg')
     m.side('tcap_', 'hipj_', soft(thigh_carrier()), 'leg')
     m.side('thigh_', 'tcap_', soft(thigh_body()), 'leg')
     m.side('kneeb_', 'thigh_', soft(knee_block()), 'leg')
@@ -3461,10 +3498,10 @@ def add_legs(m):
     m.side('klock_', 'kneeb_', knee_key(), 'leg')
     rel = union([box(x - 1.2, x + 1.2, 140.0, 151.2, 15.8, 17.0) for x in (6.0, 24.0)])         # clears the carrier's bolt heads
     trm = tongue_room(); m.side('rbody_', 'kneeb_', keep([(q - rel - trm, c) for q, c in shin]), 'rear')
-    m.side('pod_', 'rbody_', [(s - box(40.52, 41.6, 190.0, 200.0, 42.0, 47.0) - box(33.0, 35.7, 168.0, 188.0, 41.5, 42.35) - (cyl((RWX, AXLES[1], WR), 'x', WR + 0.3, 24.0, 160) ^ box(34.0, 37.0, 190.0, 194.0, 34.0, 39.0)) - (cyl((RWX, AXLES[1], WR), 'x', WR + 0.3, 14.0, 160) ^ box(36.0, 46.0, 187.0, 196.0, 34.0, 40.0)), c) for s, c in pod], 'rear')      # (0.28 mm behind the mudguard, over the pivot)
-    m.side('guard_', 'pod_', guard(), 'rear')
-    m.side('rwh1_', 'pod_', rear_wheel(1), 'wheel')
-    m.side('rwh2_', 'pod_', rear_wheel(2), 'wheel')
+    m.side('pod_', 'rbody_', out_([(s - box(40.52, 41.6, 190.0, 200.0, 42.0, 47.0) - box(33.0, 35.7, 168.0, 188.0, 41.5, 42.35) - (cyl((RWX, AXLES[1], WR), 'x', WR + 0.3, 24.0, 160) ^ box(34.0, 37.0, 190.0, 194.0, 34.0, 39.0)) - (cyl((RWX, AXLES[1], WR), 'x', WR + 0.3, 14.0, 160) ^ box(36.0, 46.0, 187.0, 196.0, 34.0, 40.0)), c) for s, c in pod]), 'rear')      # (0.28 mm behind the mudguard, over the pivot)
+    m.side('guard_', 'pod_', out_(guard()), 'rear')
+    m.side('rwh1_', 'pod_', out_(rear_wheel(1)), 'wheel')
+    m.side('rwh2_', 'pod_', out_(rear_wheel(2)), 'wheel')
     m.side('knee_', 'rbody_', soft(knee_cap()), 'leg')
     m.side('ankle_', 'rbody_', soft(ankle_tongue()), 'leg')
     m.side('anklb_', 'ankle_', soft(ankle_block()), 'leg')
@@ -3474,8 +3511,9 @@ def add_legs(m):
     body, toe, heel, side = foot(); tr = union([rot_about(tongue_room(0.4), (*ANK_B, 0), 'z', b) for b in (-ROLL, 0, ROLL)]).hull()
     m.side('tail_', 'anklb_', apart([(s - clear - cav - dims - tr, c) for s, c in body]) + pin, 'rear')
     m.side('toe_', 'tail_', apart([(s - clear, c) for s, c in toe]), 'rear')
-    m.side('heel_', 'tail_', heel, 'rear')
-    m.side('cheek_', 'tail_', [(s - clear - box(33.0, 47.0, 243.0, 251.0, 42.88, 46.0), c) for s, c in side], 'rear')      # (0.27 mm under the mudguard's corner)
+    lip = rbox(29.0, TH_W[1] + 2.0, 230.0, 244.2, 51.6, 53.6, 0.5)           # the deck's end reaches out to the mudguard, which stands further out than it used to
+    m.side('heel_', 'tail_', heel + [(lip - union([q for q, _ in heel]), GREEN)], 'rear')
+    m.side('cheek_', 'tail_', [(stretch_x(s - clear - box(33.0, 47.0, 243.0, 251.0, 42.88, 46.0), 33.2, DX), c) for s, c in side], 'rear')      # (0.27 mm under the mudguard's corner)
 
 SLV_Z, SLV_UP = (36.0, 62.4), 20.3                           # the lower section of the heat shield (Z in the truck); it slides this far up over the upper one
 
@@ -3537,7 +3575,7 @@ def add_strokes(m):
     m.stroke('Legs', f'wheel pods: pull each plate with its two wheels and their mudguard {POD_OUT:.0f} mm out of the shin on its pivot', kin.slide_move('pod_', (POD_OUT, 0, 0)))
     m.stroke('Legs', 'wheel pods: turn each one 180 degrees, so the wheels come round to the back of the leg', kin.rot_move('pod_', (0, *POD_AT), (1, 0, 0), 180.0))
     m.stroke('Legs', f'pod lock: press each pod {POD_OUT:.0f} mm back in; its two pegs drop into the shin, so it can\'t turn', kin.slide_move('pod_', (-POD_OUT, 0, 0)))
-    m.stroke('Legs', f'rear mudguards: fold each one {-GD_TURN:.0f} degrees on its two hinges, in beside the shin, where it stops at a click, standing off it as the flared calf armour', kin.rot_move('guard_', (GD_AX[0], 0, GD_AX[1]), (0, 1, 0), GD_TURN))
+    m.stroke('Legs', f'rear mudguards: fold each one {-GD_TURN:.0f} degrees on its two hinges, in beside the shin, where it stops at a click, standing off it as the flared calf armour', kin.rot_move('guard_', (GD_AX[0] + DX, 0, GD_AX[1]), (0, 1, 0), GD_TURN))
     m.stroke('Legs', f'toes: each toe (the lower rear panel) slides {TOE_SLIDE:.0f} mm forward out of the foot',
              kin.slide_move('toe_', (0, 0, -TOE_SLIDE)))
     m.stroke('Legs', f'heels: each heel (the end of the deck) slides {HEEL_SLIDE:.1f} mm back on a tongue (detents at both ends)',
