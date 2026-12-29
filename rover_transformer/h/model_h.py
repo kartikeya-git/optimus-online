@@ -15,6 +15,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / 'f'), str(HERE.parent / 'd')]
 import functools
 import itertools
+import os
 import numpy as np
 from manifold3d import CrossSection as CS, JoinType, OpType, Mesh, triangulate
 from geom import (M, box, hull, bev, arch, px, py, pz, union, cut, offset_in,
@@ -2226,6 +2227,28 @@ def ankle_draw(y):
     """How far the shin's inner side runs in towards the ankle at this Y (truck)."""
     return np.clip((np.asarray(y) - 206.0) / 23.7, 0.0, 1.0) * 2.1
 
+_HEAL = {}
+def healing(key):
+    """Where the carving is filled in again so that no ridge or groove floor is left under 1.2 mm: 1 mm cells at each spot the wall measure (wall_check_h.py) found thin
+    (heal_h.npz: point and face normal) and just outside it, joined into as few boxes as they allow (so the mesh stays light). Only ever used to hold a cutter back, or
+    to fill inside the old faces, so it never adds to the outline."""
+    if key not in _HEAL:
+        a = np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'heal_h.npz'))[key].astype(float)
+        cells = set()
+        for r in a:
+            for t in (-0.3, 0.4, 0.9):
+                cells.add(tuple(int(v) for v in np.floor(r[:3] + t * r[3:])))
+        boxes = []
+        while cells:                                                              # greedy: grow each box along X, then Y, then Z
+            x, y, z = min(cells, key=lambda c: (c[2], c[1], c[0])); x1, y1, z1 = x + 1, y + 1, z + 1
+            while (x1, y, z) in cells: x1 += 1
+            while all((i, y1, z) in cells for i in range(x, x1)): y1 += 1
+            while all((i, j, z1) in cells for i in range(x, x1) for j in range(y, y1)): z1 += 1
+            cells -= {(i, j, k) for i in range(x, x1) for j in range(y, y1) for k in range(z, z1)}
+            boxes.append(box(x, x1, y, y1, z, z1))
+        _HEAL[key] = union(boxes); _HEAL[key].num_tri()
+    return _HEAL[key]
+
 def inner_side():
     """The leg's inner side: three large green plates with bevelled edges over a dark ground, a black vent and a small amber marker. In the truck it lies against the other half."""
     P = []; bed = [(142.0, 18.4), (142.0, 50.6), (229.2, 50.6), (229.2, 18.4)]
@@ -2251,8 +2274,10 @@ def inner_side():
     zone = union([ringed(curve(q, 4), [(0, 3.2), (0, -1.0)], at) for q in ([(152.0, 32.0), (174.0, 32.6), (196.0, 43.0), (206.0, 50.0), (194.0, 49.0), (173.0, 40.0), (152.0, 36.0)], [(196.0, 20.0), (214.0, 31.0), (222.0, 42.0), (208.0, 38.0), (192.0, 25.0)])])
     ribs_ = union([ringed([(y, 16.0), (y + 1.4, 16.0), (y + 8.4, 53.0), (y + 7.0, 53.0)], [(0, 2.3), (0, 0.34)], at) for y in np.arange(140.0, 222.0, 4.2)]) ^ zone
     P.append((ribs_, GREY_D))
-    for y0_, y1_, f in ((143.0, 194.0, 0.6), (194.0, 206.0, 2.05)):          # the dark ground: over the thigh's hollow (to Y 194) only a shade below the plates, so the wall stays 1.2 mm
-        P.append((ringed([(y0_, 19.4), (y1_, 19.4), (y1_, 50.0), (y0_, 50.0)], [(0, 3.35 if f > 1.0 else 1.85), (0, f)], at), DARK))
+    for y0_, y1_, f in ((141.35, 194.0, 0.6), (194.0, 206.0, 2.05)):          # the dark ground: over the thigh's hollow (to Y 194) only a shade below the plates, so the wall stays 1.2 mm
+        z0_, z1_ = (18.4, 50.6) if f < 1.0 else (19.4, 50.0)
+        P.append((ringed([(y0_, z0_), (y1_, z0_), (y1_, z1_), (y0_, z1_)], [(0, 3.35 if f > 1.0 else 1.85), (0, f)], at), DARK))
+    P.append((ringed(bed, [(0, 3.0), (0, 0.5)], at) ^ healing('rbody'), DARK))                    # thin slits between the reliefs, filled
     done, out = M(), []
     for q, c in P:
         out.append((q - done, c)); done = done + q; done.num_tri()
@@ -2310,28 +2335,25 @@ def deck():
     return deck_sculpt(P)
 
 def deck_sculpt(P):
-    """Curved seams and two tapered channels a side carved into the green flanks (ribs and a ram lie in each): the back of the leg reads as lapping curved shells. Only cut into,
+    """Two tapered channels a side carved into the green flanks (ribs and a ram lie in each): the back of the leg reads as lapping curved shells. Only cut into,
     and never below Z 53.1 (the wall over the thigh's hollow)."""
     green = [q for q, c in P if c == GREEN]; G = union(green)
     skin = lambda d: (G - G.translate([0.0, 0.0, -d])) ^ box(-5.0, 35.0, 100.0, 260.0, 53.1, 70.0)
     pz_ = lambda q: M.extrude(ccw(q), 30.0).translate([0.0, 0.0, 45.0])
     mir = lambda q: [(30.0 - x, y) for x, y in q]
-    seam_at = lambda u, v, h: (u, v, 60.0 + h)
-    cuts, chans, adds = [], [], []
+    chans, adds = [], []
     for side in (lambda q: q, mir):
         big = curve([(22.6, 168.0), (22.6, 168.0), (26.6, 176.0), (28.4, 192.0), (27.6, 201.0), (27.6, 201.0), (23.6, 196.0), (22.4, 183.0)], 5)
-        chans.append(pz_(side(big)))
-        for q in ([(31.0, 146.0), (26.0, 160.0), (22.4, 174.0), (22.6, 194.0), (25.2, 208.0), (31.0, 217.0)], [(21.0, 149.0), (26.0, 156.0), (31.0, 158.0)], [(21.4, 212.0), (25.6, 218.0), (31.0, 228.0)], [(27.8, 167.0), (31.0, 178.0)]):
-            cuts.append(pz_(side(curve_band(q, 0.9))))
-    C = skin(1.8) ^ union(chans); S = skin(0.9) ^ union(cuts)
+        chans.append(pz_(side([(max(x, 23.8), y) for x, y in big])))           # (1.2 mm of ridge left beside the spine plate)
+    C = skin(1.2) ^ union(chans)
     ribs = C ^ union([box(-5.0, 35.0, y, y + 1.2, 40.0, 70.0) for y in np.arange(171.0, 200.0, 3.3)]) ^ G.translate([0.0, 0.0, -0.8])
     for side in (1.0, -1.0):
         x = lambda u: 15.0 + side * u
         ram_ = union([bead([(x(9.4), 171.0, 53.6), (x(11.4), 197.0, 52.6)], 0.7)]) ^ G
         adds += [(ram_, BRASS)]
     R = union([q for q, _ in adds])
-    cut_all = ((C - ribs - R) + S) - (G - G.translate([0.0, 0.0, 1.25]))             # and never within 1.25 mm of an underside
-    return [(q - cut_all, c) for q, c in P] + [((ribs - R) ^ G, GREY_D), (R, BRASS), ((G - G.translate([0.0, 0.0, -0.01]) if False else (C.translate([0.0, 0.0, -0.35]) - C)) ^ G, DARK)]
+    cut_all = (C - ribs - R) - (G - G.translate([0.0, 0.0, 1.25]))             # and never within 1.25 mm of an underside
+    return [(q - cut_all, c) for q, c in P] + [((ribs - R) ^ G, GREY_D), (R, BRASS), ((C.translate([0.0, 0.0, -0.35]) - C) ^ G, DARK)]
 
 def heel_wedge(c=0.0):
     """The corner between the shin's cut-off lower end and the heel (Y, Z), c clear of the shin: in the truck the heel fills it, so the bed is whole."""
@@ -2351,13 +2373,14 @@ def outer_side(P, voids):
     tiers = [curve(q, 5) for q in ([(147.0, 20.0), (158.0, 21.0), (168.0, 27.0), (176.0, 33.0), (162.0, 31.6), (147.0, 32.0), (147.0, 32.0)], [(181.0, 19.0), (181.0, 19.0), (204.5, 19.0), (204.5, 34.0), (196.0, 26.0)])]
     seams = union([bent_line(q, 0.9, at, 0.9, 1.0) for q in ([(147.0, 47.0), (166.0, 46.0), (186.0, 48.6), (204.0, 49.0)], [(158.0, 48.0), (162.0, 43.0)], [(188.0, 46.4), (192.0, 48.6)], [(150.0, 24.0), (157.0, 30.6)])])
     boss = cyl((28.0, *POD_AT), 'x', 6.2, 10.0, 48)                                             # the pod's pivot boss stays whole
-    cut = union([reg(q, 1.7) for q in chans] + [reg(q, 0.9) for q in tiers] + [seams]) - under - boss
+    cut = union([reg(q, 1.7) for q in chans] + [reg(q, 0.9) for q in tiers] + [seams]) - under - boss - healing('rbody')
     after = body - cut
     skin = after ^ box(29.75, 30.6, 146.0, 205.0, 18.0, 49.6)                                                  # the paint on what is left facing outwards
     flo = lambda qs, d, col: (union([ringed(q, [(0.02, -d - 0.4), (0.02, -d + 0.02)], at) for q in qs]) ^ after, col)
     paint = [flo(chans, 1.7, DARK), flo(tiers, 0.9, GREEN_D)]
     rest = union([q for q, _ in paint])
     paint.append((skin - rest - union([reg(q, 2.2) for q in chans]), GREEN))
+    paint = [(q - healing('rbody'), c) for q, c in paint]
     ribs = union([ringed([(y, 16.0), (y + 1.3, 16.0), (y + 7.3, 52.0), (y + 6.0, 52.0)], [(0, -1.9), (0, -0.55)], at) for y in np.arange(142.0, 204.0, 3.5)]) ^ union([reg(q, 1.7) for q in chans]) ^ body
     rams = union([bead([at(u, v, -1.3) for u, v in q], 0.75) for q in ([(153.0, 40.8), (176.0, 40.0), (199.0, 44.4)], [(172.0, 24.4), (188.0, 30.0), (200.0, 38.0)])]) ^ body
     cols = union([bead([at(u, v, -1.3) for u, v in q], 1.05) for q in ([(160.0, 40.5), (165.0, 40.3)], [(186.0, 29.2), (189.6, 31.0)])]) ^ body
@@ -2492,9 +2515,9 @@ def guard_fin_trim():
     return [(bar(((206.0, 40.6), (220.0, 39.3)), 2.0) + bar(((219.0, 39.3), (236.0, 39.3)), 2.0), GREEN), (bar(((192.0, 41.8), (201.0, 41.0)), 1.2), AMB)]
 
 def guard_sculpt():
-    """The mudguard's carving, one (cutter, relief, normal of the face) per face. Long curved plates are parted by recesses one step down (painted darker): on the slope, the face you
+    """The mudguard's carving, one (cutter, relief, normal of the face) per face. Long curved plates are parted by shallow recesses (painted darker): on the slope, the face you
     see on the robot's front, a tapered channel towards the knee with ribs and a ram in it and sweeping lower tiers towards the ankle. Nothing stands above the old faces (same
-    outline) and no wall is cut under 1.2 mm (guard() holds every cutter that far off the underside)."""
+    outline) and every cutter is held 1.25 mm off the underside (in guard())."""
     out = []
     for k in (0, 1):          # (the skirt is covered by the side fin, which is left as it is: a cut behind it would be a closed pocket)
         at = guard_face(k); (xa, za), (xb, zb) = GD_OUT[k], GD_OUT[k + 1]; e = np.array([xb - xa, zb - za]) / np.hypot(xb - xa, zb - za); nrm = (-e[1], 0.0, e[0])
@@ -2503,27 +2526,23 @@ def guard_sculpt():
         reg = lambda q, d: ringed(q, [(0, -d), (0, 1.6)], at) ^ onface
         cuts, adds = [], []
         def tier(q, d=0.9, col=GREEN_D, n=5):
-            q = curve(q, n); cuts.append(reg(q, d)); adds.append((ringed(q, [(0.02, -d - 0.4), (0.02, -d)], at), col))
+            q = curve(q, n); d = min(d, 0.6); cuts.append(reg(q, d)); adds.append((ringed(q, [(0.02, -d - 0.4), (0.02, -d)], at), col))
         def channel(q, d, ys, ux):
-            q = curve(q, 5); cuts.append(reg(q, d))
+            q = curve(q, 5); d = min(d, 1.0); cuts.append(reg(q, d))
             adds.append((ringed(q, [(0.02, -d - 0.45), (0.02, -d)], at), DARK))
             adds.append((union([hull([at(u, y + v, h) for u in (-2.0, 14.0) for v in (0.0, 1.3) for h in (-d - 0.2, -0.45)]) for y in ys]) ^ reg(q, d), GREY_D))
             (u0, y0_), (u1, y1_) = ux
             line = lambda t, h: at(u0 + (u1 - u0) * t, y0_ + (y1_ - y0_) * t, h)
             adds.append((bead([line(0.0, -d), line(1.0, -d)], 0.62), BRASS)); adds.append((bead([line(0.55, -d), line(0.75, -d)], 0.85), SILVER))
-        def seam(q, w=1.0, d=0.9):
-            cuts.append(bent_line(q, w, at, d) ^ onface)
         if k == 1:        # the slope (u 0..7.1 from its upper edge, y: 250 = knee, 150 = ankle)
             channel([(2.4, 195.0), (2.4, 195.0), (4.6, 212.0), (6.0, 233.0), (6.0, 233.0), (1.1, 233.0), (1.1, 233.0), (1.2, 214.0)], 1.5, np.arange(206.0, 232.0, 3.6), ((2.8, 204.0), (3.5, 231.5)))
             tier([(-1.5, 160.0), (2.0, 170.0), (3.2, 184.0), (1.6, 196.0), (-1.5, 203.0)], 1.0)                                     # the step along the upper edge
             tier([(9.0, 165.0), (5.0, 176.0), (4.2, 192.0), (6.0, 210.0), (9.0, 222.0)], 0.9)                                        # and along the lower one: a long plate stays between them
             tier([(2.6, 236.0), (2.6, 236.0), (6.4, 240.0), (9.0, 249.0), (1.0, 246.0)], 0.9, n=3)
-            for q in ([(1.0, 171.0), (3.6, 160.0), (8.0, 154.0)], [(2.4, 195.0), (4.4, 186.0), (7.6, 180.0)], [(0.0, 228.0), (1.0, 236.0), (0.2, 243.0)]): seam(q)
         elif k == 0:      # the broad top (u 0..10)
             channel([(5.0, 197.0), (5.0, 197.0), (8.2, 208.0), (8.8, 231.0), (8.8, 231.0), (4.2, 231.0), (4.2, 231.0), (3.4, 213.0)], 1.5, np.arange(207.0, 230.0, 3.6), ((5.2, 205.0), (6.4, 229.0)))
             tier([(12.0, 150.0), (7.6, 164.0), (7.0, 180.0), (8.8, 194.0), (12.0, 204.0)], 0.9)
             tier([(-2.0, 170.0), (1.6, 182.0), (2.0, 196.0), (0.6, 208.0), (-2.0, 214.0)], 0.9)
-            for q in ([(0.6, 238.0), (2.2, 214.0), (3.6, 196.0), (6.0, 180.0), (7.2, 170.0)], [(1.2, 182.0), (4.0, 176.0), (4.8, 164.0), (6.4, 155.0)], [(3.4, 213.0), (0.4, 220.0)], [(2.0, 236.0), (7.0, 242.0), (11.0, 244.0)]): seam(q)
         out.append((union(cuts), adds, nrm))
     return out
 
@@ -2789,7 +2808,7 @@ def thigh_armour(domain):
     clear = th_back_room()
     packed = (th_body(0.3, 0.2) ^ domain ^ box(3.6, 26.4, 150.0, ky, 31.0, 60.0)) - clear
     skin = lambda d: packed - packed.translate([0.0, 0.0, -d])                     # its back face, d deep
-    chan = skin(1.7) ^ px(11.3, 18.7, [(152.5, 30.0), (180.0, 30.0), (180.0, 60.0), (152.5, 60.0)])
+    chan = skin(1.7) ^ px(11.3, 18.7, [(159.5, 30.0), (180.0, 30.0), (180.0, 60.0), (159.5, 60.0)])          # (below the top block, whose lip it would thin)
     ribs_ = (chan ^ union([box(10.0, 20.0, y, y + 1.3, 0.0, 70.0) for y in np.arange(154.0, 179.0, 3.4)]) ^ packed.translate([0.0, 0.0, -0.75]))
     ham = []
     for q in ([(4.2, 152.2), (10.4, 152.2), (10.6, 158.6), (7.6, 162.6), (4.2, 159.6)], [(4.2, 162.0), (7.8, 165.0), (10.6, 161.4), (10.6, 172.0), (8.6, 179.0), (5.0, 176.0)]):
@@ -2802,8 +2821,8 @@ def thigh_armour(domain):
     pist, coll = [], []
     for x in (13.3, 16.7):
         pist.append(th_tube([(x, y, zb(y)) for y in (165.6, 167.0, 169.0, 173.0, 177.0, 179.5)], 0.9) - clear)
-        coll += [th_tube([(x, y, zb(y)), (x, y + 2.0, zb(y + 2.0))], 1.35) - clear for y in (167.0, 175.0)]
-    back_ = [(union(coll), CHROME), (union(pist), BRASS), (ribs_ - union(pist), GREY_L), (ham - chan, SILVER), (groove, DARK), ((skin(2.1) - skin(1.7)) ^ px(11.3, 18.7, [(152.5, 30.0), (180.0, 30.0), (180.0, 60.0), (152.5, 60.0)]), DARK), (packed - chan - groove, GREY)]
+        coll += [th_tube([(x, y, zb(y)), (x, y + 2.0, zb(y + 2.0))], 1.35) - clear for y in (169.0, 175.0)]
+    back_ = [(union(coll), CHROME), (union(pist), BRASS), (ribs_ - union(pist), GREY_L), (ham - chan, SILVER), (groove, DARK), ((skin(2.1) - skin(1.7)) ^ px(11.3, 18.7, [(159.5, 30.0), (180.0, 30.0), (180.0, 60.0), (159.5, 60.0)]), DARK), (packed - chan - groove, GREY)]
     # ---- reliefs on the sides, fused to the body
     def ram(y0, y1, z0, z1, x_of, r, colr):
         p0, p1 = (x_of(y0), y0, z0), (x_of(y1), y1, z1); at = lambda t: tuple(np.add(p0, np.multiply(np.subtract(p1, p0), t)))
@@ -2822,7 +2841,8 @@ def thigh_armour(domain):
     kroom = cyl((15.0, ky, kz), 'x', KNEE_LUG + 0.55, 40.0, 72) + box(-5.0, 35.0, ky - 2.0, ky + 20.0, -5.0, kz + 3.0)
     kroom = kroom + box(-5.0, 35.0, ky - 8.6, ky + 2.0, -5.0, kz - 0.5)                                    # the front of the drum is bare
     kroom = kroom + box(-5.0, 3.5, 152.0, 172.0, 37.5, 60.0) + box(25.0, 35.0, 156.0, 162.0, 36.0, 60.0)      # no thin fins left beside the shin's sweep
-    room = union([kroom, clear])
+    thin = union([box(*b) for b in ((9.4, 21.0, 163.0, 168.4, 39.65, 41.8), (21.3, 22.5, 168.4, 175.8, 36.0, 44.0), (21.9, 23.6, 175.3, 179.0, 36.9, 41.0), (6.4, 8.05, 175.7, 179.0, 36.6, 40.0))])      # shelves and tips under 1.2 mm
+    room = union([kroom, clear, thin])
     body = core
     out, done = [], M()
     for q, c in [(boss, CHROME), (fill, CHROME), (cols, BRASS), (ends, GREY), (tip, ORANGE), (b_, SILVER), (ridge, GREY_L), (a_, SILVER)] + back_[:4] + [(plates - a_ - b_, SILVER)] + back_[4:] + [(body - chan, GREY)]:
