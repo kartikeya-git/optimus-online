@@ -305,7 +305,8 @@ def guard_bed():
     """What the shin gives up to the folded mudguard and to its swing: swept from the guard itself, about 0.35 mm clear."""
     body = union([q for q, _ in guard()]).translate([DX, 0.0, 0.0])
     near = body ^ box(20.0, 46.0, 100.0, 300.0, 0.0, 70.0)                       # only the part by the hinge can reach the shin
-    near = union([near.translate([a, 0.0, b]) for a, b in ((0.0, 0.0), (0.35, 0.0), (-0.35, 0.0), (0.0, 0.35), (0.0, -0.35))])
+    near = union([near.translate([a, b, c]) for a, b, c in ((0.0, 0.0, 0.0), (0.35, 0.0, 0.0), (-0.35, 0.0, 0.0), (0.0, 0.35, 0.0), (0.0, -0.35, 0.0), (0.0, 0.0, 0.35), (0.0, 0.0, -0.35),
+                                              (0.27, 0.0, 0.27), (0.27, 0.0, -0.27), (-0.27, 0.0, 0.27), (-0.27, 0.0, -0.27))])
     y, z = H.POD_AT
     out = []
     for a in np.linspace(0.0, H.GD_TURN, 14):
@@ -343,7 +344,7 @@ def calf_knuckles():
             out.append(M.cylinder(b - a, CALF_R, CALF_R, 48).rotate([-90.0, 0.0, 0.0]).translate([CALF_X, a, CALF_Z]))
             out.append(box(XI, CALF_X + CALF_R, a, b, CALF_Z, 10.0))
             out.append(M.sphere(0.5, 16).translate([CALF_X + 1.8, ym + t * 3.55, CALF_Z]))
-        out.append(M.cylinder(13.6, H.GD_PIN, H.GD_PIN, 40).rotate([-90.0, 0.0, 0.0]).translate([CALF_X, ym - 6.8, CALF_Z]))
+        out.append(M.cylinder(13.2, H.GD_PIN, H.GD_PIN, 40).rotate([-90.0, 0.0, 0.0]).translate([CALF_X, ym - 6.6, CALF_Z]))
     return union(out)
 
 
