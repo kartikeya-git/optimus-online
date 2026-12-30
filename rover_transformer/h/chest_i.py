@@ -322,7 +322,9 @@ def pack(m):
     N = [((q - far) - cut, c) for q, c in ch.pieces]; ch.pieces = [(q, c) for q, c in N if not q.is_empty()] + [(bump, C['dark'])]
     S = ch.solid - far; S.num_tri(); S = S + pad; S.num_tri(); S = S - cut; S.num_tri(); S = S + bump; S.num_tri()
     D = S.decompose(); big = max(D, key=lambda d: d.volume()); m.log['chest'] = m.log.get('chest', []) + [(round(d.volume(), 1), [round(v, 1) for v in d.bounding_box()]) for d in D if d is not big and d.volume() > .001]
-    ch.solid = big; m.mats.pop('chest', None)
+    ch.solid = big; m.mats.pop('chest', None); r = big - uni(q for q, _ in ch.pieces)          # (what was only added to the shape gets a colour too)
+    if r.volume() > .5:
+        ch.pieces.append((r, C['dark']))
 
 
 def strokes(S):

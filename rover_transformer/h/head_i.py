@@ -60,21 +60,29 @@ def plate(pts, d0, d1, f=None, r=0.0):
     f = f or front; q = hull([(x, f(x, h) + d, h) for x, h in pts for d in (d0, d1)]); return mh.rnd(q, r) if r else q
 
 
+MID = ((.4, 1.55), (2.6, .55), (10.4, .05), (13.5, 1.45))          # the face's centre line (height, depth): chin, jaw, tip of the nose, root of the nose under the brow
+SLOPE = .64                                                      # both halves fall back this steeply from it
+
+
 def face(x, h):
-    """the face plate: a keel that runs out to a point under the nose, falling back steeply to the cheeks; the chin is tucked in"""
-    return float(np.interp(h, [0, 2.4, 10.4, 11.6, 13.4], [2.9, 1.55, .3, .85, 1.6])) + .12 * min(abs(x), 1.0) + .66 * max(abs(x) - 1.0, 0)
+    """the whole face is one folded surface, from the root of the nose between the eyes to the chin: two halves of flat planes that meet in a sharp line"""
+    return float(np.interp(h, [a for a, _ in MID], [b for _, b in MID])) + SLOPE * abs(x)
+
+
+SIDE_X = lambda h: float(np.interp(h, [2.6, 10.6], [4.9, 6.2]))          # the edge of the mask: it narrows a little towards the jaw, and the cheek guards follow it
+MASK = 'A'                                  # A: ribs and recesses, steel cheek guards; B: the same with orange guards; C: calm planes, green guards
 
 
 CREST = [(1.3, 18.4), (2.95, 21.5), (4.35, 24.6), (5.5, 27.3), (13.6, 28.0), (19.4, 25.0), (22.3, 19.6), (23.3, 15.6)]          # the crest from the side (depth, height): over the whole helmet, front to back
 EAR = (16.4, 12.8)                                          # the ear's centre (depth, height)
 
 
-JAW = .78                                    # everything of the face below the nose is this much shorter than drawn: the jaw ends well above the collar and the throat shows
+JAW = .92                                    # everything of the face below the nose is this much shorter than drawn: the jaw ends well above the collar and the throat shows
 
 
 def shorter(q, c):
     b = q.bounding_box()
-    if c == 'green' or q.is_empty() or b[4] > 12.9 or b[2] > 10.4:
+    if c in ('green', 'deep') or q.is_empty() or b[4] > 12.9 or b[2] > 10.4:
         return q
     def f(v):
         v = np.array(v); v[:, 2] = np.where(v[:, 2] < 10.4, 10.4 - (10.4 - v[:, 2]) * JAW, v[:, 2]); return v
@@ -113,24 +121,34 @@ def shape():
     P.append((plate([(s * x, h) for s in (1, -1) for x, h in ((1.75, 17.95), (1.6, 17.1), (.45, 14.7))], -.35, .8, vf, .08), 'steel')); P.append((plate([(s * x, h) for s in (1, -1) for x, h in ((1.05, 17.5), (.95, 17.0), (.2, 15.6))], -.45, .8, vf, .06), 'amber'))
     # --- the face plate
     Q = []; part = lambda pts, a, b, r=0.0: plate(pts, a, b, face, r)
-    P.append((two(uni(hull([(x, face(x, h), h) for x, h in t] + [(x, max(face(x, h) + 2.2, 6.5), h) for x, h in t]) for t in ([(-.1, 10.8), (1.2, 10.9), (5.9, 11.5), (6.3, 10.3), (6.3, 6.4), (-.1, 6.4)], [(-.1, 6.45), (6.3, 6.45), (6.1, 3.6), (3.2, .9), (-.1, .9)]))), 'silver'))
-    for pts, a in (([(.98, 10.5), (5.6, 11.05), (5.95, 10.0), (5.9, 6.75), (.98, 5.65)], -.40), ([(.98, 5.38), (5.88, 6.48), (5.75, 3.85), (3.15, 1.4), (.98, 1.4)], -.30)):          # two flat plates a side that fill the mask from the keel to the cheek guards
-        Q.append((part(pts, a, .9, .05), 'silver'))
-    Q.append((uni(part([(1.8, h), (4.4, h + .35), (4.4, h - .30), (1.8, h - .65)], -.72, .2, .05) for h in (9.55, 8.25)), 'silver'))                       # two straight bars on each cheek
-    P.append((H(sy([(.88, face(.88, h) - .2, h) for h in (1.0, 10.7)] + [(.42, face(0, h) - .45, h) for h in (1.2, 10.4)] + [(.88, 4.5, 1.0), (.88, 4, 10.7)]), .05), 'chrome'))
-    P.append((H(sy([(.95, 1.1, 10.4), (.5, .45, 10.6), (.75, 1.5, 13.6), (.45, 1.1, 13.4), (1.5, 2.9, 11.0), (1.2, 3.2, 13.6)]), .05), 'chrome'))                                  # the bridge of the nose
-    Q.append((H([(.7, 1.6, 10.6), (.7, 1.7, 13.7), (2.35, 3.0, 11.4), (2.2, 3.1, 13.9), (.7, 6, 10.6), (.7, 6, 13.7), (2.35, 6, 11.4), (2.2, 6, 13.9)], .05), 'steelL'))                         # ... and its sides, up to the eyes
-    P.append((two(hull([(x, y, h) for x, y, h in ((-.1, 3.0, .95), (3.1, 4.6, .95), (6.0, 6.2, 3.6), (6.0, 11.0, 4.6), (-.1, 11.0, 3.2), (3.1, 11.0, 3.2), (-.1, 6, 7), (6.0, 8, 7))])), 'steel'))          # the jaw's underside
-    Q.append((H([(1.2, 1.9, 11.0), (1.4, 2.3, 11.9), (5.6, 5.3, 12.0), (5.8, 4.7, 11.3), (1.2, 4, 11.0), (5.8, 7, 11.3), (5.6, 7, 12.0), (1.4, 5, 11.9)], .05), 'steelL'))                         # under the eye
-    P.append((H(sy([(1.05, face(1.05, 3.4) - .42, 3.4), (2.3, face(2.3, 1.1) - .42, 1.1), (2.2, face(2.2, .9) + .2, .8), (1.05, 5, 3.4), (2.3, 5, 1.1), (2.2, 5, .8)]), .05), 'steelL'))
+    # its outline: up between the eyes, along under each eye as the lower lid, down the cheek guard, in along the jaw
+    rim = [(0, 13.5), (.95, 13.5), (1.9, 12.35), (5.7, 11.45), (6.2, 10.6), (4.9, 2.6), (2.0, .4), (0, .4)]; mids = [(0, 10.4), (0, 2.6), (6.2, 10.4)]
+    P.append((hull([(s_ * x, y, h) for s_ in (1, -1) for x, h in rim + mids for y in (face(x, h), 6.9)]), 'silver'))
+
+    def line(pts, w=.24, d=.30):
+        for (x0, h0), (x1, h1) in zip(pts, pts[1:]):                  # a fine engraved line, dark at its bottom
+            u = np.array([x1 - x0, h1 - h0]); u = u / np.linalg.norm(u); n = np.array([-u[1], u[0]]) * w / 2; e = u * w / 2; c = [(x0 - e[0] + n[0], h0 - e[1] + n[1]), (x0 - e[0] - n[0], h0 - e[1] - n[1]), (x1 + e[0] + n[0], h1 + e[1] + n[1]), (x1 + e[0] - n[0], h1 + e[1] - n[1])]
+            Q.append((part(c, -1.2, d), 'cut')); Q.append((part([(a + (a - (x0 + x1) / 2) * .02, b) for a, b in c], d - .02, d + .4), 'black'))
+
+    def well_(pts, d=.32, c='steelL'):                               # a shallow recess with a flat floor
+        Q.append((part(pts, -1.2, d), 'cut')); Q.append((part(pts, d - .02, d + .6), c))
+    ridge = lambda w, up: P.append((hull([(x, face(0, h) + e, h) for h, k in ((.7, .8), (2.6, 1), (10.4, 1), (12.6, .5)) for x, e in ((-w * k, .02), (w * k, .02), (-w * k * .55, -up), (w * k * .55, -up), (-w * k, 1.2), (w * k, 1.2))]), 'chrome'))
+    if MASK in 'AB':                                              # long recess beside the centre line, two ribs that run down and out from it
+        ridge(.34, .16); well_([(.75, 10.7), (1.35, 10.9), (2.35, 9.3), (2.35, 6.6), (1.35, 5.0), (.75, 4.7)])
+        line([(2.75, 9.35), (5.75, 7.75)]); well_([(2.8, 8.25), (5.25, 6.95), (4.95, 5.75), (2.8, 6.95)]); line([(2.55, 6.25), (5.3, 4.8)]); line([(1.35, 4.35), (2.55, 6.1)]); line([(.55, 2.75), (4.75, 3.25)])
+    else:                                                        # calm: planes only, one line that follows the face from the nose to the jaw
+        ridge(.30, .14); line([(.55, 11.3), (2.3, 9.2), (2.55, 4.6), (4.3, 2.6)]); line([(3.1, 7.6), (5.65, 7.3)]); line([(3.15, 6.6), (5.5, 6.3)])
+    P.append((two(hull([(x, y, h) for x, y, h in ((-.1, 2.2, .45), (1.9, 3.4, .45), (4.7, 4.9, 2.6), (4.9, 11.0, 4.4), (-.1, 11.0, 2.6), (2.0, 11.0, 2.6), (-.1, 6, 7), (4.9, 8, 7))])), 'steel'))          # the jaw's underside
     # the eyes, deep under the brow
     ey = lambda x, h: 2.35 + .62 * x
     Q.append((plate([(1.75, 12.1), (2.3, 13.75), (5.4, 14.5), (6.2, 13.4), (5.2, 11.9)], .1, 2.0, ey), 'black')); Q.append((plate([(2.15, 12.35), (2.6, 13.35), (4.9, 13.95), (5.4, 13.25), (4.5, 12.2)], -.25, 1.5, ey, .1), 'eye'))
     # --- cheek guards: orange, their front an open vent with slats
-    out = [(5.0, 11.0, 8.1), (5.3, 2.6, 6.9), (7.6, 2.0, 7.0), (12.0, 4.0, 8.3), (12.4, 9.0, 8.9), (11.4, 13.6, 9.1), (6.6, 12.9, 8.75)]
-    Q.append((H([(x, y, h) for y, h, xo in out for x in (5.75, xo)] + [(xo - .5, y - .35, h) for y, h, xo in out[:2]], .08), 'orange'))
-    vent = lambda y0, y1, e=0.0: hull([(x, y + (.35 * (x < 6.5)), h) for h, a, b in ((10.4 + e, 5.9 - e, 7.55 + e), (3.5 - e, 5.9 - e, 6.6 + e)) for x in (a, b) for y in (y0, y1)])
-    Q.append((vent(2, 6.3), 'cut')); Q.append((vent(6.2, 7.0, .1), 'black')); Q += [(hull([(x, y, h + k) for x in (5.8, float(np.interp(h, [3.5, 10.4], [6.7, 7.65]))) for y, k in ((5.15, 0), (5.15, .42), (6.4, .35), (6.4, .8))]), 'steelL') for h in (3.7, 4.75, 5.8, 6.85, 7.9, 8.95)]
+    G_ = {'A': 'steel', 'B': 'orange', 'C': 'green'}[MASK]; inn_ = lambda h: SIDE_X(h) - .25
+    out = [(4.6, 11.0, 7.9), (5.0, 2.4, 6.3), (7.6, 1.8, 6.5), (12.0, 4.0, 8.2), (12.4, 9.0, 8.9), (11.4, 13.6, 9.1), (6.4, 12.9, 8.6)]
+    Q.append((H([(x, y, h) for y, h, xo in out for x in (inn_(h), xo)], .08), G_ if G_ != 'green' else 'deep'))
+    vt = lambda y0, y1, e=0.0: hull([(x, y, h) for h, b in ((10.1 + e, 7.0 + e), (6.4 - e, 6.6 + e)) for x in (inn_(h) + .45 - e, b) for y in (y0, y1)])
+    Q.append((vt(2, 5.7), 'cut')); Q.append((vt(5.6, 6.5, .1), 'black')); Q += [(hull([(x, y, h + k) for x in (inn_(h) + .35, 7.05) for y, k in ((4.95, 0), (4.95, .42), (5.9, .3), (5.9, .75))]), 'steelL') for h in (6.6, 7.5, 8.4, 9.3)]
+    Q.append((hull([(x, y, h) for h, b in ((5.3, 6.45), (3.2, 6.05)) for x in (inn_(h) + .5, b) for y in (2, 5.35)]), 'cut')); Q.append((hull([(x, y, h) for h, b in ((5.4, 6.55), (3.1, 6.15)) for x in (inn_(h) + .4, b) for y in (5.3, 6.2)]), 'steelL'))
     Q.append((H([(x, y, h) for x in (8.4, 9.45) for y, h in ((8.3, 10.7), (8.9, 9.0), (11.6, 8.6), (12.6, 11.6), (10.6, 12.2))], .15), 'steelL')); Q.append((hull([(x, y, h) for x in (9.25, 10) for y, h in ((9.2, 10.5), (9.4, 9.8), (11.0, 9.7), (11.0, 10.5))]), 'cut'))
     # --- the ear: a large ring, a hub with a slot; behind it a tall silver blade between two green fins
     Q.append((mh.rnd(axle(5.1, 7.4, 10.3), .3), 'green')); Q.append((axle(4.15, 10.0, 12), 'cut')); Q.append((axle(4.1, 9.0, 10.05), 'black')); Q.append((mh.rnd(axle(3.85, 9.5, 10.75), .15) - axle(3.15, 10.2, 12), 'orange'))
@@ -143,7 +161,7 @@ def shape():
     Q.append((fin(10.4, 11.35, 0, 26.6), 'green')); Q.append((fin(9.1, 8.2, 0, 25.4), 'green'))
     Q.append((uni(cyl((9, 13.7 + d, 18.0), (11.62, 13.7 + d, 18.0), .42, n=16) for d in (0, 5.0)), 'steelL'))
     P += [(f(q), c) for q, c in Q for f in (lambda q: q, lambda q: q.mirror([1, 0, 0]))]
-    P = [(shorter(q, c), c) for q, c in P]
+    P = [(shorter(q, 'silver' if c == 'deep' else c), 'green' if c == 'deep' else c) for q, c in P]
     # --- under the helmet: a flat dark base that turns on the neck
     ax = AX / SC; P.append((hull(np.vstack([verts(M.cylinder(1.1, 7.3, 7.5, 64).translate([0, ax, 5.9])), np.array([(s * x, y, h) for s in (1, -1) for x, y, h in ((7.0, 15, 7.0), (5.6, 22.0, 7.0))])])), 'dark'))
     P.append((M.cylinder(25.9, 7.45, 7.45, 72).translate([0, ax, -20]), 'cut'))

@@ -62,6 +62,10 @@ def export(path, out):
             for q, c in pieces[n]:
                 if not q.is_empty():
                     cols.setdefault(c, []).append((q ^ m.parts[n].solid).transform(T[n][:3].tolist()))
+        for n in N:                                                              # nothing of a part may be missing from the coloured file
+            r = m.parts[n].solid - M.batch_boolean([q for q, _ in pieces[n] if not q.is_empty()], OpType.Add)
+            if r.volume() > .2:
+                print(f'   {n}: {r.volume():.1f} mm3 without a colour, printed dark grey'); cols.setdefault('dark grey', []).append(r.transform(T[n][:3].tolist()))
         L = [(c, M.batch_boolean(q, OpType.Add)) for c, q in cols.items()]; done = None; objs = []
         for c, q in sorted(L, key=lambda x: x[1].volume()):                      # where two colours lie in each other the smaller one shows
             s = q if done is None else q - done; done = q if done is None else done + q; objs.append((c, s.simplify(.012).to_mesh64()))
