@@ -12,9 +12,9 @@ import numpy as np
 import kin
 import model_i as mi
 
-NEW = {'hipj_', 'tcap_', 'thigh_', 'kneeb_', 'klock_', 'rbody_', 'ax1_', 'ax2_', 'flame_', 'rwh1_', 'rwh2_', 'anklb_', 'tail_', 'toe_', 'claw1_', 'claw2_', 'heel_'}
+NEW = {'hipj_', 'tcap_', 'thigh_', 'kneeb_', 'klock_', 'rbody_', 'ax1_', 'calf1_', 'calf2_', 'rwh1_', 'rwh2_', 'anklb_', 'tail_', 'toe_', 'claw1_', 'claw2_', 'heel_'}
 PAIRS = [('hipj', 'waist'), ('tcap', 'hipj'), ('thigh', 'tcap'), ('kneeb', 'thigh'), ('klock', 'kneeb'), ('klock', 'thigh'), ('rbody', 'kneeb'), ('rbody', 'thigh'), ('rbody', 'hipj'), ('ax1', 'rbody'),
-         ('ax2', 'rbody'), ('flame', 'ax2'), ('flame', 'rbody'), ('flame', 'rwh2'), ('rwh1', 'ax1'), ('rwh2', 'ax2'), ('rwh1', 'rbody'), ('rwh2', 'rwh1'), ('anklb', 'rbody'), ('tail', 'anklb'), ('tail', 'rbody'),
+         ('calf1', 'rbody'), ('calf2', 'rbody'), ('calf1', 'calf2'), ('calf2', 'ax1'), ('ax1', 'heel'), ('ax1', 'tail'), ('rwh1', 'ax1'), ('rwh2', 'ax1'), ('rwh1', 'rbody'), ('rwh2', 'rwh1'), ('anklb', 'rbody'), ('tail', 'anklb'), ('tail', 'rbody'),
          ('toe', 'tail'), ('claw1', 'toe'), ('claw2', 'toe'), ('claw1', 'tail'), ('heel', 'tail'), ('heel', 'toe'), ('heel', 'rbody')]
 
 

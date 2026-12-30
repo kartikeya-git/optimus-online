@@ -32,7 +32,7 @@ def hip_yoke():
     P.append((union([cyl((tx, 145.95, tz - 8.0), 'y', 0.8, 1.9, 20), box(tx - 0.8, tx + 0.8, y1 - 0.4, y1, tz - 8.8, tz - 7.2)]), GREY_D))
     d = mh.FACE_DET['twist']
     P.append((union([M.sphere(0.55, 16).translate([tx, y1 - 0.15, tz + d]), box(tx - 0.6, tx + 0.6, y1 - 0.5, y1 - 0.1, tz + d - 0.6, tz + d + 0.6)]), GREY_D))
-    rest_ = mh.px(mh.BRK_X[0] - 0.35, mh.BRK_X[1] + 0.35, [(139.2, 40.6), (140.1, 38.2), (142.0, 38.2), (142.0, 41.6), (139.2, 41.6)])
+    rest_ = mh.px(mh.BRK_X[0] - 1.1, mh.BRK_X[1] + 1.1, [(139.2, 40.6), (140.1, 38.2), (142.0, 38.2), (142.0, 41.6), (139.2, 41.6)])
     P = [(q - rest_, c) for q, c in P]
     # the front end of the deck on two posts
     cap = [(q, I.COL[c]) for q, c in I.to_shin(I.deck_cap())]
@@ -54,6 +54,9 @@ def add_legs(m):
     parts, log = I.leg_parts()
     for n, (P, par, role) in parts.items():
         m.side(n, par, [(q, I.COL[c]) for q, c in P], role)
+        if P.solid is not None:
+            for suf, q in (('A', P.solid), ('B', kin.mx(P.solid))):
+                m.parts[n + suf].solid = q
     m.mats = {n: [c for _, c in P] for n, (P, _, _) in parts.items()}
     m.log = log
 
@@ -63,11 +66,11 @@ R, S = kin.rot_move, kin.slide_move
 
 def leg_strokes():
     """replaces model H's strokes from its number 24 (ankles) to 32 (knee guards)"""
-    zl = I.TAIL - I.WZ[1]
     return [
-        ('Legs', 'wheels: both axles of each leg slide 20 mm up their slots, off the road and round to the back of the leg; the fenders go with them', S('ax1_', (0, 0, I.BACK)), S('ax2_', (0, 0, I.BACK))),
+        ('Legs', 'calves: the two long deck plates on the back of each shin fold 180 degrees in on their hinges and lie side by side in the lane between them; their sculpted undersides are the robot\'s calves',
+         R('calf1_', (I.X0 + I.HXS[-1], 0, I.ZS + I.HY), (0, 1, 0), 180.0), R('calf2_', (I.X0 + I.HXS[1], 0, I.ZS + I.HY), (0, 1, 0), -180.0)),
+        ('Legs', 'wheels: the carriage with both wheels and their mudguard slides 20 mm up its two slots on each leg, off the road and round to the back', S('ax1_', (0, 0, I.BACK))),
         ('Legs', f'wheels: pull each wheel {I.OUT:.0f} mm out along its axle, until it clicks', S('rwh1_', (I.OUT, 0, 0)), S('rwh2_', (I.OUT, 0, 0))),
-        ('Legs', 'flame fenders: the rear fender of each leg turns 180 degrees round its axle and stands in front of the lower wheel', R('flame_', (0, zl, I.ZS + I.WY), (1, 0, 0), -180.0)),
         ('Legs', f'claws: each foot\'s claws slide {I.CLAW:.0f} mm forward out of the foot (detents at both ends)', S('toe_', (0, 0, -I.CLAW))),
         ('Legs', 'claws: the two outer claws of each foot swing 20 degrees apart', R('claw1_', (I.X0 - 10.8, 0, I.ZS - 21 + I.CLAW), (0, 1, 0), 20.0), R('claw2_', (I.X0 + 10.8, 0, I.ZS - 21 + I.CLAW), (0, 1, 0), -20.0)),
         ('Legs', f'heels: each heel block, the end of the deck, slides {I.HEEL:.0f} mm back out of the foot', S('heel_', (0, 0, I.HEEL))),

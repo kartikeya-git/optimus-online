@@ -31,12 +31,18 @@ def frame(q, y0, z0):
     return q.transform(np.array([[1.0, 0, 0, X0], [0, 0, -1.0, z0], [0, 1.0, 0, y0]]))
 
 
+def moved(P, f):
+    r = Pieces((f(q), c) for q, c in P)
+    r.solid = f(P.solid) if getattr(P, 'solid', None) is not None else None
+    return r
+
+
 def to_shin(P):
-    return [(frame(q, ZS, TAIL), c) for q, c in P]
+    return moved(P, lambda q: frame(q, ZS, TAIL))
 
 
 def to_thigh(P):
-    return [(frame(q, ZS + SHIFT, TAIL + DROP), c) for q, c in P]
+    return moved(P, lambda q: frame(q, ZS + SHIFT, TAIL + DROP))
 
 
 def bx(x0, x1, y0, y1, z0, z1):
@@ -85,29 +91,37 @@ def join(ds):
     return M(m3d.Mesh64(np.vstack(V), np.vstack(F)))
 
 
-def clean(P, least=0.6):
-    """later pieces cut the earlier ones (no shared faces between colours); drop crumbs and whatever is not joined to the main body"""
-    out, acc = [], M()
-    for q, c in reversed([p for p in P if not p[0].is_empty()]):
-        r = q - acc; r.num_tri(); out.append((r, c))      # num_tri() evaluates now: a long chain of lazy cuts eats all memory
-        acc = acc + q; acc.num_tri()
-    P = out[::-1]
-    P = [(join([d for d in q.decompose() if d.volume() > 0.02]), c) for q, c in P if not q.is_empty()]
-    for q, _ in P:
-        q.num_tri()
-    P = [(q, c) for q, c in P if not q.is_empty()]
-    D = M.batch_boolean([q for q, _ in P], m3d.OpType.Add).decompose()
-    D = sorted(D, key=lambda d: -d.volume())
-    loose = [d for d in D[1:] if d.volume() > 0]
-    if loose:
-        LB = [(np.array(d.bounding_box()), d) for d in loose]
+class Pieces(list):
+    """[(solid, colour)] that share no volume, with .solid = the whole part (made before they were cut to fit each other)"""
+    solid = None
 
-        def off(e):
-            b = np.array(e.bounding_box())
-            return any((b[:3] >= B[:3] - .01).all() and (b[3:] <= B[3:] + .01).all() and (e ^ d).volume() > .5 * e.volume() for B, d in LB)
-        P = [(join([e for e in q.decompose() if not off(e)]), c) for q, c in P]
-        P = [(q, c) for q, c in P if not q.is_empty()]
-    return P, [round(d.volume(), 1) for d in loose if d.volume() > least]
+
+def clean(P, least=0.6):
+    """Later pieces cut the earlier ones (no shared faces between colours); a piece coloured 'cut' only cuts. Whatever is not joined to the main body is
+    dropped and reported. num_tri() evaluates each step: a long chain of lazy cuts eats all memory."""
+    P = [p for p in P if not p[0].is_empty()]
+    U = M()
+    for q, c in P:
+        U = U - q if c == 'cut' else U + q
+        U.num_tri()
+    D = sorted((d for d in U.decompose() if d.volume() > 0), key=lambda d: -d.volume())
+    loose = D[1:]
+    LB = [(np.array(d.bounding_box()), d) for d in loose]
+
+    def off(e):
+        b = np.array(e.bounding_box())
+        return any((b[:3] >= B[:3] - .01).all() and (b[3:] <= B[3:] + .01).all() and (e ^ d).volume() > .5 * e.volume() for B, d in LB)
+    out, acc = [], M()
+    for q, c in reversed(P):
+        if c != 'cut':
+            r = q - acc; r.num_tri()
+            r = join([d for d in r.decompose() if d.volume() > .02 and not (LB and off(d))])
+            if not r.is_empty():
+                out.append((r, c))
+        acc = acc + q; acc.num_tri()
+    res = Pieces(out[::-1])
+    res.solid = join([D[0]] + [d for d in U.decompose() if d.volume() < 0]) if any(d.volume() < 0 for d in U.decompose()) else D[0]
+    return res, [round(d.volume(), 1) for d in loose if d.volume() > least]
 
 
 # ------------------------------------------------------------------ thigh
@@ -216,7 +230,7 @@ def thigh():
     holes += uni(roty(tong, ax, az, a) for a in np.linspace(-1.5, 34.5, 14))
     car = (bx(ax - 11.1, ax + 11.1, -14.9, 14.9, az, 220) - cyl((ax, -40, az), (ax, 40, az), 13.5, n=120)) + bx(ax - 11.1, ax + 11.1, -14.9, 14.9, az + 12, 220)
     holes += uni(roty(car, ax, az, a) for a in np.linspace(0, 33, 12))
-    holes += hull([(x, y, z) for x in (-40, 40) for y, z in ((13.0, 149.5), (40, 146), (40, 200), (13, 200))])      # the deck piece on the hip yoke
+    holes += hull([(x, y, z) for x in (-40, 40) for y, z in ((12.2, 146.0), (40, 142.0), (40, 200), (12.2, 200))])      # the deck piece on the hip yoke
     lim = bx(-13.8, 13.8, -25.9, 15.5, 100, 160.0)
     lim = lim ^ (big(.8) + uni(hull(a + b) for a, b in zip(CR[:-1], CR[1:])) + bx(-9.2, 9.2, -9.4, 9.4, 100, 126))
     P = less(P, holes, lim)
@@ -244,7 +258,7 @@ def carriage_env(g):
         E.append(bx(*sorted((s * (8.9 - g), s * (13.8 + g))), -8.8 - g, 8.8 + g, 93.0 - g, 122.0 + g))
         r = bx(*sorted((s * 13.0, s * (14.8 + g))), -2.0 - g, 1.0 + g, 93.0 - g, 110 + g)
         E.append(r)
-    E.append(bx(-9.4, 9.4, -15.4 - g, -9.0, 97.8 - g, 113))
+    E.append(bx(-9.4, 9.4, -15.4 - g, -9.0, 99.0 - g, 113))
     E.append(cyl((-9, 0, KZ), (9, 0, KZ), 9.3 + g, n=64))
     E.append(bx(-3.2, 3.2, -16.4 - g, -8, 100.4 - g, 119))
     return E
@@ -270,9 +284,9 @@ def carriage():
         P.append((cyl(c + d * .5, c + d * 3.4, r * .11, n=20, c=.15), 'bronze'))
     P.append((cyl((-13.0, 0, KZ), (13.0, 0, KZ), 2.0, n=40), 'silver'))
     # bridge under the drum's front with ribs, ram and hoses
-    P.append((ch([(s * x, y, z) for s in (-1, 1) for x, y, z in ((9.6, -14.6, 111), (9.6, -14.6, 97.8), (9.6, -11.2, 97.8), (9.6, -9.7, 104), (9.6, -10.4, 111))], .4), 'dark'))
+    P.append((ch([(s * x, y, z) for s in (-1, 1) for x, y, z in ((9.6, -14.6, 111), (9.6, -14.6, 99.0), (9.6, -11.2, 99.0), (9.6, -9.7, 104), (9.6, -10.4, 111))], .4), 'dark'))
     for k in range(6):
-        z = 98.2 + k * 2.1
+        z = 99.4 + k * 1.95
         P.append((ch([(s * 7.6, y, z + h) for s in (-1, 1) for y, h in ((-15.3, .1), (-15.3, 1.0), (-13, 0), (-13, 1.1))], .2), 'steel'))
     top, bot = np.array([0, -12.0, 116.0]), np.array([0, -14.0, 101.8])
     P.append((ch([(s * 2.6, y, z) for s in (-1, 1) for y, z in ((-9.9, 116.8), (-13.4, 116.6), (-14.6, 113.2), (-10.2, 112.4))], .4), 'bronze'))
@@ -327,7 +341,7 @@ def shell():
     prism = M.extrude(m3d.CrossSection([np.array(TOP, float)]), 80).transform(np.array([[0, 0, 1.0, -40], [1.0, 0, 0, 0], [0, 1.0, 0, 0]]))
     q -= prism
     q -= bx(-8.5, 8.5, -40, -9, 95.6, 140)
-    rails = uni(ch([(x, y, z + h) for x in (14.0, 19.0) for y in (-14.0, 24.6) for h in (-6.4, 6.4)], .5) for z in WZ)
+    rails = uni(ch([(x, y, z + h) for x in (14.0, 19.0) for y in (-14.0, 22.4) for h in (-6.4, 6.4)], .5) for z in WZ)
     return q, rails
 
 
@@ -336,23 +350,79 @@ def knee_bend_room():
     return uni(rotx(e, 0, KZ, -a) for a in np.linspace(0, 91, 27) for e in lo) + uni(rotx(bx(-9.4, 9.4, -9.6, 9.6, 113, 126), 0, KZ, -a) for a in np.linspace(0, 90, 19))
 
 
+HY, LANE, TOPY = 25.2, 23.8, 26.4       # calf hinge height, the sunken lane between the plates, the plates' top (the truck's deck)
+HXS = {-1: -11.6, 1: 9.6}                # hinge x of the inner and the outer calf plate
+CZ = (48.2, 91.8)
+
+
 def deck():
-    """the leg's back: flush panels with a louvred spine; it is the truck's deck"""
-    P = []
-    # blades down both edges and the crossing upper plate, 1 mm proud, bevelled
-    for s, xa, xb in ((-1, 15.2, 20.6), (1, 13.2, 18.6)):
-        P.append((ch([(s * x, y, z) for x, y, z in ((xa - 6.0, BY - 3, 93.0), (xa - 6.6, BY + .7, 91.4), (xb - .4, BY + .7, 91.4), (xb, BY - 3, 93.6), (xa - 6.0, BY - 3, 58), (xa - 6.6, BY + .7, 59), (xa - 3.4, BY + .7, 49.0), (xa - 3.4, BY - 3, 48.4), (xb, BY - 3, 48.4), (xb - .4, BY + .7, 49))], .45), 'green'))
-    P.append((ch([(s * x, y, z) for s in (-1, 1) for x, y, z in ((14.4, BY - 3, 96.6), (14.0, BY + .7, 95.8), (14.4, BY - 3, 92), (14.0, BY + .7, 92))], .3), 'green'))
-    # louvred channel
-    P.append((bx(-5.4, 5.4, BY - 3.4, BY - 2.0, 48.0, 90.4), 'black'))
-    for k in range(13):
-        z = 50.4 + k * 3.06
-        P.append((ch([(s * 5.2, y, z + h) for s in (-1, 1) for y, h in ((BY - 3.0, -.2), (BY - 3.0, 1.0), (BY + .2, .5), (BY + .2, 1.7))], .2), 'steel'))
-    fr = ch([(s * x, y, z) for s in (-1, 1) for x, y, z in ((8.4, BY - 2.6, 94.4), (7.6, BY + .7, 93.4), (8.4, BY - 2.6, 47.8), (7.6, BY + .7, 48.6))], .4) - bx(-5.4, 5.4, 0, 60, 49.6, 90.2)
-    P.append((fr, 'silver'))
-    for x0, x1 in ((-19.4, -16.0), (15.8, 17.8)):
-        P.append((ch([(x, y, z) for x in (x0, x1) for y, z in ((BY - 2, 108.4), (BY + .75, 107.8), (BY - 2, 99.4), (BY + .75, 100))], .25), 'amber'))
+    """the leg's back between the calf plates: a sunken louvred lane, and the bar across the top"""
+    P = [(ch([(x, y, z) for x in (-13.0, 11.0) for y, z in ((LANE - 3, 47.0), (LANE, 47.4), (LANE, 96.4), (LANE - 3, 96.6))], .3), 'green')]
+    x0, x1 = -7.6, 5.6
+    P.append((ch([(x, y, z) for x, y, z in ((x0 - .8, LANE - 2, 94.6), (x0, LANE + .1, 94.0), (x1 + .8, LANE - 2, 94.6), (x1, LANE + .1, 94.0), (x0 - .8, LANE - 2, 47.6), (x0, LANE + .1, 48.2), (x1 + .8, LANE - 2, 47.6), (x1, LANE + .1, 48.2))], .3), 'silver'))
+    P.append((bx(x0 + 1.4, x1 - 1.4, LANE - 1.6, LANE + 2, 49.4, 92.8), 'cut')); P.append((bx(x0 + 1.4, x1 - 1.4, LANE - 2.4, LANE - 1.4, 49.4, 92.8), 'black'))
+    for k in range(14):
+        z = 50.4 + k * 3.02
+        P.append((ch([(x, y, z + h) for x in (x0 + 1.3, x1 - 1.3) for y, h in ((LANE - 1.9, -.2), (LANE - 1.9, 1.0), (LANE - .15, .5), (LANE - .15, 1.7))], .18), 'steel'))
+    for a, b in ((-20.6, -13.4), (11.4, 18.6)):          # the ends of the side strips, level with the plates
+        P.append((ch([(x, y, z) for x in (a, b) for y, z in ((TOPY - 4, 92.4), (TOPY, 92.6), (TOPY, 97), (TOPY - 4, 97))], .3), 'green'))
+    for a, b in ((-19.4, -16.0), (15.8, 17.8)):
+        P.append((ch([(x, y, z) for x in (a, b) for y, z in ((BY - 2, 108.4), (BY + .75, 107.8), (BY - 2, 99.4), (BY + .75, 100))], .25), 'amber'))
+    # fixed knuckles of both hinges, with their pins
+    for s, xh in HXS.items():
+        for z0, z1 in ((47.4, 54.0), (66.0, 74.0), (86.0, 92.6)):
+            P.append((cyl((xh, HY, z0), (xh, HY, z1), 1.45, n=28) + bx(xh - 1.2, xh + 1.2, LANE - 1.5, HY, z0, z1), 'steel'))
+        P.append((cyl((xh, HY, 47.4), (xh, HY, 92.6), .85, n=20), 'steel'))
     return P
+
+
+def calf_hulls(s):
+    """convex lumps of a calf plate, stowed: u = distance from the hinge towards the leg's edge, d = depth under the deck plane"""
+    xh = HXS[s]
+    q = lambda L_: [(xh + s * u, TOPY - d, z) for u, d, z in L_]
+    z0, z1 = CZ
+    plate = [(1.7, 0, z0 + .2), (9.0, 0, z0 + .2), (9.0, 0, z1 - .2), (1.7, 0, z1 - .2), (1.7, 2.4, z0), (8.6, 2.2, z0), (8.6, 2.2, z1), (1.7, 2.4, z1)]
+    upper = [(1.9, 1, 60.5), (8.7, 1, 63.0), (8.7, 1, 89.5), (1.9, 1, 90.5), (2.6, 3.9, 82.0), (2.8, 3.4, 65.0), (7.0, 9.0, 78.5), (6.4, 8.8, 69.0), (8.6, 5.6, 79.5), (8.5, 5.2, 67.0), (4.0, 6.4, 74.0), (5.2, 3.2, 89.6)]
+    lower = [(1.9, 1, 48.8), (8.7, 1, 48.8), (8.7, 1, 65.0), (1.9, 1, 62.0), (2.8, 3.3, 59.5), (6.8, 7.4, 62.0), (6.4, 5.0, 55.0), (5.4, 2.8, 49.4), (8.5, 4.4, 60.5), (8.2, 2.7, 51.0)]
+    brow = [(2.6, 2, 84.6), (8.4, 2, 85.6), (8.2, 3.0, 90.4), (3.0, 3.2, 90.4), (3.0, 4.3, 85.0), (7.6, 4.5, 86.0), (5.2, 3.9, 90.2)]
+    return [q(plate), q(upper), q(lower), q(brow)]
+
+
+def calf(s):
+    """one folding calf plate; its underside, hidden in the truck, is the robot's sculpted calf"""
+    xh = HXS[s]
+    H = calf_hulls(s)
+    up = ch(H[1], .4) - L.cutline(H[1], (xh + s * 5, TOPY - 5, 75.5), (0, .35 * s, 1), .4, .4) - L.cutline(H[1], (xh + s * 4.4, TOPY - 4, 75), (1, .5 * s, .05), .35, .35)
+    P = [(ch(H[0], .3), 'green'), (ch(H[2], .4), 'silver'), (up, 'green')]
+    # a silver brow and a louvred slot let into the calf, an amber bar at its foot
+    c = np.array([xh + s * 5.2, TOPY - 4.6, 85.6])
+    P.append((ch(H[3], .3), 'silver'))
+    n = (-s * .10, -1, 0)
+    n = (-s * .75, -1, 0); c = np.array([xh + s * 4.2, TOPY - 6.5, 73.4])
+    P.append((slot(c, n, (0, 0, 1), 2.2, 7.6, (-1.2, 3)), 'cut')); P.append((slot(c, n, (0, 0, 1), 2.2, 7.6, (-1.9, -1.0)), 'black'))
+    for k in range(4):
+        P.append((slot(c + (0, 0, (k - 1.5) * 1.8), n, (0, 0, 1), 2.2, .8, (-1.5, -.3)), 'steel'))
+    # top face (the deck): fine panel line and a steel edge
+    P = [(q - bx(-40, 40, TOPY - .35, 40, 69.8, 70.2), c) for q, c in P]
+    for z0, z1 in ((54.35, 65.65), (74.35, 85.65)):
+        P.append((cyl((xh, HY, z0), (xh, HY, z1), 1.45, n=28) + hull([(xh + s * x, y, z) for x, y in ((0, HY - 1.2), (0, HY + 1.2), (2.4, TOPY - 2.2), (2.4, TOPY - .1)) for z in (z0, z1)]), 'steel'))
+    P.append((bump((xh, HY - 1.0, 85.75), .5), 'steel'))
+    bore = cyl((xh, HY, 40), (xh, HY, 100), 1.15, n=24)
+    fixed = uni(cyl((xh, HY, z0 - .3), (xh, HY, z1 + .3), 1.8, n=28) + bx(min(xh, xh + s * 1.9), max(xh, xh + s * 1.9), LANE - 2, HY, z0 - .3, z1 + .3) for z0, z1 in ((47.4, 54.0), (66.0, 74.0), (86.0, 92.6)))
+    return clean(less(P, fixed + bore))
+
+
+def calf_room(g=.35):
+    out = []
+    for s, xh in HXS.items():
+        for h in calf_hulls(s):
+            h = np.array(h); p = np.concatenate([h + v * g * 1.25 for v in L.SPH]); out.append(hull(np.concatenate([p, p + (0, 8, 0)])))
+        for h in calf_hulls(s)[1:]:                            # and the way its ridge swings out
+            h = np.array(h); e = hull(np.concatenate([h + v * g for v in L.SPH]))
+            out += [e.translate([-xh, -HY, 0]).rotate([0, 0, s * a]).translate([xh, HY, 0]) for a in range(6, 85, 6)]
+        for z0, z1 in ((54.05, 65.95), (74.05, 85.95)):       # the plate's own knuckles
+            out.append(cyl((xh, HY, z0), (xh, HY, z1), 1.8, n=28) + bx(xh - 1.8, xh + 1.8, HY - 1.8, 40, z0, z1))
+    return uni(out)
 
 
 def bay_inner():
@@ -393,7 +463,7 @@ def channels(g=C):
     """T-slots across the outer wall for the two axle slides"""
     q = M()
     for z in WZ:
-        q += hull([(x, y, z + h) for y in (-24, WY + BACK + 14 + g) for x, h in ((16.7 - g, -4.2 - g), (16.7 - g, 4.2 + g), (19.2, -3.12 - g), (19.2, 3.12 + g))])
+        q += hull([(x, y, z + h) for y in (-24, WY + BACK + 10.4 + g) for x, h in ((16.7 - g, -4.2 - g), (16.7 - g, 4.2 + g), (19.2, -3.12 - g), (19.2, 3.12 + g))])
     return q
 
 
@@ -414,7 +484,7 @@ def shin(tunnel, foot_room):
     sh -= hull([(s * x, fr(z) + d, z) for s in (-1, 1) for d in (-5, 2.4) for x, z in ((5.35, 78.4), (4.75, 59.6))])
     line = group_sweep(C + .7) ^ bx(-15.0, 15.0, -30, 25, 47, 118)
     P += [(sh - line, 'green'), (sh ^ line, 'black'), (rails, 'dark')]
-    P += wings() + bay_inner() + guards() + deck()
+    P += wings() + bay_inner() + guards()
     # amber canister and small ram on the outer side, between the two slots
     a, b = np.array([16.6, -7.6, 84.0]), np.array([16.6, -8.2, 55.0])
     P.append((cyl(a, lerp(a, b, .3), 1.3, n=24, c=.2), 'silver')); P.append((cyl(lerp(a, b, .22), lerp(a, b, .80), 2.4, n=8, c=.7), 'amber'))
@@ -433,78 +503,55 @@ def shin(tunnel, foot_room):
     cuts += dimples([(s * 14.95, -.5 + a * SHIFT, 97.0 - a * DROP) for s in (-1, 1) for a in (0, 1)])
     cuts += dimples([(16.35, WY + 4 + a * BACK, z) for z in WZ for a in (0, 1)])
     lim = bx(-21.0, 19.0, -24.6, BY + .75, 30, 130)
-    cuts += bx(12.0, 30, 21.6, 60, 30, 44.6)                 # the end of the deck (heel) starts here
+    cuts += bx(12.0, 30, 20.9, 60, 30, 43.0)                 # the end of the deck (heel) starts here
     cuts.num_tri()
     P = less(P, cuts, lim)
+    calf_ = calf_room()
+    P = less(P, calf_ + bx(-13.4, 11.4, LANE - 2.9, 60, 46.8, 97) + bx(-14.2, 12.2, 22.4, 60, 47.9, 92.1) + bx(-24, -19.9, 19.4, 60, 47.9, 92.1) + bx(17.9, 24, 22.6, 60, 47.9, 92.1))          # the lane and the calf plates' beds
+    P += less(deck(), tunnel + knee_bend_room() + calf_)
     P.append(((cl - cyl((-20, AY, AZ), (20, AY, AZ), 2.1, n=32) - tunnel), 'dark'))
     return clean(P)
 
 
 # ------------------------------------------------------------------ wheels, axle slides, fenders
-def arc(r0, r1, a0, a1, x0, x1, n=40, cy=0.0, cz=0.0):
-    """band round the wheel axis; angles from +y (back / truck top) towards +z"""
-    t = np.radians(np.linspace(a0, a1, n))
-    return uni(hull([(x, cy + r * np.cos(u), cz + r * np.sin(u)) for x in (x0, x1) for r in (r0, r1) for u in t[i:i + 2]]) for i in range(n - 1))
+GP = [(11.0, 113.2), (20.5, 107.5), (25.0, 98.0), (25.0, 41.0), (20.5, 31.5), (12.5, 26.8)]      # mudguard's outer line: (back from the axles, z)
 
 
-def flames(cy, cz, flip):
-    """flame tongues on a fender, pointing from the +z end (flip=1) or the -z end"""
-    X = lambda u: 19.4 + u
-    R = 24.9
-    def tongue(xa, xb, tx, l, sway):
-        f = np.linspace(0, 1, 13); mid = (xa + xb) / 2 + (tx - (xa + xb) / 2) * f + sway * np.sin(f * 2 * np.pi); w = (xb - xa) / 2 * (1 - f) ** .75 * (1 + .35 * np.sin(f * np.pi))
-        t = l * f
-        return [(m - a, q) for m, a, q in zip(mid, w, t)] + [(m + a, q) for m, a, q in zip(mid[::-1], w[::-1], t[::-1])][1:]
-    def cs(o):
-        o = np.array(o, float)
-        return m3d.CrossSection([o if np.sum(o[:, 0] * np.roll(o[:, 1], -1) - np.roll(o[:, 0], -1) * o[:, 1]) > 0 else o[::-1]])
-    S = cs([(.6, -14), (15.6, -14), (15.6, 0), (15.2, 6), (13.8, 1), (11, 3), (8.4, -1), (5.6, 3), (3.0, 0), (.6, 4)])
-    for a in ((.8, 5.0, 2.2, 21, .8), (5.4, 10.6, 8.6, 32, -1.3), (10.8, 15.2, 13.6, 18, .7)):
-        S += cs(tongue(*a))
-    lim = cs([(.45, -13.4), (15.8, -13.4), (15.8, 45), (.45, 45)])
-    out = []
-    for c, r1, m in ((S.offset(.7, m3d.JoinType.Round) ^ lim, R + .22, 'flame'), (S ^ lim, R + .42, 'orange')):
-        q = M.extrude(c, 1.0).refine_to_length(1.4)
-        def f(p, r1=r1):
-            r = R - .6 + (r1 - R + .6) * p[2]; t = np.radians(35) - p[1] / R
-            return [X(p[0]), cy + r * np.cos(t), cz + flip * r * np.sin(t)]
-        q = q.warp(f)
-        if q.volume() < 0:
-            mm = q.to_mesh(); q = M(m3d.Mesh(mm.vert_properties, np.asarray(mm.tri_verts)[:, ::-1].copy()))
-        out.append((q, m))
-    return out
+def mudguard():
+    """one long guard over both wheels: truck: on top of them; robot: behind them"""
+    G = [(WY + a, b) for a, b in GP]
+    c = np.array([WY + 2.0, 69.5])
+    inn = [tuple(np.array(p) + (np.array([WY + 1.0, min(max(p[1], WZ[1]), WZ[0])]) - np.array(p)) / np.linalg.norm(np.array([WY + 1.0, min(max(p[1], WZ[1]), WZ[0])]) - np.array(p)) * 2.5) for p in G]
+    def band(A, B, x0, x1):
+        return uni(hull([(x, y, z) for x in (x0, x1) for y, z in (A[k], A[k + 1], B[k], B[k + 1])]) for k in range(len(A) - 1))
+    off = lambda d: [tuple(np.array(p) + (np.array(p) - np.array(q)) / np.linalg.norm(np.array(p) - np.array(q)) * d) for p, q in zip(G, inn)]
+    P = [(band(G, inn, 19.4, 36.0), 'green')]
+    P.append((band(off(.7), inn, 34.7, 36.4), 'steelL'))                                      # rolled steel lip
+    # chiselled raised plate along the top, broken into three, with a sunk louvre in the middle one
+    y = WY + 25.0
+    for z0, z1, h in ((78.0, 97.0, 1.7), (58.4, 77.2, 2.3), (42.0, 57.6, 1.7)):
+        P.append((ch([(x, yy, z) for x, yy, z in ((21.4, y - 1, z0), (33.4, y - 1, z0), (21.4, y - 1, z1), (33.4, y - 1, z1), (23.2, y + h, z0 + 1.6), (31.6, y + h, z0 + 1.6), (23.2, y + h, z1 - 1.6), (31.6, y + h, z1 - 1.6))], .4), 'green'))
+    P.append((bx(24.6, 30.2, y + 1.0, y + 9, 61.6, 74.0), 'cut')); P.append((bx(24.6, 30.2, y + .4, y + 1.1, 61.6, 74.0), 'black'))
+    for k in range(5):
+        P.append((ch([(x, y + a, 62.6 + k * 2.4 + h) for x in (24.5, 30.3) for a, h in ((.8, 0), (.8, 1.0), (2.0, .4), (2.0, 1.4))], .15), 'steel'))
+    for (a0, b0), (a1, b1) in ((GP[1], GP[2]), (GP[4], GP[3])):                                 # amber markers on the sloping ends
+        m0, m1 = np.array([WY + a0, b0]) * .7 + np.array([WY + a1, b1]) * .3, np.array([WY + a0, b0]) * .35 + np.array([WY + a1, b1]) * .65
+        nn = np.array([abs((m1 - m0)[1]), (m1 - m0)[0] * -np.sign((m1 - m0)[1])]); nn = nn / np.linalg.norm(nn)
+        P.append((hull([(x, *(q + nn * t)) for x in (25.4, 30.0) for q in (m0, m1) for t in (-.8, .6)]), 'amber'))
+    web = hull([(x, WY + a, z) for x in (19.4, 20.35) for a, z in ((-5.5, 95), (-5.5, 44), (2, 99.5), (2, 39.5), (14, 106), (14, 33), (22.6, 97), (22.6, 42))])
+    P.append((web, 'dark'))
+    return P
 
 
-def axle(k):
-    """axle slide: a dovetail tongue in the shin's outer wall, and the axle its wheel turns and slides on"""
-    z = WZ[k]
-    q = ch([(x, WY + y, z + h) for y in (-6.0, 13.6) for x, h in ((16.8, -4.0), (16.8, 4.0), (19.0, -2.9), (19.0, 2.9))], .15)
-    q += bump((16.85, WY + 4, z))
-    if k:
-        q -= dimples([(19.15, WY + b, z) for b in (-5.4, 5.4)], .8)
-    P = [(q, 'dark')]
-    c = np.array([0, WY, z])
-    P.append((cyl(c + (17.4, 0, 0), c + (32.4, 0, 0), 3.3, n=36), 'steelL')); P.append((cyl(c + (30.9, 0, 0), c + (32.6, 0, 0), 4.3, n=36, c=.4), 'steelL'))
-    if k == 0:
-        P += fender(k, True)
-    else:
-        P.append((cyl(c + (20.55, 0, 0), c + (20.8, 0, 0), 3.8, n=36, c=.1), 'steelL'))
+def axles():
+    """both axles on one carriage: two dovetail tongues in the shin's outer wall, joined by the mudguard"""
+    P = mudguard()
+    for z in WZ:
+        q = ch([(x, WY + y, z + h) for y in (-6.0, 10.2) for x, h in ((16.8, -4.0), (16.8, 4.0), (19.0, -2.9), (19.0, 2.9))], .15) + bump((16.85, WY + 4, z))
+        c = np.array([0, WY, z])
+        P.append((q, 'dark')); P.append((cyl(c + (18.0, 0, 0), c + (32.4, 0, 0), 3.3, n=36), 'steelL')); P.append((cyl(c + (30.9, 0, 0), c + (32.6, 0, 0), 4.3, n=36, c=.4), 'steelL'))
+        P.append((cyl(c + (19.25, 0, 0), c + (20.4, 0, 0), 5.0, n=36), 'dark'))
     return clean(P)
-
-
-def fender(k, fixed=False):
-    z = WZ[k]
-    a0, a1 = -60, 60
-    q = arc(22.4, 24.9, a0, a1, 19.4, 35.9, cy=WY, cz=z)
-    q += arc(21.6, 24.9, a0, a1, 35.0, 36.4, cy=WY, cz=z) if False else M()
-    web = hull([(x, WY + r * np.cos(np.radians(a)), z + r * np.sin(np.radians(a))) for x in (19.4, 20.3) for r, a in ((23.5, -30), (24, 0), (23.5, 30), (6.5, 90), (6.5, -90), (6.5, 45), (6.5, -45), (6.5, 180), (6.5, 135), (6.5, -135))])
-    lip = arc(24.0, 25.5, a0, a1, 34.6, 36.4, cy=WY, cz=z)
-    P = [(q, 'green'), (web, 'dark'), (lip, 'steelL')] + flames(WY, z, 1 if k == 0 else -1)
-    if not fixed:
-        P.append((bump((19.45, WY + 5.4, z), .6), 'dark'))
-        b = cyl((10, WY, z), (30, WY, z), 3.6, n=40)
-        P = less(P, b)
-    return P if fixed else clean(P)
 
 
 def wheel(k):
@@ -618,15 +665,19 @@ def heel():
     """the heel block: slides back out of the foot for a longer base; its top is the end of the deck"""
     P = []
     y1, xi, xo = BY + .4, -20.8, 19.0
-    P.append((bx(-12.8, 13.2, 17.2, y1 - 2.4, .4, 43.6), 'dark'))
-    P.append((ch([(x, y, z) for x in (xi, xo) for y, z in ((22.8, 12.4), (y1, 12.8), (y1, 43.6), (22.8, 44.2))], .5), 'green'))
-    P.append((ch([(x, y, z) for x in (xi, xo) for y, z in ((22.8, .2), (y1, .3), (y1, 11.6), (22.8, 12.0))], .5), 'steelL'))
+    P.append((bx(-12.8, 13.2, 17.2, LANE - 2.6, .4, 42.4), 'dark'))
+    for a, b, zt in ((-12.6, xi, 43.4), (10.6, xo, 42.5)):          # a = beside the lane, b = the leg's edge
+        k = np.sign(b - a)
+        P.append((ch([(a, 21.3, 12.4), (b, 21.3, 12.4), (a, 21.3, zt), (b, 21.3, zt), (a + k * .3, y1 + .5, 13.0), (a + k * .3, TOPY, zt), (a + k * 3.6, y1 + .6, 15.0), (a + k * 3.2, y1 + .4, 33.0), (b, 23.2, 13.0), (b, 23.6, zt), (b, 24.4, 30.0)], .6), 'green'))
+        P.append((ch([(a + k * u, y, z) for u, y, z in ((.9, y1 - 2, 13.6), (7.4, 23.0, 13.6), (.9, y1 - 2, 24.0), (4.6, 23.6, 27.0), (1.4, y1 + 1.5, 14.6), (4.2, y1 + 1.4, 14.6), (6.8, y1 - .4, 14.8), (1.4, y1 + 1.4, 22.0), (3.8, y1 + 1.1, 24.0))], .4), 'silver'))
+    P.append((ch([(x, y, z) for x in (-13, 11) for y, z in ((20.6, 12.4), (LANE, 12.8), (LANE, 43.4), (20.6, 43.8))], .3), 'green'))
+    P.append((ch([(x, y, z) for x in (xi, xo) for y, z in ((21.6, .2), (y1 - .6, .3), (y1 + .4, 4.0), (y1 - 1.6, 11.8), (21.6, 12.0))], .5), 'steelL'))
     P.append((ch([(x, y, z) for x in (-12.8, 13.2) for y in (17.2, 23.4) for z in (.2, 12.0)], .4), 'steelL'))
-    P.append((ch([(s * x, y, z) for s in (-1, 1) for x, y, z in ((8.4, y1 - 2, 43.8), (7.6, y1 + .3, 43.2), (8.4, y1 - 2, 13.2), (7.6, y1 + .3, 13.8))], .35), 'silver'))
-    P.append((bx(-5.4, 5.4, y1 - 2.4, y1 + 2, 15.4, 41.8), 'cut')); P.append((bx(-5.4, 5.4, y1 - 3.2, y1 - 2.2, 15.4, 41.8), 'black'))
+    P.append((ch([(x, y, z) for x, y, z in ((-8.4, LANE - 2, 43.4), (-7.6, LANE + .1, 42.8), (6.4, LANE - 2, 43.4), (5.6, LANE + .1, 42.8), (-8.4, LANE - 2, 13.4), (-7.6, LANE + .1, 14.0), (6.4, LANE - 2, 13.4), (5.6, LANE + .1, 14.0))], .3), 'silver'))
+    P.append((bx(-6.2, 4.2, LANE - 1.6, LANE + 6, 15.4, 41.4), 'cut')); P.append((bx(-6.2, 4.2, LANE - 2.4, LANE - 1.4, 15.4, 41.4), 'black'))
     for k in range(8):
-        z = 16.4 + k * 3.2
-        P.append((ch([(s * 5.4, y, z + h) for s in (-1, 1) for y, h in ((y1 - 2.6, -.2), (y1 - 2.6, 1.0), (y1 - .2, .5), (y1 - .2, 1.7))], .2), 'steel'))
+        z = 16.6 + k * 3.1
+        P.append((ch([(x, y, z + h) for x in (-6.3, 4.3) for y, h in ((LANE - 1.9, -.2), (LANE - 1.9, 1.0), (LANE - .15, .5), (LANE - .15, 1.7))], .18), 'steel'))
     for x0, x1 in ((-20.0, -15.4), (14.2, 18.4)):
         P.append((ch([(x, y, z) for x in (x0, x1) for y in (23.4, y1 - .5) for z in (.05, 1.6)], .15) ^ bx(-40, 40, 0, 60, .2, 9), 'amber'))
     for x0, x1 in ((-11.8, -4.4), (4.8, 12.2)):
@@ -634,7 +685,6 @@ def heel():
     P.append((ch([(x, y, z) for x in (-3.4, 3.8) for y in (18.8, y1 - 1.0) for z in (.05, 1.6)], .2) ^ bx(-40, 40, 0, 60, .2, 9), 'black'))
     for s in (-1, 1):
         P.append((ch([(s * x, y, z) for x in (16.05, 17.6) for y in (-6.6, 24.6) for z in (3.4, 9.4)], .3) + ch([(s * x, y, z) for x in (10.0, 17.4) for y in (18.4, 24.6) for z in (3.4, 9.4)], .3) + bump((s * 17.5, -3.0, 6.4)), 'steel'))
-    P = [p for p in clean(P)[0] if p[1] != 'cut']
     return clean(P)
 
 
@@ -644,12 +694,14 @@ HX = 5.0
 
 def deck_cap():
     """the front end of the deck, over the knee opening: it stands on the hip yoke (stowed coordinates, shin frame)"""
-    P = [(ch([(s * x, y, z) for s in (-1, 1) for x, y, z in ((13.9, 21.4, 117.6), (13.9, 21.4, 98.4), (13.3, BY + .6, 117.0), (13.3, BY + .6, 98.9))], .4) - bx(-5.6, 5.6, BY - 1.6, 40, 101.4, 116.0), 'green')]
-    P.append((bx(-5.4, 5.4, BY - 2.4, BY - 1.4, 101.4, 115.8), 'black'))
+    P = [(ch([(x, y, z) for x in (-13.8, 13.8) for y, z in ((21.3, 116.8), (21.3, 98.4), (LANE + .1, 98.6), (LANE + .1, 116.4))], .3), 'green')]
+    for a, b in ((-13.8, -10.4), (8.4, 13.8)):
+        P.append((ch([(x, y, z) for x in (a, b) for y, z in ((22, 116.8), (22, 98.4), (TOPY, 98.9), (TOPY, 116.2))], .5), 'green'))
+    P.append((bx(-6.2, 4.2, LANE - 1.0, 40, 101.4, 115.8), 'cut')); P.append((bx(-6.2, 4.2, LANE - 1.7, LANE - .9, 101.4, 115.8), 'black'))
     for k in range(5):
-        z = 102.0 + k * 2.8
-        P.append((ch([(s * 5.3, y, z + h) for s in (-1, 1) for y, h in ((BY - 2.0, -.2), (BY - 2.0, .9), (BY + .2, .4), (BY + .2, 1.5))], .2), 'steel'))
-    return P
+        z = 102.2 + k * 2.75
+        P.append((ch([(x, y, z + h) for x in (-6.3, 4.3) for y, h in ((LANE - 1.3, -.2), (LANE - 1.3, .9), (LANE, .4), (LANE, 1.5))], .15), 'steel'))
+    return clean(P)[0]
 
 
 def foot_env(g=C):
@@ -670,7 +722,7 @@ FT = 40.6                                 # top of the foot's bell
 def foot_sweep():
     out = []
     for p, r in ((0, 0), (0, 4), (0, 8), (0, 11), (0, 15), (0, 19), (0, 22), (15, 0), (-15, 0), (8, 11), (-8, 11), (15, 11), (-15, 11), (15, 22), (-15, 22), (0, 13), (0, 17), (0, 6), (0, 2)):
-        out += [rotx(roty(e, 0, AZ, r), AY, AZ, p) for e in foot_env(.6)]
+        out += [rotx(roty(e, 0, AZ, r), AY, AZ, p) for e in foot_env(1.0)]
     return uni(out)
 
 
@@ -683,16 +735,16 @@ def leg_parts():
     ft, log['tail_'] = foot()
     room = foot_sweep()
     sh, log['rbody_'] = shin(tun, room)
-    ax1, log['ax1_'] = axle(0); ax2, log['ax2_'] = axle(1)
-    fl, log['flame_'] = fender(1)
+    ax1, log['ax1_'] = axles()
+    c1, log['calf1_'] = calf(-1); c2, log['calf2_'] = calf(1)
     w1, _ = wheel(0); w2, _ = wheel(1)
     ab, _ = ankle_block()
     cl, log['toe_'] = claws(); tl, _ = side_toe(-1); tr, _ = side_toe(1)
     hl, log['heel_'] = heel()
     stow = (0, CLAW, 0)
-    mv = lambda P, v: [(T(q, v), c) for q, c in P]
+    mv = lambda P, v: moved(P, lambda q: T(q, v))
     return dict(thigh_=(to_thigh(th), 'tcap_', 'leg'), kneeb_=(to_thigh(kb), 'thigh_', 'leg'), klock_=(to_thigh(key()), 'kneeb_', 'leg'), rbody_=(to_shin(sh), 'kneeb_', 'rear'),
-                ax1_=(to_shin(ax1), 'rbody_', 'rear'), ax2_=(to_shin(ax2), 'rbody_', 'rear'), flame_=(to_shin(fl), 'ax2_', 'rear'), rwh1_=(to_shin(w1), 'ax1_', 'wheel'), rwh2_=(to_shin(w2), 'ax2_', 'wheel'),
+                ax1_=(to_shin(ax1), 'rbody_', 'rear'), calf1_=(to_shin(c1), 'rbody_', 'rear'), calf2_=(to_shin(c2), 'rbody_', 'rear'), rwh1_=(to_shin(w1), 'ax1_', 'wheel'), rwh2_=(to_shin(w2), 'ax1_', 'wheel'),
                 anklb_=(to_shin(ab), 'rbody_', 'leg'), tail_=(to_shin(ft), 'anklb_', 'rear'), toe_=(to_shin(mv(cl, stow)), 'tail_', 'rear'),
                 claw1_=(to_shin(mv(tl, stow)), 'toe_', 'rear'), claw2_=(to_shin(mv(tr, stow)), 'toe_', 'rear'), heel_=(to_shin(hl), 'tail_', 'rear')), log
 
