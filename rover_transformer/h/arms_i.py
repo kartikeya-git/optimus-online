@@ -204,8 +204,9 @@ def cam(c=0.0, a=0.0):
 
 
 def tank_face(old):
-    q, b = cam()
-    return named(old) + [(q + b - cyl((SHX, SHY, 0), (SHX, SHY, 60), 1.15, n=40), 'dark')]
+    q, b = cam(); t = np.radians(np.linspace(0, -FLARE, 6))
+    groove = uni(M.sphere(.56, 16).translate([SHX + 1.35 * np.sin(-a) * -1, SHY - 1.35 * np.cos(a), z]) for a in t for z in (16.2,))      # for the old click bump on the hinge's end
+    return named(old) + [(groove, 'cut'), (q + b - cyl((SHX, SHY, 0), (SHX, SHY, 60), 1.15, n=40), 'dark')]
 
 
 def forearm(old):
@@ -300,7 +301,7 @@ def stronger_shoulder(mh):
     the body (the side slides 24.2 mm on the shaft and 15 mm along the shoulder pin, together as before), a 9 mm pin, a wider bar and eye.  Changes model H's functions before the build."""
     union, box, SC, WING = mh.union, mh.box, mh.SC, mh.WING
     mh.SH_OUT, mh.SH_TEL, mh.HUB_X, mh.WALL_X, mh.PIN_S, mh.TURN_R = 24.2, 15.0, 5.9, 12.4, 4.5, (14.4, 27.6)
-    mh.PIN_R = 3.0                                           # the hip pin in the waist: 6 mm, was 4.8
+    mh.PIN_R, mh.HIP_DET = 3.0, 4.15                         # the hip pin in the waist: 6 mm, was 4.8; its click bump moves out of the pin's way
     RS, RE, HB = 5.9, 7.2, 4.4                               # radius of the shaft, of the eye; half width of the bar
     SHP, SHT = mh.SHP, mh.SHT
     mcyl = mh.cyl

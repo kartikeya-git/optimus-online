@@ -87,7 +87,7 @@ Files: `model_i.py` (puts it together: `build()`), `legs_i.py`, `hips_i.py`, `ar
 | Calf and heel plates had no pins: the room for their knuckles had cut the pins away | real 1.6 mm pins, thicker knuckles |
 | The mudguard's top and the fist could shift out of place on the robot | a rail on the shoulder; the fist stops 1.2 mm earlier, with its wrist inside the sleeve |
 | Shoulder: 37 to 39 MPa with 1 kg on the hand, over the 25 MPa limit | shaft 11.8 mm without grooves (was 10.4 with), 3 mm deeper in the body, pin 9 mm (was 6): 13 to 21 MPa |
-| Hip post: 36 MPa with a 6 kg press and a 1 kg shove | 10 mm post (was 6), thicker neck, 6 mm hip pin (was 4.8): 22 MPa |
+| Hip post: 36 MPa with a 6 kg press and a 1 kg shove | 10 mm post (was 6), thicker neck, 6 mm hip pin (was 4.8): 25 MPa; 9 MPa with the press alone |
 | Four of the six poses fell over | new click positions; all stand now but Kick |
 | One foot could not turn beside the other | claws spread 16° (was 20°), heel corners cut off |
 
@@ -96,7 +96,7 @@ Files: `model_i.py` (puts it together: `build()`), `legs_i.py`, `hips_i.py`, `ar
 - Kick needs a hand or a prop. It can balance on one foot only when it leans 22° over it, and then it tips at 2°.
 - Lunge tips at 6°, Kneel at 7°: they stand on a flat table, not on a wobbly one. Kneel is a half kneel, its rear knee stays off the floor.
 - With both legs straight and close together the claws meet if a foot is turned fully in (30°). One click of leg swing (11°) clears it.
-- The root of the hip pin reaches 27 MPa with a 6 kg press and a 1 kg sideways shove together; 11 MPa with the press alone.
+- With a 6 kg press and a 1 kg sideways shove together the root of the hip pin reaches 27 MPa and the hip's neck 25 MPa, right at the limit; with the press alone 11 and 9 MPa.
 - About 1.5 % of the surface is thinner than 0.5 mm, mostly sharp edges.
 - Nothing has been test printed. Print the shoulder link, the hip and one calf plate first.
 
