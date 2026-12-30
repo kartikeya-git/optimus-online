@@ -4,6 +4,8 @@ import numpy as np
 from chest_i import C
 from legs_i import M, hull
 import arms_i as AR
+import leg_exact as L
+from leg_exact import uni
 
 CLEAR = .3
 # holder (has the peg), runner (has the groove), a point on the runner's face, that face's normal, the runner's travel seen from the holder, radius and depth of the peg, gap between the two
@@ -62,8 +64,9 @@ def exhaust_hinge(m):
     two = lambda q: q + q.mirror([1, 0, 0])
     change(m, 'pack', cut=two(AR.bx(x - 4.6, x + 4.6, y - 4.6, y + 4.6, z, 100))); change(m, 'pack', add=two(col(2.5, z - 2, 95.4) + cone(2.5, 3.2, 95.3, 96.0) + col(3.2, 96.0, 97.0)), colour='steel'); change(m, 'pack', cut=two(col(1.3, z - 2.5, 98)))
     hole = col(2.8, z - 1, 95.05) + cone(2.8, 3.9, 95.0, 96.1); sx, sy = mh.STK_X, mh.STK_Y
-    eye = col(4.1, z + .3, 95.0) + hull([(x + a, y + b, c) for a, b in ((0, 3.6), (0, -3.6)) for c in (z + .3, 95.0)] + [(sx - 5.0, sy + b, c) for b in (-3.4, 3.4) for c in (z + .3, 95.0)])
-    change(m, 'sarm', cut=hole + AR.bx(x - 4.6, x + 4.6, y - 4.6, y + 4.6, 95.0, 100) + AR.bx(x - 4.6, sx - 4.6, y - 9, y + 6, 80, z + .3)); change(m, 'sarm', add=eye - hole - AR.bx(x - 6, x + 6, y + 3.65, y + 9, 80, 100), colour='dark')          # (flat behind: the bumper halves pass there)
+    eye = col(4.1, z + .3, 95.0) + hull([(x + a, y + b, c) for a, b in ((0, 3.6), (0, -3.6)) for c in (z + .3, 95.0)] + [(sx - 5.0, sy + b, c) for b in (-4.2, 4.2) for c in (z + .3, 95.0)])
+    change(m, 'sarm', cut=hole + AR.bx(x - 4.6, x + 4.6, y - 4.6, y + 4.6, 95.0, 100) + AR.bx(x - 4.6, sx - 4.6, y - 9, y + 6, 80, z + .3)); near = m.parts['stack_A'].solid + m.parts['sleeve_A'].solid.translate([0, 0, mh.SLV_UP]); near = near ^ AR.bx(26, 42, 100, 150, 40, 130); near.num_tri(); path = uni(near.translate((np.array(d) * .3 + [0, 0, k]).tolist()) for k in np.arange(0, mh.PIPE_UP + .1, 1.5) for d in L.SPH[::4]); path.num_tri(); eye = eye - path          # (the exhaust slides past the eye)
+    change(m, 'sarm', add=eye - hole - AR.bx(x - 6, x + 6, y + 3.65, y + 9, 80, 100), colour='dark')          # (flat behind: the bumper halves pass there)
 
 
 def torso_foot(m):

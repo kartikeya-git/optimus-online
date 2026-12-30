@@ -10,7 +10,7 @@ import hips_i
 import arms_i
 
 arms_i.stronger_shoulder(mh)
-import chest_i, stops_i, merge_i, snap_i, print_i
+import chest_i, stops_i, merge_i, head_i, snap_i, print_i
 chest_i.setup(mh)
 from model_h import cyl, box, hull, union, M, DARK, GREY, GREY_D, GREY_L, SILVER, HIP, PIN_R, PIN_C, RATCHET_R, GROOVE_C, HIP_CLICKS, HIP_TEETH, PLATE_Y
 
@@ -194,7 +194,7 @@ def from_cache(D):
 
 def build(cache=None):
     m = from_cache(cache or pack(upper_body())); add_legs(m); hips_i.apply(m); arms_i.apply(m); chest_i.apply(m); stops_i.apply(m); strokes(m)
-    merge_i.apply(m, kin.run(m)); m.strokes = merge_i.strokes(m.strokes)
+    merge_i.apply(m, kin.run(m)); m.strokes = merge_i.strokes(m.strokes); head_i.apply(m)
     snap_i.apply(m, kin.run(m), pose_moves, {q[0]: q for q in POSES})
     P = kin.run(m); snap_i.free(m, [print_i.lay(m, P, *a[1:])[:2] for a in print_i.PRINTS])
     return m

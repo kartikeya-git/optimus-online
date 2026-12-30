@@ -9,9 +9,9 @@ import leg_exact as L
 GAP = .36                                   # parts closer than twice this are welded where they face each other
 # part, the place it keeps; it goes into the part that carried it
 FUSE = [('wknk_', 'T'), ('warm_', 'T'),                                                  # the front wheel's old folding arm: the wheel now turns on the shoulder itself
-        ('pipe_', 'R'), ('sleeve_', 'R'), ('stack_', 'R'),                                 # an exhaust is one piece on its swinging arm
-        ('mirr_', 'R'), ('fplate_', 'T'), ('fin_', .75), ('ctip', .35), ('hpawl_', 'T')]
-DROP = ('mirrors:', 'exhausts: the lower section', 'exhausts: each heat shield slides', 'forearm plates:', 'centre plate:', 'head: the two fins')      # steps that are no longer there
+        ('pipe_', .5), ('sleeve_', 'R'),                                                   # an exhaust is one piece: it slides up its rail and swings in
+        ('mirr_', 'R'), ('fplate_', 'T'), ('fin_', 'T'), ('ctip', .35), ('hpawl_', 'T')]
+DROP = ('mirrors:', 'exhausts: the lower section', 'forearm plates:', 'centre plate:', 'head: the two fins')      # steps that are no longer there
 
 
 def grown(q, r=GAP):
@@ -48,16 +48,11 @@ def apply(m, poses):
             fuse(m, a, b, T)
     fuse(m, 'chassis', 'cab', np.eye(4))
     for suf, f in (('A', 1), ('B', -1)):                   # the raised exhaust's foot stays clear of the backpack it swings over
-        p = m.parts['sarm_' + suf]; g = AR.bx(*sorted((f * 26, f * 41)), 116, 136, 78, 83.32); p.solid = max((p.solid - g).decompose(), key=lambda d: d.volume()); p.pieces = [(q, c) for q, c in ((q - g, c) for q, c in p.pieces) if not q.is_empty()]; m.mats.pop('sarm_' + suf, None); m.mats.pop('sarm_', None)
-    # what stays out now needs a little room: the tips of the helmet's fins under the roof's edge
-    h = m.parts['head'].solid; g = M.batch_boolean([h.translate((np.array(d) * .36).tolist()) for d in L.SPH], __import__('manifold3d').OpType.Add) ^ AR.bx(-20, 20, 60, 100, 74, 95)
-    for n in ('pec', 'roof'):
-        p = m.parts[n]; p.solid = max((p.solid - g).decompose(), key=lambda d: d.volume()); k = [(q - g, c) for q, c in p.pieces]; keep_ = [i for i, (q, _) in enumerate(k) if not q.is_empty()]; p.pieces = [k[i] for i in keep_]
-        if n in m.mats:
-            m.mats[n] = [m.mats[n][i] for i in keep_]
+        for n, dz in (('sarm_', 0), ('stack_', -27.0)):
+            p = m.parts[n + suf]; g = AR.bx(*sorted((f * 26, f * 41)), 116, 136, 78 + dz, 83.32 + dz); p.solid = max((p.solid - g).decompose(), key=lambda d: d.volume()); p.pieces = [(q, c) for q, c in ((q - g, c) for q, c in p.pieces) if not q.is_empty()]; m.mats.pop(n + suf, None); m.mats.pop(n, None)
     left = {n: T for n, T in m.moved.items() if n in m.parts and abs(T - np.eye(4)).max() > 1e-6}; assert not left, left
 
 
 def strokes(S):
     gone = {a for a, _ in FUSE} | {'chassis'}
-    name = {'chassis': 'cab'}; return [(ph, lab, [(q[0], name.get(q[1], q[1]), *q[2:]) for q in mv if q[1] not in gone or q[1] in name]) for ph, lab, mv in S if not lab.startswith(DROP)]
+    name = {'chassis': 'cab'}; return [(ph, 'exhausts: each one slides 27 mm up on its rail until it clicks, clear of the arms' if lab.startswith('exhausts: each heat shield') else lab, [(q[0], name.get(q[1], q[1]), *q[2:]) for q in mv if q[1] not in gone or q[1] in name]) for ph, lab, mv in S if not lab.startswith(DROP)]
