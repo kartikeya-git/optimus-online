@@ -6,6 +6,7 @@ import manifold3d as m3d
 import model_h as mh
 import kin
 import legs_i as I
+import hips_i
 from model_h import cyl, box, hull, union, M, DARK, GREY, GREY_D, GREY_L, SILVER, HIP, PIN_R, PIN_C, RATCHET_R, GROOVE_C, HIP_CLICKS, HIP_TEETH, PLATE_Y
 
 HX = I.HX
@@ -44,13 +45,20 @@ def carrier():
     P = [(q.translate([HX, 0, 0]), c) for q, c in mh.thigh_carrier()]
     kn = cyl((12.8, HIP[0], HIP[1]), 'x', RATCHET_R + 0.4, 15.0, 96)
     cut = union([mh.rot_about(kn, (AX[0], 0.0, AX[1]), 'y', a) for a in range(-33, 34, 3)])
-    return mh.keep([(q - cut, c) for q, c in P])
+    P = mh.keep([(q - cut, c) for q, c in P])
+    body = union([q for q, _ in P]); body.num_tri()
+    cf = I.to_thigh(I.cuff()[0])                 # the hip cuff, one piece with the carrier
+    kn2 = union([mh.rot_about(kn, (AX[0], 0.0, AX[1]), 'y', a) for a in range(-33, 34, 11)])
+    return P + [(q - body - kn2, I.COL[c]) for q, c in cf], body + (cf.solid - kn2)
 
 
 def add_legs(m):
     m.side('hpawl_', 'waist', mh.hip_pawl(), 'leg')
     m.side('hipj_', 'waist', hip_yoke(), 'leg')
-    m.side('tcap_', 'hipj_', carrier(), 'leg')
+    P, whole = carrier()
+    m.side('tcap_', 'hipj_', P, 'leg')
+    for suf, q in (('A', whole), ('B', kin.mx(whole))):
+        m.parts['tcap_' + suf].solid = q
     parts, log = I.leg_parts()
     for n, (P, par, role) in parts.items():
         m.side(n, par, [(q, I.COL[c]) for q, c in P], role)
@@ -67,10 +75,9 @@ R, S = kin.rot_move, kin.slide_move
 def leg_strokes():
     """replaces model H's strokes from its number 24 (ankles) to 32 (knee guards)"""
     return [
-        ('Legs', 'calves: the two long deck plates on the back of each shin fold 180 degrees in on their hinges and lie side by side in the lane between them; their sculpted undersides are the robot\'s calves',
-         R('calf1_', (I.X0 + I.HXS[-1], 0, I.ZS + I.HY), (0, 1, 0), 180.0), R('calf2_', (I.X0 + I.HXS[1], 0, I.ZS + I.HY), (0, 1, 0), -180.0)),
+        ('Legs', 'calves and heels: the long deck plates on the back of each leg, two on the shin and two on the heel, fold 180 degrees in on their hinges and lie side by side; their sculpted undersides are the robot\'s calves and heels',
+         *[R(n, (I.X0 + I.HXS[s_], 0, I.ZS + I.HY), (0, 1, 0), -180.0 * s_) for n, s_ in (('calf1_', -1), ('calf2_', 1), ('hpl1_', -1), ('hpl2_', 1))]),
         ('Legs', 'wheels: the carriage with both wheels and their mudguard slides 20 mm up its two slots on each leg, off the road and round to the back', S('ax1_', (0, 0, I.BACK))),
-        ('Legs', f'wheels: pull each wheel {I.OUT:.0f} mm out along its axle, until it clicks', S('rwh1_', (I.OUT, 0, 0)), S('rwh2_', (I.OUT, 0, 0))),
         ('Legs', f'claws: each foot\'s claws slide {I.CLAW:.0f} mm forward out of the foot (detents at both ends)', S('toe_', (0, 0, -I.CLAW))),
         ('Legs', 'claws: the two outer claws of each foot swing 20 degrees apart', R('claw1_', (I.X0 - 10.8, 0, I.ZS - 21 + I.CLAW), (0, 1, 0), 20.0), R('claw2_', (I.X0 + 10.8, 0, I.ZS - 21 + I.CLAW), (0, 1, 0), -20.0)),
         ('Legs', f'heels: each heel block, the end of the deck, slides {I.HEEL:.0f} mm back out of the foot', S('heel_', (0, 0, I.HEEL))),
@@ -106,8 +113,8 @@ LOCKS = {'hip': mh.LOCKS['hip'], 'knee': ('klock_', (KEY_OUT, 0.0, 0.0), mh.KNEE
 PRESETS, STANCE = mh.PRESETS, mh.STANCE
 
 
-SKIRT_LIFT = ((0, 15, 30, 45), (0, 3, 27, 67))           # the thighs are deeper than model H's: they push the front skirts further up,
-SIDE_BY_HIP, SIDE_BY_TWIST = ((0, 15, 30, 45), (0, 1, 3, 9)), ((0, 10, 20, 30), (0, 3, 6, 9))      # and the side skirts out
+SKIRT_LIFT = ((0, 15, 30, 45), (0, 8, 40, 78))           # the thighs are deeper than model H's: they push the front skirts further up,
+SIDE_BY_HIP, SIDE_BY_TWIST = ((0, 15, 30, 45), (0, 1, 4, 10)), ((0, 10, 20, 30), (0, 4, 8, 10))      # and the side skirts out
 
 
 def pose_moves(values, unlock=()):
@@ -146,7 +153,7 @@ def from_cache(path):
 
 def build(cache=None):
     if cache:
-        m = from_cache(cache); add_legs(m); strokes(m)
+        m = from_cache(cache); add_legs(m); hips_i.apply(m); strokes(m)
         return m
     keep_legs = mh.add_legs
     mh.add_legs = add_legs
@@ -154,5 +161,5 @@ def build(cache=None):
         m = mh.build()
     finally:
         mh.add_legs = keep_legs
-    strokes(m)
+    hips_i.apply(m); strokes(m)
     return m
