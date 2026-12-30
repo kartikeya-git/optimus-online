@@ -54,6 +54,17 @@ def filament(c):
     a = np.array(c[:3], float); H = {k: np.array([int(v[i:i + 2], 16) for i in (1, 3, 5)]) / 255 for k, v in COLOURS.items()}; return min(H, key=lambda k: np.abs(a - H[k]).sum())
 
 
+def slim(s, tol=.012):
+    """the mesh with fewer triangles; if a corner strays outside the shape (it happened once: a spike of 3 mm) a finer tolerance is used"""
+    b = np.array(s.bounding_box())
+    for t in (tol, tol / 3, tol / 12, 0):
+        q = s.simplify(t) if t else s; k = q.to_mesh64(); v = np.asarray(k.vert_properties)[:, :3]
+        if (v.min(0) > b[:3] - .02).all() and (v.max(0) < b[3:] + .02).all() and abs(q.volume() - s.volume()) < .001 * s.volume():
+            return k
+        print(f'   a corner strayed at a tolerance of {t}:', np.round(v.min(0), 2).tolist(), 'the shape', np.round(b[:3], 2).tolist())
+    raise ValueError('the shape itself is broken')
+
+
 def export(path, out):
     m, P = load(path); os.makedirs(out, exist_ok=True); pieces = {n: [(M(m3d.Mesh(np.asarray(v, np.float32), np.asarray(f, np.uint32))), filament(c)) for v, f, c in L] for n, L in pickle.load(open(path, 'rb'))['c'].items()}
     for name, root, stop, step, up in PRINTS:
@@ -68,8 +79,8 @@ def export(path, out):
                 print(f'   {n}: {r.volume():.1f} mm3 without a colour, printed dark grey'); cols.setdefault('dark grey', []).append(r.transform(T[n][:3].tolist()))
         L = [(c, M.batch_boolean(q, OpType.Add)) for c, q in cols.items()]; done = None; objs = []
         for c, q in sorted(L, key=lambda x: x[1].volume()):                      # where two colours lie in each other the smaller one shows
-            s = q if done is None else q - done; done = q if done is None else done + q; objs.append((c, s.simplify(.012).to_mesh64()))
-        whole = M.batch_boolean([m.parts[n].solid.transform(T[n][:3].tolist()) for n in N], OpType.Add).simplify(.012).to_mesh64(); v, f = np.asarray(whole.vert_properties)[:, :3].astype('<f4'), np.asarray(whole.tri_verts).astype(np.int64); t = v[f]; nn = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]); nn /= np.maximum(np.linalg.norm(nn, axis=1), 1e-12)[:, None]
+            s = q if done is None else q - done; done = q if done is None else done + q; objs.append((c, slim(s)))
+        whole = slim(M.batch_boolean([m.parts[n].solid.transform(T[n][:3].tolist()) for n in N], OpType.Add)); v, f = np.asarray(whole.vert_properties)[:, :3].astype('<f4'), np.asarray(whole.tri_verts).astype(np.int64); t = v[f]; nn = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]); nn /= np.maximum(np.linalg.norm(nn, axis=1), 1e-12)[:, None]
         rec = np.zeros(len(f), dtype=np.dtype([('n', '<f4', 3), ('v', '<f4', (3, 3)), ('a', '<u2')])); rec['n'], rec['v'] = nn, t
         open(f'{out}/{name}.stl', 'wb').write(b'Rover Mk II model I'.ljust(80, b' ') + np.uint32(len(f)).tobytes() + rec.tobytes())
         mats = ''.join(f'<base name="{c}" displaycolor="{COLOURS[c]}FF"/>' for c, _ in objs); xml = []

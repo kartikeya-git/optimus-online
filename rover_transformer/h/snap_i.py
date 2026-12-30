@@ -12,6 +12,11 @@ from legs_i import M
 DEEP, ROOM, HUMP = .15, .10, 2.3        # how deep a bump stands in the face; the room round it in its dimple (as a share of its radius); the track starts this far from a rest
 # part, where it rests, True: the bump is on the part itself (False: on what carries it), the bump's place its direction, its radius, drawn as in the truck (side A; side B is its mirror image)
 SNAPS = [
+    ('hood', 'both', True, (5.15, 26.06, 57.35), (-1.0, 0.0, 0.0), 0.56),
+    ('wing_', 'both', True, (15.47, 21.18, 56.60), (-0.977, -0.212, 0.0), 0.7),
+    ('grille', 'both', True, (9.6, 5.45, 54.25), (-1.0, 0.0, 0.0), 0.6),
+    ('neck', 'both', True, (13.45, 101.2, 81.4), (-1.0, 0.0, 0.0), 0.95),
+    ('roof', 'both', True, (13.45, 104.15, 83.9), (-1.0, 0.0, 0.0), 0.7),
     ('sarm_', 'both', True, (32.67, 126.5, 83.0), (0.0, 0.0, 1.0), 0.7),
     ('slink_', 'truck', False, (1.54, 63.62, 37.87), (0.0, 0.93, -0.367), 0.95),
     ('slink_', 'robot', False, (23.22, 50.4, 46.8), (0.0, -0.595, 0.804), 0.95),
@@ -23,10 +28,6 @@ SNAPS = [
     ('bshelf_', 'robot', False, (6.3, 137.31, 48.05), (-1.0, -0.0, 0.0), 0.95),
     ('spine', 'truck', True, (-2.15, 54.94, 62.34), (1.0, 0.0, 0.0), 0.95),
     ('spine', 'robot', True, (-2.15, 55.44, 65.96), (1.0, 0.0, 0.0), 0.95),
-    ('hood', 'truck', False, (7.7, 29.72, 55.9), (-1.0, 0.0, 0.0), 0.95),
-    ('hood', 'robot', True, (-4.9, 28.26, 57.94), (1.0, 0.0, -0.0), 0.95),
-    ('pec', 'truck', False, (-13.15, 79.5, 81.85), (-1.0, 0.0, 0.0), 0.95),
-    ('pec', 'robot', False, (23.93, 54.48, 62.99), (-0.087, 0.996, -0.03), 0.95),
     ('calf1_', 'truck', True, (4.34, 170.76, 55.6), (0.0, 1.0, 0.0), 0.95),
     ('calf1_', 'robot', False, (11.89, 212.4, 55.75), (-1.0, 0.0, -0.0), 0.95),
     ('calf2_', 'truck', True, (34.94, 215.24, 55.58), (0.0, -1.0, 0.0), 0.95),
@@ -45,23 +46,18 @@ SNAPS = [
     ('shell_', 'truck', True, (45.95, 79.53, 27.36), (0.025, 1.0, -0.0), 0.95),
     ('door_', 'truck', False, (34.3, 96.95, 34.88), (1.0, 0.0, 0.0), 0.95),
     ('door_', 'robot', False, (34.3, 101.91, 30.42), (1.0, -0.0, -0.0), 0.95),
-    ('neck', 'truck', True, (-13.45, 98.65, 81.7), (1.0, 0.0, 0.0), 0.95),
     ('farm_', 'pose elbow', False, (31.2, 89.98, 27.52), (-1.0, 0.0, 0.0), 0.95),
     ('fender_', 'pose arm', True, (6.2, 43.69, 17.17), (-1.0, 0.0, -0.0), 0.95),
     ('tcap_', 'pose twist', True, (26.51, 145.6, 27.86), (-0.0, 1.0, -0.0), 0.95),
-    ('grille', 'truck', True, (-10.46, 8.48, 57.4), (0.0, -0.972, -0.233), 0.7),
-    ('grille', 'robot', False, (8.5, 10.35, 56.56), (-1.0, 0.0, -0.0), 0.7),
     ('bskirt_', 'truck', True, (11.47, 131.05, 54.77), (0.0, -0.981, 0.195), 0.7),
     ('bskirt_', 'robot', True, (9.62, 131.04, 54.74), (-0.0, -0.967, 0.255), 0.7),
-    ('wing_', 'truck', True, (25.88, 25.52, 54.74), (-0.977, -0.212, 0.0), 0.7),
-    ('wing_', 'robot', True, (30.37, 26.79, 54.54), (-0.18, 0.829, -0.53), 0.7),
     ('shell_', 'robot', False, (47.21, 106.56, 27.95), (-0.126, 0.992, 0.0), 0.7),
     ('thigh_', 'pose abd', False, (17.96, 154.95, 41.2), (0.0, 0.0, -1.0), 0.7),
     ('kneeb_', 'pose knee', False, (12.45, 208.09, 34.17), (1.0, 0.0, 0.0), 0.7),
     ('anklb_', 'pose ank_x', True, (27.8, 220.3, 29.89), (-1.0, -0.0, -0.0), 0.7),
 ]
 NARROW = ('bskirt_', 'shell_')                       # their two places are about 1 mm apart: tighter dimples, or the ridge between them is gone
-PAIR = ('spine', 'grille', 'hood', 'pec', 'neck')          # parts in the middle get a second snap, mirrored
+PAIR = ('spine', 'grille', 'hood', 'neck', 'roof')          # parts in the middle get a second snap, mirrored
 
 
 def change(m, name, add=None, cut=None):
