@@ -125,6 +125,7 @@ _p = {q[0]: q for q in mh.POSES}
 POSES = [q if q[0] not in ('twist', 'abd', 'knee', 'ank_x', 'ank_z') else
          {'twist': q[:3] + ((AX[0], mh.CARRIER_Y0, AX[1]),) + q[4:], 'abd': q[:3] + ((AX[0], ABD_Y, 35.5),) + q[4:], 'knee': q[:3] + ((KNEE[0], KNEE[1], KNEE[2]),) + q[4:],
           'ank_x': q[:3] + ((ANK[0], ANK[1], ANK[2]),) + q[4:], 'ank_z': q[:3] + ((ANK[0], ANK[1], ANK[2]),) + q[4:6] + (0, 22, 11)}[q[0]] for q in mh.POSES]
+POSES = [q if q[0] != 'head' else q[:3] + ((0.0, 0.0, head_i.FACE + head_i.AX),) + q[4:] for q in POSES]      # the head turns on the middle of its neck
 LOCKS = {'hip': mh.LOCKS['hip'], 'knee': ('klock_', (KEY_OUT, 0.0, 0.0), mh.KNEE_LOCKS)}
 STANCE = mh.STANCE
 # the poses, picked by balance_i.py so that each one stands: hips at 0 or 45, knees at 0, 30 or 60 (their locks hold there), the rest on clicks

@@ -1,7 +1,7 @@
-"""for every move: is there a click (small overlap just off the end position) at its start and at its end, and how strong"""
-import sys,pickle,numpy as np; sys.path[:0]=['/home/user/optimus-online/rover_transformer/'+p for p in ('h','d','f')]
+"""For every move of the fold: is there a click at its start and at its end (a small overlap just beside the rest), and how strong.  python clicks_i.py CACHE.solids"""
+import os,sys,pickle,numpy as np; H=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[H,H+'/../d',H+'/../f']
 import kin; from manifold3d import Manifold as M, Mesh64
-d=pickle.load(open('/tmp/claude-0/s/373249554259/scratchpad/s21/im.pkl','rb')); m=kin.Model('I')
+d=pickle.load(open(sys.argv[1],'rb')); m=kin.Model('I')
 for n,(par,v,f) in d['p'].items(): m.add(n,par,[(M(Mesh64(v,f)),(0,0,0))])
 m.strokes=d['s']; P=kin.run(m); names=list(m.parts); BB={n:np.array(m.parts[n].solid.bounding_box()) for n in names}
 def sub(n):
