@@ -59,37 +59,32 @@ def whole(P):
     return M.batch_boolean([q for q, _ in P], OP.Add)
 
 
-XR, LOW = 40.0, -7.5                       # the panel's outer edge and its foot
+XR, LOW = 40.0, -6.6                       # the panel's outer edge and its foot
 
 
 def pane_outline(x0):
-    """a rectangle with small round corners; only its inner foot steps up, where the grille (the abs) stands"""
-    return rounded([(x0, .1), (18.0, .1), (20.4, LOW), (XR, LOW), (XR, 21.0), (x0, 21.0)], [.6, 1.2, 1.2, 2.4, 2.4, .6])
+    """a rectangle with small round corners"""
+    return rounded([(x0, LOW), (XR, LOW), (XR, 21.0), (x0, 21.0)], [1.0, 2.4, 2.4, .6])
 
 
-GLASS = [(6.6, 2.3), (36.6, 2.3), (36.6, 18.1), (6.6, 18.1)]          # the glass: a rectangle
+GLASS = [(5.9, -2.5), (37.1, -2.5), (37.1, 18.5), (5.9, 18.5)]          # the glass: a rectangle
 
 
 def panel(x0, k=1.2):
-    """the outline is not convex at its foot: two convex plates"""
-    o = pane_outline(x0); up = [p for p in o if p[1] >= .05]; n = 9
-    lo = rounded([(18.0, .1), (20.4, LOW), (XR, LOW), (XR, 6.0), (18.0, 6.0)], [.1, 1.2, 2.4, 0, 0])
-    a = slab(rounded([(x0, .1), (XR, .1), (XR, 21.0), (x0, 21.0)], [.6, 0, 2.4, .6]), H0, H1, k); b = slab(lo, H0, H1, k)
-    mid = slab([(19.4, -4.0), (XR, -4.0), (XR, 6.0), (19.4, 6.0)], H0, H1, 0) ^ hull([pt(x, t, h) for x, h in ((18, H0), (18, H1), (XR - k, H1), (XR, H1 - k), (XR, H0)) for t in (-9, 9)])
     turn = bx(30, 60, 20, 70, 40, 60.2) - M.cylinder(30, 54.9, 54.9, 180).translate([0, 85.5, 35])       # rounds the outer foot: the lower cab's doors pass here as the chest turns
-    return (a + b + mid) - turn
+    return slab(pane_outline(x0), H0, H1, k) - turn
 
 
 def pane(side):
     """-> pieces of the moving pane (without hinge and top strip). side 'B' carries the centre post, side 'A' the flange that lies under it"""
     P = []
     if side == 'B':
-        P.append((panel(.45), 'orange')); P.append((slab(rounded([(-XC + .25, .1), (3, .1), (3, 21.0), (-XC + .25, 21.0)], [.8, 0, 0, .8]), 5.35, H1, .5), 'orange'))
+        P.append((panel(.45), 'orange')); P.append((slab(rounded([(-XC + .25, LOW), (3, LOW), (3, 21.0), (-XC + .25, 21.0)], [.8, 0, 0, .8]), 5.35, H1, .5), 'orange'))
         P.append((slab([(-6, -9), (XC + .1, -9), (XC + .1, 30), (-6, 30)], 0, 5.3), 'cut'))                      # room for the other pane's flange
-        P.append((slab(rounded([(-XC + .25, .1), (5, .1), (5, 21.0), (-XC + .25, 21.0)], [.8, 0, 0, .8]), 5.35, H1, .5), 'orange'))
+        P.append((slab(rounded([(-XC + .25, LOW), (5, LOW), (5, 21.0), (-XC + .25, 21.0)], [.8, 0, 0, .8]), 5.35, H1, .5), 'orange'))
         P.append((slab([(XC, -5), (XC + .35, -5), (XC + .35, 24), (XC, 24)], H1 - .6, H1 + 1), 'cut'))          # the post's other seam
     else:
-        P.append((panel(XC + .1), 'orange')); P.append((slab(rounded([(-XC + .3, .1), (6, .1), (6, 20.8), (-XC + .3, 20.8)], [.8, 0, 0, .8]), H0, 5.0), 'orange'))
+        P.append((panel(XC + .1), 'orange')); P.append((slab(rounded([(-XC + .3, LOW), (6, LOW), (6, 20.8), (-XC + .3, 20.8)], [.8, 0, 0, .8]), H0, 5.0), 'orange'))
     g = rounded(GLASS, 1.8)
     P.append((slab(inset(g, -1.1), H1 - .55, H1 + 3), 'cut'))                                                 # a step round the glass
     P.append((slab(inset(g, -1.05), H0 + .8, H1 - .75), 'black')); P.append((slab(g, H1 - 1.5, H1 + 3), 'cut')); P.append((slab(inset(g, .05), H0 + .5, H1 - 1.5), 'glass'))
@@ -99,15 +94,14 @@ def pane(side):
         t = 11.0 + k * 3.0
         P.append((slab([(-XC + .8, t), (XC - .8, t), (XC - .8, t + 1.2), (-XC + .8, t + 1.2)], 4.3 if side == 'A' else 6.2, 9), 'cut'))
     d = np.array(pt(0, 0, 1)) - np.array(pt(0, 0, 0)); knob = lambda x, t, r, a, b, c, col: P.append((cyl(np.array(pt(x, t, H1)) + d * a, np.array(pt(x, t, H1)) + d * b, r, n=20, c=c), col))
-    P.append((slab([(21.6, -2.15), (38.4, -2.15), (38.4, -2.5), (21.6, -2.5)], H1 - .4, H1 + 2), 'cut'))         # a line across the band under the glass, a row of rivets above it
-    for k in range(7):
-        knob(21.8 + k * 2.75, -.75, .55, -.8, .3, .15, 'steel')
-    P.append((slab([(31.6, -5.9), (37.4, -5.9), (37.4, -3.7), (31.6, -3.7)], H1 - .9, H1 + 2), 'cut')); P.append((slab([(31.6, -5.9), (37.4, -5.9), (37.4, -3.7), (31.6, -3.7)], H1 - 1.6, H1 - .8), 'black'))
+    for k in range(9):                                                                                        # the band under the glass: a row of rivets, a small vent, the wiper
+        knob(6.2 + k * 2.95, -5.15, .5, -.8, .28, .14, 'steel')
+    P.append((slab([(32.4, -5.95), (37.6, -5.95), (37.6, -4.35), (32.4, -4.35)], H1 - .9, H1 + 2), 'cut')); P.append((slab([(32.4, -5.95), (37.6, -5.95), (37.6, -4.35), (32.4, -4.35)], H1 - 1.6, H1 - .8), 'black'))
     for k in range(3):
-        P.append((slab([(33.0 + k * 1.45, -6), (33.6 + k * 1.45, -6), (33.6 + k * 1.45, -3.6), (33.0 + k * 1.45, -3.6)], H1 - 1.0, H1 - .1), 'orange'))
-    a, b, c = (12.4, 4.0), (25.0, 5.4), (26.6, -4.5)
+        P.append((slab([(33.5 + k * 1.3, -6), (34.05 + k * 1.3, -6), (34.05 + k * 1.3, -4.3), (33.5 + k * 1.3, -4.3)], H1 - 1.0, H1 - .1), 'orange'))
+    a, b, c = (10.4, 1.6), (24.6, 3.0), (27.0, -4.9)
     bar = lambda p, q, w, h0, h1: (lambda n: slab([(p[0] - n[0], p[1] - n[1]), (q[0] - n[0], q[1] - n[1]), (q[0] + n[0], q[1] + n[1]), (p[0] + n[0], p[1] + n[1])], h0, h1, .15))(np.array([-(q[1] - p[1]), q[0] - p[0]]) / np.hypot(q[0] - p[0], q[1] - p[1]) * w / 2)
-    P.append((bar(a, b, .9, H1 - 1.6, H1 - .1), 'black')); P.append((bar((18.9, 4.7), c, .95, H1 - .7, H1 + .45), 'black')); knob(*c, 1.25, -.4, .7, .2, 'black')
+    P.append((bar(a, b, .9, H1 - 1.6, H1 - .1), 'black')); P.append((bar((17.8, 2.3), c, .95, H1 - .7, H1 + .45), 'black')); knob(*c, 1.2, -.4, .7, .2, 'black')
     return P
 
 
@@ -120,7 +114,7 @@ def sweep(convex, a0=0.0, a1=None, step=3.0, g=.32):
     return uni(hull(np.concatenate([p, q])) for p, q in zip(Q[:-1], Q[1:]))
 
 
-TOUCHED = ['chest', 'pec_A', 'pec_B', 'grille', 'lamp_A', 'lamp_B', 'fender_A', 'fender_B', 'cab', 'waist', 'slink_A', 'slink_B', 'pack', 'visor', 'roof', 'sarm_A', 'sarm_B']
+TOUCHED = ['chest', 'pec_A', 'pec_B', 'grille', 'lamp_A', 'lamp_B', 'fender_A', 'fender_B', 'cab', 'waist', 'slink_A', 'slink_B', 'pack', 'visor', 'roof', 'sarm_A', 'sarm_B', 'spine', 'hood']
 
 
 def apply(m):
@@ -144,14 +138,14 @@ def apply(m):
     # a side wall that closes the gap behind the pane's outer end
     wy = [pt(0, -6.6, 4.4)[1:], pt(0, 16.5, 4.4)[1:], (66.6, 77.4), (60.4, 67.4), (59.6, 61.0)]
     wall = hull([(x, y, z) for x in (38.5, 40.0) for y, z in wy]) ^ hull([(x, y, z) for x, z in ((30, 60.7), (41.2, 60.7), (39.6, 79.2), (30, 79.2)) for y in (40, 80)])
-    nose = mh_.pec_nose()[0]; gr = mh_.pec_swept(mh_.grille_seen(0.3), 0.0, 1.0, 3.0)
+    nose = mh_.pec_nose()[0] ^ bx(-3.05, 3.05, 0, 200, 0, 200)      # only the nose's neck passes through the panels; the hood's rear edge gives way to them
     mov = {}
     for s in 'AB':
         P = pane(s)
         link = LINK if s == 'B' else LINK ^ bx(5, 60, 0, 200, 0, 200)      # pane and strip are one piece
-        mov[s] = [(web, 'dark'), (stop ^ axis_rod(4.9, -1.7, 1.7), 'dark')] + eye + [(click, 'cut')] + [(link, 'orange'), (wall, 'orange')] + strip + [(cav, 'cut'), (bx(2.0, 30.5, 73.35, 82, 78, 87.2), 'cut')] + P + [(nose, 'cut'), (gr, 'cut')]
+        mov[s] = [(web, 'dark'), (stop ^ axis_rod(4.9, -1.7, 1.7), 'dark')] + eye + [(click, 'cut')] + [(link, 'orange'), (wall, 'orange')] + strip + [(cav, 'cut'), (bx(2.0, 30.5, 73.35, 82, 78, 87.2), 'cut')] + P + [(nose, 'cut'), (bx(12.4, 15.7, 55, 60.5, 50, 57.2), 'cut')]
     # --- what they need as they open
-    room = sweep(slab([(.45, .1), (XR, .1), (XR, 21.0), (.45, 21.0)], H0, H1)) + sweep(slab([(18.0, .2), (20.4, LOW), (XR, LOW), (XR, .2)], H0, H1)) + axis_rod(5.25, -8.65, 8.65) + sweep(LINK) + sweep(wall) + sweep(wall.translate([.9, 0, 0]))
+    room = sweep(slab([(.45, LOW), (XR, LOW), (XR, 21.0), (.45, 21.0)], H0, H1)) + axis_rod(5.25, -8.65, 8.65) + sweep(LINK) + sweep(wall) + sweep(wall.translate([.9, 0, 0]))
     lim = hull([(x, y, z) for x in (-1, 50) for y, z in ((56, 79.2), (56, 100), (90, 100), (90, 79.2))])
     st = whole(strip) - cav
     room_top = uni(turned(uni(st.translate((np.array(d) * .32).tolist()) for d in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))), a) for a in np.linspace(0, OPEN + .5, 23)); room_top.num_tri()
@@ -182,7 +176,18 @@ def apply(m):
     both = [(f(q) - S0, C[c]) for q, c in fixed for f in (lambda a: a, lambda a: a.mirror([1, 0, 0]))]; both = [(q, c) for q, c in both if not q.is_empty()]
     ch = m.parts['chest']; ch.pieces = ch.pieces + both; ch.solid = S0 + fixed.solid + fixed.solid.mirror([1, 0, 0]); m.log['chest'] = log
     pack(m); visor(m)
-    ch.pieces = [(q, c) for q, c in ch.pieces if not q.is_empty()]; cowl = bx(-18.8, 18.8, 40, 60.5, 50, 63.2); ch.pieces = [r for q, c in ch.pieces for r in (((q ^ cowl, C['dark']), (q - cowl, c)) if c == C['orange'] else ((q, c),)) if not r[0].is_empty()]
+    # the rear half of the hood swings past the closed panels, from the truck's place up and down to the robot's: its rear edge is cut back for them
+    foot = slab([(3.0, LOW), (XR, LOW), (XR, 6.0), (3.0, 6.0)], H0, H1); v = np.asarray(foot.to_mesh().vert_properties)[:, :3]; v = np.concatenate([v + d * .3 for d in L.SPH]); Q = []
+    for a in np.arange(-90, 91, 4.5):
+        T = AR.about((0, *mh_.NOSE), (1, 0, 0), a); Q.append(v @ T[:, :3].T + T[:, 3])
+    past = uni(hull(np.concatenate([p, q])) for p, q in zip(Q[:-1], Q[1:])); past = past + past.mirror([1, 0, 0]); past.num_tri(); g = m.parts['spine']; big = lambda q: max(q.decompose(), key=lambda d: d.volume())
+    g.pieces = [(q - past, c) for q, c in g.pieces]; g.pieces = [(q, c) for q, c in g.pieces if not q.is_empty()]; g.solid = big(g.solid - past)
+    g = m.parts['hood']; e = uni(hull([(s * x, y, z) for x, y, z in ((14.9, 5, 50), (14.9, 9.0, 50), (14.9, 5, 55.8), (14.9, 9.0, 55.8), (20, 5, 50), (20, 9, 50), (20, 5, 56.4), (20, 9, 56.4))]) for s in (1, -1)); g.pieces = [(q - e, c) for q, c in g.pieces]; g.pieces = [(q, c) for q, c in g.pieces if not q.is_empty()]; g.solid = big(g.solid - e)
+    ch.pieces = [(q, c) for q, c in ch.pieces if not q.is_empty()]; cowl = bx(-18.8, 18.8, 40, 60.5, 50, 63.2) - bx(-9.5, 9.5, 40, 61, 59, 70); ch.pieces = [r for q, c in ch.pieces for r in (((q ^ cowl, C['dark']), (q - cowl, c)) if c == C['orange'] else ((q, c),)) if not r[0].is_empty()]
+    # between the opened panels the nose's hinge shows: its blocks come forward to just behind the panels, with the post's slits carried on, all in orange
+    chk = uni(hull([pt(s * x, t, h) for x in (2.75, 9.6) for t, h in ((-2.6, 3.2), (8.6, 3.2), (8.6, -1.5), (-1.2, -3.0))]) for s in (1, -1)) - uni(hull([pt(s * x, t + d, h) for x in (3.6, 8.8) for d in (0, 1.2) for h in (2.2, 9)]) for s in (1, -1) for t in (-.6, 2.4, 5.4))
+    chk = chk ^ bx(-20, 20, 0, 100, 60.6, 100); chk = chk - mh_.pec_nose()[0] - webr - webr.mirror([1, 0, 0]) - uni(q for s_ in (1, -1) for q in [(axis_rod(5.3, -9, 9) if s_ > 0 else axis_rod(5.3, -9, 9).mirror([1, 0, 0]))]); chk.num_tri(); keep_ = big(ch.solid + chk); chk = chk ^ keep_
+    gap_ = bx(-9.7, 9.7, 40, 66, 58.0, 79); ch.pieces = [r for q, c in ch.pieces for r in ((q ^ gap_, C['orange']), (q - gap_, c)) if not r[0].is_empty()] + [(chk, C['orange'])]; ch.solid = keep_
     for s in 'AB':
         Q, log = clean(mov[s]); m.log['pec_' + s] = log; f = (lambda a: a) if s == 'A' else (lambda a: a.mirror([1, 0, 0])); p = m.parts['pec_' + s]
         p.pieces = [(f(q), mh_.PANE if c == 'glass' else C[c]) for q, c in Q]; p.solid = f(Q.solid)
@@ -190,15 +195,22 @@ def apply(m):
 
 
 # ------------------------------------------------------------------ abs: the grille's slats become four rows of paired plates
-ROWS = ((55.7, 49.0), (47.1, 40.7), (38.8, 32.9), (31.0, 25.4))
+GT = 54.4                                   # top of the grille's frame (model H: 59.6)
+ROWS = ((50.9, 43.5), (41.8, 34.8), (33.1, 25.4))
 
 
 def abs_(m):
-    """the grille: same frame and same hinges; thin straight slats across it, like any truck's. They come in four groups of three: the middle slat of a group stands a little prouder, a
+    """the grille: same frame and same hinges; thin straight slats across it, like any truck's. They come in three groups of three: the middle slat of a group stands a little prouder, a
     slightly wider gap parts the groups, and every slat dips at the centre. So it stays a grille, with a hint of abs on the robot"""
-    p = m.parts['grille']; P = AR.named(p.pieces); w = lambda z: np.interp(z, [24.7, 25.9, 53.3, 56.3], [10.9, 12.1, 14.4, 11.9]) - .35
-    inn = mh_.grille_outline(3.35); room = mh_.abs_curve(hull([(x, y, z) for x, z in inn for y in (-9.0, .35)])); room.num_tri()
-    P = [(q - room if i == 0 else q, c) for i, (q, c) in enumerate(P)]; Y = mh_.G_Y; new = []; gap = .55
+    p = m.parts['grille']; P = AR.named(p.pieces); w = lambda z: np.interp(z, [24.7, 25.9, 47.9, GT - 3.4], [10.9, 12.1, 13.9, 11.3]) - .35; Y = mh_.G_Y; new = []; gap = .6
+    was = mh_.G_TOP; top_ = mh_.grille_outline(.25); mh_.G_TOP = (17.85, GT); o, inn, inn0 = mh_.grille_outline(), mh_.grille_outline(3.3), mh_.grille_outline(3.0); rim = mh_.offset_in(o, 2.5); mh_.G_TOP = was
+    # the old frame's front goes, a lower one takes its place; above it the hinge end is the hood's nose: orange, set back, sloping to the hood
+    front = hull([(x, y, z) for x in (-30, 30) for y, z in ((-12, 18), (1.45, 18), (1.45, 64), (-12, 64))]); P = [(q - front, c) for q, c in P]; P = [(q, c) for q, c in P if not q.is_empty()]
+    P = AR.tint(P, bx(-30, 30, -10, 30, GT + .3, 70), 'orange', ('silver', 'steelL', 'steel', 'dark'))
+    low = hull([(x, y, z) for x in (-30, 30) for y, z in ((-1.45, GT - 2.0), (-1.45, GT + 1.3), (2.6, 58.2), (30, 58.2), (30, GT - 2.0))]) - uni(hull([(s * x, y, z) for x, z in ((11.6, 60), (15.6, 55.6), (30, 55.6), (30, 60)) for y in (-10, 30)]) for s in (1, -1))
+    P = [(q ^ (low + bx(-40, 40, -20, 60, 0, GT + .1)), c) for q, c in P]; P = [(q, c) for q, c in P if not q.is_empty()]      # nothing of it stands in the panels' way
+    lip = hull([(x, y, z) for x, z in top_ if z > 50 for y in (-1.45, 1.6)]) ^ low
+    frame = mh_.slab(o, Y, 1.6, 1.5) - mh_.slab(inn, Y + 1.2, 3.0) - hull([(x, Y - .1, z) for x, z in rim] + [(x, Y + 1.25, z) for x, z in inn]); room = hull([(x, y, z) for x, z in inn0 for y in (-9, 1.2)])
     for k, (z1, z0) in enumerate(ROWS):
         h = (z1 - z0 - 2 * gap) / 3; lean = .9 - .2 * k         # the slats of a group fall a little towards the centre
         for j, f in enumerate((.95, -.5, .75)):                # how proud each slat of the group stands: the group is a flat cushion
@@ -207,10 +219,10 @@ def abs_(m):
                 def sec(x, y, dz):
                     return [(s * x, .9, b + dz), (s * x, .9, t + dz), (s * x, y + .75, b + dz), (s * x, y + .75, t + dz), (s * x, y, b + h * .30 + dz), (s * x, y, t - h * .22 + dz)]
                 a = min(w(b), w(t)); q = hull(sec(.45, Y + f + 1.5, -lean * .5) + sec(1.7, Y + f + .15, -lean * .4) + sec(a * .6, Y + f, 0) + sec(a + .1, Y + f + 1.1, lean * .25))
-                new.append((mh_.abs_curve(q) ^ hull([(x, y, z) for x, z in mh_.grille_outline(3.0) for y in (-9, 1.2)]), 'silver'))
-    back_ = hull([(x, y, z) for x, z in mh_.grille_outline(3.0) for y in (.25, 1.5)])
-    lin = hull([(x, y, z) for x in (-1.3, 1.3) for y in (Y + 2.9, .6) for z in (25.0, 56.2)])
-    Q, log = clean([(mh_.abs_curve(back_), 'black'), (mh_.abs_curve(lin), 'black')] + P + new); m.log['grille'] = log
+                new.append((mh_.abs_curve(q ^ room), 'silver'))
+    back_ = hull([(x, y, z) for x, z in inn0 for y in (.25, 1.6)])
+    lin = hull([(x, y, z) for x in (-1.3, 1.3) for y in (Y + 2.9, .6) for z in (25.0, GT - 3.4)])
+    Q, log = clean([(mh_.abs_curve(back_), 'black'), (mh_.abs_curve(lin), 'black')] + P + [(lip, 'orange'), (mh_.abs_curve(frame), 'silver')] + new); m.log['grille'] = log
     p.pieces = [(q, C[c]) for q, c in Q]; p.solid = Q.solid; m.mats['grille'] = [c for _, c in Q]
 
 
@@ -294,7 +306,7 @@ def pack(m):
     tong = lambda c, y0, y1, x1: uni(bx(*sorted((s * 12.5, s * (x1 + c))), y0, y1, z - c, z + 2.8 + c) for s in (1, -1) for z in (69.2, 75.0))
     stay = bx(-60, 60, 100, 123.0, 40, 110) - bx(-13.56, 13.56, 100, 124, 66.9, 110) + bx(-60, 60, 100, 123.6, 40, 61)          # all that would hit the wall goes: arms, tanks
     lip = bx(-20, 20, 128, 140, 84.4, 100)
-    P = [(q ^ far, c) for q, c in names]; P = [(neck_, 'black')] + [(q, c) for q, c in P if not q.is_empty()] + [(tong(0, 105.8, 122.8, 15.0), 'black'), (tong(0, 105.8, 107.2, 15.65), 'black'), (stay, 'cut'), (lip, 'cut'), (uni(bx(*sorted((s * 13.56, s * 14.5)), 100, 123.7, 40, 110) for s in (1, -1)) - tong(0, 105.8, 122.8, 15.0), 'cut')]
+    P = [(q ^ far, c) for q, c in names]; P = [(neck_, 'black')] + [(q, c) for q, c in P if not q.is_empty()] + [(stay, 'cut'), (lip, 'cut'), (uni(bx(*sorted((s * 13.56, s * 14.5)), 100, 123.7, 40, 110) for s in (1, -1)), 'cut'), (tong(0, 105.8, 123.9, 15.0), 'black'), (tong(0, 105.8, 107.2, 15.65), 'black')]
     dimp = uni(M.sphere(.62, 16).translate([s * 15.1, 111.0 + d, z + 1.4]) for s in (1, -1) for z in (69.2, 75.0) for d in (0, IN)); P.append((dimp, 'cut'))
     P.append((bx(-60, 60, 100, 113.02, 81.0, 110), 'cut'))
     Q, log = clean(P); m.log['pack'] = log

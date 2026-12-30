@@ -29,7 +29,7 @@ Model I is model H's cab, chest and head on new legs, hips, skirt, shoulders and
 
 (The picture shows the arms; the newest picture of the chest and back is further down.)
 
-Files: `model_i.py` (puts it together: `build()`), `legs_i.py`, `hips_i.py`, `arms_i.py`, `chest_i.py` (the new shapes), `check_i.py` (folding), `hold_i.py`, `balance_i.py`, `strength_i.py`, `walls_i.py` (tests); results in `renders/model_i_tests.txt`.
+Files: `model_i.py` (puts it together: `build()`), `legs_i.py`, `hips_i.py`, `arms_i.py`, `chest_i.py`, `stops_i.py` (the new shapes, hinge pins and end stops), `check_i.py` (folding), `hold_i.py`, `balance_i.py`, `strength_i.py`, `walls_i.py` (tests); results in `renders/model_i_tests.txt`.
 
 **Folding, truck to robot, 51 steps**
 
@@ -89,10 +89,10 @@ Files: `model_i.py` (puts it together: `build()`), `legs_i.py`, `hips_i.py`, `ar
 
 ![Chest](renders/model_i_chest.jpg)
 
-- *Windows.* Each half of the windshield is a flat rectangular panel, 3.4 mm thick, with a rectangular glass, a lower band with a row of rivets, a small vent and a wiper. Only this panel and the thin strip with the roof lamps move; the chest behind them is fixed and closed. The panels open 32° (model H's 15 to 20 mm thick blocks opened 44°), so they stand less far forward.
-- *Abs.* The grille keeps straight slats like any truck's. They stand in four groups of three; the middle slat of each group is a little prouder and every slat dips at the centre line.
+- *Windows.* Each half of the windshield is one flat rectangular panel, 37 to 40 mm wide and 27.6 high and 3.4 mm thick, with a rectangular glass of 31 x 21 mm, a row of rivets, a small vent and a wiper. Only this panel and the thin strip with the roof lamps move; the chest behind them is fixed and closed. The panels open 32° (model H's 15 to 20 mm thick blocks opened 44°), so they stand less far forward. Between the open panels the hinge of the nose shows in a slotted orange recess.
+- *Abs.* The grille is 5 mm lower than model H's, so the windows reach further down; its hinge end above it is the orange nose of the hood and disappears behind the windows on the robot. It keeps straight slats like any truck's, in three groups of three; the middle slat of each group is a little prouder and every slat dips at the centre line.
 - *Flanks.* The headlight blocks swing back on a pivot beside the grille and slide into the bays beside the waist. They close the sides of the waist, where bare joints showed before.
-- *Backpack.* The vents, the block between them and the two exhaust posts are one part. It slides 9.8 mm in on two tongues a side, into the room the head has left. The front edge of the roof hatch folds back onto the hatch. The back is now 9.8 mm flatter and level with the lower back.
+- *Backpack.* The vents, the block between them and the two exhaust posts are one part. It slides 9.8 mm in on two tongues a side, with a stop at both ends, into the room the head has left. The front edge of the roof hatch folds back onto the hatch. The back is now 9.8 mm flatter and level with the lower back.
 
 **Shoulders and arms.** The hood's side piece is split aslant. Its rear half folds up over the front half on two small hinges; what was its underside is the sloping front of the shoulder. Under it lies a silver band with two bolts, whose lower rim is the rail the mudguard's top runs in. The face of the front tank swings 26° out and is the gauntlet's flare. In the truck only the seam and the two hinges show.
 
@@ -109,6 +109,7 @@ Files: `model_i.py` (puts it together: `build()`), `legs_i.py`, `hips_i.py`, `ar
 | Window panel: 50 MPa where it joins the strip with the roof lamps, with 1 kg on its far end | that joint is twice as deep and runs the whole width: 8 MPa |
 | Flank: 51 MPa, its slot left 0.5 mm of wall | shorter pin, 3 mm of wall: 20 MPa |
 | The chest had thin plates and films (5.9 % of its surface under 0.5 mm) | removed or filled: 2.0 % |
+| **The test of what holds each part was too kind:** it let a part be held by things that hang on that part itself. The corrected test found that the hinge pins of the nose and of the hood's fold had been missing since model H, that the shin, heel, claws and wheel carriage had clicks but no hard end stop, and that the backpack's tongues had been cut away | `stops_i.py`: both pins, a peg in a closed groove for each slide, a longer pin for the front wheel's arm; tongues restored. Nothing comes off now |
 | The check of the last fold steps had been cut off by a time limit without saying so | the check is ten times faster and says "done" at its end; all steps run and are clear |
 
 **Limits that remain**
@@ -818,6 +819,7 @@ Renders:
 
 | Date | Change | Checked |
 |---|---|---|
+| 2026-12-30 | **Model I: larger windows, smaller grille, and pins and stops that were missing.** Folding unchanged, 51 steps.<br>• the grille's top 5 mm lower, the windows full rectangles with 40 % more glass; the hood's rear edge is cut back for them;<br>• the test of what holds each part corrected; two hinge pins, eight stop pegs and the backpack's tongues added (`stops_i.py`). | all steps, joints and poses clear but for click bumps and the claws; no part comes off by the corrected test; stress and balance as before; `renders/model_i_tests.txt`; not test printed |
 | 2026-12-30 | 3D Builds project and its **Fold it** tab (51 steps), **Pose it** and **Color swap** tabs brought up to the new chest and back. New parts `pack` (backpack) and `visor` (roof's front edge); the two window panels are no longer mirror images, so `pec_B` has its own file. | the project's own kernel rebuilds seven states within 0.006 mm of the model, no overlaps; 510 of 512 files |
 | 2026-12-30 | **Model I: new chest, abs, waist sides and back.** 51 steps.<br>• rectangular windows in thin panels (3.4 mm) that open 32° in a V, with a fixed, closed chest behind them (`chest_i.py`);<br>• the grille's straight slats in four slightly raised groups: a grille with a hint of abs;<br>• the headlight blocks swing back and close the sides of the waist; metal plates, two rams and a green belt on the lower back and hips;<br>• the vents, their middle block and the exhausts are one part that slides 9.8 mm in; the roof hatch's front edge folds back onto it: the back is flat | all 51 steps, every joint and pose clear but for click bumps and the claws (see limits); no part comes off; stands in all poses but Kick; stress at most 25 MPa but for the hip pin's root (27) and the back skirt's small arms (26); `renders/model_i_tests.txt`; not test printed |
 | 2026-12-30 | **Model I: legs, hips, shoulders and arms new; tested throughout.** 46 steps.<br>• folding sculpted legs with calves and heels, hips and skirt that cover the joints (`legs_i.py`, `hips_i.py`);<br>• shoulders that fold over themselves, riveted band, silver upper arm, flared gauntlet (`arms_i.py`);<br>• stronger shoulder, hip and knee, real pins in the calf hinges, poses that stand | `renders/model_i_tests.txt`: folding, holding, balance, stress, walls. Not printed |

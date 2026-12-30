@@ -28,7 +28,7 @@ def stand(q, W, up=(0, 0, 1.0), tilt=TILT):
     V = np.vstack([w[2] @ q[n][:3, :3].T + q[n][:3, 3] for n, w in W.items()]); lo = V[:, 2].min(); V = V[V[:, 2] < lo + 45]
     V = np.vstack([V, [c + (0, 0, 60)]]); h = ConvexHull(V, qhull_options='QJ1e-4'); up = np.array(up)
     best = (-99.0, 0.0)
-    E = h.equations; seen = []
+    E = np.vstack([[*-up, (V[:-1] @ up).min()], h.equations]); seen = []          # the floor under its lowest points first, then every other face it could rest on
     for e in E[(-E[:, :3] @ up) > np.cos(np.radians(tilt))]:
         if any(np.dot(e[:3], s) > .99998 for s in seen):
             continue

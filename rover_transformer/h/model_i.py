@@ -10,7 +10,7 @@ import hips_i
 import arms_i
 
 arms_i.stronger_shoulder(mh)
-import chest_i
+import chest_i, stops_i
 chest_i.setup(mh)
 from model_h import cyl, box, hull, union, M, DARK, GREY, GREY_D, GREY_L, SILVER, HIP, PIN_R, PIN_C, RATCHET_R, GROOVE_C, HIP_CLICKS, HIP_TEETH, PLATE_Y
 
@@ -193,5 +193,5 @@ def from_cache(D):
 
 
 def build(cache=None):
-    m = from_cache(cache or pack(upper_body())); add_legs(m); hips_i.apply(m); arms_i.apply(m); chest_i.apply(m); strokes(m)
+    m = from_cache(cache or pack(upper_body())); add_legs(m); hips_i.apply(m); arms_i.apply(m); chest_i.apply(m); stops_i.apply(m); strokes(m)
     return m

@@ -23,33 +23,45 @@ def run(path):
                 v = np.array(a[2], float); slides.setdefault(a[1], []).append(v / np.linalg.norm(v))
     for tag, q in (('truck', P[0]), ('robot', P[-1])):
         S = {n: kin.placed(m, q, n) for n in m.parts}; B = {n: np.array(s.bounding_box()) for n, s in S.items()}
+        R0 = {}
+        rest = lambda a, o: R0[a, o] if (a, o) in R0 else R0.setdefault((a, o), (S[a] ^ S[o]).volume())
         for n, p in m.parts.items():
             if n.endswith('B') or not p.parent:
                 continue
-            T = q[p.parent]; free = []
+            T = q[p.parent]; free = []; own = {n}
+            while True:                                      # what hangs on the part moves with it; it can hold the part only by hitting something else
+                more = {k for k, r in m.parts.items() if r.parent in own} - own
+                if not more:
+                    break
+                own |= more
             if (S[n] ^ S[p.parent]).volume() > 2:
                 continue                                     # printed in one piece with its parent
-            for k, u in DIRS.items():
-                w = T[:3, :3] @ np.array(u, float); s = S[n].translate((w * D).tolist()); b = np.array(s.bounding_box()); hit = 0.0
-                own = (s ^ S[p.parent]).volume() - (S[n] ^ S[p.parent]).volume()
-                if own < LEAST:                              # not the parent: does a neighbour stop it?
-                    for o in m.parts:
-                        if o in (n, p.parent) or not ((b[:3] < B[o][3:]).all() and (B[o][:3] < b[3:]).all()):
+
+            def meets(w, only=None):
+                """how much the part and what hangs on it run into the rest when pushed by w (the most of any pair)"""
+                top = 0.0
+                for a in sorted(own, key=lambda k: k != n):
+                    s = S[a].translate(w.tolist()); b = np.array(s.bounding_box())
+                    for o in ([p.parent] if only else m.parts):
+                        if o in own or not ((b[:3] < B[o][3:]).all() and (B[o][:3] < b[3:]).all()):
                             continue
-                        hit = max(hit, (s ^ S[o]).volume() - (S[n] ^ S[o]).volume())
-                        if hit > LEAST:
-                            break
-                    if hit < LEAST:
-                        key = n[:-1] if n.endswith('A') and '_' in n else n
-                        sl = any(abs(np.dot(v, u)) > .3 for v in slides.get(key, []))
-                        end = ''
-                        if sl:                                    # along its own slide: how far on is the end stop?
-                            end = '(slide, never stops)'
-                            for far in (2.4, 3.2, 4, 5, 6, 8, 10, 13, 17, 21, 26, 32, 40, 48, 56):
-                                s = S[n].translate((w * far).tolist()); b = np.array(s.bounding_box())
-                                if any((s ^ S[o]).volume() - (S[n] ^ S[o]).volume() > LEAST for o in m.parts if o != n and (b[:3] < B[o][3:]).all() and (B[o][:3] < b[3:]).all()):
-                                    end = f'(slide, stops within {far} mm)'; break
-                        free.append(k + end)
+                        top = max(top, (s ^ S[o]).volume() - rest(a, o))
+                        if top > LEAST:
+                            return top
+                return top
+
+            for k, u in DIRS.items():
+                w = T[:3, :3] @ np.array(u, float)
+                if meets(w * D) < LEAST:
+                    key = n[:-1] if n.endswith('A') and '_' in n else n
+                    sl = any(abs(np.dot(v, u)) > .3 for v in slides.get(key, []))
+                    end = ''
+                    if sl:                                    # along its own slide: how far on is the end stop?
+                        end = '(slide, never stops)'
+                        for far in (2.4, 3.2, 4, 5, 6, 8, 10, 13, 17, 21, 26, 32, 40, 48, 56):
+                            if meets(w * far) > LEAST:
+                                end = f'(slide, stops within {far} mm)'; break
+                    free.append(k + end)
             if free:
                 out[(tag, n)] = free
     return out
