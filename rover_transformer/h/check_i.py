@@ -1,0 +1,84 @@
+"""Checks for model I (model H's upper body on the legs of legs_i.py).
+    python check_i.py CACHE static            loose bits, size, overlaps in truck and robot mode (rebuilds the legs)
+    python check_i.py CACHE strokes 0 18      every fold step in the range, 9 samples each
+    python check_i.py CACHE joints hip,knee   leg joints swept over their range from two stances; 'presets' = the named poses
+    python check_i.py CACHE gaps              closest gap of every jointed pair, truck and robot
+CACHE: made once by  python -c "import model_i; model_i.save_cache('CACHE')"  (parts above the legs; some minutes).
+Only pairs with a leg part are tested: the upper body is unchanged from model H, whose own check covers it."""
+import os, pickle, sys, time
+sys.path[:0] = [os.path.join(os.path.dirname(os.path.abspath(__file__)), p) for p in ('.', '../d', '../f')]
+import manifold3d as m3d
+import numpy as np
+import kin
+import model_i as mi
+
+NEW = {'hipj_', 'tcap_', 'thigh_', 'kneeb_', 'klock_', 'rbody_', 'ax1_', 'ax2_', 'flame_', 'rwh1_', 'rwh2_', 'anklb_', 'tail_', 'toe_', 'claw1_', 'claw2_', 'heel_'}
+PAIRS = [('hipj', 'waist'), ('tcap', 'hipj'), ('thigh', 'tcap'), ('kneeb', 'thigh'), ('klock', 'kneeb'), ('klock', 'thigh'), ('rbody', 'kneeb'), ('rbody', 'thigh'), ('rbody', 'hipj'), ('ax1', 'rbody'),
+         ('ax2', 'rbody'), ('flame', 'ax2'), ('flame', 'rbody'), ('flame', 'rwh2'), ('rwh1', 'ax1'), ('rwh2', 'ax2'), ('rwh1', 'rbody'), ('rwh2', 'rwh1'), ('anklb', 'rbody'), ('tail', 'anklb'), ('tail', 'rbody'),
+         ('toe', 'tail'), ('claw1', 'toe'), ('claw2', 'toe'), ('claw1', 'tail'), ('heel', 'tail'), ('heel', 'toe'), ('heel', 'rbody')]
+
+
+def load(cache, fresh):
+    quick = cache + '.solids'
+    if fresh or not os.path.exists(quick):
+        m = mi.build(cache); d = {}
+        for n, p in m.parts.items():
+            k = p.solid.to_mesh64(); d[n] = (p.parent, np.asarray(k.vert_properties)[:, :3], np.asarray(k.tri_verts).astype(np.uint64))
+        pickle.dump(dict(p=d, s=m.strokes, log=m.log), open(quick, 'wb'))
+    d = pickle.load(open(quick, 'rb')); m = kin.Model('I')
+    for n, (par, v, f) in d['p'].items():
+        m.add(n, par, [(m3d.Manifold(m3d.Mesh64(v, f)), (0, 0, 0))])
+    m.strokes, m.log = d['s'], d['log']
+    return m
+
+
+def overlaps(m, pose, tol=0.3):
+    names = list(m.parts); O = {n: kin.placed(m, pose, n) for n in names}; B = {n: np.array(o.bounding_box()) for n, o in O.items()}; r = {}
+    for i, a in enumerate(names):
+        for b in names[i + 1:]:
+            if not (a[:-1] in NEW or b[:-1] in NEW) or a.endswith('B') and b.endswith('B'):
+                continue
+            if (B[a][:3] < B[b][3:]).all() and (B[b][:3] < B[a][3:]).all():
+                v = (O[a] ^ O[b]).volume()
+                if v > tol: r[(a, b)] = round(v, 1)
+    return r
+
+
+def main():
+    cache, mode, t0 = sys.argv[1], sys.argv[2], time.time()
+    m = load(cache, mode == 'static'); P = kin.run(m)
+    if mode == 'static':
+        print('loose bits', {k: v for k, v in m.log.items() if v} or 'none')
+        split = [n for n in m.parts if n[:-1] in NEW and len([d for d in m.parts[n].solid.decompose() if d.volume() > 1e-3]) != 1]
+        print('one solid each:', not split, split)
+        bb = np.array([kin.placed(m, P[0], n).bounding_box() for n in m.parts]); print('truck', (bb[:, 3:].max(0) - bb[:, :3].min(0)).round(1))
+        bb = np.array([kin.placed(m, P[-1], n).bounding_box() for n in m.parts]); print('robot', (bb[:, 3:].max(0) - bb[:, :3].min(0)).round(1))
+        print('overlaps, truck', overlaps(m, P[0]) or 'none'); print('overlaps, robot', overlaps(m, P[-1]) or 'none')
+    if mode == 'strokes':
+        for i in range(int(sys.argv[3]), min(int(sys.argv[4]), len(m.strokes))):
+            w = {}
+            for t in np.linspace(0, 1, 9):
+                for k, v in overlaps(m, kin.apply(m, P[i], m.strokes[i][2], t)).items(): w[k] = max(w.get(k, 0), v)
+            print(i + 1, m.strokes[i][1][:60], w or 'clear')
+    if mode == 'joints':
+        lim = {q[0]: q[6:9] for q in mi.POSES}; arms = {'arm': (60, 60)}
+        for k in sys.argv[3].split(','):
+            if k == 'presets':
+                for n, v in mi.PRESETS.items(): print('preset', n, overlaps(m, kin.apply(m, P[-1], mi.pose_moves(v), 1.0)) or 'clear')
+                continue
+            for name, base in (('straight', {'abd': (0, 0), 'ank_z': (0, 0)}), ('stance', {})):
+                w = {}
+                for a in np.linspace(lim[k][0], lim[k][1], 7):
+                    other = 0 if name == 'straight' else mi.STANCE.get(k, 0)
+                    for q, v in overlaps(m, kin.apply(m, P[-1], mi.pose_moves({**arms, **base, k: (a, other)}), 1.0)).items():
+                        if v > w.get(q, (0,))[0]: w[q] = (v, f'at {a:.0f} deg')
+                print(k, name, w or 'clear')
+    if mode == 'gaps':
+        for a, b in PAIRS:
+            f = lambda p: kin.placed(m, p, a + '_A').min_gap(kin.placed(m, p, b if b == 'waist' else b + '_A'), 3.0)
+            print(f'{a:6s}{b:6s} truck {f(P[0]):.2f}  robot {f(P[-1]):.2f}')
+    print(round(time.time() - t0, 1), 's')
+
+
+if __name__ == '__main__':
+    main()

@@ -36,13 +36,13 @@ def hip_yoke():
     P = [(q - rest_, c) for q, c in P]
     # the front end of the deck on two posts
     cap = [(q, I.COL[c]) for q, c in I.to_shin(I.deck_cap())]
-    P += cap + [(union([box(x, x + 4.0, y0 + 0.4, 150.4, 48.0, 54.2) for x in (9.0, 27.0)]) - box(0, 50, y1 + .3, 160, 40, 50.6), DARK)]
+    P += cap + [(union([box(x, x + 4.0, y0 + 0.4, 150.4, 48.0, 54.2) for x in (9.0, 27.0)]) - box(0, 50, y1 + .1, 160, 40, 50.6), DARK)]
     return mh.keep(P)
 
 
 def carrier():
     P = [(q.translate([HX, 0, 0]), c) for q, c in mh.thigh_carrier()]
-    kn = cyl((12.0, HIP[0], HIP[1]), 'x', RATCHET_R + 0.4, 13.0, 96)
+    kn = cyl((12.8, HIP[0], HIP[1]), 'x', RATCHET_R + 0.4, 15.0, 96)
     cut = union([mh.rot_about(kn, (AX[0], 0.0, AX[1]), 'y', a) for a in range(-33, 34, 3)])
     return mh.keep([(q - cut, c) for q, c in P])
 

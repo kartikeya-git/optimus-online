@@ -218,7 +218,8 @@ def thigh():
     holes += uni(roty(car, ax, az, a) for a in np.linspace(0, 33, 12))
     holes += hull([(x, y, z) for x in (-40, 40) for y, z in ((13.0, 149.5), (40, 146), (40, 200), (13, 200))])      # the deck piece on the hip yoke
     lim = bx(-13.8, 13.8, -25.9, 15.5, 100, 160.0)
-    P = [((q ^ lim) - holes, c) for q, c in P]
+    lim = lim ^ (big(.8) + uni(hull(a + b) for a, b in zip(CR[:-1], CR[1:])) + bx(-9.2, 9.2, -9.4, 9.4, 100, 126))
+    P = less(P, holes, lim)
     P.append((cyl((ax, -5.6, az), (ax, 5.6, az), 2.0, n=32), 'silver'))
     P.append((M.sphere(0.45, 16).translate([ax, 4.25, az - 9.0]) ^ bx(-20, 20, 0, 40, 0, 300), 'steel')) if False else None
     return clean([p for p in P if p])
@@ -274,7 +275,7 @@ def carriage():
         z = 98.2 + k * 2.1
         P.append((ch([(s * 7.6, y, z + h) for s in (-1, 1) for y, h in ((-15.3, .1), (-15.3, 1.0), (-13, 0), (-13, 1.1))], .2), 'steel'))
     top, bot = np.array([0, -12.0, 116.0]), np.array([0, -14.0, 101.8])
-    P.append((ch([(s * 2.6, y, z) for s in (-1, 1) for y, z in ((-9.9, 118.0), (-13.6, 117.2), (-14.6, 113.2), (-10.2, 112.4))], .4), 'bronze'))
+    P.append((ch([(s * 2.6, y, z) for s in (-1, 1) for y, z in ((-9.9, 116.8), (-13.4, 116.6), (-14.6, 113.2), (-10.2, 112.4))], .4), 'bronze'))
     P.append((cyl(lerp(top, bot, .1), bot, 1.9, n=28), 'bronze')); P.append((cyl(lerp(top, bot, .22), lerp(top, bot, .34), 2.4, n=28, c=.3), 'bronze'))
     P.append((cyl(lerp(top, bot, .78), lerp(top, bot, 1.0), 2.4, n=28, c=.35), 'bronze')); P.append((cyl(lerp(top, bot, .72), lerp(top, bot, .79), 2.15, n=28, c=.1), 'steel'))
     for s in (-1, 1):
@@ -331,8 +332,8 @@ def shell():
 
 
 def knee_bend_room():
-    lo = thigh_env(1.1)
-    return uni(rotx(e, 0, KZ, -a) for a in np.linspace(0, 90, 19) for e in lo) + uni(rotx(bx(-9.4, 9.4, -9.6, 9.6, 113, 126), 0, KZ, -a) for a in np.linspace(0, 90, 19))
+    lo = thigh_env(1.55)
+    return uni(rotx(e, 0, KZ, -a) for a in np.linspace(0, 91, 27) for e in lo) + uni(rotx(bx(-9.4, 9.4, -9.6, 9.6, 113, 126), 0, KZ, -a) for a in np.linspace(0, 90, 19))
 
 
 def deck():
@@ -392,13 +393,18 @@ def channels(g=C):
     """T-slots across the outer wall for the two axle slides"""
     q = M()
     for z in WZ:
-        q += hull([(x, y, z + h) for y in (-24, WY + BACK + 14 + g) for x, h in ((16.7 - g, -4.2 - g), (16.7 - g, 4.2 + g), (19.2, -3.0 - g), (19.2, 3.0 + g))])
+        q += hull([(x, y, z + h) for y in (-24, WY + BACK + 14 + g) for x, h in ((16.7 - g, -4.2 - g), (16.7 - g, 4.2 + g), (19.2, -3.12 - g), (19.2, 3.12 + g))])
     return q
 
 
 def shin(tunnel, foot_room):
     SP = take(L.spine)
     P = [SP[0], SP[1]] + SP[6:]                               # without the prongs and their liners: they ride on the knee
+    f_ = lambda z: -20.6 + (82.4 - z) * 3.0 / 24.8
+    P = [(q, c) for q, c in P if not (c == 'steelL' and q.volume() < 40)]
+    for i in range(8):
+        z = 61.2 + i * 2.32; w = np.interp(z, [60, 78.2], [4.95, 5.5])
+        P.append((ch([(s * w, f_(z) + y, z + h) for s in (-1, 1) for y, h in ((.35, .2), (.35, -.85), (3.0, 1.1), (3.0, .0))], .18), 'steelL'))
     # stubs of the V that stay on the shin, in front of the thigh's bevelled corners
     for s in (-1, 1):
         P.append((ch(sx([(6.4, -23.6, 91), (10.8, -23.0, 90), (14.4, -18.0, 91), (9.0, -18.6, 92), (8.8, -23.8, 107.0), (12.2, -21.8, 106.6), (15.4, -16.0, 105.6), (12.8, -16.6, 109.4), (9.6, -20.8, 110.4)], s), .5), 'silver'))
@@ -421,7 +427,7 @@ def shin(tunnel, foot_room):
     cl = M()
     for s in (-1, 1):
         cl += hull([(s * x, y, z) for x in (6.4, 8.5) for y, z in ((AY - 6, 47), (AY + 6, 47), (AY - 4.4, AZ - 3), (AY + 4.4, AZ - 3), (AY - 2, AZ - 4.6), (AY + 2, AZ - 4.6))])
-    floor = bx(-8.5, 8.5, -15.0, 22.0, 44.0, 47.0)
+    floor = bx(-8.5, 8.5, -15.0, 22.0, 44.0, 52.0)
     P.append((cl + floor, 'dark'))
     cuts = tunnel + knee_bend_room() + channels() + foot_room + uni(T(M.cube([12.6, 12.6, 10.6], True).rotate([p, 0, 0]), (0, AY, AZ)) for p in (-16, -8, 0, 8, 16)) + cyl((-20, AY, AZ), (20, AY, AZ), 2.1, n=32)
     cuts += dimples([(s * 14.95, -.5 + a * SHIFT, 97.0 - a * DROP) for s in (-1, 1) for a in (0, 1)])
@@ -482,7 +488,7 @@ def axle(k):
     if k == 0:
         P += fender(k, True)
     else:
-        P.append((cyl(c + (20.5, 0, 0), c + (20.85, 0, 0), 3.75, n=36, c=.1), 'steelL'))
+        P.append((cyl(c + (20.55, 0, 0), c + (20.8, 0, 0), 3.8, n=36, c=.1), 'steelL'))
     return clean(P)
 
 
@@ -491,7 +497,7 @@ def fender(k, fixed=False):
     a0, a1 = -60, 60
     q = arc(22.4, 24.9, a0, a1, 19.4, 35.9, cy=WY, cz=z)
     q += arc(21.6, 24.9, a0, a1, 35.0, 36.4, cy=WY, cz=z) if False else M()
-    web = hull([(x, WY + r * np.cos(np.radians(a)), z + r * np.sin(np.radians(a))) for x in (19.4, 20.5) for r, a in ((23.5, -30), (24, 0), (23.5, 30), (6.5, 90), (6.5, -90), (6.5, 45), (6.5, -45), (6.5, 180), (6.5, 135), (6.5, -135))])
+    web = hull([(x, WY + r * np.cos(np.radians(a)), z + r * np.sin(np.radians(a))) for x in (19.4, 20.3) for r, a in ((23.5, -30), (24, 0), (23.5, 30), (6.5, 90), (6.5, -90), (6.5, 45), (6.5, -45), (6.5, 180), (6.5, 135), (6.5, -135))])
     lip = arc(24.0, 25.5, a0, a1, 34.6, 36.4, cy=WY, cz=z)
     P = [(q, 'green'), (web, 'dark'), (lip, 'steelL')] + flames(WY, z, 1 if k == 0 else -1)
     if not fixed:
@@ -531,15 +537,17 @@ def foot():
     lug = M()
     for y0, y1 in ((AY - 11.0, AY - 6.4), (AY + 6.4, AY + 11.0)):
         lug += hull([(x, y, z) for y in (y0, y1) for x, z in ((-6, 28), (6, 28), (-4, AZ + 2.4), (4, AZ + 2.4), (-3, AZ + 3.2), (3, AZ + 3.2))])
-    P.append((bx(-15.4, 15.4, -18.5, 26, 28.7, 30.6), 'dark'))
+    P.append((bx(-16.2, 16.2, -18.5, 17, 28.7, 30.9), 'dark'))
     P.append((bx(-15.6, 15.6, 15.5, 16.4, 2, 30), 'dark'))
+    for s_ in (-1, 1):                                   # fuller corners where the bell runs into the claws' opening
+        P.append((ch([(s_ * x, y, z) for x, y, z in ((14, -22.4, 13), (16.6, -21.0, 13), (17.0, -12, 13), (14, -12, 13), (14, -19.6, 28.6), (16.4, -17.6, 28.6), (16.8, -10, 28.6), (14, -10, 28.6))], .4), 'green'))
     # room round the ankle block as it pitches and rolls, and the clevis coming down from the shin
     blk = M.cube([12.8, 12.8, 10.8], True)
     free = uni(T(blk.rotate([p, 0, 0]).rotate([0, -r, 0]), (0, AY, AZ)) for p in (-16, 0, 16) for r in (-6, 0, 6, 12, 18, 24))
     cle = uni(hull([(s * x, y, z) for x in (6.1, 9.6) for y, z in ((AY - 7, 50), (AY + 7, 50), (AY - 4.8, AZ - 3.4), (AY + 4.8, AZ - 3.4), (AY - 2.4, AZ - 5.0), (AY + 2.4, AZ - 5.0))]) for s in (-1, 1))
     free += uni(roty(rotx(cle, AY, AZ, p), 0, AZ, -r) for p in (-15, 0, 15) for r in (-6, 0, 6, 12, 18, 24))
     top = hull([(x, y, z) for x in (-40, 40) for y, z in ((-40, FT), (60, FT), (60, 80), (-40, 80))])
-    inner = hull([(12.0 * np.cos(t), AY + 13.0 * np.sin(t), 45) for t in np.linspace(0, 6.28, 40)] + [(11.0 * np.cos(t), AY + 11.6 * np.sin(t), 31) for t in np.linspace(0, 6.28, 40)])
+    inner = hull([(11.4 * np.cos(t), AY + 12.2 * np.sin(t), 45) for t in np.linspace(0, 6.28, 40)] + [(11.0 * np.cos(t), AY + 11.6 * np.sin(t), 31) for t in np.linspace(0, 6.28, 40)])
     P = [((q - top) - inner, c) for q, c in P[:-2]] + P[-2:]
     P.append((lug - free, 'dark'))
     P = [(q - free, c) for q, c in P]
@@ -557,7 +565,7 @@ def foot():
     for s in (-1, 1):
         e = 20.9 if s < 0 else 19.4
         P.append((bx(*sorted((s * 14.0, s * 15.2)), -20.5, 15.6, 13.6, 15.4), 'dark'))
-    arms = uni(bx(*sorted((s_ * 15.1, s_ * 17.5)), -7.0, 60, 3.1, 9.7) + bx(*sorted((s_ * 9, s_ * 17.4)), 18.0, 60, 3.1, 9.7) + dimples([(s_ * 17.45, -3.0 + a * HEEL, 6.4) for a in (0, 1)]) for s_ in (-1, 1))
+    arms = uni(bx(*sorted((s_ * 15.75, s_ * 17.9)), -7.0, 60, 3.1, 9.7) + bx(*sorted((s_ * 9, s_ * 17.8)), 18.0, 60, 3.1, 9.7) + dimples([(s_ * 17.85, -3.0 + a * HEEL, 6.4) for a in (0, 1)]) for s_ in (-1, 1))
     P = less(P, arms + dimples([(0, -17.4 + a * CLAW, 28.75) for a in (0, 1)]))
     P = [(q - T(cyl((0, AY - 30, AZ), (0, AY + 30, AZ), 2.1, n=32), (0, 0, 0)), c) for q, c in P]
     return clean(P)
@@ -580,7 +588,7 @@ def claws():
     P.append((bx(-6.6, 6.6, -30, -14.4, 1.0, 12), 'dark'))
     rail = uni(bx(*sorted((s * 13.6, s * 16)), -60, 40, 13.3, 15.7) for s in (-1, 1))
     lim = bx(-14.6, 14.6, -70, -14.0, 0.0, 28.3)
-    toes = uni(cyl((s * 10.8, -21.0, -2), (s * 10.8, -21.0, 13.2), 4.4, n=40) + uni(T(bx(-3.7, 3.7, -30, .5, -2, 13.2).rotate([0, 0, s * a]), (s * 10.8, -21, 0)) for a in range(0, 23, 2)) for s in (-1, 1))
+    toes = uni(cyl((s * 10.8, -21.0, -2), (s * 10.8, -21.0, 13.2), 4.4, n=40) + uni(T(bx(-3.9, 3.9, -30, .5, -2, 13.2).rotate([0, 0, s * a]), (s * 10.8, -21, 0)) for a in range(0, 23, 2)) for s in (-1, 1))
     P = [((q ^ lim) - rail - toes, c) for q, c in P]
     for s in (-1, 1):
         P.append((cyl((s * 10.8, -21.0, .8), (s * 10.8, -21.0, 13.6), 1.6, n=28), 'steel'))
@@ -625,7 +633,7 @@ def heel():
         P.append((ch([(x, y, z) for x in (x0, x1) for y in (18.4, y1 - .7) for z in (.05, 1.6)], .2) ^ bx(-40, 40, 0, 60, .2, 9), 'red'))
     P.append((ch([(x, y, z) for x in (-3.4, 3.8) for y in (18.8, y1 - 1.0) for z in (.05, 1.6)], .2) ^ bx(-40, 40, 0, 60, .2, 9), 'black'))
     for s in (-1, 1):
-        P.append((ch([(s * x, y, z) for x in (15.4, 17.2) for y in (-6.6, 24.6) for z in (3.4, 9.4)], .3) + ch([(s * x, y, z) for x in (10.0, 17.0) for y in (18.4, 24.6) for z in (3.4, 9.4)], .3) + bump((s * 17.1, -3.0, 6.4)), 'steel'))
+        P.append((ch([(s * x, y, z) for x in (16.05, 17.6) for y in (-6.6, 24.6) for z in (3.4, 9.4)], .3) + ch([(s * x, y, z) for x in (10.0, 17.4) for y in (18.4, 24.6) for z in (3.4, 9.4)], .3) + bump((s * 17.5, -3.0, 6.4)), 'steel'))
     P = [p for p in clean(P)[0] if p[1] != 'cut']
     return clean(P)
 
@@ -646,7 +654,7 @@ def deck_cap():
 
 def foot_env(g=C):
     """the top of the foot as a few convex solids, for sweeping it round the ankle"""
-    t = np.linspace(0, 2 * np.pi, 28, endpoint=False)
+    t = np.linspace(0, 2 * np.pi, 40, endpoint=False)
     E = [hull([((12.6 + g) * np.cos(a), -5.4 + (14.7 + g) * np.sin(a), FT + g) for a in t] + [((15.8 + g) * np.cos(a), -11.5 + (18.4 + g) * np.sin(a), 24) for a in t])]
     E.append(hull([(s_ * (x + g), y, z + g) for s_ in (-1, 1) for x, y, z in ((12.6, 7, FT), (13.4, 17, 38.6), (17.4, 5, 36.6), (16.4, -9, 38.6), (17.8, 0, 24), (17.6, 17, 24), (15.4, -20.5, 31.5), (17.6, -18.5, 22), (15.4, -14.5, 35))]))
     E.append(bx(-5 - g, 5 + g, AY - 11 - g, AY + 11 + g, 28, 41.8 + g))
@@ -661,8 +669,8 @@ FT = 40.6                                 # top of the foot's bell
 
 def foot_sweep():
     out = []
-    for p, r in ((0, 0), (0, 4), (0, 8), (0, 11), (0, 15), (0, 19), (0, 22), (15, 0), (-15, 0), (8, 11), (-8, 11), (15, 11), (-15, 11)):
-        out += [roty(rotx(e, AY, AZ, p), 0, AZ, r) for e in foot_env()]
+    for p, r in ((0, 0), (0, 4), (0, 8), (0, 11), (0, 15), (0, 19), (0, 22), (15, 0), (-15, 0), (8, 11), (-8, 11), (15, 11), (-15, 11), (15, 22), (-15, 22), (0, 13), (0, 17), (0, 6), (0, 2)):
+        out += [rotx(roty(e, 0, AZ, r), AY, AZ, p) for e in foot_env(.6)]
     return uni(out)
 
 
