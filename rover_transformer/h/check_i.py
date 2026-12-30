@@ -4,7 +4,8 @@
     python check_i.py CACHE joints hip,knee   leg joints swept over their range from two stances; 'presets' = the named poses
     python check_i.py CACHE gaps              closest gap of every jointed pair, truck and robot
 CACHE: made once by  python -c "import model_i; model_i.save_cache('CACHE')"  (parts above the legs; some minutes).
-Only pairs with a leg part are tested: the upper body is unchanged from model H, whose own check covers it."""
+Every pair of parts is tested. A pair that has not moved relative to each other keeps its answer, so ten steps take about ten seconds; run ranges side by side.
+Each run ends with the line 'done': a run without it was cut off and proves nothing."""
 import os, pickle, sys, time
 sys.path[:0] = [os.path.join(os.path.dirname(os.path.abspath(__file__)), p) for p in ('.', '../d', '../f')]
 import manifold3d as m3d
@@ -12,7 +13,6 @@ import numpy as np
 import kin
 import model_i as mi
 
-NEW = {'hipj_', 'tcap_', 'thigh_', 'kneeb_', 'klock_', 'rbody_', 'ax1_', 'calf1_', 'calf2_', 'hpl1_', 'hpl2_', 'rwh1_', 'rwh2_', 'anklb_', 'tail_', 'toe_', 'claw1_', 'claw2_', 'heel_'}
 PAIRS = [('hipj', 'waist'), ('tcap', 'hipj'), ('thigh', 'tcap'), ('kneeb', 'thigh'), ('klock', 'kneeb'), ('klock', 'thigh'), ('rbody', 'kneeb'), ('rbody', 'thigh'), ('rbody', 'hipj'), ('ax1', 'rbody'),
          ('calf1', 'rbody'), ('calf2', 'rbody'), ('calf1', 'calf2'), ('calf2', 'ax1'), ('ax1', 'heel'), ('ax1', 'tail'), ('rwh1', 'ax1'), ('rwh2', 'ax1'), ('rwh1', 'rbody'), ('rwh2', 'rwh1'), ('anklb', 'rbody'), ('tail', 'anklb'), ('tail', 'rbody'),
          ('toe', 'tail'), ('claw1', 'toe'), ('claw2', 'toe'), ('claw1', 'tail'), ('heel', 'tail'), ('heel', 'toe'), ('heel', 'rbody')]
@@ -32,15 +32,24 @@ def load(cache, fresh):
     return m
 
 
-def overlaps(m, pose, tol=0.3):
-    names = list(m.parts); O = {n: kin.placed(m, pose, n) for n in names}; B = {n: np.array(o.bounding_box()) for n, o in O.items()}; r = {}
+ONE = ({'waist', 'hpawl'}, {'chassis', 'cab'})             # printed in one piece
+SEEN = {}
+
+
+def overlaps(m, pose, tol=0.05):
+    names = list(m.parts); O, B, r = {}, {}, {}
+    put = lambda n: O.setdefault(n, None) or O.update({n: kin.placed(m, pose, n)}) or O[n]
+    for n in names:
+        b = np.array(m.parts[n].solid.bounding_box()); c = np.array([(x, y, z) for x in b[[0, 3]] for y in b[[1, 4]] for z in b[[2, 5]]]) @ pose[n][:3, :3].T + pose[n][:3, 3]; B[n] = c.min(0), c.max(0)
     for i, a in enumerate(names):
+        inv = np.linalg.inv(pose[a])
         for b in names[i + 1:]:
-            if not (a[:-1] in NEW or b[:-1] in NEW) or a.endswith('B') and b.endswith('B'):
+            if a.endswith('B') and b.endswith('B') or {a.split('_')[0], b.split('_')[0]} in ONE or not ((B[a][0] < B[b][1]).all() and (B[b][0] < B[a][1]).all()):
                 continue
-            if (B[a][:3] < B[b][3:]).all() and (B[b][:3] < B[a][3:]).all():
-                v = (O[a] ^ O[b]).volume()
-                if v > tol: r[(a, b)] = round(v, 1)
+            k = (a, b, (np.round((inv @ pose[b])[:3], 5) + 0.0).tobytes())
+            if k not in SEEN:
+                SEEN[k] = (put(a) ^ put(b)).volume()
+            if SEEN[k] > tol: r[(a, b)] = round(SEEN[k], 2)
     return r
 
 
@@ -49,7 +58,7 @@ def main():
     m = load(cache, mode == 'static'); P = kin.run(m)
     if mode == 'static':
         print('loose bits', {k: v for k, v in m.log.items() if v} or 'none')
-        split = [n for n in m.parts if n[:-1] in NEW and len([d for d in m.parts[n].solid.decompose() if d.volume() > 1e-3]) != 1]
+        split = [n for n in m.parts if len([d for d in m.parts[n].solid.decompose() if d.volume() > 1e-3]) != 1]
         print('one solid each:', not split, split)
         bb = np.array([kin.placed(m, P[0], n).bounding_box() for n in m.parts]); print('truck', (bb[:, 3:].max(0) - bb[:, :3].min(0)).round(1))
         bb = np.array([kin.placed(m, P[-1], n).bounding_box() for n in m.parts]); print('robot', (bb[:, 3:].max(0) - bb[:, :3].min(0)).round(1))
@@ -77,7 +86,7 @@ def main():
         for a, b in PAIRS:
             f = lambda p: kin.placed(m, p, a + '_A').min_gap(kin.placed(m, p, b if b == 'waist' else b + '_A'), 3.0)
             print(f'{a:6s}{b:6s} truck {f(P[0]):.2f}  robot {f(P[-1]):.2f}')
-    print(round(time.time() - t0, 1), 's')
+    print('done', round(time.time() - t0, 1), 's')
 
 
 if __name__ == '__main__':

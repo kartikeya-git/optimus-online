@@ -20,7 +20,7 @@ except ImportError:
 E, NU, LIMIT = 3500.0, .36, 25.0
 LEG = ['waist', 'hipj_A', 'tcap_A', 'thigh_A', 'kneeb_A', 'rbody_A', 'anklb_A', 'tail_A']
 ARM = ['cab', 'slink_A', 'fender_A', 'farm_A', 'door_A', 'fist_A']
-OTHER = {'neck': ('chest', 'head'), 'latch': ('waist', 'chassis'), 'bshelf_A': ('waist', 'cab'), 'warm_A': ('fender_A', 'wknk_A'), 'wknk_A': ('warm_A', 'fwh_A'), 'sarm_A': ('chest', 'stack_A'), 'wing_A': ('fender_A', None), 'shell_A': ('farm_A', None)}
+OTHER = {'neck': ('chest', 'head'), 'latch': ('waist', 'cab'), 'bshelf_A': ('waist', 'cab'), 'warm_A': ('fender_A', 'wknk_A'), 'wknk_A': ('warm_A', 'fwh_A'), 'sarm_A': ('pack', 'stack_A'), 'pack': ('chest', 'sarm_A'), 'pec_A': ('chest', None), 'pec_B': ('chest', None), 'lamp_A': ('grille', None), 'visor': ('roof', None), 'grille': ('hood', 'lamp_A'), 'chest': ('cab', 'neck'), 'wing_A': ('fender_A', None), 'shell_A': ('farm_A', None)}
 
 
 def brick(h):
@@ -187,11 +187,13 @@ def run(path, names, h0=.8):
                 c = np.argwhere(G); x = (c + .5) * h + lo; far = np.linalg.norm(x - up[1].mean(0), axis=1); k = x[:, 2] < b[2] + 1.0 if n == 'tail_A' else far > .82 * far.max()
                 pt = p if p is not None else x[k].mean(0); Mo = np.cross(pt, F) + (np.array(mo, float) if mo else 0); xx = x[k]; r0 = xx.mean(0); r = xx - r0; A = np.einsum('ij,ij->', r, r) * np.eye(3) - r.T @ r
                 f1 = F / len(xx) + np.cross(np.linalg.solve(A, Mo - np.cross(r0, F)), r); L1 = (c[k], xx, f1); e1 = 0
+            if e1 > .5 or not np.isfinite(L1[2]).all():          # the parts only rest on each other: this push can't be passed on
+                cases.append(None); continue
             Fi = L1[2].sum(0); Mi = np.cross(L1[1], L1[2]).sum(0); f2, e2 = (glued(up[1], -Fi, -Mi), 0) if one else push_only(up[1], up[2], -Fi, -Mi, axis(n)); cases.append([L1, (up[0], up[1], f2)])
             if max(e1, e2) > .02:
                 note = f' (contact leaves {100 * max(e1, e2):.0f} % unheld)'
-        R = solve(G, cases, lo, h); Ti = np.linalg.inv(q[n]); w = max(R, key=lambda r: r[0])
-        print(f'{n:9s} {G.sum():6d} voxels of {h:.2f} mm | ' + ' | '.join(f'{k} {r[0]:5.1f}' for k, r in zip(C, R)) + f' MPa | worst x{LIMIT / w[0]:.1f} at {np.round(Ti[:3, :3] @ w[1] + Ti[:3, 3], 1).tolist()} (part, truck) | bends {max(r[2] for r in R):.2f} mm | {time.time() - t:.0f} s{note}', flush=True)
+        R = [solve(G, [k], lo, h)[0] if k else (0.0, np.zeros(3), 0.0) for k in cases] if None in cases else solve(G, cases, lo, h); Ti = np.linalg.inv(q[n]); w = max(R, key=lambda r: r[0])
+        print(f'{n:9s} {G.sum():6d} voxels of {h:.2f} mm | ' + ' | '.join(f'{k} {r[0]:5.1f}' if q_ else f'{k}     -' for k, r, q_ in zip(C, R, cases)) + f' MPa | worst x{LIMIT / w[0]:.1f} at {np.round(Ti[:3, :3] @ w[1] + Ti[:3, 3], 1).tolist()} (part, truck) | bends {max(r[2] for r in R):.2f} mm | {time.time() - t:.0f} s{note}', flush=True)
 
 
 def selftest(h=1.0):

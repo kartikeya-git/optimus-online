@@ -10,6 +10,8 @@ import hips_i
 import arms_i
 
 arms_i.stronger_shoulder(mh)
+import chest_i
+chest_i.setup(mh)
 from model_h import cyl, box, hull, union, M, DARK, GREY, GREY_D, GREY_L, SILVER, HIP, PIN_R, PIN_C, RATCHET_R, GROOVE_C, HIP_CLICKS, HIP_TEETH, PLATE_Y
 
 HX = I.HX
@@ -115,7 +117,7 @@ def strokes(m):
     # the side skirts swing out before the broad legs come down between them
     k = [i for i, (_, l, _) in enumerate(out) if l.startswith('side skirts: flare')][0]; flare = out.pop(k)
     k = [i for i, (_, l, _) in enumerate(out) if l.startswith('side skirts: each slides')][0]; out.insert(k + 1, flare)
-    m.strokes = arms_i.strokes(out, kin)
+    m.strokes = chest_i.strokes(arms_i.strokes(out, kin))
 
 
 KEY_OUT = 3.8                             # the knee's lock key: this far out to unlock
@@ -191,5 +193,5 @@ def from_cache(D):
 
 
 def build(cache=None):
-    m = from_cache(cache or pack(upper_body())); add_legs(m); hips_i.apply(m); arms_i.apply(m); strokes(m)
+    m = from_cache(cache or pack(upper_body())); add_legs(m); hips_i.apply(m); arms_i.apply(m); chest_i.apply(m); strokes(m)
     return m
