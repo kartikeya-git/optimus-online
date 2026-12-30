@@ -7,7 +7,6 @@ import kin
 from manifold3d import Manifold as M, Mesh64
 
 G, LEAST = .15, .1
-ONE = ({'waist', 'hpawl'}, {'chassis', 'cab'})             # printed in one piece
 
 
 def run(path):
@@ -17,7 +16,7 @@ def run(path):
     m.strokes = d['s']; q = kin.run(m)[0]; S = {n: kin.placed(m, q, n) for n in m.parts}; B = {n: np.array(s.bounding_box()) for n, s in S.items()}; R = []; names = list(S); pairs = 0
     for i, a in enumerate(names):
         for b in names[i + 1:]:
-            if a.endswith('_B') and b.endswith('_B') or {a.split('_')[0], b.split('_')[0]} in ONE or not ((B[a][:3] - G < B[b][3:]).all() and (B[b][:3] - G < B[a][3:]).all()):
+            if a.endswith('_B') and b.endswith('_B') or not ((B[a][:3] - G < B[b][3:]).all() and (B[b][:3] - G < B[a][3:]).all()):
                 continue
             pairs += 1; spots = {}
             for u in np.vstack([np.eye(3), -np.eye(3)]):

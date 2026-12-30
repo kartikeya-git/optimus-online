@@ -20,7 +20,7 @@ except ImportError:
 E, NU, LIMIT = 3500.0, .36, 25.0
 LEG = ['waist', 'hipj_A', 'tcap_A', 'thigh_A', 'kneeb_A', 'rbody_A', 'anklb_A', 'tail_A']
 ARM = ['cab', 'slink_A', 'fender_A', 'farm_A', 'door_A', 'fist_A']
-OTHER = {'neck': ('chest', 'head'), 'latch': ('waist', 'cab'), 'bshelf_A': ('waist', 'cab'), 'warm_A': ('fender_A', 'wknk_A'), 'wknk_A': ('warm_A', 'fwh_A'), 'sarm_A': ('pack', 'stack_A'), 'pack': ('chest', 'sarm_A'), 'pec_A': ('chest', None), 'pec_B': ('chest', None), 'lamp_A': ('grille', None), 'visor': ('roof', None), 'grille': ('hood', 'lamp_A'), 'hood': ('spine', 'grille'), 'spine': ('chest', 'hood'), 'chest': ('cab', 'neck'), 'wing_A': ('fender_A', None), 'shell_A': ('farm_A', None)}
+OTHER = {'neck': ('chest', 'head'), 'latch': ('waist', 'cab'), 'bshelf_A': ('waist', 'cab'), 'sarm_A': ('pack', None), 'wing_A': ('fender_A', None), 'shell_A': ('farm_A', None), 'pack': ('chest', 'sarm_A'), 'pec': ('chest', None), 'lamp_A': ('grille', None), 'grille': ('hood', 'lamp_A'), 'hood': ('spine', 'grille'), 'spine': ('chest', 'hood'), 'chest': ('cab', 'neck')}
 
 
 def brick(h):
@@ -142,7 +142,7 @@ def solve(G, cases, lo, h, pin=None, hide=None):
 def chain(n):
     for L in (LEG, ARM):
         if n in L:
-            i = L.index(n); return (L[i - 1] if i else {'waist': 'chassis', 'cab': 'chassis'}[n]), (L[i + 1] if i + 1 < len(L) else None), L is LEG
+            i = L.index(n); return (L[i - 1] if i else {'waist': 'cab', 'cab': 'waist'}[n]), (L[i + 1] if i + 1 < len(L) else None), L is LEG
     return (*OTHER[n], None)
 
 

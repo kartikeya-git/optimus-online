@@ -1,0 +1,101 @@
+"""The printed pieces.  RULE: what does not have to move is one piece with its neighbour; every hinge and slide is printed in place; only what cannot be printed that way is put together, with a snap.
+Model I is two prints and one push: the FRONT half (torso, arms, head) and the REAR half (waist, legs). Each is laid out in the place of the fold that shuts in the least support.
+    python print_i.py CACHE.solids check           what each print is, its size, the gaps between its moving parts as printed, the support it needs
+    python print_i.py CACHE.solids export DIR     front_half and rear_half as .3mf (one object, one part per colour) and .stl"""
+import sys, os, pickle, zipfile
+import numpy as np
+H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, H + '/../d', H + '/../f']
+import kin
+from manifold3d import Manifold as M, Mesh64, OpType
+import manifold3d as m3d
+
+# name, the part everything hangs on, what does not belong to it, printed as it stands after the step that starts with ..., the direction that points up on the bed (in the truck's axes)
+PRINTS = [('front_half', 'cab', (), 'flanks: each headlight block', (0, -1, 0)), ('rear_half', 'waist', ('cab',), 'back skirt: each', (0, 0, 1))]
+G, LEAST = .15, .1
+
+
+def load(path):
+    d = pickle.load(open(path, 'rb')); m = kin.Model('I')
+    for n, (par, v, f) in d['p'].items():
+        m.add(n, par, [(M(Mesh64(v, f)), (0, 0, 0))])
+    m.strokes = d['s']; return m, kin.run(m)
+
+
+def group(m, root, stop):
+    own = [root]
+    for a in own:
+        own += [n for n, p in m.parts.items() if p.parent == a and n not in stop and n not in own]
+    return own
+
+
+def lay(m, P, root, stop, step, up):
+    """-> parts of the print and each one's place on the bed (4x4, from the truck's drawing)"""
+    N = group(m, root, stop); k = 0 if step is None else max(i for i, s in enumerate(m.strokes) if s[1].startswith(step)) + 1; q = P[k]; z = np.array(up, float); a = np.array([1.0, 0, 0]) if abs(z[0]) < .5 else np.array([0, 1.0, 0]); R = np.stack([a, np.cross(z, a), z]); B = np.eye(4); B[:3, :3] = R
+    T = {n: B @ np.linalg.inv(q[root]) @ q[n] for n in N}; b = np.array([m.parts[n].solid.transform(T[n][:3].tolist()).bounding_box() for n in N]); lo, hi = b[:, :3].min(0), b[:, 3:].max(0); S = np.eye(4); S[:3, 3] = [-(lo[0] + hi[0]) / 2, -(lo[1] + hi[1]) / 2, -lo[2]]
+    return N, {n: S @ T[n] for n in N}, hi - lo, k
+
+
+def gaps(m, N, T):
+    S = {n: m.parts[n].solid.transform(T[n][:3].tolist()) for n in N}; B = {n: np.array(s.bounding_box()) for n, s in S.items()}; R = []; pairs = 0
+    for i, a in enumerate(N):
+        for b in N[i + 1:]:
+            if not ((B[a][:3] - G < B[b][3:]).all() and (B[b][:3] - G < B[a][3:]).all()):
+                continue
+            pairs += 1; spots = {}
+            for u in np.vstack([np.eye(3), -np.eye(3)]):
+                w = S[a].translate((u * G).tolist()) ^ S[b]
+                if w.volume() < LEAST:
+                    continue
+                for c in w.decompose():
+                    if c.volume() > LEAST:
+                        k = np.array(c.bounding_box()); key = tuple(np.round((k[:3] + k[3:]) / 4).astype(int)); spots[key] = max(spots.get(key, (0,)), (round(c.volume(), 2), np.round(k, 1).tolist()))
+            R += [(v, a, b, k) for v, k in spots.values()]
+    return pairs, sorted(R, reverse=True)
+
+
+COLOURS = {'orange': '#EC722D', 'green': '#214A3C', 'silver': '#B4B9C1', 'dark grey': '#3A3F46', 'black': '#16181C', 'amber': '#F2A93B', 'red': '#D91A14'}      # seven filaments; or print it in one and paint it
+
+
+def filament(c):
+    a = np.array(c[:3], float); H = {k: np.array([int(v[i:i + 2], 16) for i in (1, 3, 5)]) / 255 for k, v in COLOURS.items()}; return min(H, key=lambda k: np.abs(a - H[k]).sum())
+
+
+def export(path, out):
+    m, P = load(path); os.makedirs(out, exist_ok=True); pieces = {n: [(M(m3d.Mesh(np.asarray(v, np.float32), np.asarray(f, np.uint32))), filament(c)) for v, f, c in L] for n, L in pickle.load(open(path, 'rb'))['c'].items()}
+    for name, root, stop, step, up in PRINTS:
+        N, T, size, k = lay(m, P, root, stop, step, up); cols = {}
+        for n in N:
+            for q, c in pieces[n]:
+                if not q.is_empty():
+                    cols.setdefault(c, []).append((q ^ m.parts[n].solid).transform(T[n][:3].tolist()))
+        L = [(c, M.batch_boolean(q, OpType.Add)) for c, q in cols.items()]; done = None; objs = []
+        for c, q in sorted(L, key=lambda x: x[1].volume()):                      # where two colours lie in each other the smaller one shows
+            s = q if done is None else q - done; done = q if done is None else done + q; objs.append((c, s.simplify(.012).to_mesh64()))
+        whole = M.batch_boolean([m.parts[n].solid.transform(T[n][:3].tolist()) for n in N], OpType.Add).simplify(.012).to_mesh64(); v, f = np.asarray(whole.vert_properties)[:, :3].astype('<f4'), np.asarray(whole.tri_verts).astype(np.int64); t = v[f]; nn = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]); nn /= np.maximum(np.linalg.norm(nn, axis=1), 1e-12)[:, None]
+        rec = np.zeros(len(f), dtype=np.dtype([('n', '<f4', 3), ('v', '<f4', (3, 3)), ('a', '<u2')])); rec['n'], rec['v'] = nn, t
+        open(f'{out}/{name}.stl', 'wb').write(b'Rover Mk II model I'.ljust(80, b' ') + np.uint32(len(f)).tobytes() + rec.tobytes())
+        mats = ''.join(f'<base name="{c}" displaycolor="{COLOURS[c]}FF"/>' for c, _ in objs); xml = []
+        for i, (c, k_) in enumerate(objs):
+            v, f = np.asarray(k_.vert_properties)[:, :3], np.asarray(k_.tri_verts); xml.append(f'<object id="{i + 2}" type="model" name="{c}" pid="1" pindex="{i}"><mesh><vertices>' + ''.join('<vertex x="%.5f" y="%.5f" z="%.5f"/>' % tuple(p) for p in v.tolist()) + '</vertices><triangles>' + ''.join('<triangle v1="%d" v2="%d" v3="%d"/>' % tuple(p) for p in f.tolist()) + '</triangles></mesh></object>')
+        top = len(objs) + 2; doc = '<?xml version="1.0" encoding="UTF-8"?><model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Title">Rover Mk II ' + name.replace('_', ' ') + f'</metadata><resources><basematerials id="1">{mats}</basematerials>' + ''.join(xml) + f'<object id="{top}" type="model" name="{name}"><components>' + ''.join(f'<component objectid="{i + 2}"/>' for i in range(len(objs))) + f'</components></object></resources><build><item objectid="{top}"/></build></model>'
+        with zipfile.ZipFile(f'{out}/{name}.3mf', 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+            z.writestr('[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>')
+            z.writestr('_rels/.rels', '<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>'); z.writestr('3D/3dmodel.model', doc)
+        print(f'{name}: {len(N)} moving parts, {len(objs)} colours, {np.round(size, 1).tolist()} mm, solid volume {sum(m.parts[n].solid.volume() for n in N) / 1000:.0f} cm3,', *(f'{e} {os.path.getsize(f"{out}/{name}.{e}") / 1e6:.1f} MB' for e in ('stl', '3mf')))
+
+
+def check(path, tries=None):
+    m, P = load(path)
+    for name, root, stop, step, up in tries or PRINTS:
+        N, T, size, k = lay(m, P, root, stop, step, up); pairs, R = gaps(m, N, T); d = np.linalg.norm(size[:2])
+        print(f'{name}: {len(N)} moving parts in one print, laid out as after step {k}, {size[0]:.0f} x {size[1]:.0f} mm on the bed, {size[2]:.0f} mm high, {sum(m.parts[n].solid.volume() for n in N) / 1000 * 1.24:.0f} g if solid; {pairs} neighbouring pairs, spots closer than {G} mm: {len(R)}')
+        S = {n: m.parts[n].solid.transform(T[n][:3].tolist()) for n in N}; print('   parts that touch as printed:', [(a, b) for i, a in enumerate(N) for b in N[i + 1:] if (S[a] ^ S[b]).volume() > 0] or 'none')
+        for v, a, b, q in R:
+            print(f'   {a} / {b}: {v} mm3 at {q}')
+
+
+if __name__ == '__main__':
+    if sys.argv[2] == 'check':
+        check(sys.argv[1])
+    else:
+        export(sys.argv[1], sys.argv[3])

@@ -1,6 +1,6 @@
 """Checks for model I (model H's upper body on the legs of legs_i.py).
     python check_i.py CACHE static            loose bits, size, overlaps in truck and robot mode (rebuilds the legs)
-    python check_i.py CACHE strokes 0 18      every fold step in the range, 9 samples each
+    python check_i.py CACHE strokes 0 18      every fold step in the range, a sample every 4 degrees or 1.5 mm
     python check_i.py CACHE joints hip,knee   leg joints swept over their range from two stances; 'presets' = the named poses
     python check_i.py CACHE gaps              closest gap of every jointed pair, truck and robot
 CACHE: made once by  python -c "import model_i; model_i.save_cache('CACHE')"  (parts above the legs; some minutes).
@@ -24,7 +24,8 @@ def load(cache, fresh):
         m = mi.build(cache); d = {}
         for n, p in m.parts.items():
             k = p.solid.to_mesh64(); d[n] = (p.parent, np.asarray(k.vert_properties)[:, :3], np.asarray(k.tri_verts).astype(np.uint64))
-        pickle.dump(dict(p=d, s=m.strokes, log=m.log), open(quick, 'wb'))
+        mesh = lambda q: (lambda k: (np.asarray(k.vert_properties)[:, :3], np.asarray(k.tri_verts)))(q.to_mesh())
+        pickle.dump(dict(p=d, s=m.strokes, log=m.log, c={n: [(*mesh(q), c) for q, c in p.pieces if not q.is_empty()] for n, p in m.parts.items()}), open(quick, 'wb'))      # (the other tests read this file)
     d = pickle.load(open(quick, 'rb')); m = kin.Model('I')
     for n, (par, v, f) in d['p'].items():
         m.add(n, par, [(m3d.Manifold(m3d.Mesh64(v, f)), (0, 0, 0))])
@@ -32,7 +33,6 @@ def load(cache, fresh):
     return m
 
 
-ONE = ({'waist', 'hpawl'}, {'chassis', 'cab'})             # printed in one piece
 SEEN = {}
 
 
@@ -44,7 +44,7 @@ def overlaps(m, pose, tol=0.05):
     for i, a in enumerate(names):
         inv = np.linalg.inv(pose[a])
         for b in names[i + 1:]:
-            if a.endswith('B') and b.endswith('B') or {a.split('_')[0], b.split('_')[0]} in ONE or not ((B[a][0] < B[b][1]).all() and (B[b][0] < B[a][1]).all()):
+            if a.endswith('B') and b.endswith('B') or not ((B[a][0] < B[b][1]).all() and (B[b][0] < B[a][1]).all()):
                 continue
             k = (a, b, (np.round((inv @ pose[b])[:3], 5) + 0.0).tobytes())
             if k not in SEEN:
@@ -66,7 +66,8 @@ def main():
     if mode == 'strokes':
         for i in range(int(sys.argv[3]), min(int(sys.argv[4]), len(m.strokes))):
             w = {}
-            for t in np.linspace(0, 1, 9):
+            far = max([abs(x[4]) / 4 if x[0] == 'rot' else np.linalg.norm(x[2]) / 1.5 for x in m.strokes[i][2]] + [8])      # a look every 4 degrees or 1.5 mm, closer at both ends
+            for t in np.unique(np.concatenate([np.linspace(0, 1, int(min(far, 60)) + 1), [.02, .05, .95, .98]])):
                 for k, v in overlaps(m, kin.apply(m, P[i], m.strokes[i][2], t)).items(): w[k] = max(w.get(k, 0), v)
             print(i + 1, m.strokes[i][1][:60], w or 'clear')
     if mode == 'joints':
