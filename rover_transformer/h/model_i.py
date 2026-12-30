@@ -97,7 +97,7 @@ def strokes(m):
             if not done:
                 out += [(p, l, list(mm)) for p, l, *mm in leg_strokes()]; done = True
         else:
-            out.append((ph, lab, mv))
+            out.append((ph, lab.replace(' (their lower plates stay in: the thighs show)', '').replace('its green tip', 'its tip'), mv))
     # the side skirts swing out before the broad legs come down between them
     k = [i for i, (_, l, _) in enumerate(out) if l.startswith('side skirts: flare')][0]; flare = out.pop(k)
     k = [i for i, (_, l, _) in enumerate(out) if l.startswith('side skirts: each slides')][0]; out.insert(k + 1, flare)
