@@ -29,7 +29,7 @@ Model I is model H's cab, chest and head on new legs, hips, skirt, shoulders and
 
 (The picture shows the arms; the newest picture of the chest and back is further down.)
 
-Files: `model_i.py` (puts it together: `build()`), `legs_i.py`, `hips_i.py`, `arms_i.py`, `chest_i.py`, `stops_i.py` (the new shapes, hinge pins and end stops), `check_i.py` (folding), `hold_i.py`, `balance_i.py`, `strength_i.py`, `walls_i.py` (tests); results in `renders/model_i_tests.txt`.
+Files: `model_i.py` (puts it together: `build()`), `legs_i.py`, `hips_i.py`, `arms_i.py`, `chest_i.py`, `stops_i.py` (the new shapes, hinge pins and end stops), `check_i.py` (folding), `hold_i.py`, `balance_i.py`, `strength_i.py`, `walls_i.py`, `gaps_i.py` (tests); results in `renders/model_i_tests.txt`.
 
 **Folding, truck to robot, 51 steps**
 
@@ -110,6 +110,7 @@ Files: `model_i.py` (puts it together: `build()`), `legs_i.py`, `hips_i.py`, `ar
 | Flank: 51 MPa, its slot left 0.5 mm of wall | shorter pin, 3 mm of wall: 20 MPa |
 | The chest had thin plates and films (5.9 % of its surface under 0.5 mm) | removed or filled: 2.0 % |
 | **The test of what holds each part was too kind:** it let a part be held by things that hang on that part itself. The corrected test found that the hinge pins of the nose and of the hood's fold had been missing since model H, that the shin, heel, claws and wheel carriage had clicks but no hard end stop, and that the backpack's tongues had been cut away | `stops_i.py`: both pins, a peg in a closed groove for each slide, a longer pin for the front wheel's arm; tongues restored. Nothing comes off now |
+| The window panels' hinges touched the chest, so they would have printed as one piece | 0.3 mm of room; a new test of all 247 neighbouring pairs (`gaps_i.py`) finds one hair-thin spot left, on the gauntlet plate's edge |
 | The check of the last fold steps had been cut off by a time limit without saying so | the check is ten times faster and says "done" at its end; all steps run and are clear |
 
 **Limits that remain**

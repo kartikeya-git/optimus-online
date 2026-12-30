@@ -152,7 +152,7 @@ def apply(m):
     # the same path once more in one smooth sweep, outside the rounded top: no steps are left on what can be seen
     cone = hull([tuple(mh_.pec_at(u, r, t)) for r, u in ((TOPR[0], -21.0), (TOPR[1], 14.0)) for t in np.linspace(0, 2 * np.pi, 97)[:-1]])
     room_top += uni(sweep(hull(np.asarray(d.to_mesh().vert_properties)[:, :3])) for q, c in strip if c != 'cut' for d in q.decompose() if d.volume() > .05) - cone; room_top.num_tri()
-    webr = uni(turned(web, a) for a in np.linspace(-2, OPEN + 1, 14)); webr.num_tri()
+    webg = uni(web.translate((np.array(d) * .3).tolist()) for d in ((0, 0, 0), (1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))); webr = uni(turned(webg, a) for a in np.linspace(-1, OPEN + 1, 14)); webr.num_tri()
     # --- the fixed chest: the old block's back, a curved side, a sill, a rounded top under the strip
     body = [(q, c) for q, c in old if c != 'glass']
     side = []
@@ -207,7 +207,7 @@ def abs_(m):
     # the old frame's front goes, a lower one takes its place; above it the hinge end is the hood's nose: orange, set back, sloping to the hood
     front = hull([(x, y, z) for x in (-30, 30) for y, z in ((-12, 18), (1.45, 18), (1.45, 64), (-12, 64))]); P = [(q - front, c) for q, c in P]; P = [(q, c) for q, c in P if not q.is_empty()]
     P = AR.tint(P, bx(-30, 30, -10, 30, GT + .3, 70), 'orange', ('silver', 'steelL', 'steel', 'dark'))
-    low = hull([(x, y, z) for x in (-30, 30) for y, z in ((-1.45, GT - 2.0), (-1.45, GT + 1.3), (2.6, 58.2), (30, 58.2), (30, GT - 2.0))]) - uni(hull([(s * x, y, z) for x, z in ((11.6, 60), (15.6, 55.6), (30, 55.6), (30, 60)) for y in (-10, 30)]) for s in (1, -1))
+    low = hull([(x, y, z) for x in (-30, 30) for y, z in ((-1.45, GT - 2.0), (-1.45, GT + 1.3), (2.6, 58.2), (30, 58.2), (30, GT - 2.0))]) - uni(hull([(s * x, y, z) for x, z in ((10.5, 60), (14.0, 55.0), (30, 55.0), (30, 60)) for y in (-10, 30)]) for s in (1, -1))
     P = [(q ^ (low + bx(-40, 40, -20, 60, 0, GT + .1)), c) for q, c in P]; P = [(q, c) for q, c in P if not q.is_empty()]      # nothing of it stands in the panels' way
     lip = hull([(x, y, z) for x, z in top_ if z > 50 for y in (-1.45, 1.6)]) ^ low
     frame = mh_.slab(o, Y, 1.6, 1.5) - mh_.slab(inn, Y + 1.2, 3.0) - hull([(x, Y - .1, z) for x, z in rim] + [(x, Y + 1.25, z) for x, z in inn]); room = hull([(x, y, z) for x, z in inn0 for y in (-9, 1.2)])
@@ -304,7 +304,7 @@ def pack(m):
     ch = m.parts['chest']; far = bx(-60, 60, 113.0, 170, 40, 110); names = AR.named(ch.pieces)
     neck_ = bx(-13.55, 13.55, 105.8, 124, 67.2, 80.4)
     tong = lambda c, y0, y1, x1: uni(bx(*sorted((s * 12.5, s * (x1 + c))), y0, y1, z - c, z + 2.8 + c) for s in (1, -1) for z in (69.2, 75.0))
-    stay = bx(-60, 60, 100, 123.0, 40, 110) - bx(-13.56, 13.56, 100, 124, 66.9, 110) + bx(-60, 60, 100, 123.6, 40, 61)          # all that would hit the wall goes: arms, tanks
+    stay = bx(-60, 60, 100, 123.0, 40, 110) - bx(-13.56, 13.56, 100, 124, 67.2, 110) + bx(-60, 60, 100, 123.6, 40, 61)          # all that would hit the wall goes: arms, tanks
     lip = bx(-20, 20, 128, 140, 84.4, 100)
     P = [(q ^ far, c) for q, c in names]; P = [(neck_, 'black')] + [(q, c) for q, c in P if not q.is_empty()] + [(stay, 'cut'), (lip, 'cut'), (uni(bx(*sorted((s * 13.56, s * 14.5)), 100, 123.7, 40, 110) for s in (1, -1)), 'cut'), (tong(0, 105.8, 123.9, 15.0), 'black'), (tong(0, 105.8, 107.2, 15.65), 'black')]
     dimp = uni(M.sphere(.62, 16).translate([s * 15.1, 111.0 + d, z + 1.4]) for s in (1, -1) for z in (69.2, 75.0) for d in (0, IN)); P.append((dimp, 'cut'))
