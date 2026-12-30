@@ -104,10 +104,10 @@ def plate(old):
         mov.append((hull([(x + a, y + b, z) for x, y in ((x0, y0), (x1, y1)) for a in (-.28, .28) for b in (-.28, .28) for z in (w - 1, w + .75)]), 'cut'))
     # --- hinge
     room_f = uni(folded(hinge(True, .3), a) for a in np.linspace(0, 180, 13)); room_m = uni(folded(hinge(False, .3), -a) for a in np.linspace(0, 180, 13))
-    fx = [(q - room_f, c) for q, c in fix if c != 'cut'] + [(hinge(False), 'dark')]
+    fx = [(q - room_f, c) for q, c in fix if c != 'cut'] + [(hinge(False), 'orange')]
     dims = lambda a: M.sphere(.5, 16).transform(about((*F0, FZ), (*FD, 0), a))
     fx.append((pins(), 'silver'))
-    mv = [(q if c == 'cut' else q - room_m, c) for q, c in mov] + [(hinge(True), 'dark'), (pins(.28), 'cut')]
+    mv = [(q if c == 'cut' else q - room_m, c) for q, c in mov] + [(hinge(True), 'orange'), (pins(.28), 'cut')]
     return fx, mv
 
 
@@ -132,7 +132,12 @@ def band():
 
 def rail(c=0.0):
     """the band's lower rim: a rail that the mudguard's top runs in, in the truck and when it has slid inwards"""
-    return bx(14.2 - c, 45.4 + c, 32.4 - c, 37.7 + c, 47.8, 48.7 + c) + bx(14.2 - c, 45.4 + c, 36.75 - c, 37.7 + c, 46.85, 47.9) + bx(14.2 - c, 45.4 + c, 32.4, 33.8, 46.0, 48.0)
+    top = hull([(x, y, z) for x, y in ((14.2 - c, 32.4 - c), (45.4 + c, 32.4 - c), (45.4 + c, 34.0), (42.2 + c, 37.7 + c), (17.6 - c, 37.7 + c), (14.2 - c, 34.4)) for z in (46.0, 48.7 + c)])
+    q = top - bx(0, 60, 33.8, 36.75 - c, 40, 47.8) - bx(0, 60, 36.0, 40, 40, 46.85)
+    if not c:                                                # chiselled face: a step along it, notches, two bolt heads
+        q -= hull([(x, y, z) for x in (10, 50) for y, z in ((36.7, 49), (38, 49), (38, 48.05))]) + uni(hull([(x + a, y, z) for a, y in ((0, 35.2), (1.1, 35.2), (1.7, 38), (.6, 38)) for z in (48.35, 49)]) for x in (19.6, 22.4, 25.2, 34.0, 36.8))
+        q -= hull([(x, y, z) for x, y in ((27.6, 33.6), (32.6, 33.6), (31.8, 35.4), (28.4, 35.4)) for z in (48.3, 49)])
+    return q
 
 
 def tint(P, zone, colour, only=None):
@@ -152,10 +157,10 @@ def upper_arm(P):
     sec = lambda y: hull([(x, y + a, z) for x in (12, 34) for z in (8, 34) for a in (-.35, .35)]) - (hull([(x, y + a, z) for x, z in ((16.0, 13.2), (16.0, 29.6), (30.4, 29.6), (30.4, 13.2)) for a in (-1, 1)]))
     P += [(sec(58.6), 'cut'), (sec(76.6), 'cut')]
     # inner side: a sunk bay with a brass ram
-    P.append((ch([(x, y, z) for x in (12, 17.4) for y, z in ((61.0, 16.0), (73.0, 16.0), (75.0, 18.0), (75.0, 26.0), (73.0, 28.0), (61.0, 28.0), (59.8, 26.6), (59.8, 17.4))], .1), 'cut'))
-    P.append((bx(17.3, 18.4, 59.9, 74.9, 16.1, 27.9) ^ U, 'black'))
-    P += I.take(L.ram, (16.9, 60.6, 24.9), (16.9, 74.4, 24.9), 1.55, ('silver', 'bronze', 'bronze'), (1, 0, 0))
-    P += I.take(L.ram, (16.9, 74.4, 19.2), (16.9, 60.6, 19.2), 1.35, ('silver', 'steel', 'steel'), (1, 0, 0))
+    P.append((ch([(x, y, z) for x in (12, 17.4) for y, z in ((61.0, 16.0), (72.0, 16.0), (74.0, 18.0), (74.0, 26.0), (72.0, 28.0), (61.0, 28.0), (59.8, 26.6), (59.8, 17.4))], .1), 'cut'))
+    P.append((bx(17.3, 18.4, 59.9, 73.9, 16.1, 27.9) ^ U, 'black'))
+    P += I.take(L.ram, (16.9, 60.6, 24.9), (16.9, 73.4, 24.9), 1.55, ('silver', 'bronze', 'bronze'), (1, 0, 0))
+    P += I.take(L.ram, (16.9, 73.4, 19.2), (16.9, 60.6, 19.2), 1.35, ('silver', 'steel', 'steel'), (1, 0, 0))
     # front: louvres between the plate above and the elbow
     P.append((slot((23.0, 69.0, 31.4), (0, 0, 1), (0, 1, 0), 9.0, 9.0, (-1.6, 3)), 'cut')); P.append((slot((23.0, 69.0, 31.4), (0, 0, 1), (0, 1, 0), 9.0, 9.0, (-2.6, -1.5)) ^ U, 'black'))
     for k in range(4):
@@ -265,7 +270,7 @@ def apply(m):
     pocket = rail(.35) + uni(B.translate(d) for d in ((.3, 0, 0), (-.3, 0, 0), (0, .3, 0), (0, -.3, 0), (0, 0, .3)))
     sockets = bx(4, 48, 5.5, 34, 46.85, 60)                     # the old plate's bed gear goes
     F = [(q - (cyl((27, 27, 46.95), (27, 27, 60), 6, n=40)), c) for q, c in F]
-    weld = slab(-3, 48, -16, -.5, 45.0, 48.0) ^ bx(6.4, 46.6, 12.4, 33, 45, 48) - bx(11.0, 41.2, 0, 26.0, 40, 46.9)
+    weld = slab(-3, 48, -16, -.5, 45.0, 48.0) ^ bx(6.4, 46.6, 12.4, 33, 45, 48) - bx(11.0, 41.2, 0, 26.0, 40, 45.65)
     put('fender', upper_arm(F) + [(weld, 'orange')] + fx + bnd)
     put('wing', [(q if c == 'cut' else q - pocket, c) for q, c in mv])
     put('vent', cap(old['vent'])); put('shell', tank_face(old['shell'])); put('farm', forearm(old['farm']))
@@ -287,3 +292,42 @@ def strokes(S, kin):
         else:
             out.append((ph, lab, mv))
     return out
+
+
+# ------------------------------------------------------------------ a stronger shoulder joint than model H's
+def stronger_shoulder(mh):
+    """The raised arm hung on 9 mm of a grooved 10 mm shaft and turned on a 6 mm pin: a hand pulled sideways with 10 N would have cracked it. Now: a smooth 11.8 mm shaft that stays 3 mm deeper in
+    the body (the side slides 24.2 mm on the shaft and 15 mm along the shoulder pin, together as before), a 9 mm pin, a wider bar and eye.  Changes model H's functions before the build."""
+    union, box, SC, WING = mh.union, mh.box, mh.SC, mh.WING
+    mh.SH_OUT, mh.SH_TEL, mh.HUB_X, mh.WALL_X, mh.PIN_S, mh.TURN_R = 24.2, 15.0, 5.9, 12.4, 4.5, (14.4, 27.6)
+    mh.PIN_R = 3.0                                           # the hip pin in the waist: 6 mm, was 4.8
+    RS, RE, HB = 5.9, 7.2, 4.4                               # radius of the shaft, of the eye; half width of the bar
+    SHP, SHT = mh.SHP, mh.SHT
+    mcyl = mh.cyl
+
+    def link():
+        y, z = SHP
+        b = union([mh.bar_x(21.2, 27.0, SHP, SHT, HB), mcyl((24.1, *SHT), 'x', RE, 5.8, 72), mcyl((13.8, y, z), 'x', RS, 26.4, 80), mh.radial_box((0.0, y, z), WING, 0.6, 3.4, 0.0, 8.3, 3.0)])
+        b = b - mcyl((24.0, *SHT), 'x', mh.PIN_S + SC, 12.0, 64); n = (np.array(SHP) - SHT) / np.hypot(*(np.array(SHP) - SHT))
+        b = b + (mh.joint_arm() - mcyl((24.0, *SHT), 'x', mh.PIN_S + SC, 12.0, 64))
+        return [(b, mh.DARK), (M.sphere(0.55, 16).translate([27.0, *(np.array(SHT) + n * mh.CLICK_R)]), mh.GREY_D)] + mh.joint_cover()
+
+    def cut(s):
+        y, z = SHP
+        c = union([mcyl((20.0, y, z), 'x', RS + SC, 40.4, 80), mh.radial_box((0.0, y, z), WING, -0.1, 27.9, 0.0, 8.6, 3.6), mcyl((26.2, y, z), 'x', 8.6, 3.4, 80),
+                   mh.radial_box((0.0, y, z), WING + mh.SH_SWING, 22.0, 25.7, 0.0, 8.6, 3.3), mh.bar_x(20.9, 40.0, SHP, SHT, HB + .35, RE + .4)])
+        return c if s > 0 else c.mirror([1, 0, 0])
+
+    def turn():
+        wy, wz = SHT; HX_, WX_, TR = mh.HUB_X, mh.WALL_X, mh.TURN_R
+        a0 = np.degrees(np.arctan2(SHP[1] - wz, SHP[0] - wy)); a1, a2 = a0 - 16.0, a0 + mh.SH_SWING + 106.0
+        n = np.array([np.cos(np.radians(a0)), np.sin(np.radians(a0))]) * mh.CLICK_R
+        return union([mh.sector_x((0.0, wy, wz), *TR, a1, a2, 0.0, WX_, 40), mh.sector_x((0.0, wy, wz), 0.0, TR[0] + 0.2, a1, a2, HX_, WX_, 40),
+                      mh.bar_x(HX_, 27.4, SHT, SHP, HB + .4), mcyl(((HX_ + 27.4) / 2, wy, wz), 'x', RE + .4, 27.4 - HX_, 72), mcyl((13.7, *SHP), 'x', RS + .4, 27.4, 80), mcyl((27.2, wy + n[0], wz + n[1]), 'x', 0.95, 1.4, 24)] +
+                     [M.sphere(0.95, 20).translate([WX_, wy + mh.CLICK_R * np.cos(np.radians(t)), wz + mh.CLICK_R * np.sin(np.radians(t))]) for t in a0 + mh.SH_SWING + np.arange(0, 91, 15)])
+
+    def pins_():
+        y, z = SHT; r = mh.PIN_S - .05
+        grip = [M.sphere(0.5, 16).translate([20.4, y + r * np.cos(t), z + r * np.sin(t)]) for t in np.radians((70.5, 250.5))]
+        return [(union([mcyl((15.7, y, z), 'x', mh.PIN_S, 24.6, 64)] + grip), mh.BLACK)]
+    mh.shoulder_link, mh.shoulder_cut, mh.shoulder_turn, mh.arm_pins = link, cut, turn, pins_

@@ -225,14 +225,14 @@ def thigh():
         P.append((cyl((x0, 0, KZ), (x1, 0, KZ), r, n=64, c=.3), m))
     # joint cuts: knee pin, lock-key holes, fan slot and pin for the abduction tongue, room for the carrier
     ax, az = ABD
-    holes = cyl((-20, 0, KZ), (20, 0, KZ), 2.35, n=40)
+    holes = cyl((-20, 0, KZ), (20, 0, KZ), KP + .3, n=40)
     for a in (0, 30, 60, 90):
         t = np.radians(KEY_A + a)
         q = np.array([0, KEY_R * np.cos(t), KZ + KEY_R * np.sin(t)])
         holes += cyl(q + (4.6, 0, 0), q + (20, 0, 0), 1.35, n=24)
     holes += dimples([(s * 8.55, 6.9 * np.sin(np.radians(a)), KZ - 6.9 * np.cos(np.radians(a))) for s in (-1, 1) for a in range(0, 91, 15)], .85)
     holes += dimples([(ax + 9.0 * np.sin(np.radians(a)), 4.25, az + 9.0 * np.cos(np.radians(a))) for a in (0, 11, 22, 33)], .75)
-    tong = bx(ax - 4.4 - C, ax + 4.4 + C, -4.0 - C, 4.0 + C, az, 180) + cyl((ax, -4.0 - C, az), (ax, 4.0 + C, az), 4.7, n=48)
+    tong = bx(ax - 4.8 - C, ax + 4.8 + C, -5.4 - C, 5.4 + C, az, 180) + cyl((ax, -5.4 - C, az), (ax, 5.4 + C, az), 5.1, n=48)
     holes += uni(roty(tong, ax, az, a) for a in np.linspace(-1.5, 34.5, 14))
     car = (bx(ax - 11.1, ax + 11.1, -14.9, 14.9, az, 220) - cyl((ax, -40, az), (ax, 40, az), 13.5, n=120)) + bx(ax - 11.1, ax + 11.1, -14.9, 14.9, az + 12, 220)
     holes += uni(roty(car, ax, az, a) for a in np.linspace(0, 33, 12))
@@ -243,12 +243,13 @@ def thigh():
     lim = bx(-13.8, 13.8, -25.9, 15.5, 100, 164.0)
     lim = lim ^ (big(.8) + uni(hull(a + b) for a, b in zip(CR[:-1], CR[1:])) + bx(-9.2, 9.2, -9.4, 9.4, 100, 126))
     P = less(P, holes, lim)
-    P.append((cyl((ax, -5.6, az), (ax, 5.6, az), 2.0, n=32), 'silver'))
+    P.append((cyl((ax, -7.0, az), (ax, 7.0, az), AP, n=36), 'silver'))
     P.append((M.sphere(0.45, 16).translate([ax, 4.25, az - 9.0]) ^ bx(-20, 20, 0, 40, 0, 300), 'steel')) if False else None
     return clean([p for p in P if p])
 
 
 KEY_R, KEY_A = 5.2, -100.0
+KP, AP = 2.7, 2.5                         # radius of the knee pin, of the pin the leg swings out on
 DOME = 13.8
 
 
@@ -337,7 +338,7 @@ def carriage():
             f -= cyl(q + d * 3.6, q + d * 7, r * .05, n=10)
         P.append((f, 'steel')); P.append((cyl(c + d * .5, c + d * 4.0, r * .33, n=40, c=.3) - cyl(c + d * 2.9, c + d * 9, r * .17, n=30), 'silver'))
         P.append((cyl(c + d * .5, c + d * 3.4, r * .11, n=20, c=.15), 'bronze'))
-    P.append((cyl((-13.0, 0, KZ), (13.0, 0, KZ), 2.0, n=40), 'silver'))
+    P.append((cyl((-13.0, 0, KZ), (13.0, 0, KZ), KP, n=40), 'silver'))
     # bridge under the drum's front with ribs, ram and hoses
     P.append((ch([(s * x, y, z) for s in (-1, 1) for x, y, z in ((9.6, -14.6, 111), (9.6, -14.6, 99.0), (9.6, -11.2, 99.0), (9.6, -9.7, 104), (9.6, -10.4, 111))], .4), 'dark'))
     for k in range(6):
@@ -353,7 +354,7 @@ def carriage():
     t = np.radians(KEY_A); q = np.array([0, KEY_R * np.cos(t), KZ + KEY_R * np.sin(t)])
     for s in (-1, 1):
         P.append((bump((s * 9.05, 0, KZ - 6.9)) ^ bx(-12, 12, -20, 20, 90, 130), 'steel'))
-    cuts = cyl((-8.75, 0, KZ), (8.75, 0, KZ), 9.5, n=72) - cyl((-9, 0, KZ), (9, 0, KZ), 2.0, n=40)
+    cuts = cyl((-8.75, 0, KZ), (8.75, 0, KZ), 9.5, n=72) - cyl((-9, 0, KZ), (9, 0, KZ), KP, n=40)
     cuts += cyl(q + (4, 0, 0), q + (20, 0, 0), 1.4, n=28) + cyl(q + (11.6, 0, 0), q + (20, 0, 0), 2.1, n=32)
     E = thigh_env(1.15); lo = E[:8] + E[len(TS) - 1:][:4]
     cuts += uni(rotx(e, 0, KZ, -a) for a in np.linspace(0, 90, 16) for e in lo)

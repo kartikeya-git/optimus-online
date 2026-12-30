@@ -1,5 +1,5 @@
 """Model I: model H from the waist up, on the folding legs of legs_i.py (the approved leg sculpt).
-build() makes everything (minutes); build(cache) takes the parts above the legs from a cache written by save_cache()."""
+build() makes everything (about two minutes); build(cache) takes the parts above the legs from a cache written by save_cache()."""
 import pickle
 import numpy as np
 import manifold3d as m3d
@@ -8,6 +8,8 @@ import kin
 import legs_i as I
 import hips_i
 import arms_i
+
+arms_i.stronger_shoulder(mh)
 from model_h import cyl, box, hull, union, M, DARK, GREY, GREY_D, GREY_L, SILVER, HIP, PIN_R, PIN_C, RATCHET_R, GROOVE_C, HIP_CLICKS, HIP_TEETH, PLATE_Y
 
 HX = I.HX
@@ -27,11 +29,11 @@ def hip_yoke():
     kn = union([kn] + [mh.sector_x(c, 4.9, 6.08, b - 10.0, b + 10.0, 17.9, 19.4, 9) for b in HIP_TEETH]) - cyl(c, 'x', PIN_R + PIN_C, 30.0, 64)
     P.append((kn, GREY)); P.append((M.sphere(0.55, 16).translate([18.0, HIP[0], HIP[1] + mh.HIP_DET]), GREY_D))
     y0, y1 = PLATE_Y; tx, tz = AX
-    plate = union([box(6.0, 18.0, HIP[0], y1, HIP[1] - 3.5, HIP[1] + 3.5),
+    plate = union([box(6.0, 18.0, HIP[0], y1, HIP[1] - 3.5, HIP[1] + 4.2), hull([(x, y, HIP[1] + z) for x in (6.0, 18.0) for y, z in ((141.4, -3.5), (y1 - .5, -8.0), (y1 - .5, 7.5), (141.4, 4.2))]),
                    mh.rnd(hull(mh.thigh_ring(y0, 5.4, 24.6 + HX, 23.0, 48.6, 5.0, 5.0) + mh.thigh_ring(y1, 4.2, 25.8 + HX, 21.4, 49.8, 5.4, 5.4)), 0.4)]) - cyl(c, 'x', PIN_R + PIN_C, 14.0, 64)
     P.append((plate, DARK))
-    P.append((union([cyl((tx, 147.15, tz), 'y', 3.0, 4.3, 48), cyl((tx, 148.55, tz), 'y', 5.5, 1.6, 64)]), SILVER))
-    P.append((union([cyl((tx, 145.95, tz - 8.0), 'y', 0.8, 1.9, 20), box(tx - 0.8, tx + 0.8, y1 - 0.4, y1, tz - 8.8, tz - 7.2)]), GREY_D))
+    P.append((union([cyl((tx, 146.4, tz), 'y', TWP, 5.8, 64), cyl((tx, 148.7, tz), 'y', TWH, 2.2, 72)]), SILVER))      # the post the leg turns on: 10 mm thick
+    P.append((union([cyl((tx, 145.95, tz - TWS), 'y', 0.8, 1.9, 20), box(tx - 0.8, tx + 0.8, y1 - 0.4, y1, tz - TWS - .8, tz - TWS + .8)]), GREY_D))
     d = mh.FACE_DET['twist']
     P.append((union([M.sphere(0.55, 16).translate([tx, y1 - 0.15, tz + d]), box(tx - 0.6, tx + 0.6, y1 - 0.5, y1 - 0.1, tz + d - 0.6, tz + d + 0.6)]), GREY_D))
     rest_ = mh.px(mh.BRK_X[0] - 1.1, mh.BRK_X[1] + 1.1, [(139.2, 40.6), (140.1, 38.2), (142.0, 38.2), (142.0, 41.6), (139.2, 41.6)])
@@ -42,8 +44,19 @@ def hip_yoke():
     return mh.keep(P)
 
 
+TWP, TWH, TWS = 5.0, 8.0, 10.6            # hip: radius of the twist post, of its head, of the stop's circle
+
+
 def carrier():
     P = [(q.translate([HX, 0, 0]), c) for q, c in mh.thigh_carrier()]
+    # model H's post was 6 mm thick and would have broken: its hole and stop groove are filled, and cut anew for the 10 mm post
+    (tx, tz), y0 = AX, mh.CARRIER_Y0; d = mh.FACE_DET['twist']; g = np.radians(np.arange(-30, 31, 3)); P0 = union([q for q, _ in P])
+    fill = cyl((tx, y0 + 2.3, tz), 'y', 6.2, 4.6, 64) + (cyl((tx, y0 + .85, tz), 'y', 9.4, 1.7, 64))
+    new = cyl((tx, y0 + 1.0, tz), 'y', TWP + .35, 3.0, 64) + cyl((tx, 148.7, tz), 'y', TWH + .4, 2.9, 72) + mh.dimple_ring([(tx + d * np.sin(np.radians(b)), y0, tz + d * np.cos(np.radians(b))) for b in (-30, -15, 0, 15, 30)])
+    new = new + union([cyl((tx - TWS * np.sin(a), 146.55, tz - TWS * np.cos(a)), 'y', 1.15, 1.5, 20) for a in g])
+    tongue = box(tx - 4.8, tx + 4.8, 151.0, ABD_Y, tz - 5.4, tz + 5.4) + cyl((tx, ABD_Y, tz), 'z', 4.8, 10.8, 48) - cyl((tx, ABD_Y, tz), 'z', I.AP + .35, 20.0, 40)
+    P = [(P[0][0] + fill - new, P[0][1])] + [(q - new, c) for q, c in P[1:]]
+    P = [((P[0][0] - cyl((tx, ABD_Y, tz), 'z', I.AP + .35, 20.0, 40)) + tongue, P[0][1])] + P[1:]
     kn = cyl((12.8, HIP[0], HIP[1]), 'x', RATCHET_R + 0.4, 15.0, 96)
     cut = union([mh.rot_about(kn, (AX[0], 0.0, AX[1]), 'y', a) for a in range(-33, 34, 3)])
     P = mh.keep([(q - cut, c) for q, c in P])
@@ -111,7 +124,13 @@ POSES = [q if q[0] not in ('twist', 'abd', 'knee', 'ank_x', 'ank_z') else
          {'twist': q[:3] + ((AX[0], mh.CARRIER_Y0, AX[1]),) + q[4:], 'abd': q[:3] + ((AX[0], ABD_Y, 35.5),) + q[4:], 'knee': q[:3] + ((KNEE[0], KNEE[1], KNEE[2]),) + q[4:],
           'ank_x': q[:3] + ((ANK[0], ANK[1], ANK[2]),) + q[4:], 'ank_z': q[:3] + ((ANK[0], ANK[1], ANK[2]),) + q[4:6] + (0, 22, 11)}[q[0]] for q in mh.POSES]
 LOCKS = {'hip': mh.LOCKS['hip'], 'knee': ('klock_', (KEY_OUT, 0.0, 0.0), mh.KNEE_LOCKS)}
-PRESETS, STANCE = mh.PRESETS, mh.STANCE
+STANCE = mh.STANCE
+# the poses, picked by balance_i.py so that each one stands: hips at 0 or 45, knees at 0, 30 or 60 (their locks hold there), the rest on clicks
+PRESETS = {**mh.PRESETS,
+           'Wide stance': dict(abd=(22, 22), ank_z=(22, 22), twist=(15, 15), arm=(45, 45), elbow=(30, 30)),
+           'Lunge': dict(hip=(45, -45), knee=(60, 0), ank_x=(15, 15), abd=(0, 0), ank_z=(0, 0), arm=(60, 30), elbow=(0, 30)),
+           'Kneel': dict(hip=(45, 0), knee=(60, 60), ank_x=(15, -15), abd=(0, 0), ank_z=(0, 0), arm=(60, 30), elbow=(0, 60)),
+           'Deep crouch': dict(hip=(45, 45), knee=(60, 60), ank_x=(15, 15), abd=(22, 22), ank_z=(22, 22), twist=(0, 0), arm=(60, 60), elbow=(30, 30))}
 
 
 SKIRT_LIFT = ((0, 15, 30, 45), (0, 8, 40, 78))           # the thighs are deeper than model H's: they push the front skirts further up,
@@ -128,14 +147,33 @@ def pose_moves(values, unlock=()):
         mh.LOCKS, mh.SKIRT_LIFT = old
 
 
-def save_cache(path):
-    m = mh.build()
+def upper_body():
+    """model H without its legs: they are only stand-ins here (this model has its own), so the old ones are never built"""
+    old = mh.add_legs
+
+    def stand_ins(m):
+        for n, par in (('hipj_', 'waist'), ('hpawl_', 'waist'), ('tcap_', 'hipj_'), ('thigh_', 'tcap_'), ('kneeb_', 'thigh_'), ('kpawl_', 'kneeb_'), ('klock_', 'kneeb_'), ('rbody_', 'kneeb_'), ('pod_', 'rbody_'), ('guard_', 'pod_'), ('rwh1_', 'pod_'), ('rwh2_', 'pod_'),
+                       ('knee_', 'rbody_'), ('ankle_', 'rbody_'), ('anklb_', 'ankle_'), ('tail_', 'anklb_'), ('toe_', 'tail_'), ('heel_', 'tail_'), ('cheek_', 'tail_')):
+            m.side(n, par, [(box(20, 30, 400, 410, 30, 40), DARK)], 'leg')
+    mh.add_legs = stand_ins
+    try:
+        return mh.build()
+    finally:
+        mh.add_legs = old
+
+
+def pack(m):
     D = {n: (p.parent, p.role, [(np.asarray(q.to_mesh64().vert_properties)[:, :3], np.asarray(q.to_mesh64().tri_verts), c) for q, c in p.pieces]) for n, p in m.parts.items()}
-    pickle.dump(dict(parts=D, strokes=m.strokes, initial=m.initial, poses=None), open(path, 'wb'))
+    return dict(parts=D, strokes=m.strokes, initial=m.initial, poses=None)
 
 
-def from_cache(path):
-    D = pickle.load(open(path, 'rb'))
+def save_cache(path):
+    pickle.dump(pack(upper_body()), open(path, 'wb'))
+
+
+def from_cache(D):
+    """D: a file written by save_cache, or what pack() gives"""
+    D = D if isinstance(D, dict) else pickle.load(open(D, 'rb'))
     m = kin.Model('I')
     gone = {g + s for g in GONE + ('hpawl_',) for s in 'AB'}
     for n, (par, role, L) in D['parts'].items():
@@ -153,14 +191,5 @@ def from_cache(path):
 
 
 def build(cache=None):
-    if cache:
-        m = from_cache(cache); add_legs(m); hips_i.apply(m); arms_i.apply(m); strokes(m)
-        return m
-    keep_legs = mh.add_legs
-    mh.add_legs = add_legs
-    try:
-        m = mh.build()
-    finally:
-        mh.add_legs = keep_legs
-    hips_i.apply(m); arms_i.apply(m); strokes(m)
+    m = from_cache(cache or pack(upper_body())); add_legs(m); hips_i.apply(m); arms_i.apply(m); strokes(m)
     return m

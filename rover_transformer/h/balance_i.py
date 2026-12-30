@@ -23,7 +23,7 @@ def load(path):
 
 
 def stand(q, W, up=(0, 0, 1.0), tilt=TILT):
-    """-> (margin mm: how far inside the resting face the balance point falls, lean deg, balance point, tipping angles) of the best resting face"""
+    """-> (margin mm: how far inside the resting face the balance point falls, lean deg, tipping angle, balance point, the floor's normal (down) and its distance) of the best resting face"""
     vol = sum(w[0] for w in W.values()); c = sum(w[0] * (q[n][:3, :3] @ w[1] + q[n][:3, 3]) for n, w in W.items()) / vol
     V = np.vstack([w[2] @ q[n][:3, :3].T + q[n][:3, 3] for n, w in W.items()]); lo = V[:, 2].min(); V = V[V[:, 2] < lo + 45]
     V = np.vstack([V, [c + (0, 0, 60)]]); h = ConvexHull(V, qhull_options='QJ1e-4'); up = np.array(up)
@@ -42,8 +42,8 @@ def stand(q, W, up=(0, 0, 1.0), tilt=TILT):
             continue
         g = -(f.equations[:, :2] @ np.array([c @ x, c @ y]) + f.equations[:, 2]); r = g.min()
         if r > best[0]:
-            ht = abs(c @ n + e[3]); best = (r, np.degrees(np.arccos(np.clip(-n @ up, -1, 1))), np.degrees(np.arctan(max(r, 0) / ht)))
-    return best + (() if len(best) == 3 else (0.0,)) + (c,)
+            ht = abs(c @ n + e[3]); best = (r, np.degrees(np.arccos(np.clip(-n @ up, -1, 1))), np.degrees(np.arctan(max(r, 0) / ht)), n, -e[3])
+    r, lean, tip, n, h_ = best if len(best) == 5 else (*best, 0.0, -up, 0.0); return r, lean, tip, c, n, h_
 
 
 def report(m, P, W, presets=None):
