@@ -7,6 +7,7 @@ import model_h as mh
 import kin
 import legs_i as I
 import hips_i
+import arms_i
 from model_h import cyl, box, hull, union, M, DARK, GREY, GREY_D, GREY_L, SILVER, HIP, PIN_R, PIN_C, RATCHET_R, GROOVE_C, HIP_CLICKS, HIP_TEETH, PLATE_Y
 
 HX = I.HX
@@ -79,7 +80,7 @@ def leg_strokes():
          *[R(n, (I.X0 + I.HXS[s_], 0, I.ZS + I.HY), (0, 1, 0), -180.0 * s_) for n, s_ in (('calf1_', -1), ('calf2_', 1), ('hpl1_', -1), ('hpl2_', 1))]),
         ('Legs', 'wheels: the carriage with both wheels and their mudguard slides 20 mm up its two slots on each leg, off the road and round to the back', S('ax1_', (0, 0, I.BACK))),
         ('Legs', f'claws: each foot\'s claws slide {I.CLAW:.0f} mm forward out of the foot (detents at both ends)', S('toe_', (0, 0, -I.CLAW))),
-        ('Legs', 'claws: the two outer claws of each foot swing 20 degrees apart', R('claw1_', (I.X0 - 10.8, 0, I.ZS - 21 + I.CLAW), (0, 1, 0), 20.0), R('claw2_', (I.X0 + 10.8, 0, I.ZS - 21 + I.CLAW), (0, 1, 0), -20.0)),
+        ('Legs', 'claws: the two outer claws of each foot swing 16 degrees apart', R('claw1_', (I.X0 - 10.8, 0, I.ZS - 21 + I.CLAW), (0, 1, 0), 16.0), R('claw2_', (I.X0 + 10.8, 0, I.ZS - 21 + I.CLAW), (0, 1, 0), -16.0)),
         ('Legs', f'heels: each heel block, the end of the deck, slides {I.HEEL:.0f} mm back out of the foot', S('heel_', (0, 0, I.HEEL))),
     ]
 
@@ -101,7 +102,7 @@ def strokes(m):
     # the side skirts swing out before the broad legs come down between them
     k = [i for i, (_, l, _) in enumerate(out) if l.startswith('side skirts: flare')][0]; flare = out.pop(k)
     k = [i for i, (_, l, _) in enumerate(out) if l.startswith('side skirts: each slides')][0]; out.insert(k + 1, flare)
-    m.strokes = out
+    m.strokes = arms_i.strokes(out, kin)
 
 
 KEY_OUT = 3.8                             # the knee's lock key: this far out to unlock
@@ -153,7 +154,7 @@ def from_cache(path):
 
 def build(cache=None):
     if cache:
-        m = from_cache(cache); add_legs(m); hips_i.apply(m); strokes(m)
+        m = from_cache(cache); add_legs(m); hips_i.apply(m); arms_i.apply(m); strokes(m)
         return m
     keep_legs = mh.add_legs
     mh.add_legs = add_legs
@@ -161,5 +162,5 @@ def build(cache=None):
         m = mh.build()
     finally:
         mh.add_legs = keep_legs
-    hips_i.apply(m); strokes(m)
+    hips_i.apply(m); arms_i.apply(m); strokes(m)
     return m

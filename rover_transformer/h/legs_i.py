@@ -96,6 +96,9 @@ class Pieces(list):
     solid = None
 
 
+WHERE = False                            # True: print where the dropped pieces were
+
+
 def clean(P, least=0.6):
     """Later pieces cut the earlier ones (no shared faces between colours); a piece coloured 'cut' only cuts. Whatever is not joined to the main body is
     dropped and reported. num_tri() evaluates each step: a long chain of lazy cuts eats all memory."""
@@ -121,6 +124,8 @@ def clean(P, least=0.6):
         acc = acc + q; acc.num_tri()
     res = Pieces(out[::-1])
     res.solid = join([D[0]] + [d for d in U.decompose() if d.volume() < 0]) if any(d.volume() < 0 for d in U.decompose()) else D[0]
+    if WHERE:
+        print([(round(d.volume(), 1), np.round(d.bounding_box(), 1).tolist()) for d in loose if d.volume() > least])
     return res, [round(d.volume(), 1) for d in loose if d.volume() > least]
 
 
@@ -422,6 +427,7 @@ def deck():
     return P
 
 
+HR, HP = 1.75, .8                       # the plates' hinges: radius of the knuckles, of the pin
 KNUCKLES = {'calf': ((47.4, 54.0), (66.0, 74.0), (86.0, 92.6)), 'heel': ((13.0, 18.6), (37.6, 43.0))}
 CZS = {'calf': CZ, 'heel': (13.6, 42.4)}
 
@@ -472,10 +478,10 @@ def calf(s, kind='calf'):
     P = [(q - bx(-40, 40, TOPY - .35, 40, (z0 + z1) / 2 - .2, (z0 + z1) / 2 + .2), c) for q, c in P]      # a fine line across the deck
     K = KNUCKLES[kind]
     for (_, a), (b, _) in zip(K[:-1], K[1:]):
-        P.append((cyl((xh, HY, a + .35), (xh, HY, b - .35), 1.45, n=28) + hull([(xh + s * x, y, z) for x, y in ((0, HY - 1.2), (0, HY + 1.2), (2.4, TOPY - 2.2), (2.4, TOPY - .1)) for z in (a + .35, b - .35)]), 'steel'))
-    P.append((bump((xh, HY - 1.0, K[-1][0] - .25), .5), 'steel'))
-    bore = cyl((xh, HY, 0), (xh, HY, 100), 1.15, n=24)
-    fixed = uni(cyl((xh, HY, z0 - .3), (xh, HY, z1 + .3), 1.8, n=28) + bx(min(xh, xh + s * 1.9), max(xh, xh + s * 1.9), LANE - 2, HY, z0 - .3, z1 + .3) for z0, z1 in K)
+        P.append((cyl((xh, HY, a + .35), (xh, HY, b - .35), HR, n=32) + hull([(xh + s * x, y, z) for x, y in ((0, HY - 1.2), (0, HY + 1.2), (2.4, TOPY - 2.2), (2.4, TOPY - .1)) for z in (a + .35, b - .35)]), 'steel'))
+    P.append((bump((xh, HY - 1.4, K[-1][0] - .25), .45), 'steel'))
+    bore = cyl((xh, HY, 0), (xh, HY, 100), HP + .25, n=28)
+    fixed = uni(cyl((xh, HY, z0 - .3), (xh, HY, z1 + .3), HR + .35, n=28) + bx(min(xh, xh + s * 1.9), max(xh, xh + s * 1.9), LANE - 2, HY, z0 - .3, z1 + .3) for z0, z1 in K)
     return clean(less(P, fixed + bore))
 
 
@@ -494,7 +500,7 @@ def calf_room(g=.35, kind='calf'):
             h = np.array(h); e = hull(np.concatenate([h + v * g for v in L.SPH]))
             out += [e.translate([-xh, -HY, 0]).rotate([0, 0, s * a]).translate([xh, HY, 0]) for a in range(6, 85, 6)]
         for (_, a), (b, _) in zip(K[:-1], K[1:]):              # the plate's own knuckles
-            out.append(cyl((xh, HY, a + .05), (xh, HY, b - .05), 1.8, n=28) + bx(xh - 1.8, xh + 1.8, HY - 1.8, 40, a + .05, b - .05))
+            out.append(cyl((xh, HY, a + .05), (xh, HY, b - .05), HR + .35, n=28) + bx(xh - HR - .35, xh + HR + .35, HY, 40, a + .05, b - .05))
     return uni(out)
 
 
@@ -515,9 +521,14 @@ def hinge_pins(kind):
     K = KNUCKLES[kind]
     for s, xh in HXS.items():
         for z0, z1 in K:
-            P.append((cyl((xh, HY, z0), (xh, HY, z1), 1.45, n=28) + bx(xh - 1.2, xh + 1.2, LANE - 1.5, HY, z0, z1), 'steel'))
-        P.append((cyl((xh, HY, K[0][0]), (xh, HY, K[-1][1]), .85, n=20), 'steel'))
+            P.append((cyl((xh, HY, z0), (xh, HY, z1), HR, n=32) + bx(xh - 1.2, xh + 1.2, LANE - 1.5, HY, z0, z1), 'steel'))
     return P
+
+
+def hinge_rods(kind):
+    """the pins themselves: added last, after the room for the plates' knuckles has been cut"""
+    K = KNUCKLES[kind]
+    return [(cyl((xh, HY, K[0][0] + .2), (xh, HY, K[-1][1] - .2), HP, n=24), 'steel') for xh in HXS.values()]
 
 
 def bay_inner():
@@ -605,7 +616,8 @@ def shin(tunnel, foot_room):
     P = less(P, calf_ + bx(-13.4, 11.4, LANE - 2.9, 60, 46.8, 97) + bx(-14.2, 12.2, 22.4, 60, 47.9, 92.1) + bx(-24, -19.9, 19.4, 60, 47.9, 92.1) + bx(17.9, 24, 22.6, 60, 47.9, 92.1))          # the lane and the calf plates' beds
     P += less(deck(), tunnel + knee_bend_room() + calf_)
     trench = bx(-19.7, -16.5, 13.8, 30, 51, 88.5) + bx(15.7, 18.7, 14.6, 30, 54.6, 84.4)
-    P = less(P, trench)
+    P = less(P, trench + bx(-24, -19.5, 19.2, 30, 51, 88.5))                       # (the inner channel is open at its edge: no thin skin there)
+    P += hinge_rods('calf')
     P += [(bx(-19.7, -16.0, 12.6, 14.0, 50.6, 89), 'black'), (bx(15.4, 18.7, 13.4, 14.8, 54.2, 84.8), 'black')]
     beds = take(L.ram, (-18.1, 15.6, 85.5), (-18.1, 15.6, 54.0), 1.25, ('silver', 'bronze', 'bronze'), (1, 0, 0)) + take(L.ram, (17.2, 16.2, 82.0), (17.2, 16.2, 57.0), 1.2, ('silver', 'bronze', 'bronze'), (1, 0, 0))
     P += less(beds, calf_ + tunnel)
@@ -782,10 +794,12 @@ def heel():
     P.append((ch([(x, y, z) for x in (-3.4, 3.8) for y in (18.8, y1 - 1.0) for z in (.05, 1.6)], .2) ^ bx(-40, 40, 0, 60, .2, 9), 'black'))
     for s in (-1, 1):
         P.append((ch([(s * x, y, z) for x in (16.05, 17.6) for y in (-6.6, 22.0) for z in (3.4, 9.4)], .3) + ch([(s * x, y, z) for x in (10.0, 17.4) for y in (18.4, 22.0) for z in (3.4, 9.4)], .3) + bump((s * 17.5, -3.0, 6.4)), 'steel'))
+    for s, x in ((-1, xi), (1, xo)):                        # its rear corners are cut off: the other foot passes here as a leg turns out
+        P.append((hull([(x + s * .1, 22.0, z) for z in (-1, 12.1)] + [(x + s * .1, 30, z) for z in (-1, 12.1)] + [(x - s * 3.6, 30, z) for z in (-1, 12.1)]), 'cut'))
     room = calf_room(kind='heel') + bx(-24, -19.9, 21.6, 60, 13.3, 42.7) + bx(18.2, 24, 20.4, 60, 13.3, 42.7)
     lo = [p for p in P if p[1] != 'cut']; cu = [p for p in P if p[1] == 'cut']
     lo = lined(lo, calf_room(1.4, 'heel') ^ bx(-30, 30, 0, 24.0, 13, 50))
-    P = less(lo, room) + cu
+    P = less(lo, room) + cu + hinge_rods('heel')
     return clean(P)
 
 
