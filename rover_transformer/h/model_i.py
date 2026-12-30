@@ -193,9 +193,20 @@ def from_cache(D):
     return m
 
 
+def flat(m):
+    """every shape as a plain mesh: forgets the chain of cuts it was made with, which otherwise fills the memory"""
+    import gc
+    from manifold3d import Manifold as M, Mesh64
+    f = lambda q: M(Mesh64(*(lambda k: (np.asarray(k.vert_properties, np.float64)[:, :3], np.asarray(k.tri_verts, np.uint64)))(q.to_mesh64())))
+    for n, p in m.parts.items():
+        p.solid = f(p.solid); k = [(f(q), c) for q, c in p.pieces]; key = n if n in m.mats else n[:-1]; ok = [i for i, (q, _) in enumerate(k) if not q.is_empty()]
+        p.pieces = [k[i] for i in ok] if m.mats.get(key) is None or len(ok) == len(k) else k
+    gc.collect()
+
+
 def build(cache=None):
     m = from_cache(cache or pack(upper_body())); add_legs(m); hips_i.apply(m); arms_i.apply(m); chest_i.apply(m); stops_i.apply(m); strokes(m)
-    merge_i.apply(m, kin.run(m)); m.strokes = merge_i.strokes(m.strokes); head_i.apply(m)
+    merge_i.apply(m, kin.run(m)); m.strokes = merge_i.strokes(m.strokes); flat(m); head_i.apply(m); flat(m)
     snap_i.apply(m, kin.run(m), pose_moves, {q[0]: q for q in POSES})
     P = kin.run(m); snap_i.free(m, [print_i.lay(m, P, *a[1:])[:2] for a in print_i.PRINTS])
     return m

@@ -11,7 +11,7 @@ import manifold3d as m3d
 
 # name, the part everything hangs on, what does not belong to it, printed as it stands after the step that starts with ..., the direction that points up on the bed (in the truck's axes)
 PRINTS = [('front_half', 'cab', (), 'flanks: each headlight block', (0, -1, 0)), ('rear_half', 'waist', ('cab',), 'back skirt: each', (0, 0, 1))]
-G, LEAST = .15, .1
+G = .15
 
 
 def load(path):
@@ -36,21 +36,15 @@ def lay(m, P, root, stop, step, up):
 
 
 def gaps(m, N, T):
+    """-> neighbouring pairs, those closer than G (true distance, mm), and how many loose bodies the print has"""
     S = {n: m.parts[n].solid.transform(T[n][:3].tolist()) for n in N}; B = {n: np.array(s.bounding_box()) for n, s in S.items()}; R = []; pairs = 0
     for i, a in enumerate(N):
         for b in N[i + 1:]:
-            if not ((B[a][:3] - G < B[b][3:]).all() and (B[b][:3] - G < B[a][3:]).all()):
-                continue
-            pairs += 1; spots = {}
-            for u in np.vstack([np.eye(3), -np.eye(3)]):
-                w = S[a].translate((u * G).tolist()) ^ S[b]
-                if w.volume() < LEAST:
-                    continue
-                for c in w.decompose():
-                    if c.volume() > LEAST:
-                        k = np.array(c.bounding_box()); key = tuple(np.round((k[:3] + k[3:]) / 4).astype(int)); spots[key] = max(spots.get(key, (0,)), (round(c.volume(), 2), np.round(k, 1).tolist()))
-            R += [(v, a, b, k) for v, k in spots.values()]
-    return pairs, sorted(R, reverse=True)
+            if (B[a][:3] - G < B[b][3:]).all() and (B[b][:3] - G < B[a][3:]).all():
+                pairs += 1; g = S[a].min_gap(S[b], G)
+                if g < G:
+                    R.append((round(g, 3), a, b))
+    return pairs, sorted(R), len([d for d in M.batch_boolean(list(S.values()), OpType.Add).decompose() if d.volume() > .5])
 
 
 COLOURS = {'orange': '#EC722D', 'green': '#214A3C', 'silver': '#B4B9C1', 'dark grey': '#3A3F46', 'black': '#16181C', 'amber': '#F2A93B', 'red': '#D91A14'}      # seven filaments; or print it in one and paint it
@@ -87,11 +81,9 @@ def export(path, out):
 def check(path, tries=None):
     m, P = load(path)
     for name, root, stop, step, up in tries or PRINTS:
-        N, T, size, k = lay(m, P, root, stop, step, up); pairs, R = gaps(m, N, T); d = np.linalg.norm(size[:2])
-        print(f'{name}: {len(N)} moving parts in one print, laid out as after step {k}, {size[0]:.0f} x {size[1]:.0f} mm on the bed, {size[2]:.0f} mm high, {sum(m.parts[n].solid.volume() for n in N) / 1000 * 1.24:.0f} g if solid; {pairs} neighbouring pairs, spots closer than {G} mm: {len(R)}')
-        S = {n: m.parts[n].solid.transform(T[n][:3].tolist()) for n in N}; print('   parts that touch as printed:', [(a, b) for i, a in enumerate(N) for b in N[i + 1:] if (S[a] ^ S[b]).volume() > 0] or 'none')
-        for v, a, b, q in R:
-            print(f'   {a} / {b}: {v} mm3 at {q}')
+        N, T, size, k = lay(m, P, root, stop, step, up); pairs, R, bodies = gaps(m, N, T)
+        print(f'{name}: {len(N)} moving parts in one print, {bodies} separate bodies{"" if bodies == len(N) else "   <- PARTS FUSED"}, laid out as after step {k}, {size[0]:.0f} x {size[1]:.0f} mm on the bed, {size[2]:.0f} mm high, {sum(m.parts[n].solid.volume() for n in N) / 1000 * 1.24:.0f} g if solid; {pairs} neighbouring pairs, closer than {G} mm: {len(R)}')
+        print('   ' + (', '.join(f'{a}/{b} {g:.2f}' for g, a, b in R) or 'none'))
 
 
 if __name__ == '__main__':

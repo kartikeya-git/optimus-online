@@ -5,6 +5,7 @@ import numpy as np
 import manifold3d as m3d
 import kin
 import arms_i as AR
+import leg_exact as L
 from chest_i import C
 from legs_i import M
 
@@ -59,6 +60,7 @@ SNAPS = [
     ('kneeb_', 'pose knee', False, (12.45, 208.09, 34.17), (1.0, 0.0, 0.0), 0.7),
     ('anklb_', 'pose ank_x', True, (27.8, 220.3, 29.89), (-1.0, -0.0, -0.0), 0.7),
 ]
+NARROW = ('bskirt_', 'shell_')                       # their two places are about 1 mm apart: tighter dimples, or the ridge between them is gone
 PAIR = ('spine', 'grille', 'hood', 'pec', 'neck')          # parts in the middle get a second snap, mirrored
 
 
@@ -89,7 +91,7 @@ def apply(m, poses, pose_moves, joints):
             rests = {'truck': [poses[0]], 'robot': [poses[-1]], 'both': [poses[0], poses[-1]]}[tag]; rests = [rel(q, c) for q in rests]; path = [rel(kin.apply(m, poses[i], mv, t), c) for i, mv in way.get(c, []) for t in np.linspace(0, 1, 61)]
         A, B = (par, c) if on_part else (c, par); X = [inv(T) if not on_part else T for T in rests]; W = [inv(T) if not on_part else T for T in path]            # B's frame -> A's frame
         o = p + n * (R - deep); put = lambda T, r: ball.scale([r] * 3).translate((T[:3, :3] @ o + T[:3, 3]).tolist()); base = [T[:3, :3] @ o + T[:3, 3] for T in X]
-        cut = [put(T, R * (1 + ROOM)) for T in X]; track = [T for T in W if min(np.linalg.norm(T[:3, :3] @ o + T[:3, 3] - b) for b in base) > HUMP]
+        cut = [put(T, R + (.115 if name in NARROW else .13)) for T in X]; track = [T for T in W if min(np.linalg.norm(T[:3, :3] @ o + T[:3, 3] - b) for b in base) > HUMP]
         b = np.array(m.parts[A].solid.bounding_box()); track = [T for T in track if ((T[:3, :3] @ o + T[:3, 3] > b[:3] - R).all() and (T[:3, :3] @ o + T[:3, 3] < b[3:] + R).all())]
         cut += [put(T, R * (1 + ROOM * .6)) for T in track]; D = M.batch_boolean(cut, m3d.OpType.Add); D.num_tri(); bump = put(np.eye(4), R); mir = lambda q: q.mirror([1, 0, 0])
         if name.endswith('_'):
@@ -116,4 +118,17 @@ def free(m, prints):
                 for d in w.decompose():
                     g = M.batch_boolean([d.translate((v * .16).tolist()) for v in np.vstack([np.eye(3), -np.eye(3), np.array([(x, y, z) for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)]) / 3 ** .5])] + [d], m3d.OpType.Add); g = M.hull(g) if hasattr(g, 'hull') else g
                     change(m, c, cut=g.transform(np.linalg.inv(T[c])[:3].tolist())); spots.append((a, b, round(w.volume(), 3)))
+    # and nothing may come closer than .1: a hair's breadth fuses too. The nearer face is set back to .17, only where it is that close
+    for N, T in [*prints, *prints]:                          # (twice: the first pass leaves a hair at the ends of long edges)
+        S = {n: m.parts[n].solid.transform(T[n][:3].tolist()) for n in N}; B = {n: np.array(s.bounding_box()) for n, s in S.items()}
+        for i, a in enumerate(N):
+            for b in N[i + 1:]:
+                if not ((B[a][:3] - .1 < B[b][3:]).all() and (B[b][:3] - .1 < B[a][3:]).all()) or S[a].min_gap(S[b], .1) >= .092:
+                    continue
+                c, o = (a, b) if m.parts[a].solid.volume() > m.parts[b].solid.volume() else (b, a); fat = lambda r, zone: M.batch_boolean([(S[o] ^ zone).translate((np.array(d) * r).tolist()) for d in L.SPH], m3d.OpType.Add)
+                bc, bo = B[c], B[o]; zone = AR.bx(*[v for k in range(3) for v in (max(bc[k], bo[k]) - 1, min(bc[k + 3], bo[k + 3]) + 1)]); near = fat(.092, zone) ^ S[c]; near.num_tri()
+                boxes = [M.cube((np.array(d.bounding_box())[3:] - np.array(d.bounding_box())[:3] + .3).tolist()).translate((np.array(d.bounding_box())[:3] - .15).tolist()) for d in near.decompose()]
+                if not boxes:
+                    continue
+                g = M.batch_boolean(boxes, m3d.OpType.Add) ^ (fat(.17, zone) + fat(.08, zone)); change(m, c, cut=g.transform(np.linalg.inv(T[c])[:3].tolist())); S[c] = m.parts[c].solid.transform(T[c][:3].tolist()); spots.append((a, b, 'set back'))
     return spots

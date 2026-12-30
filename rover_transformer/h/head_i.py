@@ -11,15 +11,15 @@ from leg_exact import hull, cyl, uni
 from chest_i import C
 import model_h as mh
 
-CHIN, FACE, AX = 97.0, 58.6, 12.8           # where it lies in the truck: the chin's Y, the Z of the foremost point of the face; the neck's axis is this deep behind it
+CHIN, FACE, AX = 97.0, 57.4, 13.8           # where it lies in the truck: the chin's Y, the Z of the foremost point of the face; the neck's axis is this deep behind it
 AXIS, CUTZ = (60.7, 82.0), 83.5             # on the robot (chest's frame): the flap's hinge (Y, Z), and the height it is parted from the windshield
 LUG, EYE_X = ((14.4, 17.2), (21.8, 24.6)), (17.5, 21.5)          # its two hinges a side... (X)
 RP, RE = 1.5, 2.6
 big = lambda q: max(q.decompose(), key=lambda d: d.volume())
 two = lambda q: q + q.mirror([1, 0, 0])
 grow = lambda q, r: M.batch_boolean([q.translate((np.array(d) * r).tolist()) for d in L.SPH[::2]] + [q], CH.OP.Add)
-SC = .96                                    # the head is drawn a little larger than it is; its crown stays where it is
-sized = lambda q: q.scale([SC] * 3).translate([0, 0, 28 * (1 - SC)])
+SC, FWD = 1.06, 2.5                         # the head is this much larger than drawn; its crown lies this much further forward
+sized = lambda q: q.scale([SC] * 3).translate([0, 0, 28 * (1 - SC) + FWD])
 verts = lambda q: np.asarray(q.to_mesh().vert_properties)[:, :3]
 mt = lambda P: [{'glass': 'black'}.get(c, c) for _, c in P]
 mh_c = lambda c: mh.PANE if c == 'glass' else mh.EYE if c == 'eye' else C[c]
@@ -34,7 +34,7 @@ def names(P):
 
 # ------------------------------------------------------------------ the head
 # the helmet in level rings: height, half width, front (in the middle), depth where it is widest, back. Few rings and straight sides: it is built of flat planes that meet in creases
-RING = np.array([(5.9, 6.9, 5.6, 14.4, 22.6), (9.6, 8.3, 2.2, 14.2, 24.9), (14.0, 8.3, 1.0, 14, 25.0), (19.8, 7.9, 2.0, 13.8, 23.7), (24.3, 4.6, 7.0, 13.4, 19.4), (25.4, 3.6, 8.6, 13.2, 17.6)])
+RING = np.array([(5.9, 6.9, 5.6, 14.2, 22.6), (9.6, 8.3, 2.2, 14.0, 24.4), (13.6, 8.3, 1.0, 13.8, 23.3), (19.8, 7.9, 2.0, 13.4, 21.8), (24.3, 4.6, 7.0, 13.0, 18.2), (25.4, 3.6, 8.6, 12.8, 16.6)])
 SIDE = ((0.0, 0.0), (.55, .13), (1.0, .74))                      # the outline of a ring in front: (share of the width, share of the depth from the front to the widest place): a front plane, a cheek plane, a side
 BACK = ((1.0, .38), (.56, 1.0))                                 # ... and behind
 at_ = lambda h: [float(np.interp(h, RING[:, 0], RING[:, i])) for i in (1, 2, 3, 4)]
@@ -65,11 +65,11 @@ def face(x, h):
     return float(np.interp(h, [0, 2.4, 10.4, 11.6, 13.4], [2.9, 1.55, .3, .85, 1.6])) + .12 * min(abs(x), 1.0) + .66 * max(abs(x) - 1.0, 0)
 
 
-CREST = [(1.0, 18.4), (2.2, 22.0), (3.4, 25.2), (4.8, 27.4), (14.0, 28.0), (20.8, 25.2), (24.1, 19.6), (25.1, 16.0)]          # the crest from the side (depth, height): over the whole helmet, front to back
+CREST = [(1.3, 18.4), (2.95, 21.5), (4.35, 24.6), (5.5, 27.3), (13.6, 28.0), (19.4, 25.0), (22.3, 19.6), (23.3, 15.6)]          # the crest from the side (depth, height): over the whole helmet, front to back
 EAR = (16.4, 12.8)                                          # the ear's centre (depth, height)
 
 
-JAW = .76                                    # everything of the face below the nose is this much shorter than drawn: the jaw ends well above the collar and the throat shows
+JAW = .78                                    # everything of the face below the nose is this much shorter than drawn: the jaw ends well above the collar and the throat shows
 
 
 def shorter(q, c):
@@ -102,26 +102,27 @@ def shape():
     body = H(sy([(top(h) - .35, y, h) for y, h in CREST] + [(top(h), *inn(y, h, .55)) for y, h in CREST] + [(top(h) + .55, *inn(y, h, 3.2)) for y, h in CREST]), .1)
     cuts = uni(hull([(x, *(np.array(a) + t * np.array(n) + s * .2 * np.array([-n[1], n[0]]))) for x in (-5, 5) for t in (-.4, 3) for s in (1, -1)]) for a, n in (((6.6, 27.4), (.25, .97)), ((17.2, 27.05), (.35, .94))))
     P.append((body - cuts, 'green')); P.append((bx(-.5, .5, 9.6, 14.2, 27.4, 29) - H(sy([(2, y, h - .35) for y, h in CREST])), 'cut'))
-    cf = lambda x, h: float(np.interp(h, [q[1] for q in CREST[:3]], [q[0] for q in CREST[:3]])); g = [(1.62, 18.4), (1.47, 22.0), (1.32, 24.7)]; G = lambda pts, a, b: uni(plate([(s * x, h) for x, h in pair for s in (1, -1)], a, b, cf) for pair in zip(pts, pts[1:]))
+    cf = lambda x, h: float(np.interp(h, [q[1] for q in CREST[:3]], [q[0] for q in CREST[:3]])); g = [(1.62, 18.4), (1.48, 21.5), (1.35, 24.4)]; G = lambda pts, a, b: uni(plate([(s * x, h) for x, h in pair for s in (1, -1)], a, b, cf) for pair in zip(pts, pts[1:]))
     P.append((G(g, -1, .9), 'cut')); P.append((G([(x + .05, h) for x, h in g], .85, 1.5), 'black'))
     P += [(uni(plate([(c * a[0] / 1.62 + d, a[1]) for a in pair for d in (-.21, .21)], .12, 1.0, cf) for pair in zip(g, g[1:])), 'bronze') for c in (-1.17, -.39, .39, 1.17)]
-    P.append((H(sy([(1.3, y, h) for y, h in ((23.6, 17.4), (27, 17.4), (21.6, 21.6), (27, 22.6))])), 'cut')); P.append((H(sy([(1.35, y, h) for y, h in ((21, 17.2), (23.7, 17.2), (20.4, 21.8), (21.8, 21.8))])), 'black'))
-    P += [(H(sy([(1.35, 22, h + .5), (1.35, 22, h + 1), (1.35, y, h), (1.35, y, h + .5)])), 'steelL') for h, y in ((17.6, 24.5), (18.7, 24.1), (19.8, 23.6), (20.8, 23.0))]
+    P.append((H(sy([(1.3, y, h) for y, h in ((21.9, 17.4), (27, 17.4), (20.4, 21.6), (27, 22.6))])), 'cut')); P.append((H(sy([(1.35, y, h) for y, h in ((19, 17.2), (22.0, 17.2), (18.6, 21.8), (20.5, 21.8))])), 'black'))
+    P += [(H(sy([(1.35, 20, h + .5), (1.35, 20, h + 1), (1.35, y, h), (1.35, y, h + .5)])), 'steelL') for h, y in ((17.6, 22.8), (18.7, 22.4), (19.8, 22.0), (20.8, 21.6))]
     # --- the gold V at the brow, an amber lens set in it
     v = [(2.85, 18.9), (2.75, 17.6), (.75, 13.3)]; vf = lambda x, h: .45 + .30 * abs(x) + max(h - 17, 0) * .12
     P.append((H([(s * x, vf(x, h) + d, h) for s in (1, -1) for x, h in v for d in (0, 3)] + [(0, .3, 17.9), (0, .25, 13.3)], .1), 'bronze'))
     P.append((plate([(s * x, h) for s in (1, -1) for x, h in ((1.75, 17.95), (1.6, 17.1), (.45, 14.7))], -.35, .8, vf, .08), 'steel')); P.append((plate([(s * x, h) for s in (1, -1) for x, h in ((1.05, 17.5), (.95, 17.0), (.2, 15.6))], -.45, .8, vf, .06), 'amber'))
     # --- the face plate
     Q = []; part = lambda pts, a, b, r=0.0: plate(pts, a, b, face, r)
-    P.append((two(uni(hull([(x, face(x, h), h) for x, h in t] + [(x, max(face(x, h) + 2.2, 6.5), h) for x, h in t]) for t in ([(-.1, 10.8), (1.2, 10.9), (5.9, 11.5), (6.2, 10.3), (5.95, 6.4), (-.1, 6.4)], [(-.1, 6.45), (5.95, 6.45), (4.7, 2.7), (1.9, .9), (-.1, .9)]))), 'silver'))
-    for pts, a in (([(1.15, 10.4), (5.35, 10.95), (5.6, 9.9), (5.35, 6.9), (1.15, 5.9)], -.40), ([(1.15, 5.3), (5.3, 6.2), (4.25, 3.1), (2.0, 1.6), (1.15, 1.6)], -.30)):          # two flat plates a side, the upper one over the lower one
+    P.append((two(uni(hull([(x, face(x, h), h) for x, h in t] + [(x, max(face(x, h) + 2.2, 6.5), h) for x, h in t]) for t in ([(-.1, 10.8), (1.2, 10.9), (5.9, 11.5), (6.3, 10.3), (6.3, 6.4), (-.1, 6.4)], [(-.1, 6.45), (6.3, 6.45), (6.1, 3.6), (3.2, .9), (-.1, .9)]))), 'silver'))
+    for pts, a in (([(.98, 10.5), (5.6, 11.05), (5.95, 10.0), (5.9, 6.75), (.98, 5.65)], -.40), ([(.98, 5.38), (5.88, 6.48), (5.75, 3.85), (3.15, 1.4), (.98, 1.4)], -.30)):          # two flat plates a side that fill the mask from the keel to the cheek guards
         Q.append((part(pts, a, .9, .05), 'silver'))
-    Q.append((uni(part([(1.7, h), (4.2, h + .33), (4.2, h - .32), (1.7, h - .65)], -.72, .2, .05) for h in (9.55, 8.25)), 'silver'))                       # two straight bars on each cheek
-    Q.append((uni(part([(1.15, h), (4.9, h + .5), (4.9, h + .25), (1.15, h - .25)], -.6, .02) for h in (3.7,)), 'cut'))
-    P.append((H(sy([(.8, face(.8, h) - .15, h) for h in (1.0, 10.7)] + [(.38, face(0, h) - .40, h) for h in (1.4, 10.4)] + [(.8, 4.5, 1.0), (.8, 4, 10.7)]), .05), 'chrome'))
+    Q.append((uni(part([(1.8, h), (4.4, h + .35), (4.4, h - .30), (1.8, h - .65)], -.72, .2, .05) for h in (9.55, 8.25)), 'silver'))                       # two straight bars on each cheek
+    P.append((H(sy([(.88, face(.88, h) - .2, h) for h in (1.0, 10.7)] + [(.42, face(0, h) - .45, h) for h in (1.2, 10.4)] + [(.88, 4.5, 1.0), (.88, 4, 10.7)]), .05), 'chrome'))
     P.append((H(sy([(.95, 1.1, 10.4), (.5, .45, 10.6), (.75, 1.5, 13.6), (.45, 1.1, 13.4), (1.5, 2.9, 11.0), (1.2, 3.2, 13.6)]), .05), 'chrome'))                                  # the bridge of the nose
+    Q.append((H([(.7, 1.6, 10.6), (.7, 1.7, 13.7), (2.35, 3.0, 11.4), (2.2, 3.1, 13.9), (.7, 6, 10.6), (.7, 6, 13.7), (2.35, 6, 11.4), (2.2, 6, 13.9)], .05), 'steelL'))                         # ... and its sides, up to the eyes
+    P.append((two(hull([(x, y, h) for x, y, h in ((-.1, 3.0, .95), (3.1, 4.6, .95), (6.0, 6.2, 3.6), (6.0, 11.0, 4.6), (-.1, 11.0, 3.2), (3.1, 11.0, 3.2), (-.1, 6, 7), (6.0, 8, 7))])), 'steel'))          # the jaw's underside
     Q.append((H([(1.2, 1.9, 11.0), (1.4, 2.3, 11.9), (5.6, 5.3, 12.0), (5.8, 4.7, 11.3), (1.2, 4, 11.0), (5.8, 7, 11.3), (5.6, 7, 12.0), (1.4, 5, 11.9)], .05), 'steelL'))                         # under the eye
-    P.append((H(sy([(1.0, face(1.0, 3.0) - .45, 3.0), (1.7, face(1.7, 1.2) - .45, 1.2), (1.3, 2.6, .5), (1.0, 5, 3.0), (1.7, 6, 1.2), (1.3, 6, .5)]), .06), 'steelL'))
+    P.append((H(sy([(1.05, face(1.05, 3.4) - .42, 3.4), (2.3, face(2.3, 1.1) - .42, 1.1), (2.2, face(2.2, .9) + .2, .8), (1.05, 5, 3.4), (2.3, 5, 1.1), (2.2, 5, .8)]), .05), 'steelL'))
     # the eyes, deep under the brow
     ey = lambda x, h: 2.35 + .62 * x
     Q.append((plate([(1.75, 12.1), (2.3, 13.75), (5.4, 14.5), (6.2, 13.4), (5.2, 11.9)], .1, 2.0, ey), 'black')); Q.append((plate([(2.15, 12.35), (2.6, 13.35), (4.9, 13.95), (5.4, 13.25), (4.5, 12.2)], -.25, 1.5, ey, .1), 'eye'))
@@ -134,10 +135,10 @@ def shape():
     # --- the ear: a large ring, a hub with a slot; behind it a tall silver blade between two green fins
     Q.append((mh.rnd(axle(5.1, 7.4, 10.3), .3), 'green')); Q.append((axle(4.15, 10.0, 12), 'cut')); Q.append((axle(4.1, 9.0, 10.05), 'black')); Q.append((mh.rnd(axle(3.85, 9.5, 10.75), .15) - axle(3.15, 10.2, 12), 'orange'))
     Q.append((mh.rnd(axle(2.95, 9.5, 11.2), .2), 'steelL')); Q.append((H([(x, EAR[0] + a * .72 + b * .3 * .69, EAR[1] - a * .69 + b * .3 * .72) for x in (10.8, 12) for a in (-2.0, 2.0) for b in (-1, 1)]), 'cut'))
-    fr, re = [(13.0, 16.0), (13.9, 20.5), (14.7, 26.0), (15.4, 31.4), (16.0, 32.0)], [(19.3, 16.0), (18.9, 20.5), (18.4, 26.0), (17.9, 31.6), (17.4, 32.0)]; w = lambda h: float(np.interp(h, [16, 32], [1.8, 1.25]))
+    fr, re = [(13.0, 16.0), (13.3, 20.5), (13.6, 26.0), (13.9, 30.4), (14.2, 31.0)], [(19.3, 16.0), (18.7, 20.0), (18.0, 25.0), (17.4, 27.9), (14.9, 31.0)]; w = lambda h: float(np.interp(h, [16, 32], [1.8, 1.25]))
     for a, b, c, d in zip(fr, fr[1:], re, re[1:]):
         Q.append((hull([(10.55 - w(h) * k, y + e, h) for (y, h), e in ((a, .35), (b, .35), (c, -.35), (d, -.35)) for k in (0, 1)] + [(10.55 - w(h) * .5, y, h) for y, h in (a, b, c, d)]), 'silver'))
-    Q.append((uni(hull([(x, y, h) for x in (10.35, 11) for y, h in ((15.7 + (z - 20) * .09, z), (16.0 + (z - 20) * .09, z), (15.7 + (z + 3 - 20) * .09, z + 3), (16.0 + (z + 3 - 20) * .09, z + 3))]) for z in (27.3,)), 'cut'))
+    Q.append((uni(hull([(x, y, h) for x in (10.35, 11) for y, h in ((15.3, z), (15.6, z), (15.3, z + 2.4), (15.6, z + 2.4))]) for z in (24.6,)), 'cut'))
     fin = lambda x0, x1, k, t: H([(x, y + (.3 if x == x1 else 0) * (1 if y < 15 else -1), h) for x in (x0, x1) for y, h in ((12.4, 16.2), (12.9, 18.4), (14.6, t - 1.2), (16.2, t), (17.4, t - 1.0), (20.4, 17.8), (19.6, 15.6))], .06)
     Q.append((fin(10.4, 11.35, 0, 26.6), 'green')); Q.append((fin(9.1, 8.2, 0, 25.4), 'green'))
     Q.append((uni(cyl((9, 13.7 + d, 18.0), (11.62, 13.7 + d, 18.0), .42, n=16) for d in (0, 5.0)), 'steelL'))
@@ -145,42 +146,43 @@ def shape():
     P = [(shorter(q, c), c) for q, c in P]
     # --- under the helmet: a flat dark base that turns on the neck
     ax = AX / SC; P.append((hull(np.vstack([verts(M.cylinder(1.1, 7.3, 7.5, 64).translate([0, ax, 5.9])), np.array([(s * x, y, h) for s in (1, -1) for x, y, h in ((7.0, 15, 7.0), (5.6, 22.0, 7.0))])])), 'dark'))
-    P.append((M.cylinder(25.9, 7.35, 7.35, 72).translate([0, ax, -20]), 'cut'))
+    P.append((M.cylinder(25.9, 7.45, 7.45, 72).translate([0, ax, -20]), 'cut'))
     return P
 
 
 # ------------------------------------------------------------------ the neck: a post with a flange that keeps the head on. All heights from the chin, as it lies in the truck
 def post(c=0.0):
     """c: its bore in the head"""
-    F = [(4.6 + c, -1.0), (4.6 + c, 8.0 + c), (3.5 + c, 8.0 + c), (3.5 + c, 12.0 - .4 * c), (5.0 + c, 13.5 - .4 * c), (5.0 + c, 15.2 + c)]
+    b = BASE; F = [(4.6 + c, -1.0), (4.6 + c, b + 1.2 + c), (3.5 + c, b + 1.2 + c), (3.5 + c, b + 5.2 - .4 * c), (5.0 + c, b + 6.7 - .4 * c), (5.0 + c, b + 8.4 + c)]
     return uni(M.cylinder(h1 - h0, r0, r1, 64).translate([0, AX, h0]) for (r0, h0), (r1, h1) in zip(F, F[1:]) if h1 > h0 + 1e-6)
 
 
+BASE = 28 * (1 - SC) + FWD + 5.9 * SC         # the height of the head's flat base
 FOOT = -6.4                                 # the collar's plate
 
 
 def neck():
     """the neck: a column of vertebrae with a throat in front and a spine behind, four pistons round it, a silver V collar at its foot. The head's flat base turns .4 mm above it"""
-    H = lambda pts, r=0.0: mh.rnd(hull(pts), r) if r else hull(pts); sy = lambda pts: [(s * x, y, z) for s in (1, -1) for x, y, z in pts]; P = [(post(), 'steel')]; TOP = 6.45
+    H = lambda pts, r=0.0: mh.rnd(hull(pts), r) if r else hull(pts); sy = lambda pts: [(s * x, y, z) for s in (1, -1) for x, y, z in pts]; P = [(post(), 'steel')]; TOP = BASE - .35
     dd = lambda h: AX + 1.8 * (TOP - h) / (TOP - FOOT)                       # the column leans: its foot stands 1.8 mm further back than its head
-    P.append((H([(4.9 * np.cos(t), dd(h) + 4.9 * np.sin(t), h) for h in (FOOT, TOP - .3) for t in np.linspace(0, 2 * np.pi, 33)[:-1]]), 'black'))
-    P.append((M.cylinder(.95, 6.3, 6.6, 64).translate([0, AX, TOP - .95]), 'steelL'))                             # its crown, on which the head turns
+    P.append((H([(5.5 * np.cos(t), dd(h) + 5.5 * np.sin(t), h) for h in (FOOT, TOP - .3) for t in np.linspace(0, 2 * np.pi, 33)[:-1]]), 'black'))
+    P.append((M.cylinder(.95, 7.0, 7.3, 64).translate([0, AX, TOP - .95]), 'steelL'))                             # its crown, on which the head turns
     for k in range(6):                                       # vertebrae: eight-sided plates, each a little smaller than the one below
-        h = FOOT + .45 + k * 1.95; w = 6.9 - k * .17; D = dd(h)
+        h = FOOT + .45 + k * 1.95; w = 7.6 - k * .18; D = dd(h)
         P.append((H(sy([(w * .55, D - w + .1, h), (w, D - w * .5, h), (w, D + w * .5, h), (w * .55, D + w, h), (w * .55, D - w + .5, h + 1.2), (w - .3, D - w * .5, h + 1.2), (w - .3, D + w * .5, h + 1.2), (w * .55, D + w - .4, h + 1.2)]), .12), 'steelL'))
         P.append((H(sy([(2.0, D + w - .8, h - .15), (2.6, D + w + min(.2 + k * .3, 1.2), h + .1), (1.9, D + w + min(.3 + k * .35, 1.4), h + .8), (1.9, D + w - .8, h + 1.6)]), .1), 'silver'))          # the spine's blocks
         P.append((H(sy([(.02, D - w - (.9 if k > 1 else .5), h + .1), (2.8, D - w + .1, h + .5), (2.4, D - w + .2, h + 1.4), (.02, D - w - (.65 if k > 1 else .3), h + 1.0), (2.8, D - w + 1.5, h + .1), (2.4, D - w + 1.5, h + 1.35)]), .06), 'steel'))          # the throat's keel
     Q = []
-    for (x0, y0), (x1, y1) in (((8.6, 9.0), (5.2, 10.9)), ((8.4, 20.0), (4.7, 15.9))):          # pistons: a thick barrel below, a bright rod above, an eye at each end
+    for (x0, y0), (x1, y1) in (((9.0, 9.9), (5.7, 11.7)), ((8.8, 21.0), (5.2, 17.1))):          # pistons: a thick barrel below, a bright rod above, an eye at each end
         a, b = np.array([x0, y0, FOOT + .3]), np.array([x1, y1, TOP - 1.3]); q = lambda t: tuple(a + (b - a) * t); mid_ = lambda h: (0, dd(h), h)
-        Q += [(cyl(q(0), q(.56), 1.6, n=24), 'dark'), (cyl(q(.48), q(.58), 1.85, n=24), 'steelL'), (cyl(q(.5), q(1), 1.05, n=20), 'chrome'), (M.sphere(1.05, 24).translate(b.tolist()), 'steel')]
+        Q += [(cyl(q(0), q(.56), 1.75, n=24), 'dark'), (cyl(q(.48), q(.58), 2.05, n=24), 'steelL'), (cyl(q(.5), q(1), 1.18, n=20), 'chrome'), (M.sphere(1.18, 24).translate(b.tolist()), 'steel')]
         Q.append((M.sphere(2.0, 24).translate([x0, y0, FOOT + .3]) ^ bx(-20, 20, -20, 60, FOOT - .3, 20), 'steel'))
     # the collar: three facets a side, a slit in the middle, bolts
-    lo = FOOT - .4; out = [[(.45, 4.2), (5.0, 4.3), (5.6, 7.3), (.45, 6.8)], [(4.9, 4.3), (11.0, 8.2), (9.6, 10.4), (5.5, 7.3)], [(10.9, 8.1), (12.4, 13.6), (10.9, 14.4), (9.5, 10.4)]]; hi = [[-4.6, -4.5, -4.0, -4.2], [-4.5, -3.8, -2.9, -4.0], [-3.8, -3.0, -1.8, -2.9]]
+    lo = FOOT - .4; out = [[(x, y + 1.2) for x, y in t] for t in ([(.45, 4.2), (5.0, 4.3), (5.6, 7.3), (.45, 6.8)], [(4.9, 4.3), (11.0, 8.2), (9.6, 10.4), (5.5, 7.3)], [(10.9, 8.1), (12.4, 13.6), (10.9, 14.4), (9.5, 10.4)])]; hi = [[-4.6, -4.5, -4.0, -4.2], [-4.5, -3.8, -2.9, -4.0], [-3.8, -3.0, -1.8, -2.9]]
     for o, h, c in zip(out, hi, ('silver', 'silver', 'green')):
         Q.append((H([(x, y, lo) for x, y in o] + [(x, y, z) for (x, y), z in zip(o, h)] + [(x, y - .5, -5.4) for x, y in o[:2]], .14), c))
-    Q.append((hull([(x, y, h) for x, y, h in ((1.6, 3.7, -5.5), (3.6, 3.7, -5.5), (3.6, 4.4, -4.8), (1.6, 4.4, -4.8), (1.6, 4.4, -5.8), (3.6, 4.4, -5.8))]), 'cut')); Q.append((cyl((8.4, 7.4, -5.5), (8.5, 7.6, -3.1), .8, n=20), 'steel'))
-    Q.append((hull([(x, y, h) for x in (0, 9.5) for y in (8, 13) for h in (lo, FOOT + .5)]), 'dark'))                     # the plate's front, under the collar
+    Q.append((hull([(x, y, h) for x, y, h in ((1.6, 4.9, -5.5), (3.6, 4.9, -5.5), (3.6, 5.6, -4.8), (1.6, 5.6, -4.8), (1.6, 5.6, -5.8), (3.6, 5.6, -5.8))]), 'cut')); Q.append((cyl((8.4, 8.6, -5.5), (8.5, 8.8, -3.1), .8, n=20), 'steel'))
+    Q.append((hull([(x, y, h) for x in (0, 9.5) for y in (9.2, 14.2) for h in (lo, FOOT + .5)]), 'dark'))                     # the plate's front, under the collar
     return P + [(f(q), c) for q, c in Q for f in (lambda q: q, lambda q: q.mirror([1, 0, 0]))]
 
 
@@ -190,11 +192,11 @@ lay = lambda q: q.transform(LAY.tolist())
 
 def head(m):
     ringp = lambda r, h, n, a0=0: [(r * np.sin(np.radians(a0 + 360 / n * i)), AX + r * np.cos(np.radians(a0 + 360 / n * i)), h) for i in range(n)]; balls = lambda pts, r: uni(M.sphere(r, 20).translate(list(p)) for p in pts)
-    bore = post(.3) + balls(ringp(4.44, 12.34, 12), .7)
+    bore = post(.3) + balls(ringp(4.44, BASE + 5.54, 12), .7)
     V, log = clean([(sized(q), c) for q, c in shape()] + [(bore, 'cut')]); m.log['head'] = log
     p = m.parts['head']; p.pieces = [(lay(q), mh.EYE if c == 'eye' else C[c]) for q, c in V]; S = uni(q for q, _ in p.pieces); S.num_tri(); D = S.decompose(); p.solid = big(S); m.log['head'] += [round(d.volume(), 2) for d in D if d.volume() > .001 and abs(d.volume() - p.solid.volume()) > 1e-6]
     m.mats['head'] = mt(V)
-    n = m.parts['neck']; old = bx(-10.4, 10.4, 60, 103.25, 50, 90) + bx(-5.4, 5.4, 60, 103.4, 50, 90); W, log = clean(neck() + [(balls([(s * 4.15, AX, 12.63) for s in (1, -1)], .5), 'steel')]); m.log['neck'] = log
+    n = m.parts['neck']; old = bx(-10.4, 10.4, 60, 103.25, 50, 90) + bx(-5.4, 5.4, 60, 103.4, 50, 90); W, log = clean(neck() + [(balls([(s * 4.15, AX, BASE + 5.83) for s in (1, -1)], .5), 'steel')]); m.log['neck'] = log
     rest = n.solid - old; own = [(lay(q), C[c]) for q, c in W]; add = uni(q for q, _ in own); add.num_tri(); n.pieces = [(q - old - add, c) for q, c in n.pieces]; n.pieces = [(q, c) for q, c in n.pieces if not q.is_empty()] + own; S = rest + add; D = S.decompose(); n.solid = big(S); m.log['neck'] += [round(d.volume(), 2) for d in D if d.volume() > .01 and d.volume() < n.solid.volume()]; m.mats.pop('neck', None)
 
 
@@ -229,7 +231,7 @@ def flap(m):
     # the hollow behind the roof bar fills up: the flap's underside is a flat deck
     fill = hull([(x, y, z) for x in (-31.5, 31.5) for y, z in ((66.5, 83.0), (66.9, 86.0), (73.0, 86.0), (76.0, 84.0), (76.0, 80.0), (73.0, 80.0), (66.0, 79.0))]) ^ above
     F = [(q ^ hi, c) for q, c in J] + [(fill ^ hi, 'dark')]; F = [(q, c) for q, c in F if not q.is_empty()]
-    F += [(tr(two(web)), 'orange'), (tr(two(hole)), 'cut'), (tr(two(room_)), 'cut'), (tr(two(click(.8, 90.0) + click(.8, 270.0))), 'cut')]
+    F += [(tr(two(web)), 'orange'), (tr(two(hole)), 'cut'), (tr(two(room_)), 'cut'), (tr(two(click(.88, 90.0) + click(.88, 270.0))), 'cut')]
     F = AR.tint(F, bx(-13.3, 13.3, 72.5, 83, 79, 90), 'dark', ('orange', 'black')); V, log = clean(F); m.log['lbar'] = log; m.add('lbar', 'pec', [(q, mh_c(c)) for q, c in V]); b = m.parts['lbar']; S = uni(q for q, _ in V); S.num_tri(); b.solid = big(S); m.mats['lbar'] = mt(V); m.log['lbar'] += [round(d.volume(), 2) for d in S.decompose() if d.volume() > .001][1:]
     E_ = [(q ^ lo, c) for q, c in J]; E_ = [(q, c) for q, c in E_ if not q.is_empty()] + [(tr(two(eye_room)), 'cut'), (tr(two(arms + click(.72, 90.0))), 'orange')]
     V, log = clean(E_); m.log['pec'] = m.log.get('pec', []) + log; p.pieces = [(q, mh_c(c)) for q, c in V]; S = uni(q for q, _ in V); S.num_tri(); p.solid = big(S); m.mats['pec'] = mt(V); m.log['pec'] += [round(d.volume(), 2) for d in S.decompose() if d.volume() > .001][1:]
@@ -249,25 +251,26 @@ def well(m):
     # the hatch over it was notched for model H's helmet: its underside fills up, and gets the new helmet's shape below
     r = m.parts['roof']; f = hull([(x, y, z) for x in (-12.7, 12.7) for y, a, b in ((81.56, 82.1, 83.6), (84.0, 83.6, 84.9), (86.0, 84.4, 86.2), (88.0, 85.0, 86.8)) for z in (a, b)]); r.pieces = list(r.pieces) + [(f - r.solid, C['dark'])]; r.solid = r.solid + f; r.pieces = [(q, mh_c(c)) for q, c in AR.tint(names(r.pieces), hull([(x, y, z) for x in (-14, 14) for y, a, b in ((81.0, 70, 84.0), (84.5, 70, 85.6), (87.0, 70, 86.6)) for z in (a, b)]), 'dark', ('orange', 'green'))]
     arch = M.hull(S ^ bx(-9.4, 9.4, 80.5, 98, 76, 90))
-    for x0, x1 in ((0, 2.9), (2.9, 6.3), (6.3, 9.2), (9.2, 12.6)):
+    for x0, x1 in ((0, 2.9), (2.9, 6.3), (6.3, 9.2), (9.2, 12.7)):
         for y0, y1 in ((60, 74.5), (74.5, 83), (83, 92), (92, 97.2), (97.2, 104.2)):                 # (in lengths: the blades are thin)
             q = S ^ bx(x0 - .4, x1 + .4, y0, y1 + .5, 0, 200)
             if q.is_empty():
                 continue
             h = M.hull(q); v = verts(h); yz = np.unique(np.round(v[:, 1:], 2), axis=0); v = np.array([(x, y + .4 * np.cos(t), z + .4 * np.sin(t)) for x in (x0 - .01, x1 + .4 * (x1 > 11)) for y, z in yz for t in np.linspace(0, 2 * np.pi, 9)[:-1]])
             A = [v @ R3(c, a)[:3, :3].T + R3(c, a)[:3, 3] for a in np.linspace(0, -90, 16)]; w += [hull(np.vstack([p, q])) for p, q in zip(A, A[1:])]
-    w = two(uni(w)) + bx(-13.2, 13.2, 71.5, 77.4, 74.0, 90); w = w.simplify(.02); w.num_tri(); near_w = M.batch_boolean([w.translate((np.array(d) * .8).tolist()) for d in np.vstack([np.eye(3), -np.eye(3)])], CH.OP.Add).simplify(.05); near_w.num_tri(); still = grow(S, .36); roof_ = grow(arch, .36); still.num_tri()
+    w = two(uni(w)) + bx(-13.2, 13.2, 71.5, 77.4, 74.0, 90); w = w.simplify(.02); w.num_tri(); near_w = M.batch_boolean([w.translate((np.array(d) * .8).tolist()) for d in np.vstack([np.eye(3), -np.eye(3)])], CH.OP.Add).simplify(.05); near_w.num_tri(); still = grow(S + lay(sized(shell(5.9, 25.4))), .36);          # (the panel seams filled: nothing pokes into them)
+    roof_ = grow(arch, .36); still.num_tri()
     # where the crest and the blades swing past the raised light bar its edge is notched; tabs on the hatch fill the notches in the truck
     b = m.parts['lbar'].solid; path = w.transform(np.linalg.inv(R3(CH.HX, CH.OPEN))[:3].tolist()); skin = (b - b.translate([0, 0, -.8])) ^ bx(-12.6, 12.6, 72.6, 90, 78, 95); notch = M(); tab = M(); Z = {}
     for d in (path ^ skin).decompose():
         if d.volume() > .05:
-            q = d.bounding_box(); k = int(np.digitize((q[0] + q[3]) / 2, (-6, 6))); o = Z.get(k, (99, -99, 99)); Z[k] = (min(o[0], q[0] - .15), max(o[1], q[3] + .15), min(o[2], q[1] - .15))
+            q = d.bounding_box(); q = (q[0] if q[0] > -12 else -14, *q[1:3], q[3] if q[3] < 12 else 14, *q[4:]); k = int(np.digitize((q[0] + q[3]) / 2, (-6, 6))); o = Z.get(k, (99, -99, 99)); Z[k] = (min(o[0], q[0] - .15), max(o[1], q[3] + .15), min(o[2], q[1] - .15))
     for x0, x1, y0 in Z.values():
-        notch += bx(x0, x1, y0, 90, 70, 95); tab += mh.rnd(hull([(x, y, z) for x in (x0 + .3, x1 - .3) for y, z in ((y0 + .3, 82.1), (y0 + .3, 83.9), (82.6, 84.5), (82.6, 82.4))]), .2)
+        notch += bx(x0, x1, y0, 90, 70, 95); tab += mh.rnd(hull([(x, y, z) for x in (max(x0 + .3, -12.7), min(x1 - .3, 12.7)) for y, z in ((y0 + .3, 82.1), (y0 + .3, 83.9), (82.6, 84.5), (82.6, 82.4))]), .2)
     r.pieces = [*r.pieces, (tab - r.solid, C['dark'])]; r.solid = r.solid + tab; m.log['tabs'] = [[round(float(v), 1) for v in q] for q in Z.values()]
     for n, g in (('chest', w), ('roof', still + roof_), ('lbar', still + path + notch), ('pec', still), ('pack', still)):
-        p = m.parts[n]; J = names(p.pieces); J = AR.tint(J, near_w, 'dark', ('orange',)) if n == 'chest' else J; J = [(q - g, c) for q, c in J]; J = [(q, c) for q, c in J if not q.is_empty()]; D = (p.solid - g).decompose(); p.solid = max(D, key=lambda d: d.volume()); p.pieces = [(q, mh_c(c)) for q, c in J]; m.mats[n] = mt(J)
-        m.log[n] = m.log.get(n, []) + [('well', round(d.volume(), 2)) for d in D if d.volume() > .01 and d.volume() < p.solid.volume()]
+        p = m.parts[n]; J = names(p.pieces); J = AR.tint(J, near_w, 'dark', ('orange',)) if n == 'chest' else J; J = [(q - g, c) for q, c in J]; J = [(q, c) for q, c in J if not q.is_empty()]; D = (p.solid - g).decompose(); p.solid = max(D, key=lambda d: d.volume()); J = J if len(D) == 1 else [(q, c) for q, c in ((q ^ p.solid, c) for q, c in J) if not q.is_empty()]; p.pieces = [(q, mh_c(c)) for q, c in J]; m.mats[n] = mt(J)
+        m.log[n] = m.log.get(n, []) + [('well', round(d.volume(), 1), np.round(d.bounding_box(), 1).tolist()) for d in D if d.volume() > .01 and d.volume() < p.solid.volume()]
     return w
 
 

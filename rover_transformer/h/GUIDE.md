@@ -37,7 +37,7 @@ Model I has new legs, hips, skirt, shoulders, arms, chest, back, head and neck o
 
 ### Files
 
-`model_i.py` puts it together (`build()`). Shapes: `legs_i.py`, `hips_i.py`, `arms_i.py`, `chest_i.py`, `head_i.py` (head, neck, folding light bar, turntable), `stops_i.py` (hinge pins, end stops, waist lock, magnets), `merge_i.py` (what is fused), `snap_i.py` (the clicks), `print_i.py` (the two prints). Tests: `check_i.py`, `hold_i.py`, `clicks_i.py`, `balance_i.py`, `strength_i.py`, `walls_i.py`, `gaps_i.py`; results in `renders/model_i_tests.txt`.
+`model_i.py` puts it together (`build()`). Shapes: `legs_i.py`, `hips_i.py`, `arms_i.py`, `chest_i.py`, `head_i.py` (head, neck, folding light bar, turntable), `stops_i.py` (hinge pins, end stops, waist lock, magnets), `merge_i.py` (what is fused), `snap_i.py` (the clicks), `print_i.py` (the two prints). Tests: `check_i.py`, `hold_i.py`, `clicks_i.py`, `balance_i.py`, `strength_i.py`, `walls_i.py`; results in `renders/model_i_tests.txt`.
 
 ### What you need
 
@@ -57,13 +57,13 @@ Model I has new legs, hips, skirt, shoulders, arms, chest, back, head and neck o
 | `rear_half.3mf` | waist and legs | 50 | 128 x 68 mm, 201 mm high | standing on its feet (as after step 13) |
 
 - Each file is one object with a part for each colour (orange, green, silver, dark grey, black, amber, red). Do not split it into separate objects and do not let the slicer drop it to the bed again: the gaps between the parts are the joints.
-- 0.4 mm nozzle, 0.12 to 0.16 mm layers, 3 walls, no elephant foot. Gaps are 0.3 mm in most joints; nothing touches in either print.
+- 0.4 mm nozzle, 0.12 to 0.16 mm layers, 3 walls, no elephant foot. Gaps are 0.3 mm in most joints and 0.13 mm round the click bumps; the tightest spots are 0.05 mm (a rib of each exhaust's rail) and 0.07 mm (the edge of the gauntlet plate), both short. Both prints were counted: 39 and 50 separate bodies, one for each moving part.
 - Tree supports, **blocked inside the joints**. Most of the support stands under the arms and the hood of the front half and under the skirt of the rear half. Soluble support is best for the head, which lies inside the closed cab.
 - Section 3 has the reasons behind the settings.
 
 ### After printing
 
-1. Take the supports out, then free the joints one after the other, a little at a time, from the body outwards. A click bump is 0.13 to 0.15 mm high; the first few turns are stiff.
+1. Take the supports out, then free the joints one after the other, a little at a time, from the body outwards. A click bump is 0.13 to 0.15 mm high (the back skirt's flap clicks only lightly); the first few turns are stiff.
 2. Press the magnets in: **north out on one leg, south out on the other**, so the legs pull together in the truck.
 3. **Put the halves together:** bring the rear half to step 13 and the front half to step 3. Hold the torso over the waist, its round foot over the bore, and push straight down until the finger in the bore's back wall clicks over the foot's flange. It needs no tool. To take it apart, press the finger back with a thin blade through the slot beside it and pull.
 4. Go on with step 14.
@@ -120,8 +120,8 @@ Model I has new legs, hips, skirt, shoulders, arms, chest, back, head and neck o
 ![Head](renders/model_i_head.jpg)
 
 - **One unit.** Head, neck and collar are printed together and swing 90° out of the cab in one move. Nothing telescopes. The head turns on the neck with a click every 30°.
-- **Head.** 27 mm from jaw to crest, 24 mm deep, 22 mm over the ears. Helmet and mask are flat planes that meet in creases: a tall crest with a grille of upright bars, a gold V with an amber lens at the brow, a broad mask of stepped plates, vented orange cheek guards, ear discs with a silver blade between two fins, vents behind. No emblem.
-- **Neck.** 13 mm long and 13.8 mm wide, under the middle of the head: six vertebrae, a throat in front, a spine behind, four pistons, a silver V collar.
+- **Head.** 27 mm from jaw to crest, 26 mm deep, 25 mm over the ears. Helmet and mask are flat planes that meet in creases: a tall crest with a grille of upright bars, a gold V with an amber lens at the brow, a broad mask of flat plates, closed to the cheek guards, at the nose and underneath, vented orange cheek guards, ear discs with a silver blade between two fins, vents behind. No emblem.
+- **Neck.** 13.5 mm long and 15 mm wide, under the middle of the head: six vertebrae, a throat in front, a spine behind, four pistons, a silver V collar.
 - **Light bar.** The six roof lamps used to stand in front of the face. They are a flap on the windshield now: once the head is up the bar folds 180° back onto its lamps, into the room the head has left, and its flat underside is the deck in front of the neck. Three tabs on the roof hatch fill the notches in its edge.
 - **Turntable.** To make room for a deep head the turntable between the two cabs is upside down: the upper cab's disc (27 mm) hangs through the lower cab's deck into the hollow below, and the face lies in it.
 
@@ -149,7 +149,8 @@ Model I has new legs, hips, skirt, shoulders, arms, chest, back, head and neck o
 | Flank: 51 MPa, its slot left 0.5 mm of wall | shorter pin, 3 mm of wall: 20 MPa |
 | The chest had thin plates and films (5.9 % of its surface under 0.5 mm) | removed or filled: 2.0 % |
 | **The test of what holds each part was too kind:** it let a part be held by things that hang on that part itself. The corrected test found that the hinge pins of the nose and of the hood's fold had been missing since model H, that the shin, heel, claws and wheel carriage had clicks but no hard end stop, and that the backpack's tongues had been cut away | `stops_i.py`: both pins, a peg in a closed groove for each slide, a longer pin for the front wheel's arm; tongues restored. Nothing comes off now |
-| The window panels' hinges touched the chest, so they would have printed as one piece | 0.3 mm of room; a new test of all 247 neighbouring pairs (`gaps_i.py`) finds one hair-thin spot left, on the gauntlet plate's edge |
+| The window panels' hinges touched the chest, so they would have printed as one piece | 0.3 mm of room; a test of all neighbouring pairs (now in `print_i.py`) |
+| The gap test missed point contacts: a rail rib of each exhaust, the gauntlet plates and the light bar touched, so five joints would have printed fused | the test measures true distances now and counts the loose bodies in each print; the faces are set back (`snap_i.free`): 39 and 50 bodies, as many as moving parts |
 | The check of the last fold steps had been cut off by a time limit without saying so | the check is ten times faster and says "done" at its end; all steps run and are clear |
 
 **Limits that remain**
@@ -862,7 +863,7 @@ Renders:
 
 | Date | Change | Checked |
 |---|---|---|
-| 2026-12-30 | **Model I: two prints, new head and neck.** 44 steps, 89 moving parts (51 and 108 before).<br>• **the rule** at the top of the Model I section: fuse what need not move, print every joint in place, as few pieces as possible, click at every rest;<br>• 19 parts fused into their neighbours (`merge_i.py`), clicks at the rests (`snap_i.py`), two print-in-place halves joined by one snap at the waist, four magnets (`print_i.py`, `print/`);<br>• both windows in one piece, a smaller grille with slats in one piece;<br>• the roof's light bar folds away behind the windshield, so the face shows;<br>• new head in flat planes, 24 mm deep (17 before), on a real neck; head, neck and collar swing out as one; the turntable is upside down to make room (`head_i.py`);<br>• exhausts in one piece on one slide, with a stronger hinge. | all steps, joints and poses clear but for click bumps and the claws (as before); nothing comes off; nothing touches in either print; seven of eight poses stand; `renders/model_i_tests.txt`. Not printed |
+| 2026-12-30 | **Model I: two prints, new head and neck.** 44 steps, 89 moving parts (51 and 108 before).<br>• **the rule** at the top of the Model I section: fuse what need not move, print every joint in place, as few pieces as possible, click at every rest;<br>• 19 parts fused into their neighbours (`merge_i.py`), clicks at the rests (`snap_i.py`), two print-in-place halves joined by one snap at the waist, four magnets (`print_i.py`, `print/`);<br>• both windows in one piece, a smaller grille with slats in one piece;<br>• the roof's light bar folds away behind the windshield, so the face shows;<br>• new head in flat planes, 26 mm deep (17 before), with a closed mask, on a real neck; head, neck and collar swing out as one; the turntable is upside down to make room (`head_i.py`);<br>• exhausts in one piece on one slide, with a stronger hinge. | all steps, joints and poses clear but for click bumps and the claws (as before); nothing comes off; nothing touches in either print; seven of eight poses stand; `renders/model_i_tests.txt`. Not printed |
 | 2026-12-30 | **Model I: larger windows, smaller grille, and pins and stops that were missing.** Folding unchanged, 51 steps.<br>• the grille's top 5 mm lower, the windows full rectangles with 40 % more glass; the hood's rear edge is cut back for them;<br>• the test of what holds each part corrected; two hinge pins, eight stop pegs and the backpack's tongues added (`stops_i.py`). | all steps, joints and poses clear but for click bumps and the claws; no part comes off by the corrected test; stress and balance as before; `renders/model_i_tests.txt`; not test printed |
 | 2026-12-30 | 3D Builds project and its **Fold it** tab (51 steps), **Pose it** and **Color swap** tabs brought up to the new chest and back. New parts `pack` (backpack) and `visor` (roof's front edge); the two window panels are no longer mirror images, so `pec_B` has its own file. | the project's own kernel rebuilds seven states within 0.006 mm of the model, no overlaps; 510 of 512 files |
 | 2026-12-30 | **Model I: new chest, abs, waist sides and back.** 51 steps.<br>• rectangular windows in thin panels (3.4 mm) that open 32° in a V, with a fixed, closed chest behind them (`chest_i.py`);<br>• the grille's straight slats in four slightly raised groups: a grille with a hint of abs;<br>• the headlight blocks swing back and close the sides of the waist; metal plates, two rams and a green belt on the lower back and hips;<br>• the vents, their middle block and the exhausts are one part that slides 9.8 mm in; the roof hatch's front edge folds back onto it: the back is flat | all 51 steps, every joint and pose clear but for click bumps and the claws (see limits); no part comes off; stands in all poses but Kick; stress at most 25 MPa but for the hip pin's root (27) and the back skirt's small arms (26); `renders/model_i_tests.txt`; not test printed |
