@@ -109,7 +109,7 @@ def shape():
     # --- the crest: a tall ridge over the whole helmet, a grille of upright bars in its front, a vent in its back
     top = lambda h: float(np.interp(h, [17, 25.5, 28.1], [2.15, 1.95, 1.7])); mid = np.array([13.0, 17.0]); inn = lambda y, h, k: tuple(mid + (np.array([y, h]) - mid) * (1 - k / np.linalg.norm(np.array([y, h]) - mid)))
     body = H(sy([(top(h) - .4, y, h) for y, h in CREST] + [(top(h), *inn(y, h, .45)) for y, h in CREST] + [(top(h) + .1, *inn(y, h, 3.0)) for y, h in CREST]), .08)
-    P.append((body, 'green')); P.append((H(sy([(.75, y, h) for y, h in ((7.4, 27.75), (12.6, 27.75), (7.4, 29), (12.6, 29))])), 'cut')); P.append((H(sy([(.77, y, h) for y, h in ((7.4, 27.4), (12.6, 27.4), (7.4, 27.76), (12.6, 27.76))])), 'steelL'))
+    P.append((body, 'green')); P.append((H(sy([(1.02, y, h) for y, h in ((6.6, 27.8), (13.3, 27.8), (6.6, 29), (13.3, 29))])), 'cut')); P.append((H(sy([(1.04, y, h) for y, h in ((6.58, 27.4), (13.32, 27.4), (6.58, 27.81), (13.32, 27.81))])), 'black'))          # (black: in the truck the crest's top lies behind the slot in the windshield's post)
     cf = lambda x, h: float(np.interp(h, [q[1] for q in CREST[:4]], [q[0] for q in CREST[:4]])); g = [(1.55, 17.9), (1.5, 21.5), (1.42, 24.9), (1.38, 26.4)]; G = lambda pts, a, b: uni(plate([(s * x, h) for x, h in pair for s in (1, -1)], a, b, cf) for pair in zip(pts, pts[1:]))
     P.append((G(g, -1, .95), 'cut')); P.append((G([(x + .05, h) for x, h in g], .9, 1.6), 'black'))
     for k in range(7):                                       # slats, level, each leaning back
