@@ -47,11 +47,14 @@ def gaps(m, N, T):
     return pairs, sorted(R), len([d for d in M.batch_boolean(list(S.values()), OpType.Add).decompose() if d.volume() > .5])
 
 
-COLOURS = {'orange': '#EC722D', 'green': '#235845', 'silver': '#8F959C', 'dark grey': '#3A3F46', 'black': '#16181C', 'amber': '#F2A93B', 'red': '#D91A14'}      # seven filaments (the gold accents print in amber); or print it in one and paint it
+COLOURS = {'orange': '#EC722D', 'green': '#235845', 'silver': '#8F959C', 'white': '#EEF0ED', 'black': '#16181C', 'red': '#D91A14'}      # six filaments; or print it in one and paint it
 
 
 def filament(c):
-    a = np.array(c[:3], float); H = {k: np.array([int(v[i:i + 2], 16) for i in (1, 3, 5)]) / 255 for k, v in COLOURS.items()}; return min(H, key=lambda k: np.abs(a - H[k]).sum())
+    a = np.array(c[:3], float)
+    if .78 < a.min() and a.max() < .85:          # the exhausts' chrome is silver, not white
+        return 'silver'
+    H = {k: np.array([int(v[i:i + 2], 16) for i in (1, 3, 5)]) / 255 for k, v in COLOURS.items()}; return min(H, key=lambda k: np.abs(a - H[k]).sum())
 
 
 def slim(s, tol=.012):

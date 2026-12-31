@@ -473,7 +473,12 @@ def cowl(m, poses):
 
 # ------------------------------------------------------------------ exhausts: the heat shield with clean blind holes
 def shields(m):
-    p = m.parts['stack_A']; J = names(p.pieces); rail = [(q, c) for q, c in J if q.bounding_box()[3] < 41.5]; pipe = [(q, c) for q, c in J if q.bounding_box()[2] > 70 and q.bounding_box()[5] > 92]
+    LONG, CUTZ_ = 14.0, 88.5                                    # the pipe is this much longer: all of it above this height moves up
+    def longer(q):
+        def f(v):
+            v = np.array(v); v[:, 2] = np.where(v[:, 2] > CUTZ_, v[:, 2] + LONG, v[:, 2]); return v
+        return q.warp_batch(f)
+    p = m.parts['stack_A']; J = names(p.pieces); rail = [(q, c) for q, c in J if q.bounding_box()[3] < 41.5]; pipe = [(q, c) for q, c in J if q.bounding_box()[2] > 70 and q.bounding_box()[5] > 92]; pipe = [(ev(longer(q)), c) for q, c in pipe]; pipe.insert(1, (cyl((44.05, 125.75, 94.0), (44.05, 125.75, 95.6), 4.15, n=36) - cyl((44.05, 125.75, 90), (44.05, 125.75, 99), 3.5, n=36), 'steelL'))          # (and a band round it)
     o = lambda e: [(39.3 + max(e, 0) * .6, 117.8 + e), (48.2 - e * .4, 117.8 + e), (50.6 - e, 120.2 + e * .4), (50.6 - e, 131.2 - e * .4), (48.2 - e * .4, 133.6 - e), (39.3 + max(e, 0) * .6, 133.6 - e)]; pr = lambda e, z0, z1: hull([(x, y, z) for x, y in o(e) for z in (z0, z1)])
     cx, cy = 44.05, 125.75; H = []
     for k in range(9):
