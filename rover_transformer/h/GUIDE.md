@@ -53,11 +53,11 @@ Model I has new legs, hips, skirt, shoulders, arms, chest, back, head and neck o
 
 | Print | What it is | Moving parts | On the bed | How it lies |
 |---|---|---|---|---|
-| `front_half.3mf` | torso, arms, head | 39 | 194 x 128 mm, 143 mm high | on its back, arms pulled out, exhausts up, headlight blocks swung back (as after step 3) |
-| `rear_half.3mf` | waist and legs | 50 | 128 x 68 mm, 201 mm high | standing on its feet (as after step 13) |
+| `front_half.3mf` | torso, arms, head | 41 | 194 x 128 mm, 143 mm high | on its back, arms pulled out, exhausts up, headlight blocks swung back (as after step 3) |
+| `rear_half.3mf` | waist and legs | 50 | 128 x 67 mm, 201 mm high | standing on its feet (as after step 13) |
 
 - Each file is one object with a part for each colour (orange, green, silver, dark grey, black, amber, red). Do not split it into separate objects and do not let the slicer drop it to the bed again: the gaps between the parts are the joints.
-- 0.4 mm nozzle, 0.12 to 0.16 mm layers, 3 walls, no elephant foot. Gaps are 0.3 mm in most joints and 0.13 mm round the click bumps; the tightest spots are 0.05 mm (a rib of each exhaust's rail) and 0.07 mm (the edge of the gauntlet plate), both short. Both prints were counted: 39 and 50 separate bodies, one for each moving part.
+- 0.4 mm nozzle, 0.12 to 0.16 mm layers, 3 walls, no elephant foot. Gaps are 0.3 mm in most joints and 0.13 mm round the click bumps; the tightest spots are 0.05 mm (a rib of each exhaust's rail) and 0.07 mm (the edge of the gauntlet plate), both short. Both prints were counted: 41 and 50 separate bodies, one for each moving part.
 - Tree supports, **blocked inside the joints**. Most of the support stands under the arms and the hood of the front half and under the skirt of the rear half. Soluble support is best for the head, which lies inside the closed cab.
 - Section 3 has the reasons behind the settings.
 
@@ -92,7 +92,7 @@ Model I has new legs, hips, skirt, shoulders, arms, chest, back, head and neck o
 20. Waist lock: the torso drops 5 mm onto the skirt: its feet sink into their sockets, its back lands on the back skirt's two arms, and it can't turn any more.
 21. Waist latch: press the grey plate back in; its hook closes over the bar under the torso, which can't lift off any more.
 22. Grille: it folds 90 degrees on its hinge at the front of the hood, and hangs in front of the raised hood.
-23. Nose: the rear half of the hood swings down on its hinge in front of the windshield, and lowers the front half with the grille below the windows: the robot's abs. The two halves of the hood close flat on each other behind it.
+23. Nose: the rear half of the hood swings down on its hinge in front of the windshield, and lowers the front half with the grille below the windows: the robot's abs. The two halves of the hood close flat on each other behind it. (Their hinge has two axes: from about a third of the way the small links turn up, from about two thirds the front half turns on them; so the headlights pass clear of the windshield.)
 24. Flanks: push each one 12 mm back into the bay beside the waist until it clicks. They are the sides of the waist.
 25. Windshield: it tips 48 degrees forward on its hinge until it clicks, and stands upright: the chest. The roof bar with the lamps and the roof's front edge go with it; the chest behind it stays closed.
 26. Calves and heels: the long deck plates on the back of each leg, two on the shin and two on the heel, fold 180 degrees in on their hinges and lie side by side; their sculpted undersides are the robot's calves and heels.
@@ -120,7 +120,10 @@ Model I has new legs, hips, skirt, shoulders, arms, chest, back, head and neck o
 ![Head](renders/model_i_head.jpg)
 
 - **One unit.** Head, neck and collar are printed together and swing 90° out of the cab in one move. Nothing telescopes. The head turns on the neck with a click every 30°. The hinge lies 1.7 mm lower and further back since the roof came down; the head stands as high as before, 3.4 mm further back.
-- **Head.** 27 mm from jaw to crest, 26 mm deep, 25 mm over the ears. Helmet and mask are flat planes that meet in creases: a tall crest with a grille of upright bars, a gold V with an amber lens at the brow, the face as one folded surface: it rises between the eyes as the nose, runs along under them as the lower lids and down to a long jaw, with a single line on each side; vented orange cheek guards, ear discs with a silver blade between two fins, vents behind. No emblem.
+- **Head.** Flat planes that meet in creases. The helmet is a hybrid of the one before and a second reference:
+  - *from the new reference:* a tall, square crest that stands proud of the forehead, with a grille of level slats in its front; beside it two shorter block ridges, a slot in each; at each ear one tall blade with a slanted, pointed tip and a bright panel let into it; a hard brow that falls to the middle;
+  - *kept:* green with orange cheek guards, the calm mask (one folded surface, one long line a side, two short ones), ear discs, vents behind, the gold V with its amber lens, now smaller at the crest's foot.
+  - No emblem.
 - **Neck.** 13.5 mm long and 15 mm wide, under the middle of the head: six vertebrae, a throat in front, a spine behind, four pistons, a silver V collar.
 - **Light bar.** The six roof lamps used to stand in front of the face. They are a flap on the windshield now: once the head is up the bar folds 180° back onto its lamps, into the room the head has left, and its flat underside is the deck in front of the neck. In the truck it is the visor over the windshield.
 - **Turntable.** To make room for a deep head the turntable between the two cabs is upside down: the upper cab's disc (27 mm) hangs through the lower cab's deck into the hollow below, and the face lies in it.
@@ -132,16 +135,18 @@ Model I has new legs, hips, skirt, shoulders, arms, chest, back, head and neck o
 The front is new; the robot is not. Every part that shows on the robot lands where it stood before, and the 44 steps are the same. Only the shoulders are 6 mm wider a side, with the truck.
 
 - **Proportions.** The roof is 5 mm lower (87 mm, was 92). The front is 13 mm wider (115 mm, was 102), as wide as the rear wheels. The windshield leans 50° back (38° before), with glass of the same size.
-- **Hood: no hinge in sight.** Four flat panels meet in hairlines of 0.3 mm. Their hinges had to go somewhere:
+- **Hood: no hinge in sight.** Flat panels that meet in hairlines of 0.25 to 0.3 mm. Under each seam a tongue or a lip of the neighbour closes the gap, so it shows the body's colour, not a dark slot. The hinges:
 
-| Hinge | Where it is now |
+| Hinge | Where it is |
 |---|---|
-| Hood middle, front to rear half | its axis lies in the hood's surface; its two eyes are ribs in the mouth of the centre scoop |
-| Hood side panels, inner end | under the hood's middle, in a pocket that a cover closes flush |
-| Hood side panels, outer end | ribs in the mouth of a small scoop |
+| Hood middle, front to rear half | two small links, 2.3 mm wide, lie flush in the surface; one axis under the rear half, one under the front half (pins 1.6 mm thick) |
+| Hood side panels | all three eyes under the hood's middle; the opening they leave in its edge is filled by an inlay that follows the edge's shape |
 | Grille to hood | under the hood's front lip |
 
-- **Why a hinge can lie in the surface.** The two halves of the hood fold face to face, so their axis can not lie below the surface. The rear half rises by as much as the front half falls (5 %), so folded they lie flat on each other. The three places `FOLD`, `GRL` and `HX` in the code belong together: change one and the grille or the windshield no longer lands where it belongs on the robot.
+- **How a flush hinge can fold flat.** The two halves of the hood fold face to face. One axis for that has to lie in the surface, and its eyes stand out of it. Two axes need not: `AR_` and `AF_` lie 2.1 mm behind, before and below the old axis (`FOLD`); a quarter turn about each is exactly the old half turn about `FOLD`. So the grille lands where it always did. Folded, the halves stay 1 mm apart: the edges need that room to turn. `kin.During` tells the model in which part of a step a joint turns.
+- **`FOLD`, `GRL` and `HX` belong together:** change one and the grille or the windshield no longer lands where it belongs on the robot.
+- **Roof.** The hatch is as wide as the flat of the roof and as high; its hinge and the neck's lie in a low step at the back. The windshield has a flat header up to the visor, and its centre post is one dark column, so the slot in it does not stand out.
+- **Deck.** The deck plates' long hinges were round barrels. They are flat rails now, 0.25 mm above the plates and in their colour, that frame the deck's vents (`deck_hinges`).
 - **Headlights.** Two square lenses in a bright frame; the frame and a slatted lens run round the corner onto the fender.
 - **Bumper.** Body-coloured panels, bright corner guards with two tubes, a tow bar. The halves part in the slot of the tow bar's clevis.
 - **Corners.** The mudguard fills the corner between hood and door; a dark block on the lower cab closes the gap under the windshield's foot.
@@ -188,7 +193,9 @@ The front is new; the robot is not. Every part that shows on the robot lands whe
 - Three joints have no click, only friction and hard stops: the outer claws (their two places are 0.8 mm apart), the foot's roll, and the side skirts' flare, which moves with the thigh.
 - The side mirrors, the forearm plates and the tip of the centre plate are fixed now.
 - The finger of the waist lock bends once, at assembly: about 29 MPa for a moment, calculated by hand, not in the stress test.
-- Seams can not vanish: where parts move against each other a hairline of about 0.3 mm stays, on the hood too.
+- Seams can not vanish: where parts move against each other a hairline of about 0.3 mm stays; on the hood also the outlines of the two small links.
+- The hood's links are small (pins 1.6 mm): 1 kg on the grille with one link alone makes 22 MPa. They have about 9° of play before their click bites; in the truck the hood's front half rests on the tongue of the rear half.
+- On the robot joints still show where it has to bend: elbows, waist, hips and knees, and the two small hinges of the light bar behind the chest's upper edge.
 - The slot in the windshield's centre post stays open (black inside): the nose's arm swings through it.
 - Nothing has been test printed. Print the shoulder link, the hip and one calf plate first.
 
@@ -889,6 +896,7 @@ Renders:
 
 | Date | Change | Checked |
 |---|---|---|
+| 2026-12-31 | **Joints hidden further, helmet a hybrid of the old one and a new reference.** Same robot, same 44 steps, 91 moving parts (89 before: two hood links more).<br>• the hood's middle folds on two links that lie flush in its surface: no scoops, no eyes;<br>• the side panels' eyes all under the hood's middle, their opening filled by an inlay; lips and tongues under the seams;<br>• wider flush roof hatch, one dark centre post, bumper and headlights part at the corner's edge;<br>• deck hinges: flat rails instead of round barrels;<br>• helmet: tall crest with level slats, two block ridges, pointed ear blades, hard brow. | every step and pose clear; nothing comes off (the test found the side panels' pins cut away by mistake; put back); 41 and 50 separate bodies; no part above its former stress; the new links 22 MPa. Nothing test printed |
 | 2026-12-30 | **New truck front (`front_i.py`), same robot, same 44 steps.** Lower cab with a raked windshield, front as wide as the rear, flat hood without visible hinges, wrap-round headlights, new bumper, clean exhaust shields. Clicks moved to the new hinges. The 3D Builds project shows it too: 89 parts, 299 bodies, checked in seven states (all within 0.008 mm). | every step and pose clear; nothing comes off; 39 and 50 separate bodies; stress as before except the two spots in the table above, both fixed. Nothing test printed |
 | 2026-12-30 | **Study for a new truck front** (`front_study.py`, `renders/front_study.jpg`): lower (roof 83 mm instead of 92), wider (122 instead of 116), windshield leaning 52° from upright (38 before) with 23 % more glass, hood of a few large flush planes, tall proud grille, headlights that wrap round the corners. Reasons: the front of model I shows eleven parts, three rows of hinge knuckles, a slot over the grille and gaps at the foot of the windshield. | outer shapes only, does not fold yet; room for the lower head checked by numbers (the lower cab is hollow down to z = 34) |
 | 2026-12-30 | 3D Builds project with its **Fold it** (44 steps), **Pose it** and **Color swap** tabs rebuilt for the two-print model: 89 parts, 293 bodies. New parts `pec` (one-piece windshield), `lbar` (light bar) and `bumpb` (right half of the bumper, with files of its own); 19 fused parts are gone. The head turns with one joint, `head_turn`. | the project's own kernel places all 89 parts within 0.008 mm of the model in six positions, only click bumps overlap; 481 of 512 files, all matching |

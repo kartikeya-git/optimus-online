@@ -12,8 +12,9 @@ from legs_i import M
 DEEP, ROOM, HUMP = .15, .10, 2.3        # how deep a bump stands in the face; the room round it in its dimple (as a share of its radius); the track starts this far from a rest
 # part, where it rests, True: the bump is on the part itself (False: on what carries it), the bump's place its direction, its radius, drawn as in the truck (side A; side B is its mirror image)
 SNAPS = [
-    ('hood', 'both', True, (5.15, 26.06, 57.35), (-1.0, 0.0, 0.0), 0.56),
-    ('wing_', 'both', True, (15.47, 21.18, 56.60), (-0.977, -0.212, 0.0), 0.7),
+    ('hlink_', 'both', True, (6.1, 27.75, 55.56), (-1.0, 0.0, 0.0), 0.5),
+    ('hood', 'both', False, (6.1, 25.55, 55.45), (-1.0, 0.0, 0.0), 0.5),
+    ('wing_', 'both', True, (14.66, 21.13, 56.45), (-0.977, -0.212, 0.0), 0.56),
     ('grille', 'both', True, (9.6, 5.45, 54.25), (-1.0, 0.0, 0.0), 0.6),
     ('neck', 'both', True, (13.45, 101.2, 81.4), (-1.0, 0.0, 0.0), 0.95),
     ('roof', 'both', True, (13.45, 104.15, 83.9), (-1.0, 0.0, 0.0), 0.7),
@@ -94,7 +95,8 @@ def apply(m, poses, pose_moves, joints):
             for s, f in (('A', lambda q: q), ('B', mir)):
                 on = lambda k: k[:-1] + s if k.endswith('_A') else k; change(m, on(A), cut=f(D)); change(m, on(B), add=f(bump))
         else:
-            two = name in PAIR; change(m, A, cut=D + mir(D) if two else D); change(m, B, add=bump + mir(bump) if two else bump)
+            for s, f in ((('A', lambda q: q), ('B', mir)) if name in PAIR else (('A', lambda q: q),)):
+                on = lambda k: k[:-1] + s if k.endswith('_A') else k; change(m, on(A), cut=f(D)); change(m, on(B), add=f(bump))
 
 
 def free(m, prints):

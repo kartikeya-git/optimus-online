@@ -1,6 +1,7 @@
 """Wall thickness of every part of model I: rays from points spread evenly over the surface, straight into the material.  python walls_i.py CACHE.pkl [part to list the thinnest spots of]
 Under LIMIT mm a 0.4 mm nozzle prints one weak line or nothing."""
-import sys, pickle
+import sys, os, pickle
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) + '/../d')          # (the steps in the cache need kin)
 import numpy as np, trimesh
 from trimesh.ray.ray_pyembree import RayMeshIntersector
 

@@ -20,7 +20,7 @@ except ImportError:
 E, NU, LIMIT = 3500.0, .36, 25.0
 LEG = ['waist', 'hipj_A', 'tcap_A', 'thigh_A', 'kneeb_A', 'rbody_A', 'anklb_A', 'tail_A']
 ARM = ['cab', 'slink_A', 'fender_A', 'farm_A', 'door_A', 'fist_A']
-OTHER = {'neck': ('chest', 'head'), 'head': ('neck', None), 'latch': ('waist', 'cab'), 'bshelf_A': ('waist', 'cab'), 'sarm_A': ('pack', 'stack_A'), 'stack_A': ('sarm_A', None), 'wing_A': ('fender_A', None), 'shell_A': ('farm_A', None), 'pack': ('chest', 'sarm_A'), 'pec': ('chest', 'lbar'), 'lbar': ('pec', None), 'lamp_A': ('grille', None), 'grille': ('hood', 'lamp_A'), 'hood': ('spine', 'grille'), 'spine': ('chest', 'hood'), 'chest': ('cab', 'neck')}
+OTHER = {'neck': ('chest', 'head'), 'head': ('neck', None), 'latch': ('waist', 'cab'), 'bshelf_A': ('waist', 'cab'), 'sarm_A': ('pack', 'stack_A'), 'stack_A': ('sarm_A', None), 'wing_A': ('fender_A', None), 'shell_A': ('farm_A', None), 'pack': ('chest', 'sarm_A'), 'pec': ('chest', 'lbar'), 'lbar': ('pec', None), 'lamp_A': ('grille', None), 'grille': ('hood', 'lamp_A'), 'hood': ('hlink', 'grille'), 'spine': ('chest', 'hlink'), 'hlink_A': ('spine', 'hood'), 'chest': ('cab', 'neck')}
 
 
 def brick(h):
@@ -154,7 +154,7 @@ def run(path, names, h0=.8):
     d = pickle.load(open(path, 'rb')); m = kin.Model('I')
     for n, (par, v, f) in d['p'].items():
         m.add(n, par, [(M(Mesh64(v, f)), (0, 0, 0))])
-    m.strokes = d['s']; P = kin.run(m); q = P[-1]; W = {n: kin.placed(m, q, n) for n in m.parts}; joint = {k[2]: (k[3], k[4]) for k in mi.POSES}; joint.update({k: v for k, v in AX.items() if v})
+    m.strokes = d['s']; P = kin.run(m); q = P[-1]; W = {n: kin.placed(m, q, n) for n in m.parts}; W['hlink'] = W['hlink_A'] + W['hlink_B']; joint = {k[2]: (k[3], k[4]) for k in mi.POSES}; joint.update({k: v for k, v in AX.items() if v})
     foot = [np.array(W[n].bounding_box()) for n in ('tail_A', 'toe_A', 'heel_A')]; fp = np.array([(foot[0][0] + foot[0][3]) / 2, (min(b[1] for b in foot) + max(b[4] for b in foot)) / 2, min(b[2] for b in foot)])
     b = np.array(W['fist_A'].bounding_box()); hand = (b[:3] + b[3:]) / 2
 

@@ -90,6 +90,13 @@ class Model:
             n = todo.pop(); out.append(n); todo += ch[n]
         return out
 
+class During(float):
+    """an angle that is turned only between t0 and t1 of its step (two joints of a hinge, one after the other)"""
+    def __new__(cls, deg, t0=0.0, t1=1.0):
+        v = float.__new__(cls, deg); v.t0, v.t1 = t0, t1; return v
+    def __getnewargs__(self):
+        return float(self), self.t0, self.t1
+
 def rot_move(part, point, axis, deg, ref=None, sides=True):
     return ('rot', part, point, axis, deg, ref, sides)
 
@@ -138,7 +145,10 @@ def apply(model, pose, moves, t, ch=None):
             continue
         if kind == 'rot':
             p = Tr[:3, :3] @ a + Tr[:3, 3]; d = Tr[:3, :3] @ b
-            G = about(p, d, c * t)
+            if isinstance(c, During):
+                G = about(p, d, float(c) * min(max((t - c.t0) / (c.t1 - c.t0), 0.0), 1.0))
+            else:
+                G = about(p, d, c * t)
         else:
             G = move(Tr[:3, :3] @ a * t)
         for n in model.subtree(part, ch):
