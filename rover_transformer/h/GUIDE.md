@@ -120,14 +120,16 @@ Model I has new legs, hips, skirt, shoulders, arms, chest, back, head and neck o
 ![Head](renders/model_i_head.jpg)
 
 - **One unit.** Head, neck and collar are printed together and swing 90° out of the cab in one move. Nothing telescopes. The head turns on the neck with a click every 30°. The hinge lies 1.7 mm lower and further back since the roof came down; the head stands as high as before, 3.4 mm further back.
-- **Head.** Remade after a picture the user sent (inspiration only; own colours, no emblem). Flat planes that meet in creases:
-  - *brow band:* a thick band runs out level over the eyes from the crest's foot, turns round the temples and climbs to the pegs; the dome stands back behind it;
-  - *two pegs* on the crown: upright eight-sided posts out of the band at the temples;
-  - *crest:* a tall box over the whole dome; its foot widens to a diamond between the eyes; twelve level ribs in it, white. Its top is black: in the truck it lies behind the slot in the windshield's post, and the slot stays dark;
-  - *ears:* boxes with bevelled edges, an orange panel with three slots in the side; on each a slim four-sided spike that leans out a little, an orange facet at the foot of each face;
-  - *cheek guards* in one piece with the helmet, upright slabs down to the jaw;
-  - *mask:* two flat planes with a ridge and a flat chin; its upper edge is a wide V with a bright rim. Narrow white eyes under the brow, the bridge of the nose in the helmet's colour.
-  - `COL` in `head_i.py` sets the colours of cheeks, ribs, eyes, ear panels and facets. The spikes are the thinnest part (0.9 mm at the tip): 1 kg on them makes 13 MPa.
+- **Head.** Modelled after the user's own sheet (front view and turnaround, in the Rover's colours). Proportions measured from the front view: 18.4 wide over the brow, 22.6 over the ears, chin to crest 22 (drawing units; `SC` = 1.10 makes it 4 % larger than the heads before, as wide as the cab allows: 24.9 mm). Only the depth and the lean of the blades are fitted to the cab.
+  - *crest:* silver rims, green sides, a green frame round ten level slats, two orange strips beside its foot, a small block between the eyes;
+  - *brow:* a wing a side sweeps from the crest's foot up and round the temple, with a bright edge and a silver corner block. Behind it two tapered pegs with silver caps;
+  - *side blades:* four-sided, silver, widest low down, an orange panel in the facet that looks forward and out;
+  - *ears:* round silver disc, an orange ring let into it, a hub; below it an orange clip;
+  - *cheeks:* silver plates with a slanted vent, from beside the mask back and up to the ear, a green edge in front, the green jaw below;
+  - *mask:* two planes with a ridge, a V lip, darker side panels, two slots, a chin block of its own; orange eyes deep under the brow;
+  - *back:* a framed vent with a silver lip, two slanted orange lamps, a silver band across, a window in the crest's end.
+  - `COL` in `head_i.py` sets the colours of slats, eyes, accents and trim. 1 kg on a blade makes 11 MPa. The crest's top has a dark recess: in the truck it lies behind the slot in the windshield's post.
+  - The windshield and the light bar are hollowed round the stowed head in small steps (`still` in `front_i.lid_and_bar`): 0.3 mm clearance.
 - **Neck.** 13.5 mm long and 15 mm wide, under the middle of the head: six vertebrae, a throat in front, a spine behind, four pistons, a silver V collar.
 - **Light bar.** The six roof lamps used to stand in front of the face. They are a flap on the windshield now: once the head is up the bar folds 180° back onto its lamps, into the room the head has left, and its flat underside is the deck in front of the neck. In the truck it is the visor over the windshield.
 - **Turntable.** To make room for a deep head the turntable between the two cabs is upside down: the upper cab's disc (27 mm) hangs through the lower cab's deck into the hollow below, and the face lies in it.
@@ -162,9 +164,9 @@ Runs last and changes colours only, never a shape. One table (`RULES`): part, fr
 
 | Colour | Where |
 |---|---|
-| Orange | cab, shoulders, arms, plates over the ankles, trim of the rear mudguards, backs of the calves, ear panels |
+| Orange | cab, shoulders, arms, plates over the ankles, trim of the rear mudguards, backs of the calves; on the head the eyes, the strips beside the crest, blade panels, ear rings, rear lamps; rings on the neck's pistons |
 | Green | helmet, shins, deck, bands under the shoulders, front skirts, gauntlet plates |
-| White (`#EEF0ED`) | thighs, knees, belt and lower skirts, all lamps and markers, the crest's ribs, the eyes. Everything that was gold or amber (`WHITE`) |
+| White (`#EEF0ED`) | thighs, knees, belt and lower skirts, all lamps and markers of the truck. Everything that was gold or amber (`WHITE`) |
 | Silver (`#8F959C`) | mask, grille, frames, exhausts, and the structure that was dark or black: hands, side tanks, elbows, feet, frames, the truck's tail (`SILVER`, `BLACK`) |
 | Black | only tyres, window glass and the hollows behind slats and grilles |
 | Red | tail lamps |
@@ -208,7 +210,7 @@ Six filaments.
 - With both legs straight and close together the claws meet if a foot is turned fully in (30°). One click of leg swing (11°) clears it.
 - With a 6 kg press and a 1 kg sideways shove together the root of the hip pin reaches 29 MPa and the hip's neck 25 MPa, right at the limit; with the press alone 11 and 9 MPa.
 - The two small arms of the back skirt that the torso rests on reach 26 MPa with 1 kg on one of them, also right at the limit.
-- About 2.0 % of the surface is thinner than 0.5 mm, mostly sharp edges.
+- About 2.1 % of the surface is thinner than 0.5 mm, mostly sharp edges.
 - Three joints have no click, only friction and hard stops: the outer claws (their two places are 0.8 mm apart), the foot's roll, and the side skirts' flare, which moves with the thigh.
 - The side mirrors, the forearm plates and the tip of the centre plate are fixed now.
 - The finger of the waist lock bends once, at assembly: about 29 MPa for a moment, calculated by hand, not in the stress test.
@@ -915,7 +917,8 @@ Renders:
 
 | Date | Change | Checked |
 |---|---|---|
-| 2026-12-31 | **A revision of the head was tried and undone at the user's request** (commit 582917e: middle horns part of the front crown, side horns one piece with ear and cheek, level mask edge, earlier helmet shape). The head is again the one of the next line. | code, print files, pictures and 3D Builds project are the earlier files, compared byte for byte |
+| 2026-12-31 | **Head after the user's own sheet**, 4 % larger. New from crest to nape (see above); orange rings on the neck. The windshield is now hollowed round the head too. | all tests run again: every step and pose clear, nothing comes off, 41 and 50 separate bodies, head 11 MPa; 3D Builds project: 91 parts, within 0.006 mm. Nothing test printed |
+| 2026-12-31 | A revision of the head was tried and undone at the user's request (commit 582917e: middle horns part of the front crown, side horns one piece with ear and cheek, level mask edge). | restored byte for byte |
 | 2026-12-31 | **New head after a picture, white and silver, longer exhausts.** Folding and joints unchanged.<br>• helmet from scratch: brow band, two pegs, ribbed crest that widens between the eyes, box ears with spikes, one-piece cheek guards, plain mask with a V-shaped upper edge;<br>• yellow and gold became white, the thighs white, dark and black structure silver; black only on tyres, glass and in hollows;<br>• exhaust pipes 14 mm longer. | all tests run again: every step and pose clear, nothing comes off, 41 and 50 separate bodies, balance as before (Lunge tips at 8.4°, Kneel 6.9°), head 13 MPa; 3D Builds project: 91 parts, 375 own files, states within 0.006 mm. Nothing test printed |
 | 2026-12-31 | **Two crown antennas, less white, more colour.** Folding and joints unchanged.<br>• two swept antennas rise from the crown beside the crest;<br>• light silver on the robot down from about a quarter of what one sees to about a tenth, and a darker silver: orange thighs and ankle plates, green shoulder bands, skirts and gauntlets, gold knees and belt (`paint_i.py`). | all tests run again: every step and pose clear, nothing comes off, 41 and 50 separate bodies, stress as before (head 2 MPa); 3D Builds project: 91 parts, 391 own files, the states checked are within 0.006 mm. The antennas' first tips came within 0.02 mm of the windshield and would have fused to it; pulled back, now 0.17 mm. Nothing test printed |
 | 2026-12-31 | **Joints hidden further, helmet a hybrid of the old one and a new reference.** Same robot, same 44 steps, 91 moving parts (89 before: two hood links more).<br>• the hood's middle folds on two links that lie flush in its surface: no scoops, no eyes;<br>• the side panels' eyes all under the hood's middle, their opening filled by an inlay; lips and tongues under the seams;<br>• wider flush roof hatch, one dark centre post, bumper and headlights part at the corner's edge;<br>• deck hinges: flat rails instead of round barrels;<br>• helmet: tall crest with level slats, two block ridges, pointed ear blades, hard brow. | every step and pose clear; nothing comes off (the test found the side panels' pins cut away by mistake; put back); 41 and 50 separate bodies; no part above its former stress; the new links 22 MPa. The 3D Builds project shows it too: 91 parts, 399 own files, eight states within 0.006 mm. Nothing test printed |
