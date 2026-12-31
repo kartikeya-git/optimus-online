@@ -47,7 +47,7 @@ def gaps(m, N, T):
     return pairs, sorted(R), len([d for d in M.batch_boolean(list(S.values()), OpType.Add).decompose() if d.volume() > .5])
 
 
-COLOURS = {'orange': '#EC722D', 'green': '#214A3C', 'silver': '#B4B9C1', 'dark grey': '#3A3F46', 'black': '#16181C', 'amber': '#F2A93B', 'red': '#D91A14'}      # seven filaments; or print it in one and paint it
+COLOURS = {'orange': '#EC722D', 'green': '#235845', 'silver': '#8F959C', 'dark grey': '#3A3F46', 'black': '#16181C', 'amber': '#F2A93B', 'red': '#D91A14'}      # seven filaments (the gold accents print in amber); or print it in one and paint it
 
 
 def filament(c):

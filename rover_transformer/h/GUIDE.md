@@ -37,7 +37,7 @@ Model I has new legs, hips, skirt, shoulders, arms, chest, back, head and neck o
 
 ### Files
 
-`model_i.py` puts it together (`build()`). Shapes: `legs_i.py`, `hips_i.py`, `arms_i.py`, `chest_i.py`, `head_i.py` (head, neck, folding light bar, turntable), `stops_i.py` (hinge pins, end stops, waist lock, magnets), `merge_i.py` (what is fused), `front_i.py` (the truck's front), `snap_i.py` (the clicks), `print_i.py` (the two prints). Tests: `check_i.py`, `hold_i.py`, `clicks_i.py`, `balance_i.py`, `strength_i.py`, `walls_i.py`; results in `renders/model_i_tests.txt`.
+`model_i.py` puts it together (`build()`). Shapes: `legs_i.py`, `hips_i.py`, `arms_i.py`, `chest_i.py`, `head_i.py` (head, neck, folding light bar, turntable), `stops_i.py` (hinge pins, end stops, waist lock, magnets), `merge_i.py` (what is fused), `front_i.py` (the truck's front), `snap_i.py` (the clicks), `paint_i.py` (the colours), `print_i.py` (the two prints). Tests: `check_i.py`, `hold_i.py`, `clicks_i.py`, `balance_i.py`, `strength_i.py`, `walls_i.py`; results in `renders/model_i_tests.txt`.
 
 ### What you need
 
@@ -121,8 +121,10 @@ Model I has new legs, hips, skirt, shoulders, arms, chest, back, head and neck o
 
 - **One unit.** Head, neck and collar are printed together and swing 90° out of the cab in one move. Nothing telescopes. The head turns on the neck with a click every 30°. The hinge lies 1.7 mm lower and further back since the roof came down; the head stands as high as before, 3.4 mm further back.
 - **Head.** Flat planes that meet in creases. The helmet is a hybrid of the one before and a second reference:
-  - *from the new reference:* a tall, square crest that stands proud of the forehead, with a grille of level slats in its front; beside it two shorter block ridges, a slot in each; at each ear one tall blade with a slanted, pointed tip and a bright panel let into it; a hard brow that falls to the middle;
+  - *from the new reference:* a tall, square crest that stands proud of the forehead, with a grille of level slats in its front; beside it two shorter block ridges, a slot in each; at each ear one tall blade with a slanted, pointed tip and a coloured panel let into it; a hard brow that falls to the middle;
   - *kept:* green with orange cheek guards, the calm mask (one folded surface, one long line a side, two short ones), ear discs, vents behind, the gold V with its amber lens, now smaller at the crest's foot.
+  - *two antennas on the crown:* they rise out of the block ridges beside the crest, swept back and a little apart, 2 mm taller than the ear blades and with the same orange panels. They are part of the helmet, 1 mm thick at the tip. In the truck they lie in the free room in front of the head, behind the windshield (nowhere closer than 0.17 mm to it: the head is printed there, in place).
+  - *accents* (`COL` in `head_i.py`): orange panels in all four blades, gold crest slats, gold ear hubs.
   - The top of the crest is black: in the truck it lies behind the slot in the windshield's post, and the slot stays dark.
   - No emblem.
 - **Neck.** 13.5 mm long and 15 mm wide, under the middle of the head: six vertebrae, a throat in front, a spine behind, four pistons, a silver V collar.
@@ -152,6 +154,18 @@ The front is new; the robot is not. Every part that shows on the robot lands whe
 - **Bumper.** Body-coloured panels, bright corner guards with two tubes, a tow bar. The halves part in the slot of the tow bar's clevis.
 - **Corners.** The mudguard fills the corner between hood and door; a dark block on the lower cab closes the gap under the windshield's foot.
 - **Exhausts.** The heat shield has clean blind holes (the old mesh had 60,000 triangles and tore in the 3D preview).
+
+### Colours (`paint_i.py`)
+
+Runs last and changes colours only, never a shape. One table (`RULES`): part, from which colours, to which colour, which of its pieces.
+
+| Colour | Where |
+|---|---|
+| Orange | cab, shoulders, arms; new: front of the thighs, plates over the ankles, trim of the rear mudguards, backs of the calves |
+| Green | helmet, shins, deck; new: bands under the shoulders, front skirts, gauntlet plates |
+| Gold | new: knees, skirts' lower halves, belt, collars of the shins, feet's side links, helmet accents (prints in the amber filament) |
+| Silver | what should read as metal: mask, grille, headlight frames, bumper guards, exhausts, vent frames and knee uprights of the shins, back of the thighs. It is darker than before (`#8F959C`, was `#B4B9C1`) |
+| Dark | side tanks, foot frames, the truck's tail |
 
 ### Chest, abs, waist and back (`chest_i.py`)
 
@@ -897,6 +911,7 @@ Renders:
 
 | Date | Change | Checked |
 |---|---|---|
+| 2026-12-31 | **Two crown antennas, less white, more colour.** Folding and joints unchanged.<br>• two swept antennas rise from the crown beside the crest;<br>• light silver on the robot down from about a quarter of what one sees to about a tenth, and a darker silver: orange thighs and ankle plates, green shoulder bands, skirts and gauntlets, gold knees and belt (`paint_i.py`). | all tests run again: every step and pose clear, nothing comes off, 41 and 50 separate bodies, stress as before (head 2 MPa); 3D Builds project: 91 parts, 391 own files, the states checked are within 0.006 mm. The antennas' first tips came within 0.02 mm of the windshield and would have fused to it; pulled back, now 0.17 mm. Nothing test printed |
 | 2026-12-31 | **Joints hidden further, helmet a hybrid of the old one and a new reference.** Same robot, same 44 steps, 91 moving parts (89 before: two hood links more).<br>• the hood's middle folds on two links that lie flush in its surface: no scoops, no eyes;<br>• the side panels' eyes all under the hood's middle, their opening filled by an inlay; lips and tongues under the seams;<br>• wider flush roof hatch, one dark centre post, bumper and headlights part at the corner's edge;<br>• deck hinges: flat rails instead of round barrels;<br>• helmet: tall crest with level slats, two block ridges, pointed ear blades, hard brow. | every step and pose clear; nothing comes off (the test found the side panels' pins cut away by mistake; put back); 41 and 50 separate bodies; no part above its former stress; the new links 22 MPa. The 3D Builds project shows it too: 91 parts, 399 own files, eight states within 0.006 mm. Nothing test printed |
 | 2026-12-30 | **New truck front (`front_i.py`), same robot, same 44 steps.** Lower cab with a raked windshield, front as wide as the rear, flat hood without visible hinges, wrap-round headlights, new bumper, clean exhaust shields. Clicks moved to the new hinges. The 3D Builds project shows it too: 89 parts, 299 bodies, checked in seven states (all within 0.008 mm). | every step and pose clear; nothing comes off; 39 and 50 separate bodies; stress as before except the two spots in the table above, both fixed. Nothing test printed |
 | 2026-12-30 | **Study for a new truck front** (`front_study.py`, `renders/front_study.jpg`): lower (roof 83 mm instead of 92), wider (122 instead of 116), windshield leaning 52° from upright (38 before) with 23 % more glass, hood of a few large flush planes, tall proud grille, headlights that wrap round the corners. Reasons: the front of model I shows eleven parts, three rows of hinge knuckles, a slot over the grille and gaps at the foot of the windshield. | outer shapes only, does not fold yet; room for the lower head checked by numbers (the lower cab is hollow down to z = 34) |

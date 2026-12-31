@@ -89,6 +89,9 @@ def shorter(q, c):
     return q.warp_batch(f)
 
 
+COL = dict(antenna='green', inlay='orange', slats='bronze', hub='bronze')          # the helmet's accents: antennas, the panels let into all four blades, the crest's slats, the ears' hubs
+
+
 def shape():
     P = []; H = lambda pts, r=0.0: mh.rnd(hull(pts), r) if r else hull(pts); sy = lambda pts: [(s * x, y, z) for s in (1, -1) for x, y, z in pts]
     slab = lambda poly, y0, y1: two(hull([(x, y, h) for x, h in poly for y in (y0, y1)])); axle = lambda r, x0, x1, n=64: cyl((x0, *EAR), (x1, *EAR), r, n=n)
@@ -113,13 +116,19 @@ def shape():
     cf = lambda x, h: float(np.interp(h, [q[1] for q in CREST[:4]], [q[0] for q in CREST[:4]])); g = [(1.55, 17.9), (1.5, 21.5), (1.42, 24.9), (1.38, 26.4)]; G = lambda pts, a, b: uni(plate([(s * x, h) for x, h in pair for s in (1, -1)], a, b, cf) for pair in zip(pts, pts[1:]))
     P.append((G(g, -1, .95), 'cut')); P.append((G([(x + .05, h) for x, h in g], .9, 1.6), 'black'))
     for k in range(7):                                       # slats, level, each leaning back
-        h = 18.25 + k * 1.17; w = float(np.interp(h, [17.9, 26.4], [1.56, 1.39])); P.append((hull([(s_ * w, cf(0, h + a) + d, h + a) for s_ in (1, -1) for a, d in ((0, .55), (.16, .12), (.62, .12), (.78, .5), (0, 1.1), (.78, 1.1))]), 'silver'))
+        h = 18.25 + k * 1.17; w = float(np.interp(h, [17.9, 26.4], [1.56, 1.39])); P.append((hull([(s_ * w, cf(0, h + a) + d, h + a) for s_ in (1, -1) for a, d in ((0, .55), (.16, .12), (.62, .12), (.78, .5), (0, 1.1), (.78, 1.1))]), COL['slats']))
     # --- beside it two shorter ridges, a groove between; their fronts stand forward over the brow
     rx = lambda h: float(np.interp(h, [16, 25.7], [4.75, 4.15])); m2 = np.array([10.5, 17.5]); in2 = lambda y, h, k: tuple(m2 + (np.array([y, h]) - m2) * (1 - k / np.linalg.norm(np.array([y, h]) - m2)))
     P.append((two(H([(x, y, h) for y, h in RIDGE for x in (2.62, rx(h) - .45)] + [(rx(h), *in2(y, h, .5)) for y, h in RIDGE] + [(rx(h) + .7, *in2(y, h, 3.4)) for y, h in RIDGE], .06)), 'green'))
     P.append((two(hull([(x, y, h) for x in (3.0, 3.95) for y, h in ((3.9, 20.2), (4.75, 22.4), (5.6, 22.2), (4.8, 20.0), (3.0, 20.4), (3.9, 22.7))])), 'cut')); P.append((two(hull([(x, y, h) for x in (2.95, 4.0) for y, h in ((4.35, 20.1), (5.2, 22.3), (6.2, 22.0), (5.4, 19.8))])), 'black'))
     P.append((H(sy([(1.3, y, h) for y, h in ((21.9, 17.4), (27, 17.4), (20.4, 21.6), (27, 22.6))])), 'cut')); P.append((H(sy([(1.35, y, h) for y, h in ((19, 17.2), (22.0, 17.2), (18.6, 21.8), (20.5, 21.8))])), 'black'))
     P += [(H(sy([(1.35, 20, h + .5), (1.35, 20, h + 1), (1.35, y, h), (1.35, y, h + .5)])), 'steelL') for h, y in ((17.6, 22.8), (18.7, 22.4), (19.8, 22.0), (20.8, 21.6))]
+    # --- two antennas rise from the crown, out of the block ridges: swept back and a little apart, with slanted, pointed tips; taller than the ear blades. In the truck they lie in the free room under the roof's front edge
+    out_ = lambda h: 3.55 + (h - 24.0) * .20; thick = lambda h: float(np.interp(h, [24, 33.2], [.95, .5])); an = [(9.3, 23.6), (9.9, 26.6), (12.3, 31.7), (13.9, 33.0), (14.0, 27.0), (13.8, 23.6)]; ac = np.array([12.2, 27.0]); ai = lambda y, h, k: tuple(ac + (np.array([y, h]) - ac) * (1 - k / np.linalg.norm(np.array([y, h]) - ac)))
+    P.append((two(H([(out_(h) + s_ * (thick(h) - .3), y, h) for y, h in an for s_ in (1, -1)] + [(out_(h) + s_ * thick(h), *ai(y, h, .45)) for y, h in an for s_ in (1, -1)], .05)), COL['antenna']))
+    for s_ in (1, -1):                                       # a bright panel let into both sides
+        pn = [(10.8, 26.7), (12.8, 31.0), (13.25, 31.3), (13.2, 26.7)]; P.append((two(hull([(out_(h) + s_ * (thick(h) + e), y, h) for y, h in pn for e in (-.28, 1.2)])), 'cut')); P.append((two(hull([(out_(h) + s_ * (thick(h) + e), y, h) for y, h in pn for e in (-.6, -.26)])), COL['inlay']))
+    P.append((two(hull([(x, y, h) for y, h in ((8.4, 23.4), (8.9, 25.7), (14.7, 25.7), (16.2, 23.0)) for x in (2.75, 4.75)])) - inner, 'green'))          # their foot
     # --- the gold V at the brow, an amber lens set in it
     v = [(2.35, 17.7), (2.3, 16.7), (.7, 13.2)]; vf = lambda x, h: .55 + .30 * abs(x) + max(h - 16, 0) * .12
     P.append((H([(s * x, vf(x, h) + d, h) for s in (1, -1) for x, h in v for d in (0, 3)] + [(0, .4, 16.9), (0, .35, 13.2)], .1), 'bronze'))
@@ -152,10 +161,10 @@ def shape():
     Q.append((H([(x, y, h) for x in (8.4, 9.45) for y, h in ((8.3, 10.7), (8.9, 9.0), (11.6, 8.6), (12.6, 11.6), (10.6, 12.2))], .15), 'steelL')); Q.append((hull([(x, y, h) for x in (9.25, 10) for y, h in ((9.2, 10.5), (9.4, 9.8), (11.0, 9.7), (11.0, 10.5))]), 'cut'))
     # --- the ear: a large ring, a hub with a slot; behind it a tall silver blade between two green fins
     Q.append((mh.rnd(axle(5.1, 7.4, 10.3), .3), 'green')); Q.append((axle(4.15, 10.0, 12), 'cut')); Q.append((axle(4.1, 9.0, 10.05), 'black')); Q.append((mh.rnd(axle(3.85, 9.5, 10.75), .15) - axle(3.15, 10.2, 12), 'orange'))
-    Q.append((mh.rnd(axle(2.95, 9.5, 11.2), .2), 'steelL')); Q.append((H([(x, EAR[0] + a * .72 + b * .3 * .69, EAR[1] - a * .69 + b * .3 * .72) for x in (10.8, 12) for a in (-2.0, 2.0) for b in (-1, 1)]), 'cut'))
-    bl = [(11.7, 14.5), (11.9, 19.6), (13.7, 25.4), (15.6, 31.0), (16.3, 31.0), (18.5, 24.2), (19.9, 18.4), (19.7, 14.5)]; bc = np.array([15.8, 19.5]); bi = lambda y, h, k: tuple(bc + (np.array([y, h]) - bc) * (1 - k / np.linalg.norm(np.array([y, h]) - bc))); lean = lambda h: max(0, h - 17) * .03          # (it leans out a little)
+    Q.append((mh.rnd(axle(2.95, 9.5, 11.2), .2), COL['hub'])); Q.append((H([(x, EAR[0] + a * .72 + b * .3 * .69, EAR[1] - a * .69 + b * .3 * .72) for x in (10.8, 12) for a in (-2.0, 2.0) for b in (-1, 1)]), 'cut'))
+    bl = [(11.7, 14.5), (11.9, 19.6), (13.7, 25.4), (15.4, 30.65), (16.0, 30.65), (18.5, 24.2), (19.9, 18.4), (19.7, 14.5)]; bc = np.array([15.8, 19.5]); bi = lambda y, h, k: tuple(bc + (np.array([y, h]) - bc) * (1 - k / np.linalg.norm(np.array([y, h]) - bc))); lean = lambda h: max(0, h - 17) * .03          # (it leans out a little)
     Q.append((H([(9.0 + lean(h), y, h) for y, h in bl] + [(10.45 + lean(h), *bi(y, h, .15)) for y, h in bl] + [(11.0 + lean(h) * .6, *bi(y, h, 1.1)) for y, h in bl], .06), 'green'))
-    fc = [(13.0, 17.6), (13.2, 20.4), (14.6, 25.4), (15.75, 29.2), (16.2, 29.0), (17.7, 23.8), (18.6, 18.8), (18.4, 17.6)]; Q.append((hull([(x, y, h) for y, h in fc for x in (10.75, 13)]), 'cut')); Q.append((H([(10.4, y, h) for y, h in fc] + [(10.95 + lean(h) * .5, *bi(y, h, .45)) for y, h in fc], .05), 'silver')); Q.append((hull([(x, y, h) for x in (10.6, 13) for y, h in ((14.7, 19.0), (14.85, 19.0), (15.75, 27.0), (15.9, 27.0), (16.1, 19.0), (16.25, 19.0))][:8]), 'cut'))
+    fc = [(13.0, 17.6), (13.2, 20.4), (14.6, 25.4), (15.75, 29.2), (16.2, 29.0), (17.7, 23.8), (18.6, 18.8), (18.4, 17.6)]; Q.append((hull([(x, y, h) for y, h in fc for x in (10.75, 13)]), 'cut')); Q.append((H([(10.4, y, h) for y, h in fc] + [(10.95 + lean(h) * .5, *bi(y, h, .45)) for y, h in fc], .05), COL['inlay'])); Q.append((hull([(x, y, h) for x in (10.6, 13) for y, h in ((14.7, 19.0), (14.85, 19.0), (15.75, 27.0), (15.9, 27.0), (16.1, 19.0), (16.25, 19.0))][:8]), 'cut'))
     Q.append((H([(x, y, h) for x in (8.6, 9.6) for y, h in ((12.9, 15.0), (13.4, 21.0), (15.0, 23.4), (17.2, 21.0), (18.6, 15.0))], .1), 'green'))
     P += [(f(q), c) for q, c in Q for f in (lambda q: q, lambda q: q.mirror([1, 0, 0]))]
     P = [(shorter(q, c), c) for q, c in P]
