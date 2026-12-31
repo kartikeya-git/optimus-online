@@ -125,12 +125,13 @@ Model I has new legs, hips, skirt, shoulders, arms, chest, back, head and neck o
   - *brow:* a wing a side sweeps from the crest's foot up and round the temple, with a bright edge and a silver corner block. Behind it two tapered pegs with silver caps;
   - *side blades:* four-sided, silver, widest low down, an orange panel in the facet that looks forward and out;
   - *ears:* round silver disc, an orange ring let into it, a hub; below it an orange clip;
-  - *cheeks:* silver plates with a slanted vent, from beside the mask back and up to the ear, a green edge in front, the green jaw below;
-  - *mask:* two planes with a ridge, a V lip, darker side panels, two slots, a chin block of its own; orange eyes deep under the brow;
+  - *cheeks:* solid blocks, not plates. A front face (`cheek`) with the slanted vent goes back 2 units; then a sharp corner; then a side (`side_`) that runs 5 units back to the ear. A thick silver beam with a groove lies along the top of that side; below it the green jaw stands .75 deeper with a raised panel. A green edge and a real gap part the block from the mask;
+  - *mask:* two planes with a ridge, a V lip, two slots, a chin block of its own; below a slanting fold the jaw turns back (its corner 1.1 deeper), with a darker panel let into that plane; orange eyes deep under the brow;
   - *back:* a framed vent with a silver lip, two slanted orange lamps, a silver band across, a window in the crest's end.
   - `COL` in `head_i.py` sets the colours of slats, eyes, accents and trim. 1 kg on a blade makes 11 MPa. The crest's top has a dark recess: in the truck it lies behind the slot in the windshield's post.
   - The windshield and the light bar are hollowed round the stowed head in small steps (`still` in `front_i.lid_and_bar`): 0.3 mm clearance.
-- **Neck.** 13.5 mm long and 15 mm wide, under the middle of the head: six vertebrae, a throat in front, a spine behind, four pistons, a silver V collar.
+- **Neck.** After the same sheet, 13.5 mm long, under the middle of the head. A dark column with rings; five stepped throat plates in front, a spine of blocks behind; a side has a slanted pipe with two orange bands beside the throat, a ribbed cable, and two thinner pipes behind.
+- **Collar.** One piece with the neck. In front a low silver bar whose two wings rise beside the throat, each with a bolt; a green block behind each wing; a silver band that climbs round the sides to the back and leaves the spine free; below it a green skirt in flat planes that flares out to 25.8 mm, with an arch in each side. It is as wide as the opening in the chest allows; the sheet's skirt is wider. The two hinge arms are green too, so they read as part of it.
 - **Light bar.** The six roof lamps used to stand in front of the face. They are a flap on the windshield now: once the head is up the bar folds 180° back onto its lamps, into the room the head has left, and its flat underside is the deck in front of the neck. In the truck it is the visor over the windshield.
 - **Turntable.** To make room for a deep head the turntable between the two cabs is upside down: the upper cab's disc (27 mm) hangs through the lower cab's deck into the hollow below, and the face lies in it.
 
@@ -168,7 +169,7 @@ Runs last and changes colours only, never a shape. One table (`RULES`): part, fr
 | Green | helmet, shins, deck, bands under the shoulders, front skirts, gauntlet plates |
 | White (`#EEF0ED`) | thighs, knees, belt and lower skirts, all lamps and markers of the truck. Everything that was gold or amber (`WHITE`) |
 | Silver (`#8F959C`) | mask, grille, frames, exhausts, and the structure that was dark or black: hands, side tanks, elbows, feet, frames, the truck's tail (`SILVER`, `BLACK`) |
-| Black | only tyres, window glass and the hollows behind slats and grilles |
+| Black | only tyres, window glass, the hollows behind slats and grilles, and the neck's column (as on the head's sheet) |
 | Red | tail lamps |
 
 Six filaments.
@@ -917,6 +918,7 @@ Renders:
 
 | Date | Change | Checked |
 |---|---|---|
+| 2026-12-31 | **Cheeks as solid blocks; neck and collar after the sheet.** The cheek was one slanted plane: now a front face, a corner and a side with a beam. The mask folds back along the jaw. New neck and collar (see above). | all tests run again: every step and pose clear, nothing comes off, 41 and 50 separate bodies, head 11 MPa, neck 4 MPa; 3D Builds project: 91 parts, within 0.006 mm. Nothing test printed |
 | 2026-12-31 | **Head after the user's own sheet**, 4 % larger. New from crest to nape (see above); orange rings on the neck. The windshield is now hollowed round the head too. | all tests run again: every step and pose clear, nothing comes off, 41 and 50 separate bodies, head 11 MPa; 3D Builds project: 91 parts, within 0.006 mm. Nothing test printed |
 | 2026-12-31 | A revision of the head was tried and undone at the user's request (commit 582917e: middle horns part of the front crown, side horns one piece with ear and cheek, level mask edge). | restored byte for byte |
 | 2026-12-31 | **New head after a picture, white and silver, longer exhausts.** Folding and joints unchanged.<br>• helmet from scratch: brow band, two pegs, ribbed crest that widens between the eyes, box ears with spikes, one-piece cheek guards, plain mask with a V-shaped upper edge;<br>• yellow and gold became white, the thighs white, dark and black structure silver; black only on tyres, glass and in hollows;<br>• exhaust pipes 14 mm longer. | all tests run again: every step and pose clear, nothing comes off, 41 and 50 separate bodies, balance as before (Lunge tips at 8.4°, Kneel 6.9°), head 13 MPa; 3D Builds project: 91 parts, 375 own files, states within 0.006 mm. Nothing test printed |

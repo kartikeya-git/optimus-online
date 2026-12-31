@@ -164,7 +164,7 @@ def lid_and_bar(m, room, lugs):
     head, neck, ch = m.parts['head'].solid, m.parts['neck'], m.parts['chest']; both = lambda P: [(two(q), c) for q, c in P]
     # --- the neck's hinge comes down
     pin = lambda c, r, x0, x1: two(rod(r, c, x0, x1)); arm_ = two(hull(np.vstack([verts(rod(2.05, PIV, 11.35, 12.95)), np.array([(x, y, z) for x in (11.35, 12.95) for y, z in ((98.0, 78), (105.4, 78), (98.6, 81), (104.6, 81))])])) ^ bx(0, 20, 90, 120, 70, 85.25))
-    put(m, 'neck', cut=two(bx(10.9, 20, 90, 110, 81.6, 95)), add=[(arm_, 'dark'), (pin(PIV, 1.5, 12.9, 16.4), 'steel')])
+    put(m, 'neck', cut=two(bx(10.9, 20, 90, 110, 81.6, 95)), add=[(arm_, 'green'), (pin(PIV, 1.5, 12.9, 16.4), 'steel')])
     nk = m.parts['neck'].solid; S = head + nk; still = ev(uni(grow(S, r) for r in (.36, .32, .28, .23, .18, .12, .06))); still.num_tri()          # (in small steps: raised details are thinner than the gap, one step would leave slivers beside them)
     put(m, 'pec', cut=ev(still ^ bx(-14, 14, 50, 80, 60, 90)))
     # --- the way of the head, in slices

@@ -10,7 +10,7 @@ RULES = [
     ('rbody', ('silver',), 'bronze', T(173, 176)), ('rbody', ('silver',), 'orange', T(214, 217)), ('rbody', ('silver',), 'bronze', lambda x, y, z: x < 5 or x > 37), ('rbody', ('steelL',), 'steel'),
     ('calf1', ('silver',), 'orange'), ('calf2', ('silver',), 'orange'), ('hpl1', LIGHT, 'dark'), ('hpl2', LIGHT, 'dark'), ('ax1', ('steelL',), 'orange'), ('heel', ('steelL',), 'dark'), ('heel', ('silver',), 'bronze'), ('tail', ('silver',), 'bronze'), ('tail', ('steelL',), 'dark'),
     ('fskirt', ('silver',), 'green'), ('waist', ('silver',), 'green', lambda x, y, z: abs(x) > 8), ('fskirt', ('steelL',), 'bronze'), ('sskirt', ('silver',), 'bronze'), ('waist', ('steelL',), 'bronze'),
-    ('fender', ('silver',), 'green', lambda x, y, z: not (y < 16 and z > 34)), ('fender', ('steelL',), 'steel'), ('shell', ('silver',), 'green'), ('farm', ('silver',), 'steel'), ('door', LIGHT, 'dark'), ('slink', LIGHT, 'dark'), ('pack', LIGHT, 'dark'), ('neck', ('black',), 'silver', lambda x, y, z: abs(x) > 3),
+    ('fender', ('silver',), 'green', lambda x, y, z: not (y < 16 and z > 34)), ('fender', ('steelL',), 'steel'), ('shell', ('silver',), 'green'), ('farm', ('silver',), 'steel'), ('door', LIGHT, 'dark'), ('slink', LIGHT, 'dark'), ('pack', LIGHT, 'dark'),
 ]
 
 
