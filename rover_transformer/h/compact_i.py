@@ -8,7 +8,7 @@ from front_i import M, ev, put, names, bx, hull, cyl, uni, C, layers, plain
 from manifold3d import OpType
 
 D = 9.0
-FRONT = ('cab', 'chest', 'roof', 'neck', 'head', 'pec', 'wind_', 'lbar', 'spine', 'hlink_', 'hood', 'grille', 'lamp_', 'slink_', 'fender_', 'crown_', 'vent_', 'bump_', 'fwh_')
+FRONT = ('cab', 'chest', 'roof', 'neck', 'head', 'pec', 'wind_', 'lid_', 'deck_', 'lbar', 'spine', 'hlink_', 'hood', 'grille', 'lamp_', 'slink_', 'fender_', 'crown_', 'vent_', 'bump_', 'fwh_')
 CUTF, CUTC = 62.0, 94.0                     # here (Y, old drawing) the upper arm is shortened; the cab's rear wall starts here and stays with the rear half
 mir = lambda q: q.mirror([1, 0, 0])
 base = lambda n: n[:-1] if n.endswith(('_A', '_B')) else n
@@ -45,7 +45,7 @@ def apply(m):
     P = kin.run(m); R_, inv = P[-1], np.linalg.inv; rel = lambda a, b, q: (inv(q[a]) @ q[b])[:3].tolist(); k_ = next(i for i, s in enumerate(m.strokes) if s[1].startswith('head:')); rise = ev(uni(ev(sol(n)).transform(rel('pack', n, kin.apply(m, P[k_], m.strokes[k_][2], t))) for n in ('neck', 'head') for t in np.linspace(0, 1, 19))); put(m, 'pack', cut=ev(fat(rise) + fat(ev(sol('neck')).transform(rel('pack', 'neck', R_)))))
     foot = ev(uni(ev(sol('stack_A')).transform(rel('chest', 'stack_A', R_)).translate([0, dy, 0]) for dy in np.arange(-.3, 10.3, 1.5))); foot = fat(foot); put(m, 'chest', cut=ev(foot + mir(foot)))          # the exhausts' feet stand on the roof's lower step
     # --- what guides and stops the backpack: a block on each side of its tongues, and lugs at their front ends that can't pass it
-    two = lambda q: ev(q + mir(q)); guide = ev(two(bx(13.35, 19.5, 108.0, 115.8, 67.6, 79.6)) - sol('chest')); put(m, 'chest', add=[(guide, 'dark')]); put(m, 'chest', cut=ev(two(bx(13.0, 15.32, 95.0, 130.0, 68.88, 78.12) + bx(13.0, 16.95, 95.6, 107.95, 69.7, 77.3))))
+    two = lambda q: ev(q + mir(q)); guide = ev(two(bx(13.35, 19.5, 108.0, 115.8, 67.6, 76.2) + bx(13.35, 17.1, 108.0, 115.8, 67.6, 79.6)) - sol('chest')); put(m, 'chest', add=[(guide, 'dark')]); put(m, 'chest', cut=ev(two(bx(13.0, 15.32, 95.0, 130.0, 68.88, 78.12) + bx(13.0, 16.95, 95.6, 107.95, 69.7, 77.3))))
     up = ev(uni(ev(sol('neck')).transform(rel('chest', 'neck', kin.apply(m, P[k_], m.strokes[k_][2], t))) for t in np.linspace(0, 1, 19))); put(m, 'chest', cut=ev(fat(up) ^ bx(-25, 25, 104, 118, 66, 81))); put(m, 'chest', cut=ev(fat(back) ^ bx(-25, 25, 104, 130, 60, 84)))
     lug = ev(two(bx(13.4, 16.6, 106.0, 107.6, 70.0, 77.0)) - sol('pack')); put(m, 'pack', add=[(lug, 'dark')])
     # --- the flap behind the front wheel, also when the elbow bends

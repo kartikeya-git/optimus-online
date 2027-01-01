@@ -10,7 +10,7 @@ import hips_i
 import arms_i
 
 arms_i.stronger_shoulder(mh)
-import chest_i, stops_i, merge_i, head_i, front_i, doors_i, shoulders_i, heels_i, cube_i, compact_i, snap_i, print_i, paint_i
+import chest_i, stops_i, merge_i, head_i, front_i, doors_i, shoulders_i, heels_i, cube_i, compact_i, hands_i, exhaust_i, skirt_i, mech_i, core_i, truck_i, snap_i, print_i, paint_i
 chest_i.setup(mh)
 from model_h import cyl, box, hull, union, M, DARK, GREY, GREY_D, GREY_L, SILVER, HIP, PIN_R, PIN_C, RATCHET_R, GROOVE_C, HIP_CLICKS, HIP_TEETH, PLATE_Y
 
@@ -132,7 +132,7 @@ STANCE = mh.STANCE
 # the poses, picked by balance_i.py so that each one stands: hips at 0 or 45, knees at 0, 30 or 60 (their locks hold there), the rest on clicks
 PRESETS = {**mh.PRESETS,
            'Wide stance': dict(abd=(22, 22), ank_z=(22, 22), twist=(15, 15), arm=(45, 45), elbow=(30, 30)),
-           'Lunge': dict(hip=(45, -45), knee=(60, 0), ank_x=(15, 15), abd=(0, 0), ank_z=(0, 0), arm=(60, 30), elbow=(0, 30)),
+           'Lunge': dict(hip=(45, -45), knee=(60, 0), ank_x=(15, 0), abd=(0, 0), ank_z=(0, 0), arm=(60, 30), elbow=(0, 30)),
            'Kneel': dict(hip=(45, 0), knee=(60, 60), ank_x=(15, -15), abd=(0, 0), ank_z=(0, 0), arm=(60, 30), elbow=(0, 60)),
            'Deep crouch': dict(hip=(45, 45), knee=(60, 60), ank_x=(15, 15), abd=(22, 22), ank_z=(22, 22), twist=(0, 0), arm=(60, 60), elbow=(30, 30))}
 
@@ -208,7 +208,10 @@ def flat(m):
 def build(cache=None):
     m = from_cache(cache or pack(upper_body())); add_legs(m); hips_i.apply(m); arms_i.apply(m); chest_i.apply(m); stops_i.apply(m); strokes(m)
     merge_i.apply(m, kin.run(m)); m.strokes = merge_i.strokes(m.strokes); flat(m); head_i.apply(m); flat(m); front_i.apply(m); flat(m)
-    doors_i.apply(m); shoulders_i.exhaust_strokes(m); shoulders_i.pipes(m); heels_i.apply(m); cube_i.apply(m); flat(m); compact_i.apply(m); flat(m)
+    doors_i.apply(m); heels_i.apply(m); cube_i.apply(m); flat(m); compact_i.apply(m); flat(m)
+    for stage in (hands_i, exhaust_i, skirt_i, mech_i, core_i, truck_i):
+        stage.apply(m)
+    flat(m)
     snap_i.apply(m, kin.run(m), pose_moves, {q[0]: q for q in POSES})
     P = kin.run(m); snap_i.free(m, [print_i.lay(m, P, *a[1:])[:2] for a in print_i.PRINTS]); paint_i.apply(m)
     return m

@@ -19,7 +19,6 @@ SNAPS = [
     ('grille', 'both', True, (9.6, 5.45, 54.25), (-1.0, 0.0, 0.0), 0.6),
     ('neck', 'both', True, (13.45, 101.2, 81.4), (-1.0, 0.0, 0.0), 0.95),
     ('roof', 'both', True, (13.45, 104.15, 83.9), (-1.0, 0.0, 0.0), 0.7),
-    ('sarm_', 'both', True, (32.67, 126.5, 83.0), (0.0, 0.0, 1.0), 0.7),
     ('slink_', 'truck', False, (1.54, 63.62, 37.87), (0.0, 0.93, -0.367), 0.95),
     ('slink_', 'robot', False, (23.22, 50.4, 46.8), (0.0, -0.595, 0.804), 0.95),
     ('lamp_', 'truck', False, (16.31, 3.9, 43.1), (0.0, 0.0, -1.0), 0.95),
@@ -40,6 +39,10 @@ SNAPS = [
     ('lbar', 'both', False, (24.5, 69.17, 77.34), (1.0, 0.0, 0.0), 0.5),
     ('wind_', 'rests 0 1', True, (25.12, 65.96, 77.06), (0.0, -0.765, -0.644), 0.6),
     ('wind_', 'rests 0 1 2', False, tuple(DR.on(DR.DX - DR.CAM[1] * np.cos(np.radians(DR.CAM[0] + DR.WIDE)), DR.KNF[0][1] + .3, DR.DB + DR.CAM[1] * np.sin(np.radians(DR.CAM[0] + DR.WIDE)))), (0.0, -0.765, -0.644), 0.4),
+    ('lid_', 'both', True, (8.42, 64.16, 75.79), (-0.996, -0.056, 0.067), 0.45),
+    ('bplate', 'truck', False, (13.9, 138.28, 62.43), (-1.0, 0.0, 0.0), 0.6),
+    ('bplate', 'robot', False, (16.0, 140.58, 60.95), (0.0, -0.831, 0.556), 0.6),
+    ('deck_', 'both', False, (30.5, 81.68, 79.72), (1.0, 0.0, 0.0), 0.7),
     ('ax1_', 'truck', False, (38.2, 173.96, 18.16), (-1.0, 0.0, 0.0), 0.95),
     ('toe_', 'truck', False, (35.9, 250.85, 44.3), (1.0, 0.0, 0.0), 0.95),
     ('toe_', 'robot', True, (36.3, 244.46, 40.94), (-1.0, 0.0, 0.0), 0.95),
@@ -48,7 +51,6 @@ SNAPS = [
     ('vent_', 'both', False, (21.4, 26.24, 27.16), (1.0, 0.0, 0.0), 0.95),
     ('crown_', 'robot', False, (15.42, 21.2, 50.93), (0.03, -0.075, 0.997), 0.95),
     ('pack', 'both', True, (14.89, 106.51, 68.9), (0.0, 0.0, 1.0), 0.95),
-    ('shell_', 'truck', True, (45.95, 79.53, 27.36), (0.025, 1.0, -0.0), 0.95),
     ('door_', 'truck', False, (34.3, 96.95, 34.88), (1.0, 0.0, 0.0), 0.95),
     ('door_', 'robot', False, (34.3, 101.91, 30.42), (1.0, -0.0, -0.0), 0.95),
     ('farm_', 'pose elbow', False, (31.2, 89.98, 27.52), (-1.0, 0.0, 0.0), 0.95),
@@ -56,13 +58,12 @@ SNAPS = [
     ('tcap_', 'pose twist', True, (26.51, 145.6, 27.86), (-0.0, 1.0, -0.0), 0.95),
     ('bskirt_', 'truck', True, (11.47, 131.05, 54.77), (0.0, -0.981, 0.195), 0.7),
     ('bskirt_', 'robot', True, (9.62, 131.04, 54.74), (-0.0, -0.967, 0.255), 0.7),
-    ('shell_', 'robot', False, (47.21, 106.56, 27.95), (-0.126, 0.992, 0.0), 0.7),
     ('thigh_', 'pose abd', False, (17.96, 154.95, 41.2), (0.0, 0.0, -1.0), 0.7),
     ('kneeb_', 'pose knee', False, (12.45, 208.09, 34.17), (1.0, 0.0, 0.0), 0.7),
     ('anklb_', 'pose ank_x', True, (27.8, 220.3, 29.89), (-1.0, -0.0, -0.0), 0.7),
 ]
-NARROW = ('bskirt_', 'shell_', 'wind_')                       # their two places are about 1 mm apart: tighter dimples, or the ridge between them is gone
-PAIR = ('spine', 'grille', 'hood', 'neck', 'roof', 'lbar', 'pack')          # parts in the middle get a second snap, mirrored
+NARROW = ('bskirt_', 'wind_')                       # their two places are about 1 mm apart: tighter dimples, or the ridge between them is gone
+PAIR = ('spine', 'grille', 'hood', 'neck', 'roof', 'lbar', 'pack', 'bplate')          # parts in the middle get a second snap, mirrored
 
 
 def change(m, name, add=None, cut=None):

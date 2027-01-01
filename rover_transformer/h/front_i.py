@@ -13,6 +13,7 @@ from leg_exact import hull, cyl, uni
 from legs_i import bx, clean
 
 C = CH.C
+REST = 48.4                                 # on the robot it tips this far and stands upright
 OPEN, HX = 48.4, (56.5, 64.5)               # the windshield leans 50 degrees back from upright (38 before) and tips this far to stand on the robot as before; its hinge (Y, Z)
 PIV0, PIV = (99.5, 86.0), (101.2, 84.3)     # the neck's hinge, before and now: lower, under the lower roof; the head stands as high as before, 3.4 mm further back
 LID0, LID = (105.0, 86.5), (106.6, 84.6)    # the hatch's hinge
@@ -103,7 +104,7 @@ def windshield(m):
     moved(m, 'pec', G); old = old.transform(G[:3].tolist()); at = lambda x, r, a: (x, HX[0] + r * np.cos(np.radians(a)), HX[1] + r * np.sin(np.radians(a)))
     vp = lambda x, t, h: (lambda v: tuple(G[:3, :3] @ v + G[:3, 3]))(np.asarray(verts(CH.vee(M.cube([.001] * 3).translate(list(CH.pt(x, t, h)))))).mean(0))
     web = hull(np.vstack([verts(rod(2.6, HX, *EY, 24)), np.array([vp(x, t, CH.H0 + .5) for x in EY for t in (-5.0, 14.5)])])); web = web + hull([vp(x, t, h) for x, h in ((9.5, CH.H0 + .4), (30.5, CH.H0 + .4), (11.0, CH.H0 - 1.1), (29.0, CH.H0 - 1.1)) for t in (-5.2, 1.6)])
-    dimple = uni(M.sphere(.82, 20).translate(list(at(x + d, 2.2, 20.0 - a))) for x, d in ((EY[0], -.57), (EY[1], .57)) for a in (0.0, OPEN))
+    dimple = uni(M.sphere(.82, 20).translate(list(at(x + d, 2.2, 20.0 - a))) for x, d in ((EY[0], -.57), (EY[1], .57)) for a in (0.0, REST))
     lugs = uni(hull(np.vstack([verts(rod(RL, HX, *x, 32)), np.array([(a, y, z) for a in x for y, z in ((56.6, 60.4), (66.5, 60.4), (66.5, 64.5), (62.0, 66.0))])])) for x in LG); old = old + two(fat(uni(lugs.transform(R3(HX, -a)[:3].tolist()) for a in (0, 12, 24, 36, 44, OPEN)), .25)) + (two(bx(30, 60, 20, 70, 40, 60.3)) - M.cylinder(30, 54.1, 54.1, 180).translate([0, 85.5, 35])); old.num_tri()
     eye = two(rod(RE, HX, *EY) + web) - two(rod(RP + .3, HX, EY[0] - 1, EY[1] + 1) + dimple)
     S = m.parts['head'].solid + m.parts['neck'].solid; old = old + grow(S ^ bx(-60, 60, 50, 82, 60, 90), .36) + two(rod(RL + .3, HX, 13.7, 17.3) + rod(RL + .3, HX, 22.7, 26.3)); old.num_tri()
@@ -459,10 +460,10 @@ TURN1, TURN2 = (.48, .92), (.68, .94)          # when, in that step, the hood's 
 
 def strokes(m):
     import kin
-    new = {'pec': (HX, OPEN), 'neck': (PIV, None), 'roof': (LID, None), 'lbar': (m.AXL, None), 'hood': (FOLD, None), 'grille': (GRL, None)}; S = []
+    new = {'pec': (HX, REST), 'neck': (PIV, None), 'roof': (LID, None), 'lbar': (m.AXL, None), 'hood': (FOLD, None), 'grille': (GRL, None)}; S = []
     for ph, lab, mv in m.strokes:
         if any(q[1] == 'pec' for q in mv):
-            lab = lab.replace(f'{CH.OPEN:.0f} degrees', f'{OPEN:.0f} degrees')
+            lab = lab.replace(f'{CH.OPEN:.0f} degrees', f'{REST:.0f} degrees')
         mv = [('rot', q[1], (0.0, *map(float, new[q[1]][0])), q[3], (new[q[1]][1] or q[4]), *q[5:]) if q[1] in new and q[0] == 'rot' else q for q in mv]
         if lab.startswith('nose: the rear half'):          # the half turn of the hood's front half: first its link, then the front half on the link; this timing keeps the headlights clear of the windshield's lower border (found by a search over all three turns)
             h = next(q for q in mv if q[1] == 'hood'); mv = [q for q in mv if q[1] != 'hood'] + [('rot', 'hlink_', (0.0, *map(float, AR_)), h[3], kin.During(h[4] / 2, *TURN1), None, True), ('rot', 'hood', (0.0, *map(float, AF_)), h[3], kin.During(h[4] / 2, *TURN2), None, False)]

@@ -29,8 +29,8 @@ if not FOLD:
     for k in sys.argv[2].split(','):
         if k=='presets': L+=[('preset '+n,0,v,0) for n,v in mi.PRESETS.items()]
         elif k=='doors':
-            # the doors from closed to all the way open, with the arms in every position
-            L+=[(f'doors, arm {a}, elbow {e}',d,{'arm':(a,a),'elbow':(e,e)},d-D.VEE) for a in (0,15,30,45,60,75,90) for e in (0,45,90) for d in (0,D.VEE,35,65,95)]
+            # the doors from their V to all the way open (to shut them the plates have to be folded in first), with the arms in every position
+            L+=[(f'doors, arm {a}, elbow {e}',d,{'arm':(a,a),'elbow':(e,e)},d-D.VEE) for a in (0,15,30,45,60,75,90) for e in (0,45,90) for d in (D.VEE,35,65,95)]
         else:
             lo,hi,_=lim[k]
             for name,base in (('straight',{'abd':(0,0),'ank_z':(0,0)}),('stance',{})):
