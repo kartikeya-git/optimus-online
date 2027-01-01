@@ -20,7 +20,7 @@ except ImportError:
 E, NU, LIMIT = 3500.0, .36, 25.0
 LEG = ['waist', 'hipj_A', 'tcap_A', 'thigh_A', 'kneeb_A', 'rbody_A', 'anklb_A', 'tail_A']
 ARM = ['cab', 'slink_A', 'fender_A', 'farm_A', 'door_A', 'fist_A']
-OTHER = {'neck': ('chest', 'head'), 'head': ('neck', None), 'latch': ('waist', 'cab'), 'bshelf_A': ('waist', 'cab'), 'sarm_A': ('pack', 'stack_A'), 'stack_A': ('sarm_A', None), 'vent_A': ('fender_A', None), 'crown_A': ('fender_A', None), 'chim_A': ('fender_A', None), 'shell_A': ('farm_A', None), 'pack': ('chest', 'sarm_A'), 'pec': ('chest', 'lbar'), 'lbar': ('pec', None), 'lamp_A': ('grille', None), 'grille': ('hood', 'lamp_A'), 'hood': ('hlink', 'grille'), 'spine': ('chest', 'hlink'), 'hlink_A': ('spine', 'hood'), 'chest': ('cab', 'neck')}
+OTHER = {'neck': ('chest', 'head'), 'head': ('neck', None), 'latch': ('waist', 'cab'), 'bshelf_A': ('waist', 'cab'), 'sarm_A': ('pack', 'stack_A'), 'stack_A': ('sarm_A', None), 'vent_A': ('fender_A', None), 'crown_A': ('fender_A', None), 'chim_A': ('fender_A', None), 'shell_A': ('farm_A', None), 'pack': ('chest', 'sarm_A'), 'pec': ('chest', 'lbar'), 'lbar': ('pec', None), 'lamp_A': ('grille', None), 'grille': ('hood', 'lamp_A'), 'hood': ('hlink', 'grille'), 'spine': ('chest', 'hlink'), 'hlink_A': ('spine', 'hood'), 'wind_A': ('pec', None), 'pipe_A': ('stack_A', None), 'heel_A': ('tail_A', 'sole_A'), 'sole_A': ('heel_A', None), 'chest': ('cab', 'neck')}
 
 
 def brick(h):
@@ -147,6 +147,8 @@ def chain(n):
 
 
 AX = dict(slink_=((24.0, 55.7, 40.4), (1, 0, 0)), door_=((34.0, 99.3, 32.6), (1, 0, 0)), shell_=((47.0, 108.8, 0), (0, 0, 1)), latch=None)
+import doors_i as _D, heels_i as _H
+AX.update(wind_=(_D.on(_D.DX, 0, _D.DB), (0, *_D.F.U)), sole_=((21.15, *_H.AX), (1, 0, 0)), lbar=((0, *_D.on(0, _D.BA, _D.BB)[1:]), (1, 0, 0)))
 
 
 def run(path, names, h0=.8):
@@ -155,7 +157,7 @@ def run(path, names, h0=.8):
     for n, (par, v, f) in d['p'].items():
         m.add(n, par, [(M(Mesh64(v, f)), (0, 0, 0))])
     m.strokes = d['s']; P = kin.run(m); q = P[-1]; W = {n: kin.placed(m, q, n) for n in m.parts}; W['hlink'] = W['hlink_A'] + W['hlink_B']; joint = {k[2]: (k[3], k[4]) for k in mi.POSES}; joint.update({k: v for k, v in AX.items() if v})
-    foot = [np.array(W[n].bounding_box()) for n in ('tail_A', 'toe_A', 'heel_A')]; fp = np.array([(foot[0][0] + foot[0][3]) / 2, (min(b[1] for b in foot) + max(b[4] for b in foot)) / 2, min(b[2] for b in foot)])
+    foot = [np.array(W[n].bounding_box()) for n in ('tail_A', 'toe_A', 'sole_A')]; fp = np.array([(foot[0][0] + foot[0][3]) / 2, (min(b[1] for b in foot) + max(b[4] for b in foot)) / 2, min(b[2] for b in foot)])
     b = np.array(W['fist_A'].bounding_box()); hand = (b[:3] + b[3:]) / 2
 
     def axis(child):

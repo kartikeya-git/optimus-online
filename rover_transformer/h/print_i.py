@@ -1,5 +1,5 @@
 """The printed pieces.  RULE: what does not have to move is one piece with its neighbour; every hinge and slide is printed in place; only what cannot be printed that way is put together, with a snap.
-Model I is two prints and one push: the FRONT half (torso, arms, head) and the REAR half (waist, legs). Each is laid out in the place of the fold that shuts in the least support.
+Model I is two prints and one push (and, if you like, the small core for its chest): the FRONT half (torso, arms, head) and the REAR half (waist, legs). Each is laid out in the place of the fold that shuts in the least support.
     python print_i.py CACHE.solids check           what each print is, its size, the gaps between its moving parts as printed, the support it needs
     python print_i.py CACHE.solids export DIR     front_half and rear_half as .3mf (one object, one part per colour) and .stl"""
 import sys, os, pickle, zipfile
@@ -10,7 +10,7 @@ from manifold3d import Manifold as M, Mesh64, OpType
 import manifold3d as m3d
 
 # name, the part everything hangs on, what does not belong to it, printed as it stands after the step that starts with ..., the direction that points up on the bed (in the truck's axes)
-PRINTS = [('front_half', 'cab', (), 'flanks: each headlight block', (0, -1, 0)), ('rear_half', 'waist', ('cab',), 'back skirt: each', (0, 0, 1))]
+PRINTS = [('front_half', 'cab', (), 'flanks: each headlight block', (0, -1, 0)), ('rear_half', 'waist', ('cab', 'core'), 'back skirt: each', (0, 0, 1)), ('core', 'core', (), None, (0, -1, 0))]
 G = .15
 
 

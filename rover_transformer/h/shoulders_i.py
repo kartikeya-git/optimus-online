@@ -113,12 +113,38 @@ def exhausts(m):
         p = m.parts[n + 'A']; p.solid = F.plain(p.solid); p.pieces = [(F.plain(q), c) for q, c in p.pieces]; put(m, n + 'B', P=[(mir(q), c) for q, c in names(p.pieces)])
     for s, f in (('A', lambda q: q), ('B', mir)):
         m.add('chim_' + s, 'fender_' + s, [(f(q), C[c]) for q, c in V], 'shoulder exhaust'); put(m, 'chim_' + s, P=[(f(q), c) for q, c in V])
-    # --- by hand: out of the tank, upright beside the shoulder, down into the bracket
-    zp = (XF[1] + XB[2] + XF[2] - XB[1]) / 2; yp = XF[1] + XB[2] - zp; S = []
+    exhaust_strokes(m)
+
+
+def exhaust_strokes(m):
+    """by hand: out of the tank, over to the shoulder, down into the bracket. On the way the exhaust turns half a turn about a slanting axis: what was up stays up, and its curve points backwards on the robot as it does on the truck"""
+    c = 2 ** -.5; d = np.array([0, c, -c]); q0 = np.array(XB) + [0, 0, OUT]; q1 = np.array(XF) - [0, OUT, 0]; along = float((q1 - q0) @ d); p = (q0 + q1 - along * d) / 2; S = []
     for ph, lab, mv in m.strokes:
+        if any(q[1] == 'chim_' for q in mv):
+            continue
         S.append((ph, lab, mv))
         if any(q[1] == 'crown_' for q in mv):
             S += [(ph, 'shoulder exhausts: pull each one up out of its socket on the side tank', [('slide', 'chim_', (0, 0, OUT), None, None, None, True)]),
-                  (ph, 'shoulder exhausts: turn it upright beside the shoulder, over the bracket above the wheel', [('rot', 'chim_', (0, yp, zp), (1, 0, 0), 90.0, None, True), ('slide', 'chim_', (XF[0] - XB[0], 0, 0), None, None, None, True)]),
+                  (ph, 'shoulder exhausts: turn it round and hold it over the bracket above the wheel, its curve to the back', [('rot', 'chim_', tuple(map(float, p)), tuple(map(float, d)), 180.0, None, True), ('slide', 'chim_', tuple(map(float, along * d)), None, None, None, True)]),
                   (ph, 'shoulder exhausts: push it down into the bracket until it clicks', [('slide', 'chim_', (0, OUT, 0), None, None, None, True)])]
     m.strokes = S
+
+
+# ------------------------------------------------------------------ the pipes beside the head
+SINK_, LUGZ = 9.0, (70.9, 73.5)             # a pipe slides this far down into its heat shield; its two lugs (Z in the truck) keep it in
+
+
+def pipes(m):
+    """the rear exhausts stand lower on the robot: the pipe is a part of its own that slides down into the shield and clicks at both ends. It can't come out: two lugs at its foot run in slots that are closed above"""
+    import front_i as F
+    from front_i import put, names, ev, C
+    from legs_i import bx
+    mir = lambda q: q.mirror([1, 0, 0]); cx, cy = 44.05, 125.75; J = names(m.parts['stack_A'].pieces); is_ = lambda q: q.bounding_box()[5] > 92 and q.bounding_box()[0] > 39.5; z0, z1 = LUGZ
+    ring = lambda z: cyl((cx, cy, z - .42), (cx, cy, z + .42), 5, n=40) - cyl((cx, cy, z - 1), (cx, cy, z + 1), 3.25, n=40); foot = cyl((cx, cy, z0), (cx, cy, 92), 3.55, n=40); lugs = bx(cx - 1.4, cx + 1.4, cy - 5.35, cy + 5.35, z0, z1)
+    P = [(ev(q - ring(76.0) - ring(76.0 + SINK_)), c) for q, c in [(foot, 'chrome'), (lugs, 'steel')] + [(q, c) for q, c in J if is_(q)]]; P = F.layers([(ev(q), c) for q, c in P])
+    bore = cyl((cx, cy, z0 - SINK_ - .9), (cx, cy, 95), 3.95, n=48) + bx(cx - 1.75, cx + 1.75, cy - 5.7, cy + 5.7, z0 - SINK_ - .9, z1 + .35)
+    knob = uni(M.sphere(.45, 16).translate([cx + a * 3.95, cy + b * 3.95, 76.0]) for a, b in ((.8, .6), (.8, -.6)))
+    R = [(ev(q - bore), c) for q, c in J if not is_(q)]; R = [(q, c) for q, c in R if not q.is_empty()] + [(ev(knob), 'steel')]
+    for s, f in (('A', lambda q: q), ('B', mir)):
+        put(m, 'stack_' + s, P=[(f(q), c) for q, c in R]); m.add('pipe_' + s, 'stack_' + s, [(f(q), C[c]) for q, c in P], 'exhaust pipe'); put(m, 'pipe_' + s, P=[(f(q), c) for q, c in P])
+    k = next((i for i, x in enumerate(m.strokes) if x[1].startswith('core (optional)')), len(m.strokes)); m.strokes.insert(k, ('Stacks', f'exhausts: push the pipes of the two beside the head {SINK_:.0f} mm down into their heat shields until they click', [('slide', 'pipe_', (0, 0, -SINK_), None, None, None, True)]))

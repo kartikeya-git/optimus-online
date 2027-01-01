@@ -454,6 +454,9 @@ def deck_hinges(m):
                     put(m, n + suf, cut=f(flat_)); put(m, n + suf, add=[(ev(f(add) - m.parts[n + suf].solid), 'green')], tint=[(f(zone), 'green', ('steel', 'steelL', 'silver', 'dark'))])
 
 
+TURN1, TURN2 = (.48, .92), (.68, .94)          # when, in that step, the hood's link and its front half turn
+
+
 def strokes(m):
     import kin
     new = {'pec': (HX, OPEN), 'neck': (PIV, None), 'roof': (LID, None), 'lbar': (m.AXL, None), 'hood': (FOLD, None), 'grille': (GRL, None)}; S = []
@@ -461,8 +464,8 @@ def strokes(m):
         if any(q[1] == 'pec' for q in mv):
             lab = lab.replace(f'{CH.OPEN:.0f} degrees', f'{OPEN:.0f} degrees')
         mv = [('rot', q[1], (0.0, *map(float, new[q[1]][0])), q[3], (new[q[1]][1] or q[4]), *q[5:]) if q[1] in new and q[0] == 'rot' else q for q in mv]
-        if lab.startswith('nose: the rear half'):          # the half turn of the hood's front half: first its link, then the front half on the link; this timing keeps the headlights clear of the windshield
-            h = next(q for q in mv if q[1] == 'hood'); mv = [q for q in mv if q[1] != 'hood'] + [('rot', 'hlink_', (0.0, *map(float, AR_)), h[3], kin.During(h[4] / 2, .378, .86), None, True), ('rot', 'hood', (0.0, *map(float, AF_)), h[3], kin.During(h[4] / 2, .62, 1), None, False)]
+        if lab.startswith('nose: the rear half'):          # the half turn of the hood's front half: first its link, then the front half on the link; this timing keeps the headlights clear of the windshield's lower border (found by a search over all three turns)
+            h = next(q for q in mv if q[1] == 'hood'); mv = [q for q in mv if q[1] != 'hood'] + [('rot', 'hlink_', (0.0, *map(float, AR_)), h[3], kin.During(h[4] / 2, *TURN1), None, True), ('rot', 'hood', (0.0, *map(float, AF_)), h[3], kin.During(h[4] / 2, *TURN2), None, False)]
         S.append((ph, lab, mv))
     m.strokes = S
 

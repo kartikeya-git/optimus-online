@@ -5,12 +5,13 @@ import numpy as np
 import manifold3d as m3d
 import kin
 import arms_i as AR
+import doors_i as DR
 import leg_exact as L
 from chest_i import C
 from legs_i import M
 
 DEEP, ROOM, HUMP = .15, .10, 2.3        # how deep a bump stands in the face; the room round it in its dimple (as a share of its radius); the track starts this far from a rest
-# part, where it rests, True: the bump is on the part itself (False: on what carries it), the bump's place its direction, its radius, drawn as in the truck (side A; side B is its mirror image)
+# part, where it rests ('rests 0 1': the first two of all its places in the fold), True: the bump is on the part itself (False: on what carries it), the bump's place its direction, its radius, drawn as in the truck (side A; side B is its mirror image); and, when it clicks against another part than the one that carries it, that part
 SNAPS = [
     ('hlink_', 'both', True, (6.1, 27.75, 55.56), (-1.0, 0.0, 0.0), 0.5),
     ('hood', 'both', False, (6.1, 25.55, 55.45), (-1.0, 0.0, 0.0), 0.5),
@@ -32,10 +33,12 @@ SNAPS = [
     ('calf1_', 'robot', False, (11.89, 212.4, 55.75), (-1.0, 0.0, -0.0), 0.95),
     ('calf2_', 'truck', True, (34.94, 215.24, 55.58), (0.0, -1.0, 0.0), 0.95),
     ('calf2_', 'robot', False, (28.91, 212.84, 55.83), (1.0, -0.0, -0.0), 0.95),
-    ('hpl1_', 'truck', False, (9.37, 225.75, 54.57), (0.0, -1.0, 0.0), 0.95),
-    ('hpl1_', 'robot', False, (11.84, 245.54, 56.34), (-0.975, -0.0, -0.223), 0.95),
-    ('hpl2_', 'truck', False, (31.56, 225.75, 54.96), (0.0, -1.0, 0.0), 0.95),
-    ('hpl2_', 'robot', False, (28.96, 247.3, 56.34), (0.975, -0.0, -0.223), 0.95),
+    ('sole_', 'truck', False, (35.75, 242.69, 48.98), (1.0, 0.0, 0.0), 0.95, 'tail_A'),
+    ('sole_', 'robot', True, (6.25, 234.47, 50.56), (1.0, 0.0, 0.0), 0.95, 'tail_A'),
+    ('heel_', 'both', False, (39.0, 257.92, 41.12), (1.0, 0.0, 0.0), 0.95),
+    ('lbar', 'both', False, (24.5, 69.17, 77.34), (1.0, 0.0, 0.0), 0.5),
+    ('wind_', 'rests 0 1', True, (25.12, 65.96, 77.06), (0.0, -0.765, -0.644), 0.6),
+    ('wind_', 'rests 0 1 2', False, tuple(DR.on(DR.DX - DR.CAM[1] * np.cos(np.radians(DR.CAM[0] + DR.WIDE)), DR.KNF[0][1] + .3, DR.DB + DR.CAM[1] * np.sin(np.radians(DR.CAM[0] + DR.WIDE)))), (0.0, -0.765, -0.644), 0.4),
     ('ax1_', 'truck', False, (38.2, 173.96, 18.16), (-1.0, 0.0, 0.0), 0.95),
     ('toe_', 'truck', False, (35.9, 250.85, 44.3), (1.0, 0.0, 0.0), 0.95),
     ('toe_', 'robot', True, (36.3, 244.46, 40.94), (-1.0, 0.0, 0.0), 0.95),
@@ -56,8 +59,8 @@ SNAPS = [
     ('kneeb_', 'pose knee', False, (12.45, 208.09, 34.17), (1.0, 0.0, 0.0), 0.7),
     ('anklb_', 'pose ank_x', True, (27.8, 220.3, 29.89), (-1.0, -0.0, -0.0), 0.7),
 ]
-NARROW = ('bskirt_', 'shell_')                       # their two places are about 1 mm apart: tighter dimples, or the ridge between them is gone
-PAIR = ('spine', 'grille', 'hood', 'neck', 'roof')          # parts in the middle get a second snap, mirrored
+NARROW = ('bskirt_', 'shell_', 'wind_')                       # their two places are about 1 mm apart: tighter dimples, or the ridge between them is gone
+PAIR = ('spine', 'grille', 'hood', 'neck', 'roof', 'lbar')          # parts in the middle get a second snap, mirrored
 
 
 def change(m, name, add=None, cut=None):
@@ -74,17 +77,22 @@ def change(m, name, add=None, cut=None):
 
 def apply(m, poses, pose_moves, joints):
     """poses: the whole fold; pose_moves, joints: the posable joints and their steps"""
-    inv = np.linalg.inv; rel = lambda q, c: inv(q[m.parts[c].parent]) @ q[c]; ball = M.sphere(1.0, 24); zero = {'abd': (0, 0), 'ank_z': (0, 0), 'arm': (0, 0), 'elbow': (0, 0)}; way = {}
+    inv = np.linalg.inv; rel = lambda q, c, p=None: inv(q[p or m.parts[c].parent]) @ q[c]; ball = M.sphere(1.0, 24); zero = {'abd': (0, 0), 'ank_z': (0, 0), 'arm': (0, 0), 'elbow': (0, 0)}; way = {}
     for i, s in enumerate(m.strokes):
         for x in kin.expand(m, s[2]):
             if x[1] not in way or way[x[1]][-1][0] != i:
                 way.setdefault(x[1], []).append((i, s[2]))
-    for name, tag, on_part, p, n, R in SNAPS:
-        c = name + 'A' if name.endswith('_') else name; par = m.parts[c].parent; p, n = np.array(p, float), np.array(n, float); deep = DEEP if R > .6 else .13
+    for name, tag, on_part, p, n, R, *other in SNAPS:
+        c = name + 'A' if name.endswith('_') else name; par = (other or [m.parts[c].parent])[0]; moves = way.get(c, []) + (way.get(m.parts[c].parent, []) if other else []); p, n = np.array(p, float), np.array(n, float); deep = DEEP if R > .6 else .13
         if tag.startswith('pose'):
             q = joints[tag[5:]]; at = lambda v: rel(kin.apply(m, poses[-1], pose_moves({**zero, tag[5:]: (v, v)}), 1.0), c); rests = [at(v) for v in np.arange(q[6], q[7] + .1, q[8])]; path = []
+        elif tag.startswith('rests'):
+            U = []
+            for q in poses:
+                t = rel(q, c, par); U += [t] if all(abs(t - u).max() > .05 for u in U) else []
+            rests = [U[int(k)] for k in tag.split()[1:]]; path = [rel(kin.apply(m, poses[i], mv, t), c, par) for i, mv in moves for t in np.linspace(0, 1, 61)]
         else:
-            rests = {'truck': [poses[0]], 'robot': [poses[-1]], 'both': [poses[0], poses[-1]]}[tag]; rests = [rel(q, c) for q in rests]; path = [rel(kin.apply(m, poses[i], mv, t), c) for i, mv in way.get(c, []) for t in np.linspace(0, 1, 61)]
+            rests = {'truck': [poses[0]], 'robot': [poses[-1]], 'both': [poses[0], poses[-1]]}[tag]; rests = [rel(q, c, par) for q in rests]; path = [rel(kin.apply(m, poses[i], mv, t), c, par) for i, mv in moves for t in np.linspace(0, 1, 61)]
         A, B = (par, c) if on_part else (c, par); X = [inv(T) if not on_part else T for T in rests]; W = [inv(T) if not on_part else T for T in path]            # B's frame -> A's frame
         o = p + n * (R - deep); put = lambda T, r: ball.scale([r] * 3).translate((T[:3, :3] @ o + T[:3, 3]).tolist()); base = [T[:3, :3] @ o + T[:3, 3] for T in X]
         cut = [put(T, R + (.115 if name in NARROW else .13)) for T in X]; track = [T for T in W if min(np.linalg.norm(T[:3, :3] @ o + T[:3, 3] - b) for b in base) > HUMP]

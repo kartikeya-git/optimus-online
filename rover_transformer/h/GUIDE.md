@@ -37,13 +37,13 @@ Model I has new legs, hips, skirt, shoulders, arms, chest, back, head and neck o
 
 ### Files
 
-`model_i.py` puts it together (`build()`). Shapes: `legs_i.py`, `hips_i.py`, `arms_i.py`, `chest_i.py`, `head_i.py` (head, neck, folding light bar, turntable), `stops_i.py` (hinge pins, end stops, waist lock, magnets), `merge_i.py` (what is fused), `front_i.py` (the truck's front), `shoulders_i.py` (shoulders and the hood's sides), `snap_i.py` (the clicks), `paint_i.py` (the colours), `print_i.py` (the two prints). Tests: `check_i.py`, `hold_i.py`, `clicks_i.py`, `balance_i.py`, `strength_i.py`, `walls_i.py`; results in `renders/model_i_tests.txt`.
+`model_i.py` puts it together (`build()`). Shapes: `legs_i.py`, `hips_i.py`, `arms_i.py`, `chest_i.py`, `head_i.py` (head, neck, folding light bar, turntable), `stops_i.py` (hinge pins, end stops, waist lock, magnets), `merge_i.py` (what is fused), `front_i.py` (the truck's front), `shoulders_i.py` (shoulders, the hood's sides, all four exhausts), `doors_i.py` (windshield doors, chest cover, the removable core), `heels_i.py` (soles and heels), `snap_i.py` (the clicks), `paint_i.py` (the colours), `print_i.py` (the two prints). Tests: `check_i.py`, `fine_i.py` (collisions in fine steps), `hold_i.py`, `clicks_i.py`, `balance_i.py`, `strength_i.py`, `walls_i.py`; results in `renders/model_i_tests.txt`.
 
 ### What you need
 
 | Item | Qty | Spec | Where |
 |---|---|---|---|
-| Filament | about 470 g for each half if solid, plus supports | PLA or PLA+ | `print/front_half.3mf`, `print/rear_half.3mf` |
+| Filament | about 470 g for each half if solid, plus supports; the core about 1.5 g | PLA or PLA+ | `print/front_half.3mf`, `print/rear_half.3mf`, `print/core.3mf` (optional) |
 | Disc magnets | 4 | 6 mm x 2 mm | inner faces of the legs, 2 a leg: one high on the shin, one on the foot |
 | Screws (optional) | 2 | M3 x 16 | down the hinge pins of the exhausts, as a steel core |
 
@@ -53,11 +53,12 @@ Model I has new legs, hips, skirt, shoulders, arms, chest, back, head and neck o
 
 | Print | What it is | Moving parts | On the bed | How it lies |
 |---|---|---|---|---|
-| `front_half.3mf` | torso, arms, head | 41 | 194 x 142 mm, 143 mm high | on its back, arms pulled out, exhausts up, headlight blocks swung back (as after step 3) |
-| `rear_half.3mf` | waist and legs | 50 | 128 x 67 mm, 201 mm high | standing on its feet (as after step 13) |
+| `front_half.3mf` | torso, arms, head | 45 | 194 x 142 mm, 143 mm high | on its back, arms pulled out, exhausts up, headlight blocks swung back (as after step 3) |
+| `rear_half.3mf` | waist and legs | 48 | 128 x 67 mm, 201 mm high | standing on its feet (as after step 13) |
+| `core.3mf` (optional) | the core for the chest | 1 | 34 x 12 mm, 6 mm high | on its back; a little support under the handles |
 
 - Each file is one object with a part for each colour (orange, green, silver, white, black, red). Do not split it into separate objects and do not let the slicer drop it to the bed again: the gaps between the parts are the joints.
-- 0.4 mm nozzle, 0.12 to 0.16 mm layers, 3 walls, no elephant foot. Gaps are 0.3 mm in most joints and 0.13 mm round the click bumps; the tightest spots are 0.05 mm (a rib of each rear exhaust's rail) and 0.07 mm (the edge of the gauntlet plate), both short. Both prints were counted: 41 and 50 separate bodies, one for each moving part.
+- 0.4 mm nozzle, 0.12 to 0.16 mm layers, 3 walls, no elephant foot. Gaps are 0.3 mm in most joints and 0.13 mm round the click bumps; the tightest spots are 0.05 mm (a rib of each rear exhaust's rail) and 0.07 mm (the edge of the gauntlet plate), both short. Both prints were counted: 45 and 48 separate bodies, one for each moving part.
 - Tree supports, **blocked inside the joints**. Most of the support stands under the arms and the hood of the front half and under the skirt of the rear half. Soluble support is best for the head, which lies inside the closed cab.
 - Section 3 has the reasons behind the settings.
 
@@ -68,7 +69,7 @@ Model I has new legs, hips, skirt, shoulders, arms, chest, back, head and neck o
 3. **Put the halves together:** bring the rear half to step 13 and the front half to step 3. Hold the torso over the waist, its round foot over the bore, and push straight down until the finger in the bore's back wall clicks over the foot's flange. It needs no tool. To take it apart, press the finger back with a thin blade through the slot beside it and pull.
 4. Go on with step 14.
 
-### Folding, truck to robot, 46 steps
+### Folding, truck to robot, 49 steps (and 4 for the core)
 
 1. Exhausts: each one slides 27 mm up on its rail until it clicks, clear of the arms.
 2. Arms: each side of the truck (fender with the hood's side piece, wheel, step, door and side panel) slides 39.2 mm out: 24.2 on its shoulder shaft and 15 along its shoulder pin.
@@ -94,28 +95,40 @@ Model I has new legs, hips, skirt, shoulders, arms, chest, back, head and neck o
 22. Grille: it folds 90 degrees on its hinge at the front of the hood, and hangs in front of the raised hood.
 23. Nose: the rear half of the hood swings down on its hinge in front of the windshield, and lowers the front half with the grille below the windows: the robot's abs. The two halves of the hood close flat on each other behind it.
 24. Flanks: push each one 12 mm back into the bay beside the waist until it clicks. They are the sides of the waist.
-25. Windshield: it tips 48 degrees forward on its hinge until it clicks, and stands upright: the chest. The roof bar with the lamps and the roof's front edge go with it; the chest behind it stays closed.
-26. Calves and heels: the long deck plates on the back of each leg, two on the shin and two on the heel, fold 180 degrees in on their hinges and lie side by side; their sculpted undersides are the robot's calves and heels.
+25. Windshield: the frame with both doors tips 48 degrees forward on its hinge until it clicks, and stands upright: the chest. The light bar and the front of the roof go with it and stand up over the head.
+26. Calves: the two long deck plates on the back of each shin fold 180 degrees in on their hinges and lie side by side; their sculpted undersides are the robot's calves.
 27. Wheels: the carriage with both wheels and their mudguard slides 20 mm up its two slots on each leg, off the road and round to the back.
 28. Claws: each foot's claws slide 29 mm forward out of the foot (detents at both ends).
 29. Claws: the two outer claws of each foot swing 16 degrees apart.
-30. Heels: each heel block, the end of the deck, slides 15 mm back out of the foot.
-31. Arms: each side turns 90 degrees down on the shoulder joint: fender on top with the wheel behind it, forearm hanging.
-32. Bumper: each half folds 180 degrees round and lies flat behind its shoulder.
-33. Shoulder tops: an orange cap with two bent exhaust ends slides 20 mm up out of each shoulder on its T rail.
-34. Mudguards: the top of each slides 17 mm in on its tongue, and the outer half of the hood's side goes with it, in under the inner half: the wheel stands free beside the narrow shoulder.
-35. Shoulder exhausts: pull each one up out of its socket on the side tank.
-36. Shoulder exhausts: turn it upright beside the shoulder, over the bracket above the wheel.
-37. Shoulder exhausts: push it down into the bracket until it clicks.
-38. Gauntlets: the silver face of each front tank swings 26 degrees out on its upright hinge, wide at the elbow, tight at the wrist.
-39. Forearms: each lower cab door turns 180 degrees on the hinge at its lower edge and lies beside the tank, under the elbow: the inner half of the forearm.
-40. Fists: each fist slides 17 mm out of the end of the forearm.
-41. Arms: bend each elbow 30 degrees, clear of the legs.
-42. Stance: swing each leg 11 degrees to the side and roll its foot 11 degrees in, one click each: the robot stands with its feet apart, soles flat.
-43. Roof: the middle of the cab roof and fairing opens 180 degrees back on its hinge; it is the top of the backpack.
-44. Head: head, neck and collar swing 90 degrees up out of the cab as one, until the collar clicks level across the opening.
-45. Light bar: it folds 180 degrees back onto its lamps, into the room the head has left, until it clicks. Its flat underside is the deck in front of the neck.
-46. Backpack: push it 9.8 mm in until it clicks. The vents, the block between them and both exhausts slide into the room the head has left, and the back is flat.
+30. Heels: the end of the deck slides 15 mm back out of each foot on its carriage.
+31. Soles: each deck end swings 270 degrees down, round and up under the foot until it clicks. It is the sole, and behind the foot a low heel.
+32. Arms: each side turns 90 degrees down on the shoulder joint: fender on top with the wheel behind it, forearm hanging.
+33. Bumper: each half folds 180 degrees round and lies flat behind its shoulder.
+34. Shoulder tops: an orange cap with two bent exhaust ends slides 20 mm up out of each shoulder on its T rail.
+35. Mudguards: the top of each slides 17 mm in on its tongue, and the outer half of the hood's side goes with it, in under the inner half: the wheel stands free beside the narrow shoulder.
+36. Shoulder exhausts: pull each one up out of its socket on the side tank.
+37. Shoulder exhausts: turn it round and hold it over the bracket above the wheel, its curve to the back.
+38. Shoulder exhausts: push it down into the bracket until it clicks.
+39. Gauntlets: the silver face of each front tank swings 26 degrees out on its upright hinge, wide at the elbow, tight at the wrist.
+40. Forearms: each lower cab door turns 180 degrees on the hinge at its lower edge and lies beside the tank, under the elbow: the inner half of the forearm.
+41. Fists: each fist slides 17 mm out of the end of the forearm.
+42. Arms: bend each elbow 30 degrees, clear of the legs.
+43. Stance: swing each leg 11 degrees to the side and roll its foot 11 degrees in, one click each: the robot stands with its feet apart, soles flat.
+44. Roof: the rear strip of the hatch opens 180 degrees back on its hinge; it is the top of the backpack.
+45. Head: head, neck and collar swing 90 degrees up out of the cab as one, until the collar clicks level across the opening.
+46. Chest cover: the light bar with the front of the roof turns 53 degrees back until it clicks. It lies flat from the windshield to the neck and closes the gap.
+47. Chest doors: pull the two halves of the windshield 9 degrees open until they click: the chest stands in a V.
+48. Backpack: push it 9.8 mm in until it clicks. The vents, the block between them and both exhausts slide into the room the head has left, and the back is flat.
+49. Exhausts: push the pipes of the two beside the head 9 mm down into their heat shields until they click.
+
+Optional, the core:
+
+50. Open both doors all the way (95 degrees, they click).
+51. Hold the core in front of the open chest.
+52. Push it between the two side plates until it clicks. It sits right behind the doors.
+53. Close the doors to the V again.
+
+Back to the truck: the same steps in reverse. **Take the core out first:** in the truck the head lies where it sits.
 
 ### Head and neck (`head_i.py`)
 
@@ -134,7 +147,7 @@ Model I has new legs, hips, skirt, shoulders, arms, chest, back, head and neck o
   - The windshield and the light bar are hollowed round the stowed head in small steps (`still` in `front_i.lid_and_bar`): 0.3 mm clearance.
 - **Neck.** After the same sheet, 13.5 mm long, under the middle of the head. A dark column with rings; five stepped throat plates in front, a spine of blocks behind; a side has a slanted pipe with two orange bands beside the throat, a ribbed cable, and two thinner pipes behind.
 - **Collar.** One piece with the neck. In front a low silver bar whose two wings rise beside the throat, each with a bolt; a green block behind each wing; a silver band that climbs round the sides to the back and leaves the spine free; below it a green skirt in flat planes that flares out to 25.8 mm, with an arch in each side. It is as wide as the opening in the chest allows; the sheet's skirt is wider. The two hinge arms are green too, so they read as part of it.
-- **Light bar.** The six roof lamps used to stand in front of the face. They are a flap on the windshield now: once the head is up the bar folds 180° back onto its lamps, into the room the head has left, and its flat underside is the deck in front of the neck. In the truck it is the visor over the windshield.
+- **Light bar.** The six roof lamps are the chest's cover on the robot, see *Chest front* below. In the truck they are the visor over the windshield.
 - **Turntable.** To make room for a deep head the turntable between the two cabs is upside down: the upper cab's disc (27 mm) hangs through the lower cab's deck into the hollow below, and the face lies in it.
 
 ### The truck's front (`front_i.py`)
@@ -178,15 +191,26 @@ Six filaments.
 
 ### Chest, abs, waist and back (`chest_i.py`)
 
-- *Windshield.* One piece: both windows, the centre post and the edge above them. Two rectangular glasses of 31 x 21 mm with rivets, a small vent and a wiper; each half turned 5° for a slight V. It leans 50° back in the truck and tips 48° forward to stand on the robot where it always stood; its two hinge eyes stand on a foot that reaches down to the frame. The chest behind it is fixed and closed.
+- *Windshield.* A frame with two doors, see *Chest front* below. It leans 50° back in the truck and tips 48° forward to stand on the robot where it always stood.
 - *Abs.* The grille is smaller (28.6 mm high) and its slats run through in one piece, in three groups of three. It stands on the robot exactly where it stood with the old hood.
 - *Flanks.* The headlight blocks swing back on a pivot beside the grille and slide into the bays beside the waist.
 - *Backpack.* The vents, the block between them and the two exhaust posts are one part. It slides 9.8 mm in on two tongues a side, into the room the head has left, so the back is flat.
 - *Exhausts.* Two a side; in the truck they stand in one line behind and beside the cab's rear corner, the same height, the same style.
-  - The rear one is one piece on one slide and one swing arm: low beside the deck in the truck, high beside the head on the robot. The hinge pin is 5 mm thick and 12 mm tall.
-  - The front one (`chim_`, `shoulders_i.exhausts`) stands on the outside of the shoulder on the robot and moves with the arm. Its 5.8 mm pin sits in a socket on the side tank (truck) or in a bracket above the wheel (robot), and clicks in both. **You move it by hand** (steps 35 to 37): the two places are 100 mm apart, further than a hinge can reach. It is the only part of the toy that comes off; it prints in place, in its socket.
+  - The rear one is on one slide and one swing arm: low beside the deck in the truck, beside the head on the robot. The hinge pin is 5 mm thick and 12 mm tall. Its pipe is a part of its own: on the robot it slides 9 mm down into the heat shield and clicks, so the rear pair stands lower. Two lugs at its foot keep it in.
+  - The front one (`chim_`, `shoulders_i.exhausts`) stands on the outside of the shoulder on the robot and moves with the arm. Its 5.8 mm pin sits in a socket on the side tank (truck) or in a bracket above the wheel (robot), and clicks in both. **You move it by hand** (steps 36 to 38): the two places are 100 mm apart, further than a hinge can reach. On the way it turns half a turn about a slanting axis, so its curve points to the back on the robot as in the truck. It is the only part of the toy that comes off; it prints in place, in its socket.
 
 ![The shoulders](renders/model_i_shoulders.jpg)
+
+![The chest front](renders/model_i_doors.jpg)
+
+**Chest front (`doors_i.py`).** After the user's pictures of 2027-01-01 (chest windows, open chest, core). Our own shapes and colours, no emblem.
+- *Doors.* Each half of the windshield is a door on an upright hinge at its outer edge. Glass as large as before (31 x 21 mm); the borders above and below are thicker, and the lower border is cut away in the middle, a stepped notch that leaves room for the abs. In the truck the doors are closed: only the border between them shows, a hairline of 0.3 mm, and a plug on the nose's arm fills the slot in the middle. On the robot they click 9° open, a V. They open to 95° and click there.
+- *Cover.* The hatch over the head is parted across. Its front half is one piece with the light bar. On the robot this piece turns only 53° back (before: the bar folded 180° and left a wide gap) and lies from the windshield to the neck, lamps to the front. It can't be longer: its rear edge has to pass under the chin.
+- *Chamber.* Behind the doors two silver side plates stand on the frame, with vents and a window. They hold the core.
+- *Core* (`core.3mf`, optional). Our own design: a cut white crystal in an orange ring with three clamps, a silver handle on each side; 34 x 12 x 8 mm. It snaps between the side plates right behind the doors, not deep in the chest, as the user asked. It can't stay in the truck: the head lies there.
+- *Clicks.* Doors: a bump on each door's upper edge in two dimples under the header (closed, V), and a cam on the hinge for the open end.
+
+**Soles and heels (`heels_i.py`).** The end of the truck's deck stood upright behind each foot, a flat panel. Now its middle is the foot's sole: it slides 15 mm out on its carriage, swings 270° down and round and lies in the hollow the claws have left, level with the ground. Its last third stays behind the foot as a low heel with the tail lamps. Where the panel was, the back of the foot is sculpted: a silver spine, orange fins on green. Two narrow strips of the old panel stay on the foot; their upper ends are cut back so that the ankle can turn. Two folding plates a foot are gone.
 
 **Shoulders (`shoulders_i.py`).** After the user's pictures of 2027-01-01 (two realistic figures, two drawn ones, one sheet): a combination of them in our colours, without emblem and without a gun.
 - *Block.* 73 mm tall, 35 mm wide with its outer step: a flat plate with a small slot near its top, a silver band across it with two round lamps, an orange lip below. It is the inner half of the hood's side, a skin that stays on the shoulder.
@@ -220,7 +244,7 @@ Six filaments.
 **Limits that remain**
 
 - Kick needs a hand or a prop. It can balance on one foot only when it leans 22° over it, and then it tips at 2°.
-- Lunge tips at 8°, Kneel at 7°: they stand on a flat table, not on a wobbly one. Kneel is a half kneel, its rear knee stays off the floor.
+- Lunge tips at 6.5°, Kneel at 6.9°: they stand on a flat table, not on a wobbly one. Kneel is a half kneel, its rear knee stays off the floor.
 - With both legs straight and close together the claws meet if a foot is turned fully in (30°). One click of leg swing (11°) clears it.
 - With a 6 kg press and a 1 kg sideways shove together the root of the hip pin reaches 29 MPa and the hip's neck 25 MPa, right at the limit; with the press alone 11 and 9 MPa.
 - The two small arms of the back skirt that the torso rests on reach 26 MPa with 1 kg on one of them, also right at the limit.
@@ -228,10 +252,11 @@ Six filaments.
 - Three joints have no click, only friction and hard stops: the outer claws (their two places are 0.8 mm apart), the foot's roll, and the side skirts' flare, which moves with the thigh.
 - The side mirrors, the forearm plates and the tip of the centre plate are fixed now.
 - The finger of the waist lock bends once, at assembly: about 29 MPa for a moment, calculated by hand, not in the stress test.
+- The chest doors hang on 1.5 mm pins. 1 kg on a door's far edge makes 19 MPa, at one corner 31 on a finer grid: open them by hand, don't lift the robot by them.
 - Seams can not vanish: where parts move against each other a hairline of about 0.3 mm stays; on the hood also the outlines of the two small links.
 - The hood's links are small (pins 1.6 mm): 1 kg on the grille with one link alone makes 22 MPa. They have about 9° of play before their click bites; in the truck the hood's front half rests on the tongue of the rear half.
-- On the robot joints still show where it has to bend: elbows, waist, hips and knees, and the two small hinges of the light bar behind the chest's upper edge.
-- The slot in the windshield's centre post stays open (black inside): the nose's arm swings through it.
+- On the robot joints still show where it has to bend: elbows, waist, hips and knees, and the small hinges of the chest cover behind the chest's upper edge.
+- The chest cover ends 2 to 3 mm before the collar: longer, and it would hit the chin on its way.
 - Nothing has been test printed. Print the shoulder link, the hip and one calf plate first.
 
 ---
@@ -931,6 +956,7 @@ Renders:
 
 | Date | Change | Checked |
 |---|---|---|
+| 2027-01-01 | **Chest doors, cover, removable core, soles, exhausts** (user's request with five pictures, then two more for the core's place) | `doors_i.py`: the windshield halves are doors (closed without a gap in the truck, 9° V on the robot, 95° open), thicker upper and lower borders with a notch for the abs, the light bar with the front of the roof as the cover of the head's gap, a core of our own design right behind the doors. `heels_i.py`: the flat panel behind each foot is the sole now, the back of the foot is sculpted. `shoulders_i.py`: the shoulder exhausts' curve points back, the rear pipes sink 9 mm. **The user found a collision I had missed** (headlight against windshield, in the nose's step): the old check looked every 4° only. New fine check, `fine_i.py`: every 0.6 to 1.2 mm of the fastest point, all pairs, left against right too, and all posable joints every 2 to 3°. It found and I removed: folded hood against the arm, hood edge against the arm, grille against the waist, cover against the chin, shin against the new heel strips |
 | 2027-01-01 | **New shoulders after the user's pictures** (`shoulders_i.py`, see above). 46 steps (44 before): the shoulder plates no longer fold, and three short steps move a **second exhaust** a side from the side tank to the shoulder. 91 moving parts as before (two fewer panels, two more exhausts). The hood lost its side hinges and their pockets. | all tests run again: every step, joint and preset pose clear, nothing comes off but the two exhausts that are meant to, 41 and 50 separate bodies, new exhaust 21 MPa, shoulder 17 MPa, cap and mudguard 5 MPa; 3D Builds project: 91 parts, within 0.006 mm. Nothing test printed |
 | 2026-12-31 | **Cheeks as solid blocks; neck and collar after the sheet.** The cheek was one slanted plane: now a front face, a corner and a side with a beam. The mask folds back along the jaw. New neck and collar (see above). | all tests run again: every step and pose clear, nothing comes off, 41 and 50 separate bodies, head 11 MPa, neck 4 MPa; 3D Builds project: 91 parts, within 0.006 mm. Nothing test printed |
 | 2026-12-31 | **Head after the user's own sheet**, 4 % larger. New from crest to nape (see above); orange rings on the neck. The windshield is now hollowed round the head too. | all tests run again: every step and pose clear, nothing comes off, 41 and 50 separate bodies, head 11 MPa; 3D Builds project: 91 parts, within 0.006 mm. Nothing test printed |
