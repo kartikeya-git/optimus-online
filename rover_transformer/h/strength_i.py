@@ -146,9 +146,9 @@ def chain(n):
     return (*OTHER[n], None)
 
 
-AX = dict(slink_=((24.0, 55.7, 40.4), (1, 0, 0)), door_=((34.0, 99.3, 32.6), (1, 0, 0)), shell_=((47.0, 108.8, 0), (0, 0, 1)), latch=None)
-import doors_i as _D, heels_i as _H
-AX.update(wind_=(_D.on(_D.DX, 0, _D.DB), (0, *_D.F.U)), sole_=((21.15, *_H.AX), (1, 0, 0)), lbar=((0, *_D.on(0, _D.BA, _D.BB)[1:]), (1, 0, 0)))
+AX = dict(slink_=((24.0, 64.7, 40.4), (1, 0, 0)), door_=((34.0, 99.3, 32.6), (1, 0, 0)), shell_=((47.0, 108.8, 0), (0, 0, 1)), latch=None)
+import doors_i as _D, heels_i as _H, compact_i as _C
+_y = np.array([0, _C.D, 0]); AX.update(wind_=(tuple(_D.on(_D.DX, 0, _D.DB) + _y), (0, *_D.F.U)), sole_=((21.15, *_H.AX), (1, 0, 0)), lbar=(tuple(np.array([0, *_D.on(0, _D.BA, _D.BB)[1:]]) + _y), (1, 0, 0)))
 
 
 def run(path, names, h0=.8):

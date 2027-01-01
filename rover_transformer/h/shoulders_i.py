@@ -116,9 +116,9 @@ def exhausts(m):
     exhaust_strokes(m)
 
 
-def exhaust_strokes(m):
+def exhaust_strokes(m, back=0.0):
     """by hand: out of the tank, over to the shoulder, down into the bracket. On the way the exhaust turns half a turn about a slanting axis: what was up stays up, and its curve points backwards on the robot as it does on the truck"""
-    c = 2 ** -.5; d = np.array([0, c, -c]); q0 = np.array(XB) + [0, 0, OUT]; q1 = np.array(XF) - [0, OUT, 0]; along = float((q1 - q0) @ d); p = (q0 + q1 - along * d) / 2; S = []
+    c = 2 ** -.5; d = np.array([0, c, -c]); q0 = np.array(XB) + [0, 0, OUT]; q1 = np.array(XF) - [0, OUT - back, 0]; along = float((q1 - q0) @ d); p = (q0 + q1 - along * d) / 2; S = []
     for ph, lab, mv in m.strokes:
         if any(q[1] == 'chim_' for q in mv):
             continue

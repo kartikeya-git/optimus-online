@@ -23,14 +23,14 @@ def one(k):
             X=pl(u)^pl(w); v=X.volume()
             if v>.03: r.append((u,w,round(v,2),np.round(X.transform(np.linalg.inv(q['chest'])[:3].tolist()).bounding_box(),1).tolist()))
     return i,t,r
-import model_i as mi, doors_i as D
-R=P[-1]; lim={q[0]:q[6:9] for q in mi.POSES}; L=[]; DEG=float(sys.argv[3]) if len(sys.argv)>3 else 1.5; FA={'arm':(60,60)}; DO=('rot','wind_',D.on(D.DX,0,D.DB),(0,*D.F.U))
+import model_i as mi, doors_i as D, compact_i as CO
+R=P[-1]; lim={q[0]:q[6:9] for q in mi.POSES}; L=[]; DEG=float(sys.argv[3]) if len(sys.argv)>3 else 1.5; FA={'arm':(60,60)}; DO=('rot','wind_',tuple(np.array(D.on(D.DX,0,D.DB))+[0,CO.D,0]),(0,*D.F.U))
 if not FOLD:
     for k in sys.argv[2].split(','):
         if k=='presets': L+=[('preset '+n,0,v,0) for n,v in mi.PRESETS.items()]
         elif k=='doors':
             # the doors from closed to all the way open, with the arms in every position
-            L+=[(f'doors, arm {a}, elbow {e}',d,{'arm':(a,a),'elbow':(e,e)},d-9) for a in (0,15,30,45,60,75,90) for e in (0,45,90) for d in (0,9,35,65,95)]
+            L+=[(f'doors, arm {a}, elbow {e}',d,{'arm':(a,a),'elbow':(e,e)},d-D.VEE) for a in (0,15,30,45,60,75,90) for e in (0,45,90) for d in (0,D.VEE,35,65,95)]
         else:
             lo,hi,_=lim[k]
             for name,base in (('straight',{'abd':(0,0),'ank_z':(0,0)}),('stance',{})):

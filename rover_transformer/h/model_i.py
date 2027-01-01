@@ -10,7 +10,7 @@ import hips_i
 import arms_i
 
 arms_i.stronger_shoulder(mh)
-import chest_i, stops_i, merge_i, head_i, front_i, doors_i, shoulders_i, heels_i, snap_i, print_i, paint_i
+import chest_i, stops_i, merge_i, head_i, front_i, doors_i, shoulders_i, heels_i, cube_i, compact_i, snap_i, print_i, paint_i
 chest_i.setup(mh)
 from model_h import cyl, box, hull, union, M, DARK, GREY, GREY_D, GREY_L, SILVER, HIP, PIN_R, PIN_C, RATCHET_R, GROOVE_C, HIP_CLICKS, HIP_TEETH, PLATE_Y
 
@@ -126,6 +126,7 @@ POSES = [q if q[0] not in ('twist', 'abd', 'knee', 'ank_x', 'ank_z') else
          {'twist': q[:3] + ((AX[0], mh.CARRIER_Y0, AX[1]),) + q[4:], 'abd': q[:3] + ((AX[0], ABD_Y, 35.5),) + q[4:], 'knee': q[:3] + ((KNEE[0], KNEE[1], KNEE[2]),) + q[4:],
           'ank_x': q[:3] + ((ANK[0], ANK[1], ANK[2]),) + q[4:], 'ank_z': q[:3] + ((ANK[0], ANK[1], ANK[2]),) + q[4:6] + (0, 22, 11)}[q[0]] for q in mh.POSES]
 POSES = [q if q[0] != 'head' else q[:3] + ((0.0, 0.0, head_i.FACE + head_i.AX),) + q[4:] for q in POSES]      # the head turns on the middle of its neck
+POSES = [q if q[0] != 'arm' else q[:3] + ((q[3][0], q[3][1] + compact_i.D, q[3][2]),) + q[4:] for q in POSES]      # the shoulder stands further back (compact_i)
 LOCKS = {'hip': mh.LOCKS['hip'], 'knee': ('klock_', (KEY_OUT, 0.0, 0.0), mh.KNEE_LOCKS)}
 STANCE = mh.STANCE
 # the poses, picked by balance_i.py so that each one stands: hips at 0 or 45, knees at 0, 30 or 60 (their locks hold there), the rest on clicks
@@ -207,7 +208,7 @@ def flat(m):
 def build(cache=None):
     m = from_cache(cache or pack(upper_body())); add_legs(m); hips_i.apply(m); arms_i.apply(m); chest_i.apply(m); stops_i.apply(m); strokes(m)
     merge_i.apply(m, kin.run(m)); m.strokes = merge_i.strokes(m.strokes); flat(m); head_i.apply(m); flat(m); front_i.apply(m); flat(m)
-    doors_i.apply(m); shoulders_i.exhaust_strokes(m); shoulders_i.pipes(m); heels_i.apply(m); flat(m)
+    doors_i.apply(m); shoulders_i.exhaust_strokes(m); shoulders_i.pipes(m); heels_i.apply(m); cube_i.apply(m); flat(m); compact_i.apply(m); flat(m)
     snap_i.apply(m, kin.run(m), pose_moves, {q[0]: q for q in POSES})
     P = kin.run(m); snap_i.free(m, [print_i.lay(m, P, *a[1:])[:2] for a in print_i.PRINTS]); paint_i.apply(m)
     return m

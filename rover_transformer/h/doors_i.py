@@ -17,7 +17,8 @@ s_ = lambda x: -VK * abs(x)
 A0, A1, GAP = -3.6, 26.35, .28              # the doors' lower and upper edge; the gaps
 CUT = ((15.4, A0), (13.3, .6))              # the cut for the abs: half its width at the lower edge, and at its top
 DX, DB = 38.7, -3.95                        # the doors' hinge (X, out of the glass)
-VEE, WIDE = 9.0, 95.0                       # a little open, all open
+VEE, WIDE = 16.0, 95.0                      # a little open (the chest's V: with the glass's own 5 degrees the halves stand 21 degrees back from its keel), all open
+BROW = lambda x: max(13.0 - .335 * abs(x), .3)          # the header's front, out of the glass: a V that the open doors stand under
 KNF = ((7.3, 11.2), (17.3, 21.2))           # the frame's knuckles up the hinge; the door's are between and beside them
 CAM = (230.0, 1.85)                         # the cam's direction on the closed door (0: inwards, 90: out of the glass, 180: outwards) and how far from the hinge its click sits
 BA, BB = 28.4, -3.0                         # the cover's hinge (up, out of the glass)
@@ -41,13 +42,29 @@ def door(old):
     """side A"""
     keep = wedge([(.14, -1), (41, -1), (41, A1), (.14, A1)], -2.05, 5); mid = wedge([(-1, -2), (4.75, -2), (4.75, 27), (-1, 27)], -4, 5); P = [(ev(q ^ keep) - mid, c) for q, c in old]; P = [(q, c) for q, c in P if not q.is_empty()]
     # borders: the one in the middle, the outer one over the hinge, the deep lower one with the cut for the abs
-    Q = [(wedge([(.14, .6), (4.8, .6), (4.8, A1), (.14, A1)], -2.05, .55), 'orange'), (wedge([(1.0, 1.4), (3.9, 1.4), (3.9, A1 - .8), (1.0, A1 - .8)], .5, 1.1), 'orange'),
+    Q = [(wedge([(.14, .6), (4.8, .6), (4.8, A1), (.14, A1)], -2.05, .55), 'orange'), 
          (wedge([(35.9, 1.5), (37.2, 2.0), (40.2, 3.4), (40.2, A1 - .8), (39.6, A1), (35.9, A1)], -2.05, 2.2), 'orange')]
     low = [(CUT[0][0], A0), (32.6, A0), (36.0, -.8), (38.6, 1.9), (40.2, 3.4), (40.2, 5.0), (CUT[1][0] - .4, 1.9), (CUT[1][0], .6)]          # (its outer corner rises: the chest turns over the cab's lower doors)
-    Q += [(wedge(low, -2.05, .7), 'orange'), (wedge([(CUT[0][0] + .9, A0 + .8), (32.3, A0 + .8), (35.2, -.4), (34.6, .7), (CUT[1][0] + 1.4, .7)], .6, 1.25), 'orange'), (wedge([(18, -1.9), (32.0, -1.9), (32.0, -1.35), (18, -1.35)], .9, 3), 'cut')]
+    slab = lambda P, b0: hull([on(x, a, s_(x) + b) for x, a, b in P] + [on(x, a, s_(x) + b0) for x, a, _ in P])          # a facet: its front is not level
+    Q += [(wedge(low, -2.05, .7), 'orange'), (slab([(CUT[0][0] + .6, A0 + .5, 2.0), (32.4, A0 + .5, 2.3), (35.6, -.5, 2.1), (35.3, 1.5, .7), (CUT[1][0] + .8, 1.5, .7), (CUT[1][0] + 1.2, .4, 1.0)], .3), 'orange')]          # the lower border leans back towards the glass
+    Q += [(slab([(CUT[0][0] + 2.0, A0 + .9, 2.7), (CUT[0][0] + 7.5, A0 + .9, 2.75), (CUT[0][0] + 5.6, 2.1, 1.5), (CUT[1][0] + 2.0, 2.1, 1.5)], .3), 'green'), (slab([(26.6, A0 + .9, 2.8), (31.6, A0 + .9, 2.8), (33.6, .9, 1.7), (28.8, .9, 1.7)], .3), 'green'), (wedge([(24.2, -2.1), (25.6, -2.1), (26.9, .6), (25.5, .6)], 1.0, 4), 'cut')]
+    Q += [(slab([(4.0, A1, 1.9), (36.5, A1, 1.9), (36.5, A1 - 2.4, .5), (4.0, A1 - 2.4, .5)], -.6), 'orange')]          # the upper border, sloped the other way
+    for c_, t_ in (((4.6, 2.9), ((11.5, 2.9), (4.6, 7.4))), ((36.1, A1 - 2.0), ((29.2, A1 - 2.0), (36.1, A1 - 6.5))), ((4.6, A1 - 2.0), ((7.6, A1 - 2.0), (4.6, A1 - 5.0))), ((36.1, 2.9), ((32.6, 2.9), (36.1, 6.4)))):          # the window's corners are cut straight, two of them deeper
+        Q.append((wedge([c_, *t_], -2.05, .5), 'orange'))
+    Q += [(slab([(.5, 2.2, .9), (4.4, 2.2, .5), (4.4, A1 - 1.2, .5), (.5, A1 - 1.2, .9), (2.0, 4.0, 1.9), (2.0, A1 - 2.6, 1.9)], -.4), 'orange')]          # an edge up the middle border: the chest's keel
     # a lip behind the seam in the middle; the dark lining inside
     V = layers(Q); W = ev(uni(q for q, _ in V)); P = [(ev(q - W), c) for q, c in P]; P = [(q, c) for q, c in P if not q.is_empty()] + list(V)
     return AR.tint(P, wedge([(.1, -5), (41, -5), (41, 28), (.1, 28)], -2.1, -1.55), 'dark', ('orange',))
+
+
+def light_bar():
+    """the light bar: four flat lamps, and between them a raised block in flat planes"""
+    P = F.bar_shape()[:1]
+    for x in (20.4, 31.2):
+        w = 4.3; P.append((mh.rnd(hull([on(x + k * w, a, b) for k in (1, -1) for a, b in ((31.7, -1.2), (31.7, .75), (32.5, 1.25), (36.2, 1.25), (38.0, -.3), (38.0, -1.5))] + [(x + k * (w - .5), 75.6, 85.0) for k in (1, -1)]), .3), 'black'))
+        P.append((hull([on(x + k * 3.4, a, b) for k in (1, -1) for a, b in ((33.0, .5), (33.2, 1.5), (35.6, 1.5), (35.8, .5))]), 'amber')); P.append((bx(x - .16, x + .16, 60, 80, 78, 90) ^ hull([on(x + k, a, b) for k in (1, -1) for a in (32.6, 36.2) for b in (1.2, 3)]), 'cut'))
+    P.append((hull([on(0, 31.2, 1.6), on(11.5, 31.2, .9), on(13.6, 33.0, -.6), on(0, 34.0, 2.9), on(8.5, 34.0, 2.5)] + [(0, 77.9, 88.6), (8.0, 77.9, 88.4), (12.6, 77.9, 85.2), (0, 77.9, 83), (12.6, 77.9, 83), on(0, 31.2, -2), on(13.6, 31.2, -2)]), 'orange'))
+    P.append((hull([on(x, a, b) for x, a, b in ((2.2, 34.8, 2.2), (7.4, 34.8, 2.0), (6.6, 37.6, 1.6), (2.2, 37.6, 1.8), (2.2, 34.8, 4.2), (7.4, 34.8, 4.2), (6.6, 37.6, 4.2), (2.2, 37.6, 4.2))]), 'cut')); return P
 
 
 def hinge_parts():
@@ -102,7 +119,8 @@ def apply(m):
     thin = M.batch_boolean([DS.translate((np.array(v) * GAP).tolist()) for v in L.SPH[::3]] + [DS], OpType.Add); thin.num_tri(); flat_ = wedge([(-.1, -6), (43, -6), (43, A1 + GAP), (-.1, A1 + GAP)], -2.05 - GAP, 9)
     gone = ev(flat_ + hull([on(x, a, b) for x in (-1, 9.2) for a in (-6, A1 + GAP) for b in (-14, 9)]) + hull([on(x, a, b) for x in (-1, 36.2) for a in (20.5, 40) for b in (-14, -4.7)]) + hull([on(x, a, b) for x in (-1, 43) for a in (BA + 1.9, 40) for b in (-14, 9)]))
     Fp = [(ev(q ^ half) - gone, c) for q, c in old]; Fp = [(q, c) for q, c in Fp if not q.is_empty()]
-    hd = hull([on(x, a, b) for x in (0, 39.6) for a, b in ((A1 + GAP, .3), (29.6, .3), (30.2, -.4), (30.2, -2.6), (29.7, -4.2), (28.6, -4.75), (A1 + GAP, -4.75))]); rail = hull([on(x, a, s_(x) + b) for x in (22.0, 38.0) for a, b in ((.6, -2.05 - GAP), (8.4, -2.05 - GAP), (8.0, -4.6), (1.4, -4.6))]); post = hull([on(x, a, b) for x in (36.35, 38.0) for a, b in ((.6, -5.75), (29.0, -5.6), (29.0, -7.0), (22.0, -7.2), (7.0, -8.2), (1.4, -7.6))]) + hull([on(x, a, b) for x in (36.35, 38.0) for a, b in ((A1 + GAP, -3), (29.5, -3), (29.5, -7), (A1 + GAP, -7))])
+    hd = hull([on(x, a, b) for x in (0, 39.6) for a, b in ((A1 + GAP, .3), (29.6, .3), (30.2, -.4), (30.2, -2.6), (29.7, -4.2), (28.6, -4.75), (A1 + GAP, -4.75))]); brow = hull([on(x, a, b) for x in (0, 38.6) for a, b in ((A1 + GAP, BROW(x)), (A1 + GAP + 1.5, BROW(x)), (30.3, max(BROW(x) - 4.2, .3)), (30.3, -2), (A1 + GAP, -2))])
+    groove = [(hull([on(x, A1 + GAP + k, BROW(x) + b) for x in (7.0, 33.0) for k, b in ((1.9, -2.2), (2.5, -2.2), (1.9, 3), (2.5, 3))]), 'cut')]; rail = hull([on(x, a, s_(x) + b) for x in (22.0, 38.0) for a, b in ((.6, -2.05 - GAP), (8.4, -2.05 - GAP), (8.0, -4.6), (1.4, -4.6))]); post = hull([on(x, a, b) for x in (36.35, 38.0) for a, b in ((.6, -5.75), (29.0, -5.6), (29.0, -7.0), (22.0, -7.2), (7.0, -8.2), (1.4, -7.6))]) + hull([on(x, a, b) for x in (36.35, 38.0) for a, b in ((A1 + GAP, -3), (29.5, -3), (29.5, -7), (A1 + GAP, -7))])
     eye = lambda r, x0, x1: cyl(on(x0, BA, BB), on(x1, BA, BB), r, n=32); leg_ = lambda x0, x1, g=0.0: hull([on(x, a, b) for x in (x0 - g, x1 + g) for a, b in ((BA, BB - 1.6 - g), (BA, BB + 1.6 + g), (33.2, -.9 + g), (33.2, -5.2 - g))])
     slots = ev(uni([eye(1.95, a - .3, b + .3) for a, b in EYES] + [swept(leg_(a, b, 0), AXB, 0, -DOWN, 6.6, .3) for a, b in EYES])); pins = uni([eye(.8, a - 1.2, b + 1.2) for a, b in EYES])
     lg = uni(hull(np.vstack([verts_(rod(2.4, HX, *x, 32)), np.array([(a, y, z) for a in x for y, z in ((56.6, 60.4), (66.5, 60.4), (66.5, 64.5), (62.0, 66.0))])])) for x in ((14.0, 17.0), (23.0, 26.0))); lugway = ev(uni(F.fat(lg.transform(R3(HX, -a)[:3].tolist()), .3) for a in np.arange(0, OPEN + 1.5, 1.5))); lugway = plain(lugway); rail = ev(rail - lugway)
@@ -112,13 +130,14 @@ def apply(m):
     clamp += [(hull([on(x, a + k, s_(x) + b) for x in (22.5, 32.5) for k in (0, .75) for b in (-2.9, 2)]), 'cut') for a in (21.2, 22.9, 24.6)] + [(cyl(on(33.2, 14.0, s_(33) - 4), on(33.2, 14.0, s_(33) - 2.15), 1.1, n=6), 'steelL')]; kb = M.sphere(.6, 20).translate(list(on(17.24, ca, cb + 1.7)))
     lugway = ev(lugway + rod(1.82, HX, 13, 27))          # and the axle's bore
     clamp = [(ev(q - lugway) if c != 'cut' else q, c) for q, c in clamp]; pl = ev(pl - lugway); tab = ev(tab - lugway); grip = ev(grip - lugway)
-    Q = clamp + [(kb, 'steel'), (hd, 'orange'), (rail, 'dark'), (post, 'dark')] + [(q, 'steel') for q in fr]; X = ev(uni(q for q, _ in Q)); Fp = [(ev(q - X), c) for q, c in Fp] + [(ev(q), c) for q, c in layers(Q)]
+    Q = clamp + [(kb, 'steel'), (hd, 'orange'), (brow, 'orange'), *groove, (rail, 'dark'), (post, 'dark')] + [(q, 'steel') for q in fr]; X = ev(uni(q for q, _ in Q)); Fp = [(ev(q - X), c) for q, c in Fp] + [(ev(q), c) for q, c in layers(Q)]
     Fp = [(ev(q - slots - uni(rm) - (swing - uni(fr)) - thin), c) for q, c in Fp] + [(pins, 'steel')]; Fp = [(q, c) for q, c in Fp if not q.is_empty()]
     both = lambda P: [(q, c) for a, c in P for q in (a, mir(a))]
     # ---- the cover: the light bar with its lamps, and the front of the hatch
-    bar = [(ev(q - hull([on(x, a, b) for x in (-50, 50) for a, b in ((20, -12), (20, 5), (30.85, 5), (30.85, -2.9), (29.2, -5.3), (29.2, -12))])), c) for q, c in both(F.bar_shape())]; V, log = clean(bar); R_ = names(rf.pieces); front = bx(-30, 30, 0, SPLIT - .14, 0, 200)
+    bar = [(ev(q - hull([on(x, a, b) for x in (-50, 50) for a, b in ((20, -12), (20, 5), (30.85, 5), (30.85, -2.9), (29.2, -5.3), (29.2, -12))])), c) for q, c in both(light_bar())]; V, log = clean(bar); R_ = names(rf.pieces); front = bx(-30, 30, 0, SPLIT - .14, 0, 200)
     pan = lambda y0, y1, e, z0, z1: hull([(x, y, z) for x, y in ((e * 12.6, y0 + 1), (e * 11.6, y0), (-e * 11.6, y0), (-e * 12.6, y0 + 1), (-e * 12.6, y1 - 1), (-e * 11.6, y1), (e * 11.6, y1), (e * 12.6, y1 - 1)) for z in (z0, z1)])
-    hat = [(hull([(x, y, z) for x in (-13.17, 13.17) for y, z in ((78.3, 82.4), (78.3, F.ROOF), (SPLIT, F.ROOF), (SPLIT, 82.4))]) + bx(-17.3, 17.3, 78.3, SPLIT, F.ROOF - .95, F.ROOF), 'orange')]; hat = layers([(ev(q ^ front), c) for q, c in hat] + [(pan(79.6, 88.4, 1, F.ROOF - .45, 95), 'cut'), (pan(79.58, 88.42, 1, F.ROOF - 1.2, F.ROOF - .45), 'black')]) + [(ev(bx(-13.17, 13.17, 77.6, 78.6, 82.6, 86.3) + bx(-17.3, 17.3, 77.6, 78.6, F.ROOF - .95, 86.3)), 'orange')]
+    ridge = [(hull([(x, y, z) for x, y, z in ((e * 8.0, 77.9, 88.6), (-e * 8.0, 77.9, 88.6), (e * 12.6, 77.9, 86.0), (-e * 12.6, 77.9, 86.0), (e * 6.5, SPLIT - .3, 87.6), (-e * 6.5, SPLIT - .3, 87.6), (e * 11.0, SPLIT - .3, 86.0), (-e * 11.0, SPLIT - .3, 86.0))]), 'orange') for e in (1,)]
+    hat = [(hull([(x, y, z) for x in (-13.17, 13.17) for y, z in ((78.3, 82.4), (78.3, F.ROOF), (SPLIT, F.ROOF), (SPLIT, 82.4))]) + bx(-17.3, 17.3, 78.3, SPLIT, F.ROOF - .95, F.ROOF), 'orange')]; hat = layers([(ev(q ^ front), c) for q, c in hat + ridge] + [(hull([(x, y, z) for x, y in ((-5.0, 80.5), (5.0, 80.5), (4.0, 87.6), (-4.0, 87.6)) for z in (87.3, 95)]), 'cut')]) + [(ev(bx(-13.17, 13.17, 77.6, 78.6, 82.6, 86.3) + bx(-17.3, 17.3, 77.6, 78.6, F.ROOF - .95, 86.3)), 'orange')]
     eyes_ = ev(two(uni([eye(1.65, a, b) + leg_(a, b) for a, b in EYES])) - two(uni([eye(1.1, a - 2, b + 2) for a, b in EYES]))); still = F.grow(m.parts['head'].solid + m.parts['neck'].solid, .36); still.num_tri()
     K = [(eyes_, 'orange')] + [(q - eyes_, c) for q, c in list(V) + hat]; K = [(ev(q - still - bx(-60, 60, 70, 100, 50, 82.0)), c) for q, c in K]; K = [(q, c) for q, c in K if not q.is_empty()]
     # on the robot its rear edge follows the collar
@@ -130,7 +149,7 @@ def apply(m):
         m.add('wind_' + sd, 'pec', [(f(q), F.hd.mh_c(c)) for q, c in Dp], 'windshield door'); put(m, 'wind_' + sd, P=[(f(q), c) for q, c in Dp])
     # ---- the neighbours make room: everything on the frame tips over the cab's front as one piece
     tipping = []
-    for q in [hd, rail, post, pl, tab] + grip.decompose() + fr + dr:
+    for q in [hd, brow, rail, post, pl, tab] + grip.decompose() + fr + dr:
         tipping += [plain(ev(swept(plain(M.hull(ev(q))), HX, 0, OPEN + .6, 6.0, .3)))]
     DL = (DS ^ hull([on(x, a, b) for x in (-1, 42) for a in (-6, 2.5) for b in (-9, 3)])) + (DS ^ hull([on(x, a, b) for x in (36.6, 42) for a in (-6, 28) for b in (-9, 3)]))
     tipping += [swept(M.hull(d), HX, 0, OPEN + .6, 6.0, .3) for x0, x1 in ((0, 12.5), (12.5, 20), (20, 30), (30, 42)) for d in (DL ^ bx(x0, x1, 0, 200, 0, 200)).decompose() if d.volume() > .05]; tip = ev(two(uni(tipping)))

@@ -6,6 +6,7 @@ import manifold3d as m3d
 import kin
 import arms_i as AR
 import doors_i as DR
+import compact_i as CO
 import leg_exact as L
 from chest_i import C
 from legs_i import M
@@ -44,8 +45,9 @@ SNAPS = [
     ('toe_', 'robot', True, (36.3, 244.46, 40.94), (-1.0, 0.0, 0.0), 0.95),
     ('bump_', 'truck', False, (34.0, 8.07, 23.21), (-1.0, 0.0, 0.0), 0.95),
     ('bump_', 'robot', True, (28.3, 7.28, 10.08), (-1.0, -0.0, 0.0), 0.95),
-    ('vent_', 'robot', False, (23.0, 15.57, 23.59), (1.0, 0.0, -0.0), 0.95),
-    ('crown_', 'robot', False, (29.19, 68.65, 31.75), (-0.0, 0.0, -1.0), 0.95),
+    ('vent_', 'both', False, (21.4, 26.24, 27.16), (1.0, 0.0, 0.0), 0.95),
+    ('crown_', 'robot', False, (15.42, 21.2, 50.93), (0.03, -0.075, 0.997), 0.95),
+    ('pack', 'both', True, (14.89, 106.51, 68.9), (0.0, 0.0, 1.0), 0.95),
     ('shell_', 'truck', True, (45.95, 79.53, 27.36), (0.025, 1.0, -0.0), 0.95),
     ('door_', 'truck', False, (34.3, 96.95, 34.88), (1.0, 0.0, 0.0), 0.95),
     ('door_', 'robot', False, (34.3, 101.91, 30.42), (1.0, -0.0, -0.0), 0.95),
@@ -60,7 +62,7 @@ SNAPS = [
     ('anklb_', 'pose ank_x', True, (27.8, 220.3, 29.89), (-1.0, -0.0, -0.0), 0.7),
 ]
 NARROW = ('bskirt_', 'shell_', 'wind_')                       # their two places are about 1 mm apart: tighter dimples, or the ridge between them is gone
-PAIR = ('spine', 'grille', 'hood', 'neck', 'roof', 'lbar')          # parts in the middle get a second snap, mirrored
+PAIR = ('spine', 'grille', 'hood', 'neck', 'roof', 'lbar', 'pack')          # parts in the middle get a second snap, mirrored
 
 
 def change(m, name, add=None, cut=None):
@@ -83,7 +85,7 @@ def apply(m, poses, pose_moves, joints):
             if x[1] not in way or way[x[1]][-1][0] != i:
                 way.setdefault(x[1], []).append((i, s[2]))
     for name, tag, on_part, p, n, R, *other in SNAPS:
-        c = name + 'A' if name.endswith('_') else name; par = (other or [m.parts[c].parent])[0]; moves = way.get(c, []) + (way.get(m.parts[c].parent, []) if other else []); p, n = np.array(p, float), np.array(n, float); deep = DEEP if R > .6 else .13
+        c = name + 'A' if name.endswith('_') else name; par = (other or [m.parts[c].parent])[0]; moves = way.get(c, []) + (way.get(m.parts[c].parent, []) if other else []); p, n = np.array(p, float), np.array(n, float); p = CO.at(c if on_part else par, p); deep = DEEP if R > .6 else .13
         if tag.startswith('pose'):
             q = joints[tag[5:]]; at = lambda v: rel(kin.apply(m, poses[-1], pose_moves({**zero, tag[5:]: (v, v)}), 1.0), c); rests = [at(v) for v in np.arange(q[6], q[7] + .1, q[8])]; path = []
         elif tag.startswith('rests'):
