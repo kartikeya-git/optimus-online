@@ -6,6 +6,7 @@ import model_h as mh
 import leg_exact as L
 import arms_i as AR
 import chest_i as CH
+import shoulders_i
 import head_i as hd
 from manifold3d import Manifold as M, Mesh64, OpType
 from leg_exact import hull, cyl, uni
@@ -228,8 +229,6 @@ WMID = lambda y: float(np.interp(y, [2, 24], [15.9, 17.75]))
 GK = (9.6, 13.0)                            # the hood's eyes on the grille's hinge (X)
 STEP = (72, 128, 176, 236, 304, 360)        # corners of a hinge's edge: flat bevels, all inside the circle it turns in (angle 180: forward, 90: up)
 KNUCK = (90, 60, 30, 0, 330, 300, 270, 240, 210, 180, 150, 120)
-CS = 9.0                                    # the fender's second eye wears, from here on along the axis, an inlay that closes its opening in the edge of the hood's middle
-INL = lambda g=0.0: [(17.95 - g, 50), (17.95 - g, 56.0), (18.75 - g * .6, FZ + BR + g), (23.3 + g * .6, FZ + BR + g), (24.2 + g, 55.9), (24.2 + g, 50)]          # its outline from the side (Y, Z)
 LIP, TNG = .7, .95                          # a panel's lip over the seam is this thick; the tongue under it ends this far below the surface
 un = lambda u, n: (FOLD[0] + (u - SLOPE * n) / (1 + SLOPE ** 2) ** .5, FOLD[1] + (n + SLOPE * u) / (1 + SLOPE ** 2) ** .5)          # along the hood and square to it, from FOLD -> (Y, Z)
 AR_, AF_ = un(ARM, -ARM), un(-ARM, -ARM)     # the link's axis under the rear half, under the front half
@@ -275,8 +274,6 @@ def nose(m):
     under_lip = barrel(g, GR + .3, ((-1, GK[0] - .15), (GK[1] + .15, 14.95))) + hull([(x, y, z) for x in (-1, 14.95) for y, z in ((g[0] - 4, 50), (g[0] - 4, g[1] + .1), (g[0] - GR - .3, g[1] + .1), (g[0], g[1] - 1.0), (g[0] + 1.2, 54.0), (g[0] + 1.2, 50))])
     eyes = hull([(x, y, z) for x in GK for y, z in ((g[0] + 3.0, 54.3), (g[0] + 3.0, 57), (g[0], g[1] + 1.9), (g[0] + 1.0, 54.3))]) + rod(GR, g, *GK)
     body = [(plate, 'orange'), (band(0, f[0] + 2), 'cut'), (rod(2.72, AR_, -1, 30), 'cut'), (rod(3.35, AR_, 7.3, 14.3) ^ pr(7, 15, [(-9, -9), (9, -9), (-9, -SINK - LIP), (9, -SINK - LIP)]), 'cut'), (slot(-1), 'cut'), (turn(AF_), 'cut'), (bore(AF_), 'cut'), (under_lip, 'cut'), (eyes, 'orange'), (rod(GP + .27, g, GK[0] - 1, GK[1] + 1), 'cut')]
-    # room for the eyes that the side panels carry in under it: they leave it aslant to their axis
-    pk = lambda x, t0: [(x, yax(x) + t, z) for t, z in ((t0, 50), (1.85, 50), (1.85, FZ + .4), (t0, FZ + .7), (1.0, FZ + BR + .28), (t0 + .8, FZ + BR + .28))]; body += [(hull(pk(IK[0] * AXD[0] + 5.6, -1.8) + pk(14.6, -3.75)), 'cut'), (hull([(x, y, z) for x in (14.1, 30) for y, z in INL(.25)]), 'cut')]
     V, log = clean(both(body)); m.log['hood'] = log; put(m, 'hood', P=list(V)); hd_ = m.parts['hood'].solid
     # --- the grille: the frame and slats as they were; over them the nose
     old = bx(-60, 60, -20, 60, 52.35, 80) + bx(-60, 60, 1.7, 60, 47.6, 80) + two(bx(16.05, 60, 1.0, 60, 46.8, 80)); G_ = [(q - old, c) for q, c in names(m.parts['grille'].pieces)]; G_ = [(q, c) for q, c in G_ if not q.is_empty()]
@@ -307,20 +304,7 @@ def fits(m, poses):
 
 
 # ------------------------------------------------------------------ the sides: hood panels, front edge over the headlights
-# The two panels of a side fold on an axis in their surface. Its eyes all stand under the hood's middle.
-AX0, AXD, AXN, FZ = AR.F0, AR.FD, AR.FN, AR.FZ
-IK = (0.5, 2.8, 3.1, 8.4, 8.7, 12.4)       # along the axis: the fender's first eye, the panel's, the fender's second: all under the hood's middle
-WP, WB = ((1.4, 4), (7.5, 10.8)), ((1.1, 2.9), (8.6, 11.1))        # the panel's pins, their bores in the fender's eyes
-yax = lambda x: float(AX0[1] + (x - AX0[0]) * AXD[1] / AXD[0])
-
-
-def arod(r, s0, s1, n=40):
-    return cyl(AR.at(s0, 0, FZ), AR.at(s1, 0, FZ), r, n=n)
-
-
-def aedge(r, s0, s1, corners=STEP):
-    return hull([AR.at(s, r * np.cos(np.radians(t)), FZ + r * np.sin(np.radians(t))) for s in (s0, s1) for t in corners])
-
+FZ = AR.FZ
 
 # the truck gets wider in front: what lies outside x = 43 is drawn out, the wheel moves out as it is
 WIDE = 6.0
@@ -339,51 +323,6 @@ def wider(m):
         fe = m.parts['fender_' + suf]; P = names(fe.pieces) + [(q, c) for q, c in zip(col, cc) if not q.is_empty()]; hub = f(rod(9.5, mh.SHT, 30.6, 31.35 + WIDE - .9, 64) + rod(5.0, mh.SHT, 31, 31.4 + WIDE, 48)); W = uni(q for q, _ in P); put(m, 'fender_' + suf, P=P + [(hub - W, 'dark')])
 
 
-def sides(m):
-    """the hood's side: two large planes that meet in a hairline"""
-    mir = lambda q: q.mirror([1, 0, 0]); front = AR.slab(-40, 90, -60, -.13, 0, 90); rear = AR.slab(-40, 90, .13, 80, 0, 90); plan = lambda e: [(-1, -5), (WMID(0) + e, -5), (WMID(2) + e, 2), (WMID(24) + e, 24), (WMID(24) + e, 70), (-1, 70)]
-    s0, s1 = (18.0 - 6) / AXD[0], (50.45 - 6) / AXD[0]; T = lambda s, t, z: AR.at(s, t, z); XO = 50.6; Z1 = FZ - .1; XC, XB = 47.4, 15.6          # (the headlights' corner; the ledge under the hood's middle starts here)
-    mid = ev(hull([(x, y, z) for x, y in plan(.3) for z in (UNDER, 90)]) - (hull([(x, y, z) for x, y in plan(3) for z in (UNDER - 1, Z1 - .02)]) - hull([(x, y, z) for x, y in plan(-2.35) for z in (40, 90)]))); room = bx(12, XC + .28, -10, 9.3, 28.4, 47.12)
-    seat = lambda c: uni(arod(BR + c, *IK[i:i + 2]) for i in (0, 2, 4))
-    # --- fender: everything above z = 47.1 in front of the fold is new; a tongue along the fold carries the panel's lip
-    old = front ^ bx(3, 47.3, -5, 31, 47.1, 70) + hull([(x, y, z) for x in (3, 60) for y, z in ((-5, 47.1), (22, 47.1), (22, 70), (-5, 70))]); old = ev(old + room)
-    slope = hull([(XB, 1.0, 52.6), (30, 1.0, 51.4), (XC, 1.0, 50.0), (XO, 4.7, 49.8), (XO, yax(XO) - .13, Z1), (XB, yax(XB) - .13, Z1), (XB, 8, 53.8)] + [(x, y, 47.15) for x, y in ((XB, 1.4), (XC - .2, 1.4), (XO, 5.1), (XO, yax(XO) - .13), (XB, yax(XB) - .13))])
-    tongue = hull([T(s, t, z) for s in (12.9, s1 - .2) for t, z in ((-.6, 47.3), (1.2, 47.3), (1.2, Z1 - TNG), (-.6, Z1 - TNG))])
-    low = hull([(x, y, z) for x, y in ((5.6, 9.6), (5.6, yax(5.6) - .3), (16.6, yax(16.6) - .3), (16.6, 9.0), (8.0, 9.0)) for z in (47.0, UNDER)])
-    fe = lambda a, b: arod(BR, a, b) + hull([T(s, t, z) for s in (a, b) for t, z in ((-3.4, 47.2), (.5, 47.2), (.5, FZ - BR - .3), (-3.4, FZ - BR - 1.0))]) + hull([T(s, t, z) for s in (a, b) for t, z in ((-1.4, FZ - BR - .5), (.6, FZ - BR - .5), (.7, FZ - 1.2), (-.95, FZ - 1.2))])
-    fr = lambda a, b: arod(BR + .3, a - .3, b + .3) + AR.slab(a - .3, b + .3, -4.7, .8, 46.9, FZ - .8)
-    # the fender's second eye wears a cover that closes the pocket it stands in, flush with the hood's middle
-    out_ = deck([(FOLD[0] + 4, FOLD[1] - SINK + SLOPE * 4), (4.0, FOLD[1] - SINK + SLOPE * (4.0 - FOLD[0]))], 50, 0, WMID, .9); wall = lambda q: ev(q ^ out_)
-    cover = wall(hull([(x, y, z) for x in (12, 22) for y, z in INL() if z > 55] + [(x, y, z) for x in (12, 22) for y, z in ((17.95, 53.6), (21.3, 53.6), (24.2, 54.6))]) ^ AR.slab(CS, 20, -20, 20, 40, 80)); cover_room = AR.slab(CS - .25, 14.5, -5.2, 5.0, FZ - 2.0, 70)
-    # the front corner: the slatted side lens and its frame; the seam to the headlight runs down the corner's edge
-    corner = hull([(x, y, z) for x, y in ((XC + .3, 1.5), (57.3, 12.6), (57.3, 22.5), (XC + .3, 22.5)) for z in (28.95, 45.4)] + [(XC + .3, 2.2, 47.2), (56.4, 13.2, 46.6), (56.4, 22.5, 46.6), (XC + .3, 22.5, 47.2)])
-    d = np.array([57.3 - XC, 12.6 - 1.1]) / np.hypot(57.3 - XC, 12.6 - 1.1); nn = np.array([d[1], -d[0]]); m.CORNER = lens = lambda u0, u1, b0, b1, z0, z1: hull([(XC + d[0] * u + nn[0] * b, 1.1 + d[1] * u + nn[1] * b, z) for u in (u0, u1) for b in (b0, b1) for z in (z0, z1)])
-    F = [(slope, 'orange'), (tongue, 'orange'), (low, 'orange'), (seat(.3), 'cut'), (corner, 'orange'), (lens(-1, 14.2, -1.6, .5, 35.2, 46.1) ^ bx(XC + .3, 60, 0, 60, 0, 60), 'silver'), (lens(1.6, 13.0, -.5, 3, 36.6, 44.8), 'cut'), (lens(1.6, 13.0, -1.4, -.5, 36.6, 44.8), 'black')]
-    F += [(lens(1.6, 13.0, -1.4, .22, 37.0 + 1.62 * i, 37.95 + 1.62 * i), 'amber') for i in range(5)] + [(fe(*IK[:2]) + wall(fe(*IK[4:])) + cover, 'orange'), (uni(arod(PR + .27, a, b) for a, b in WB), 'cut')]
-    # --- panel: its underside (the robot's shoulder) stays, its top is new
-    sb = (XB - 6) / AXD[0]; lid_ = hull([T(sb, .13, Z1), T(s1, .13, Z1), (XB, 48.8, 58.0), (30.0, 48.8, 57.8), (46.0, 48.5, 56.4), (50.45, 48.4, 55.4)] + [(x, y, 53.9) for x, y in ((XB, 48.8), (43.0, 48.5))] + [T(sb, .13, 50.4), T(s1, .13, 50.4), (XB, 45.2, 50.4), (43.0, 45.2, 50.4), (50.45, 48.4, 50.4)])
-    flange = hull([(x, y, z) for x, y in ((47.3, yax(47.3) + 1.2), (50.45, yax(50.45) + 1.2), (50.45, 48.4), (43.0, 48.4), (43.0, 46.4)) for z in (47.9, 53.0)])
-    lowp = hull([(x, y, z) for x, y in ((5.6, yax(5.6) + .3), (5.6, 37), (10.5, 44.4), (18.2, 45.2), (18.2, yax(18.2) + .3)) for z in (49.5, UNDER)])
-    lip = hull([T(s, t, z) for s in (12.6, s1 + 2) for t, z in ((-1, 40), (1.5, 40), (1.5, Z1 - LIP), (-1, Z1 - LIP))])
-    we = lambda a, b: arod(BR, a, b) + hull([T(s, t, z) for s in (a, b) for t, z in ((.3, FZ - 1.2), (1.2, FZ - .8), (2.6, 53.5), (2.6, 50.0), (.3, 50.0))])
-    W = [(lid_, 'orange'), (flange - bx(40, 48.4, 31.0, 38.4, 46, 49.1), 'orange'), (lowp, 'orange'), (lip, 'cut'), (we(*IK[2:4]), 'orange'), (fr(*IK[:2]) + fr(*IK[4:]) + (cover_room ^ bx(0, WMID(24) + .3, 0, 60, 0, 90)), 'cut'), (uni(arod(PR, a, b) for a, b in WP), 'steel')]
-    # (over the eyes the panels end lower: the hood's middle lies there; the eyes themselves reach up into it)
-    eyes_ = ev(uni([arod(PR + .02, WP[0][0], WP[1][1]), wall(seat(.02)), fe(*IK[:2]), wall(fe(*IK[4:])), we(*IK[2:4]), cover])); mid = ev(mid - eyes_)
-    pw = m.parts['wing_A']; pf = m.parts['fender_A']; upw = ev(rear ^ (bx(3, 60, 10, 60, 50.4, 70) + bx(42.9, 60, 44, 60, 47.0, 70) + bx(47.2, 60, 10, 60, 47.0, 70))); hingew = ev(AR.slab(-10, 46, -9, 5.4, 47.05, 70)); old = ev(old + lens(-3, 16, -1.7, 12, 28.4, 47.2))
-    A = [(q - upw - hingew, c) for q, c in names(pw.pieces)]; V, log = clean(W + [(mid, 'cut')]); Y = ev(uni(q for q, _ in V)); m.log['wing_A'] = log; A = [(q - Y - lip, c) for q, c in A]; fillw = ev((AR.slab(s0 - 14, s1, .2, 5.4, 48.9, 50.6) ^ bx(5.6, 47.2, 0, 60, 0, 90)) - Y - fr(*IK[:2]) - fr(*IK[4:]) - lip); A = [(q, c) for q, c in A if not q.is_empty()] + [(fillw, 'orange')] + list(V)
-    gr = bx(-1, 16.25, -20, 6.1, 44, 70); B = [(q - old - hingew, c) for q, c in names(pf.pieces)]; V, log = clean(F + [(mid, 'cut'), (gr, 'cut'), (room, 'cut')]); Y = ev(uni(q for q, _ in V)); m.log['fender_A'] = log; fillf = ev((AR.slab(-10, s1 + .3, -9, -.13, 45.7, 47.4) ^ bx(5.6, 47.4, 9.6, 60, 0, 90)) - Y); B = [(q - Y - fillf, c) for q, c in B]; B = [(q, c) for q, c in B if not q.is_empty()] + [(fillf, 'orange')] + list(V)
-    for n, P in (('wing', A), ('fender', B)):
-        put(m, n + '_A', P=P); put(m, n + '_B', P=[(mir(q), c) for q, c in P])
-
-
-def corners(m):
-    """behind the hood's side the mudguard fills the corner up to the cab"""
-    q = mh.rnd(hull([(35.2, 49.1, 57.0), (45.6, 49.1, 55.7), (50.6, 49.1, 53.9), (35.2, 57.2, 55.9), (43.6, 57.2, 54.2), (50.6, 57.2, 50.6)] + [(x, y, 46.6) for x in (35.2, 50.6) for y in (49.1, 57.2)]), .2)
-    zone = bx(34.6, 60, 48.4, 56.9, 47.2, 70)
-    for suf in 'AB':
-        f = (lambda q: q) if suf == 'A' else (lambda q: q.mirror([1, 0, 0])); n = 'crown_' + suf; J = [(ev(a - f(zone)), 'orange' if c == 'dark' else c) for a, c in names(m.parts[n].pieces)]; W = f(q); put(m, n, P=[(ev(a - W), c) for a, c in J if not a.is_empty()] + [(W, 'orange')])
-
-
 # ------------------------------------------------------------------ headlights
 def lamps(m):
     """two square lenses in a bright frame; the frame and a third, slatted lens run round the corner onto the fender"""
@@ -400,7 +339,7 @@ def lamps(m):
         put(m, 'lamp_' + suf, P=[(q if suf == 'A' else q.mirror([1, 0, 0]), c) for q, c in W])
     v0 = verts(m.parts['lamp_A'].solid); v0 = v0[v0[:, 0] > 36]; at_ = lambda a: (lambda T: v0 @ T[:, :3].T + T[:, 3])(AR.about((CH.FX, CH.FY, 0), (0, 0, 1), a)); tip = uni(hull(np.vstack([at_(a), at_(a + 6)])) for a in range(0, 90, 6))
     tip = ev(M.batch_boolean([tip.translate((np.array(d) * .33).tolist()) for d in ((0, 0, 0), (1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, 0, 1), (0, 0, -1))], OpType.Add).translate([-(mh.SH_OUT + mh.SH_TEL), 0, 0]))
-    for n in ('fender_', 'vent_'):
+    for n in ('fender_', 'vent_', 'crown_'):
         for suf in 'AB':
             put(m, n + suf, cut=tip if suf == 'A' else tip.mirror([1, 0, 0]))
 
@@ -426,7 +365,7 @@ def bumper(m):
     P += [(H([(14.8, -3.0, 16.6), (18.2, -2.4, 16.6), (16.4, -5.6, 9.2), (19.8, -5.0, 9.2), (14.8, 2.0, 16.6), (18.2, 2.0, 16.6), (16.4, .8, 9.0), (19.8, .8, 9.0), (16.4, -5.4, 12.0), (19.8, -4.8, 12.0)], .35), 'silver'), (cyl((.12, -3.9, 10.9), (17.0, -3.9, 10.9), 1.55, n=36), 'silver'), (cyl((18.4, -5.9, 10.9), (18.4, -4.0, 10.9), 1.0, n=6), 'steel')]
     low = [(q ^ bx(-5, 60, -8, 40, 8.9, 28.5), c) if c != 'cut' else (q, c) for q, c in P]
     # nothing of it reaches further from the hinge than the old one did, in front of the wheel nothing stands behind y = 17
-    c = (8.4, 14.8); fe = m.parts['fender_A'].solid ^ bx(-1, 60, 3, 28, 4, 30); fe = ev(fe).simplify(.04); W = [d for x0 in range(0, 60, 6) for y0 in (3, 9, 15, 21) for d in (fe ^ bx(x0, x0 + 6.02, y0, y0 + 6.02, 0, 40)).decompose() if d.volume() > .02]
+    c = (8.4, 14.8); fe = (m.parts['fender_A'].solid + m.parts['crown_A'].solid) ^ bx(-1, 60, 1, 28, 4, 30); fe = ev(fe).simplify(.04); W = [d for x0 in range(0, 60, 6) for y0 in (3, 9, 15, 21) for d in (fe ^ bx(x0, x0 + 6.02, y0, y0 + 6.02, 0, 40)).decompose() if d.volume() > .02]
     way = ev(uni(swept(M.hull(d) if M.hull(d).volume() < 1.6 * d.volume() else d, c, 0, -180, 12, .28) for d in W)); low = [(q, k) if k == 'cut' else (ev(q - way), k) for q, k in low]
     V, log = clean([(q, c) for q, c in low if not q.is_empty()]); X = uni(q for q, _ in V); X.num_tri(); m.log['bump_A'] = log; A = [(q - X, c) for q, c in back]; A = [(q, c) for q, c in A if not q.is_empty()] + list(V)
     for n in 'AB':
@@ -531,7 +470,7 @@ def strokes(m):
 def apply(m):
     m.LBAX = next(q[2][1:] for _, _, mv in m.strokes for q in mv if q[1] == 'lbar' and q[0] == 'rot'); 
     import kin, time
-    for f in (cab_top, nose, wider, sides, corners, lamps, bumper, shields, deck_hinges, strokes, lambda m: fits(m, kin.run(m)), lambda m: cowl(m, kin.run(m))):
+    for f in (cab_top, nose, wider, shoulders_i.sides, lamps, bumper, shields, shoulders_i.exhausts, deck_hinges, strokes, lambda m: fits(m, kin.run(m)), lambda m: cowl(m, kin.run(m))):
         t = time.time()
         if f.__name__ == '<lambda>':
             for p in m.parts.values():
