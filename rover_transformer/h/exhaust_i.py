@@ -85,6 +85,8 @@ def apply(m):
     if N is not None:
         put(m, 'bplate', P=big([(plain(ev(q - N)), c) for q, c in names(m.parts['bplate'].pieces)]))
     m.log['back plate'] = (round(v), round(m.parts['bplate'].solid.volume()))
+    import hands_i; hands_i.close(m)          # the forearm's side panel becomes one piece with the tank, now that the exhausts have their places
+
 
 
 def back_plate():

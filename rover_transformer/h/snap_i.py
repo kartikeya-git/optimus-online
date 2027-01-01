@@ -109,12 +109,23 @@ def apply(m, poses, pose_moves, joints):
                 on = lambda k: k[:-1] + s if k.endswith('_A') else k; change(m, on(A), cut=f(D)); change(m, on(B), add=f(bump))
 
 
+def tight(c, o, lo, hi, side=7.0):
+    """where the two come closer than .092: small boxes, found by halving the big one again and again -> [(box, what of o is in it and .35 round it)]. (Growing o over the whole common box took over 12 GB where two large parts are neighbours.)"""
+    cube = lambda a, b: M.cube((b - a).tolist()).translate(a.tolist()); c = c ^ cube(lo - .35, hi + .35); o = o ^ cube(lo - .35, hi + .35)
+    if c.is_empty() or o.is_empty() or c.min_gap(o, .1) >= .092:
+        return []
+    if (hi - lo).max() <= side:
+        return [(cube(lo, hi), o)]
+    k = int(np.argmax(hi - lo)); mid = (lo[k] + hi[k]) / 2; h1, l2 = hi.copy(), lo.copy(); h1[k] = l2[k] = mid; return tight(c, o, lo, h1, side) + tight(c, o, l2, hi, side)
+
+
 def free(m, prints):
     """in the place it is printed in nothing may touch, or it would fuse: where a bump of another rest still grazes a face there, the face gets a hollow.
     prints: [(parts, their places)]"""
+    from front_i import plain          # (without the history of their cuts: with it every look at a pair works that off again)
     spots = []
     for N, T in prints:
-        S = {n: m.parts[n].solid.transform(T[n][:3].tolist()) for n in N}; B = {n: np.array(s.bounding_box()) for n, s in S.items()}
+        S = {n: plain(m.parts[n].solid.transform(T[n][:3].tolist())) for n in N}; B = {n: np.array(s.bounding_box()) for n, s in S.items()}
         for i, a in enumerate(N):
             for b in N[i + 1:]:
                 if not ((B[a][:3] - .1 < B[b][3:]).all() and (B[b][:3] - .1 < B[a][3:]).all()):
@@ -128,15 +139,18 @@ def free(m, prints):
                     change(m, c, cut=g.transform(np.linalg.inv(T[c])[:3].tolist())); spots.append((a, b, round(w.volume(), 3)))
     # and nothing may come closer than .1: a hair's breadth fuses too. The nearer face is set back to .17, only where it is that close
     for N, T in [*prints, *prints]:                          # (twice: the first pass leaves a hair at the ends of long edges)
-        S = {n: m.parts[n].solid.transform(T[n][:3].tolist()) for n in N}; B = {n: np.array(s.bounding_box()) for n, s in S.items()}
+        S = {n: plain(m.parts[n].solid.transform(T[n][:3].tolist())) for n in N}; B = {n: np.array(s.bounding_box()) for n, s in S.items()}
         for i, a in enumerate(N):
             for b in N[i + 1:]:
                 if not ((B[a][:3] - .1 < B[b][3:]).all() and (B[b][:3] - .1 < B[a][3:]).all()) or S[a].min_gap(S[b], .1) >= .092:
                     continue
-                c, o = (a, b) if m.parts[a].solid.volume() > m.parts[b].solid.volume() else (b, a); fat = lambda r, zone: M.batch_boolean([(S[o] ^ zone).translate((np.array(d) * r).tolist()) for d in L.SPH], m3d.OpType.Add)
-                bc, bo = B[c], B[o]; zone = AR.bx(*[v for k in range(3) for v in (max(bc[k], bo[k]) - 1, min(bc[k + 3], bo[k + 3]) + 1)]); near = fat(.092, zone) ^ S[c]; near.num_tri()
-                boxes = [M.cube((np.array(d.bounding_box())[3:] - np.array(d.bounding_box())[:3] + .3).tolist()).translate((np.array(d.bounding_box())[:3] - .15).tolist()) for d in near.decompose()]
-                if not boxes:
+                c, o = (a, b) if m.parts[a].solid.volume() > m.parts[b].solid.volume() else (b, a); bc, bo = B[c], B[o]; cuts = []
+                for z, so in tight(S[c], S[o], np.array([max(bc[k], bo[k]) - 1 for k in range(3)]), np.array([min(bc[k + 3], bo[k + 3]) + 1 for k in range(3)])):
+                    fat = lambda r: M.batch_boolean([so.translate((np.array(d) * r).tolist()) for d in L.SPH], m3d.OpType.Add); near = fat(.092) ^ S[c] ^ z; near.num_tri()
+                    boxes = [M.cube((np.array(d.bounding_box())[3:] - np.array(d.bounding_box())[:3] + .3).tolist()).translate((np.array(d.bounding_box())[:3] - .15).tolist()) for d in near.decompose()]
+                    if boxes:
+                        g = M.batch_boolean(boxes, m3d.OpType.Add) ^ (fat(.17) + fat(.08)); g.num_tri(); cuts.append(g)
+                if not cuts:
                     continue
-                g = M.batch_boolean(boxes, m3d.OpType.Add) ^ (fat(.17, zone) + fat(.08, zone)); change(m, c, cut=g.transform(np.linalg.inv(T[c])[:3].tolist())); S[c] = m.parts[c].solid.transform(T[c][:3].tolist()); spots.append((a, b, 'set back'))
+                g = M.batch_boolean(cuts, m3d.OpType.Add); change(m, c, cut=g.transform(np.linalg.inv(T[c])[:3].tolist())); S[c] = plain(m.parts[c].solid.transform(T[c][:3].tolist())); spots.append((a, b, 'set back'))
     return spots

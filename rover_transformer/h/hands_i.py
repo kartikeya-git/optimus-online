@@ -1,6 +1,6 @@
 """Hands and gauntlets (user, 2027-01-01). Hand: four fingers, each in three flat segments round a 5 mm grip hole, a thumb across them, an armoured back, a wrist; drawn inside the old fist's outline, so it still slides in and out of the forearm.
 The hole is plain and round, for toy accessories (it runs from front to back when the arm hangs).
-Gauntlet (after the user's three pictures): a long angular side panel with slanted windows swings out from the wrist, and a plate that lay behind it folds across the gap in front. In the truck both lie flat on the side tank. Runs before exhaust_i, in the drawing of compact_i. Side A, as in the truck."""
+Gauntlet: a long angular side panel with slanted windows, flat on the forearm and one piece with it (the side tank in the truck). Runs before exhaust_i, in the drawing of compact_i. Side A, as in the truck."""
 import numpy as np
 import front_i as F
 import free_i
@@ -28,65 +28,50 @@ def hand(old):
     big = plain(max(ev(uni(q for q, _ in P)).decompose(), key=lambda d: d.volume())); return [(plain(q), c) for q, c in ((ev(q ^ big), c) for q, c in P) if q.num_tri()]
 
 
-SX, SY, SWING = 47.7, 134.6, 16.0            # the side panel's hinge at the wrist (X, Y) and how far it swings out
-FX, FZ, FOLD = 45.1, 30.0, 90.0              # the front plate's hinge along the panel's front edge (X, Z), and its turn
-SEG1 = ((10.6, 14.0), (27.9, 31.3))          # the forearm's knuckles on the first (Z); the panel's is between
-SEG2 = ((84.0, 88.0), (102.6, 106.6))        # the panel's knuckles on the second (Y); the plate's is between
+XI, XO = 46.25, 49.3                         # the side panel, inner and outer face (X)
 
 
 def panel():
-    """-> (pieces of the side panel, pieces of the front plate, what the forearm gets, what it loses). In the truck both lie flat on the side tank, the plate behind the panel"""
-    ax1 = lambda r, a, b: cyl((SX, SY, a), (SX, SY, b), r, n=32); ax2 = lambda r, a, b: cyl((FX, a, FZ), (FX, b, FZ), r, n=28); xi, xo = 46.25, 49.3
+    """-> (pieces of the forearm's side panel, its outline, what the forearm loses for it). It lies flat on the side tank, in the truck and on the robot, and is fused to it in close(). (Until 2027-01-01 it swung out at the
+    wrist and a second plate folded into the gap; the user had it removed: "the weird plate coming out from the gauntlet".)"""
     o = [(79.7, 11.6), (81.2, 10.2), (126.0, 10.2), (132.4, 15.6), (132.4, 26.6), (127.4, 31.6), (88.6, 31.6), (86.4, 30.4)]; c = np.mean(o, axis=0); i_ = [tuple(np.array(p) + (c - p) / np.linalg.norm(c - p) * 1.5) for p in o]
-    P = [(hull([(x, y, z) for y, z in o for x in (xi, xo - 1.1)] + [(xo, y, z) for y, z in i_]), 'orange')]
+    P = [(hull([(x, y, z) for y, z in o for x in (XI, XO - 1.1)] + [(XO, y, z) for y, z in i_]), 'orange')]
     sl = lambda y, z: (y - (z - 20.9) * -.42, z); w = [(y0, y1) for y0, y1 in ((89.6, 98.6), (99.5, 108.5), (109.4, 118.4))]
     for (y0, y1), c_ in zip(w, ('silver', 'green', 'silver')):          # three slanted windows
-        q = [sl(y0, 13.6), sl(y1, 13.6), sl(y1, 28.2), sl(y0, 28.2)]; q = [(max(y, 86.5), z) for y, z in q]; m_ = np.mean(q, axis=0); q2 = [tuple(m_ + (np.array(p) - m_) * .93) for p in q]; P += [(hull([(x, y, z) for y, z in q for x in (xo - .75, xo + 2)]), 'cut'), (hull([(x, y, z) for y, z in q2 for x in (xo - 1.3, xo - .55)]), c_)]
-    P += [(hull([(x, y, z) for y, z in ((121.6, 11), (122.3, 11), (122.3, 31), (121.6, 31)) for x in (xo - .7, xo + 2)]), 'cut'), (hull([(x, y, z + k) for y in (124.4, 130.4) for k in (0, 1.3) for z in (17.6,) for x in (xo - .8, xo + 2)]), 'cut'), (hull([(x, y, z + k) for y in (124.4, 130.4) for k in (0, 1.3) for z in (21.0,) for x in (xo - .8, xo + 2)]), 'cut')]
-    P += [(cyl((xo - .5, y, z), (xo + .4, y, z), .85, n=6), 'silver') for y, z in ((126.4, 13.4), (126.4, 28.2))]
-    # two ears beside the forearm's knuckles: a bump on each clicks into a dimple at both ends of the swing
-    EARS = ((SEG1[0][1] + .3, SEG1[0][1] + 2.9), (SEG1[1][0] - 2.9, SEG1[1][0] - .3)); KNOBS = (EARS[0][0], EARS[1][1]); arm = lambda r_, deg: (SX + r_ * np.cos(np.radians(deg)), SY + r_ * np.sin(np.radians(deg))); ear = lambda z0, z1: hull([(*arm(4.3, d_), z) for d_ in (146, 154, 162, 170) for z in (z0, z1)] + [(SX + 1.6 * np.cos(t), SY + 1.6 * np.sin(t), z) for t in np.linspace(0, 2 * np.pi, 13) for z in (z0, z1)]); knob = lambda z, t=0.0, r_=.5: M.sphere(r_, 18).translate([*arm(3.75, 158 + t), z])
-    a, b = SEG1[0][1] + .3, SEG1[1][0] - .3; barrel = ax1(1.75, a, b) + hull([(x, y, z) for z in (a, b) for x, y in ((xi, 131.0), (49.0, 131.0), (49.3, SY), (SX, SY), (xi, SY - 1))])
-    P += [(ax1(2.08, z0 - .3, z1 + .3) + hull([(x, y, z) for z in (z0 - .3, z1 + .3) for x in (40, 50) for y in (132.3, 139)]), 'cut') for z0, z1 in SEG1] + [(barrel, 'orange')] + [(ear(z0, z1), 'orange') for z0, z1 in EARS] + [(uni(knob(z) for z in KNOBS), 'steel'), (ax1(1.07, 5, 40), 'cut')]
-    for y0, y1 in SEG2:
-        P += [(ax2(1.7, y0, y1) + hull([(x, y, z) for y in (y0, y1) for x, z in ((FX + .4, FZ + 1.6), (xi + .3, FZ + 1.6), (xi + .3, FZ - 1.6), (FX + .4, FZ - 1.6))]), 'orange')]
-    y0, y1 = SEG2[0][1] + .3, SEG2[1][0] - .3; P += [(ax2(2.05, y0 - .0, y1 + .0), 'cut'), (ax2(.75, SEG2[0][0] + .6, SEG2[1][1] - .6), 'steel')]
-    P += [(bx(44.35, xi + .3, 108.55, 110.0, 23.2, 26.8), 'steel'), (M.sphere(.55, 18).translate([45.0, 108.52, 25.0]), 'steel')]          # a lip on the panel: the folded plate clicks in beside it
-    # the front plate: folded it hangs from its hinge; turned it closes the wedge between panel and forearm, a hair short of the forearm
-    tan, cos = np.tan(np.radians(SWING)), np.cos(np.radians(SWING)); wide = lambda y: (SY - y) * tan + (FX - 43.0) / cos - .75; A_, B_ = 83.6, 108.2
-    Q = [(hull([(x, y, z) for x, e in ((43.75, .5), (44.3, 0), (45.75, 0)) for y, z in ((A_ + e, FZ - 1.0), (B_ - e, FZ - 1.0), (B_ - e, FZ - wide(B_) + e), (A_ + 3.0, FZ - wide(A_ + 3.0) + e), (A_ + e, FZ - wide(A_) + 4.0 + e))]), 'orange')]
-    Q += [(ax2(2.05, a_ - .3, b_ + .3) + hull([(x, y, z) for y in (a_ - .3, b_ + .3) for x in (FX, 48) for z in (FZ - 1.95, FZ + 2)]), 'cut') for a_, b_ in SEG2] + [(ax2(1.7, y0, y1) + hull([(x, y, z) for y in (y0, y1) for x, z in ((43.75, FZ - 1.2), (45.75, FZ - 1.2), (FX + .9, FZ), (43.6, FZ))]), 'orange'), (ax2(1.07, 60, 140), 'cut')]
-    Q += [(hull([(x, y, z) for x in (43, 44.25) for y, z in ((88.6, FZ - 3.2), (89.2, FZ - 3.2), (95.4, FZ - 9.4), (94.8, FZ - 9.4))]), 'cut'), (hull([(x, y, z) for x in (43, 44.25) for y, z in ((94.6, FZ - 9.4), (95.4, FZ - 8.9), (104.6, FZ - 8.9), (104.6, FZ - 9.5))]), 'cut'), (cyl((44.4, 99.0, FZ - 5.0), (43.45, 99.0, FZ - 5.0), 1.0, n=6), 'silver'), (M.sphere(.64, 18).translate([45.0, 108.52, 25.0]), 'cut'), (M.sphere(1.42, 20).translate([42.95, 96.0, 27.7]), 'cut')]
-    lug = [(ax1(1.75, z0, z1) + hull([(x, y, z) for z in (z0, z1) for x, y in ((SX, SY + 1.75), (SX, SY - 1.6), (44.5, 132.9), (42.0, 132.9), (42.0, 137.4), (45.5, 137.4))]), 'orange') for z0, z1 in SEG1] + [(ax1(.75, SEG1[0][0] + .5, SEG1[1][1] - .5), 'steel'), (M.sphere(1.25, 20).translate([42.95, 96.0, 27.7]), 'steel')]          # (the last: the unfolded plate clicks in over it)
-    dents = uni(knob(z, t, .56) for z in KNOBS for t in (0, SWING)); lug = [(ev(q - dents), c_) for q, c_ in lug]
-    loss = bx(43.0, 60, 78, 110.4, 0, 60) + bx(45.85, 60, 110.3, 140, 0, 60) + bx(41.0, 60, 109.9, 121.5, 32.0, 60) + bx(42.9, 60, 132.3, 140, 9, 33) - bx(42, 46.5, 133.1, 140, 0, 9.0)
-    return layers(P), layers(Q), lug, ev(loss)
+        q = [sl(y0, 13.6), sl(y1, 13.6), sl(y1, 28.2), sl(y0, 28.2)]; q = [(max(y, 86.5), z) for y, z in q]; m_ = np.mean(q, axis=0); q2 = [tuple(m_ + (np.array(p) - m_) * .93) for p in q]; P += [(hull([(x, y, z) for y, z in q for x in (XO - .75, XO + 2)]), 'cut'), (hull([(x, y, z) for y, z in q2 for x in (XO - 1.3, XO - .55)]), c_)]
+    P += [(hull([(x, y, z) for y, z in ((121.6, 11), (122.3, 11), (122.3, 31), (121.6, 31)) for x in (XO - .7, XO + 2)]), 'cut'), (hull([(x, y, z + k) for y in (124.4, 130.4) for k in (0, 1.3) for z in (17.6,) for x in (XO - .8, XO + 2)]), 'cut'), (hull([(x, y, z + k) for y in (124.4, 130.4) for k in (0, 1.3) for z in (21.0,) for x in (XO - .8, XO + 2)]), 'cut')]
+    P += [(cyl((XO - .5, y, z), (XO + .4, y, z), .85, n=6), 'silver') for y, z in ((126.4, 13.4), (126.4, 28.2))]
+    loss = bx(43.0, 60, 78, 110.4, 0, 60) + bx(45.85, 60, 110.3, 140, 0, 60) + bx(41.0, 60, 109.9, 121.5, 32.0, 60); return layers(P), o, ev(loss)
 
 
 def apply(m):
-    import kin
     H = hand(names(m.parts['fist_A'].pieces))
     for s, f in (('A', lambda q: q), ('B', mir)):
         put(m, 'fist_' + s, P=[(f(q), c) for q, c in H])
-    # the old face and its hinge go; the tank gets a panel that swings out and a plate that folds in front of the gap
+    # the old folding face and its hinge go; the tank gets one flat panel
     for n in ('shell_A', 'shell_B'):
         m.parts.pop(n); m.mats.pop(n, None)
-    m.mats.pop('shell_', None); old = [s for s in m.strokes if any(q[1] == 'shell_' for q in s[2])]; k = next(i for i, s in enumerate(m.strokes) if any(q[1] == 'fist_' for q in s[2])); S = [(ph, lab, [q for q in mv if q[1] != 'shell_']) for ph, lab, mv in m.strokes]
-    S[k:k] = [('Arms', f'gauntlets: swing the long side panel of each forearm {SWING:.0f} degrees out at the elbow until it clicks', [('rot', 'shell_', (SX, SY, 0.0), (0, 0, 1), SWING, None, True)]),
-              ('Arms', 'gauntlets: fold the front plate out from behind the panel until it clicks: it closes the gap between panel and forearm', [('rot', 'gplate_', (FX, 0.0, FZ), (0, 1, 0), FOLD, None, True)])]
-    m.strokes = [s for s in S if s[2]]; P, Q, lug, loss = panel(); old = [(ev(q - loss), c) for q, c in names(m.parts['farm_A'].pieces)]; fa = layers([(q, c) for q, c in old if not q.is_empty()] + lug)
-    for y in np.arange(84.0, 108.0, 3.0):          # ribs on the tank's side, seen through the open back
-        fa = [(ev(q - bx(42.3, 44, y, y + 1.3, 12.0, 27.0)), c) for q, c in fa]
+    m.mats.pop('shell_', None); m.strokes = [s for s in ((ph, lab, [q for q in mv if q[1] != 'shell_']) for ph, lab, mv in m.strokes) if s[2]]
     big = lambda P_: (lambda D: [(plain(q), c) for q, c in ((ev(q ^ D), c) for q, c in P_) if not q.is_empty()])(plain(max(ev(uni(q for q, _ in P_)).decompose(), key=lambda d: d.volume())))
-    fa, P, Q = big(fa), big(P), big(Q)
+    P, _, loss = panel(); fa, P = big([(ev(q - loss), c) for q, c in names(m.parts['farm_A'].pieces)]), big(P)
     for s, f in (('A', lambda q: q), ('B', mir)):
-        put(m, 'farm_' + s, P=[(f(q), c) for q, c in fa]); m.add('shell_' + s, 'farm_' + s, [(f(q), C[c]) for q, c in P], 'side panel'); put(m, 'shell_' + s, P=[(f(q), c) for q, c in P]); m.add('gplate_' + s, 'shell_' + s, [(f(q), C[c]) for q, c in Q], 'front plate'); put(m, 'gplate_' + s, P=[(f(q), c) for q, c in Q])
-    # where another part passes, panel and plate give way
-    room = free_i.Room(m)
-    for n in ('shell_A', 'gplate_A'):
-        v = m.parts[n].solid.volume(); B = room.block(n, m.parts[n].solid.bounding_box(), .3, keep=('farm_A', 'shell_A', 'gplate_A', 'chim_A', 'stack_A', 'sarm_A', 'pipe_A'))
-        if B is not None:
-            J = big([(plain(ev(q - B)), c) for q, c in names(m.parts[n].pieces)])
-            for s, f in (('A', lambda q: q), ('B', mir)):
-                put(m, n[:-1] + s, P=[(f(q), c) for q, c in J])
-        m.log['hands ' + n] = (round(v), round(m.parts[n].solid.volume()))
+        put(m, 'farm_' + s, P=[(f(q), c) for q, c in fa]); m.add('shell_' + s, 'farm_' + s, [(f(q), C[c]) for q, c in P], 'side panel'); put(m, 'shell_' + s, P=[(f(q), c) for q, c in P])
+    room = free_i.Room(m); v = m.parts['shell_A'].solid.volume(); B = room.block('shell_A', m.parts['shell_A'].solid.bounding_box(), .3, keep=('farm_A', 'shell_A', 'chim_A', 'stack_A', 'sarm_A', 'pipe_A'))
+    if B is not None:          # where another part passes, the panel gives way
+        J = big([(plain(ev(q - B)), c) for q, c in names(m.parts['shell_A'].pieces)])
+        for s, f in (('A', lambda q: q), ('B', mir)):
+            put(m, 'shell_' + s, P=[(f(q), c) for q, c in J])
+    m.log['hands shell_A'] = (round(v), round(m.parts['shell_A'].solid.volume()))
+
+
+def close(m):
+    """after the exhausts have their places in the tank: panel and forearm become one piece. Between them a core, set back 1.2 mm all round, so a shadow line stays and nothing gapes"""
+    import body_i
+    o = panel()[1]; c = np.mean(o, axis=0); in_ = [tuple(np.array(p) + (c - p) / np.linalg.norm(c - p) * 1.7) for p in o]; J = {s: names(m.parts['shell_' + s].pieces) for s in 'AB'}
+    for s in 'AB':
+        m.parts.pop('shell_' + s); m.mats.pop('shell_' + s, None)
+    m.mats.pop('shell_', None); room = free_i.Room(m); core = hull([(x, y, z) for y, z in in_ for x in (42.4, XI + .3)])
+    rest = ev(core - m.parts['farm_A'].solid); B = room.block('farm_A', rest.bounding_box(), .3); rest = plain(ev(rest - B) if B is not None else rest)
+    for s, f in (('A', lambda q: q), ('B', mir)):
+        put(m, 'farm_' + s, add=[(f(rest), 'silver')]); put(m, 'farm_' + s, add=J[s])
+    m.log['hands close'] = [round(d.volume(), 1) for d in m.parts['farm_A'].solid.decompose()]
