@@ -10,7 +10,7 @@ import hips_i
 import arms_i
 
 arms_i.stronger_shoulder(mh)
-import chest_i, stops_i, merge_i, head_i, front_i, doors_i, shoulders_i, heels_i, cube_i, compact_i, hands_i, exhaust_i, skirt_i, mech_i, core_i, truck_i, snap_i, print_i, paint_i
+import chest_i, stops_i, merge_i, head_i, front_i, doors_i, shoulders_i, heels_i, cube_i, compact_i, hands_i, exhaust_i, skirt_i, mech_i, core_i, truck_i, body_i, snap_i, print_i, paint_i
 chest_i.setup(mh)
 from model_h import cyl, box, hull, union, M, DARK, GREY, GREY_D, GREY_L, SILVER, HIP, PIN_R, PIN_C, RATCHET_R, GROOVE_C, HIP_CLICKS, HIP_TEETH, PLATE_Y
 
@@ -203,13 +203,20 @@ def flat(m):
         p.solid = f(p.solid); k = [(f(q), c) for q, c in p.pieces]; key = n if n in m.mats else n[:-1]; ok = [i for i, (q, _) in enumerate(k) if not q.is_empty()]
         p.pieces = [k[i] for i in ok] if m.mats.get(key) is None or len(ok) == len(k) else k
     gc.collect()
+    try:
+        import ctypes
+        ctypes.CDLL('libc.so.6').malloc_trim(0)          # hands the freed memory back (Linux)
+    except OSError:
+        pass
 
 
 def build(cache=None):
     m = from_cache(cache or pack(upper_body())); add_legs(m); hips_i.apply(m); arms_i.apply(m); chest_i.apply(m); stops_i.apply(m); strokes(m)
     merge_i.apply(m, kin.run(m)); m.strokes = merge_i.strokes(m.strokes); flat(m); head_i.apply(m); flat(m); front_i.apply(m); flat(m)
     doors_i.apply(m); heels_i.apply(m); cube_i.apply(m); flat(m); compact_i.apply(m); flat(m)
-    for stage in (hands_i, exhaust_i, skirt_i, mech_i, core_i, truck_i):
+    for stage in (hands_i, exhaust_i, skirt_i, mech_i, core_i, truck_i, body_i):
+        if stage is body_i:
+            flat(m)          # (its searches are large: without this the build ran out of memory here)
         stage.apply(m)
     flat(m)
     snap_i.apply(m, kin.run(m), pose_moves, {q[0]: q for q in POSES})

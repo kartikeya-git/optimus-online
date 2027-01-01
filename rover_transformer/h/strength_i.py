@@ -20,7 +20,7 @@ except ImportError:
 E, NU, LIMIT = 3500.0, .36, 25.0
 LEG = ['waist', 'hipj_A', 'tcap_A', 'thigh_A', 'kneeb_A', 'rbody_A', 'anklb_A', 'tail_A']
 ARM = ['cab', 'slink_A', 'fender_A', 'farm_A', 'door_A', 'fist_A']
-OTHER = {'neck': ('chest', 'head'), 'head': ('neck', None), 'latch': ('waist', 'cab'), 'bshelf_A': ('waist', 'cab'), 'stack_A': ('crown_A', None), 'lid_A': ('wind_A', None), 'deck_A': ('chest', None), 'shell_A': ('farm_A', 'gplate_A'), 'gplate_A': ('shell_A', None), 'bplate': ('pack', 'chim_A'), 'vent_A': ('fender_A', None), 'crown_A': ('fender_A', None), 'chim_A': ('bplate', None), 'pack': ('chest', 'bplate'), 'pec': ('chest', 'lbar'), 'lbar': ('pec', None), 'lamp_A': ('grille', None), 'grille': ('hood', 'lamp_A'), 'hood': ('hlink', 'grille'), 'spine': ('chest', 'hlink'), 'hlink_A': ('spine', 'hood'), 'wind_A': ('pec', None), 'heel_A': ('tail_A', 'sole_A'), 'sole_A': ('heel_A', None), 'chest': ('cab', 'neck')}
+OTHER = {'neck': ('chest', 'head'), 'head': ('neck', None), 'latch': ('waist', 'cab'), 'bshelf_A': ('waist', 'cab'), 'stack_A': ('crown_A', None), 'lid_A': ('wind_A', None), 'deck_A': ('chest', None), 'shell_A': ('farm_A', 'gplate_A'), 'gplate_A': ('shell_A', None), 'bplate': ('pack', 'chim_A'), 'vent_A': ('fender_A', None), 'ax1_A': ('rbody_A', None), 'crown_A': ('fender_A', None), 'chim_A': ('bplate', None), 'pack': ('chest', 'bplate'), 'pec': ('chest', 'lbar'), 'lbar': ('pec', None), 'lamp_A': ('grille', None), 'grille': ('hood', 'lamp_A'), 'hood': ('hlink', 'grille'), 'spine': ('chest', 'hlink'), 'hlink_A': ('spine', 'hood'), 'wind_A': ('pec', None), 'heel_A': ('tail_A', 'sole_A'), 'sole_A': ('heel_A', None), 'chest': ('cab', 'neck')}
 
 
 def brick(h):

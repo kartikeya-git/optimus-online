@@ -44,14 +44,16 @@ def door(old):
     # borders: the one in the middle, the outer one over the hinge, the deep lower one with the cut for the abs
     Q = [(wedge([(.14, .6), (4.8, .6), (4.8, A1), (.14, A1)], -2.05, .55), 'orange'), 
          (wedge([(35.9, 1.5), (37.2, 2.0), (40.2, 3.4), (40.2, A1 - .8), (39.6, A1), (35.9, A1)], -2.05, 2.2), 'orange')]
-    low = [(CUT[0][0], A0), (32.6, A0), (36.0, -.8), (38.6, 1.9), (40.2, 3.4), (40.2, 5.0), (CUT[1][0] - .4, 1.9), (CUT[1][0], .6)]          # (its outer corner rises: the chest turns over the cab's lower doors)
+    low = [(CUT[0][0], A0), (32.6, A0), (36.0, -.8), (38.6, 1.9), (CUT[1][0] - .4, 1.9), (CUT[1][0], .6)]          # (its outer corner rises: the chest turns over the cab's lower doors)
+    Q.append((wedge([(36.0, -.8), (38.6, 1.9), (40.2, 3.4), (40.2, 5.0), (36.0, 2.0)], -2.05, .7), 'orange'))          # (that corner by itself: as one plate with the rest its edge ran up across the glass)
     slab = lambda P, b0: hull([on(x, a, s_(x) + b) for x, a, b in P] + [on(x, a, s_(x) + b0) for x, a, _ in P])          # a facet: its front is not level
     Q += [(wedge(low, -2.05, .7), 'orange'), (slab([(CUT[0][0] + .6, A0 + .5, 2.0), (32.4, A0 + .5, 2.3), (35.6, -.5, 2.1), (35.3, 1.5, .7), (CUT[1][0] + .8, 1.5, .7), (CUT[1][0] + 1.2, .4, 1.0)], .3), 'orange')]          # the lower border leans back towards the glass
     Q += [(slab([(CUT[0][0] + 2.0, A0 + .9, 2.7), (CUT[0][0] + 7.5, A0 + .9, 2.75), (CUT[0][0] + 5.6, 2.1, 1.5), (CUT[1][0] + 2.0, 2.1, 1.5)], .3), 'green'), (slab([(26.6, A0 + .9, 2.8), (31.6, A0 + .9, 2.8), (33.6, .9, 1.7), (28.8, .9, 1.7)], .3), 'green'), (wedge([(24.2, -2.1), (25.6, -2.1), (26.9, .6), (25.5, .6)], 1.0, 4), 'cut')]
     Q += [(slab([(4.0, A1, 1.9), (36.5, A1, 1.9), (36.5, A1 - 2.4, .5), (4.0, A1 - 2.4, .5)], -.6), 'orange')]          # the upper border, sloped the other way
-    for c_, t_ in (((4.6, 2.9), ((11.5, 2.9), (4.6, 7.4))), ((36.1, A1 - 2.0), ((29.2, A1 - 2.0), (36.1, A1 - 6.5))), ((4.6, A1 - 2.0), ((7.6, A1 - 2.0), (4.6, A1 - 5.0))), ((36.1, 2.9), ((32.6, 2.9), (36.1, 6.4)))):          # the window's corners are cut straight, two of them deeper
-        Q.append((wedge([c_, *t_], -2.05, .5), 'orange'))
     Q += [(slab([(.5, 2.2, .9), (4.4, 2.2, .5), (4.4, A1 - 1.2, .5), (.5, A1 - 1.2, .9), (2.0, 4.0, 1.9), (2.0, A1 - 2.6, 1.9)], -.4), 'orange')]          # an edge up the middle border: the chest's keel
+    # the wiper: one slim black arm with a 16 mm blade, as it was before; its pivot sits on the outer green plate (user, 2027-01-01: "use the green bottom buttons", "similar as before")
+    bar = lambda p, q, w, h: hull([on(x + i * w * n_[0], a + i * w * n_[1], s_(x) + b + k * h) for (x, a, b), n_ in ((p, (q[1] - p[1], p[0] - q[0])), (q, (q[1] - p[1], p[0] - q[0]))) for n_ in (np.array(n_) / np.hypot(*n_),) for i in (-.5, .5) for k in (0, 1)])
+    Q += [(cyl(on(30.0, -.5, s_(30.0) + 1.2), on(30.0, -.5, s_(30.0) + 3.1), 1.35, n=24), 'black'), (bar((30.0, -.5, 2.0), (26.6, 2.6, 1.15), 1.2, .9), 'black'), (bar((26.6, 2.6, 1.15), (21.0, 7.9, .5), 1.05, .8), 'black'), (bar((27.8, 8.7, -.2), (11.8, 7.2, -.2), .95, .95), 'black'), (bar((23.0, 8.25, .3), (18.8, 7.85, .3), 1.3, .8), 'black')]
     # a lip behind the seam in the middle; the dark lining inside
     V = layers(Q); W = ev(uni(q for q, _ in V)); P = [(ev(q - W), c) for q, c in P]; P = [(q, c) for q, c in P if not q.is_empty()] + list(V)
     return AR.tint(P, wedge([(.1, -5), (41, -5), (41, 28), (.1, 28)], -2.1, -1.55), 'dark', ('orange',))
