@@ -41,8 +41,8 @@ class Room:
             piece = ev(piece - T)
         return uni(d for d in piece.decompose() if d.volume() > least) if not piece.is_empty() else piece
 
-    def block(self, n, b, gap=.35, keep=()):
-        """-> what others need of the box b (+1 mm), grown by the gap, in n's drawing; None if nothing does"""
+    def block(self, n, b, gap=.35, keep=(), near=None):
+        """-> what others need of the box b (+1 mm), grown by the gap, in n's drawing; None if nothing does. near: only what lies in this solid (for a thin panel round a big room: saves most of the work)"""
         b = np.array(b, float); lo, hi = b[:3] - 1, b[3:] + 1; zone = M.cube((hi - lo).tolist()).translate(lo.tolist()); T = []
         for o in self.m.parts:
             if o == n or o in keep:
@@ -52,7 +52,7 @@ class Room:
                 w = c @ t[:3, :3].T + t[:3, 3]
                 if (w.min(0) > hi).any() or (w.max(0) < lo).any():
                     continue
-                x = s.transform(t[:3].tolist()) ^ zone
+                x = s.transform(t[:3].tolist()) ^ (zone if near is None else near)
                 if not x.is_empty():
                     T.append(plain(x))
         return F.fat(plain(ev(uni(T))).simplify(.05), gap) if T else None

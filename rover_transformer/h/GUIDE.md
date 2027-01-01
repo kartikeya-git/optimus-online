@@ -283,7 +283,7 @@ Six filaments.
 | The truck's new side wall sat on the shin: 39 MPa beside the knee (20 without it; seen only on a 0.6 mm grid, on 0.8 mm it read 29) | the wall moved to the mudguard, which carries no load of the leg: the shin is at 18 |
 | The panel behind the front wheel hung on the fender by an edge of 2 mm² | it continues the wheel arch on the crown, over the arch's whole section |
 | New panels met their neighbours between the positions the search looks at: up to 35 mm³ with the arm raised 8° | a second, fine pass over exactly those pairs (`free_i.relieve`) |
-| The full build ran out of memory (13 GB) once the panels were in | the shapes are made plain before the panels: about 5 GB |
+| The full build ran out of memory (over 12 GB) once the panels were in | the search for room now looks only at what lies next to a panel, not at everything inside its bounding box |
 
 **Limits that remain**
 

@@ -13,7 +13,7 @@ yz = lambda x0, x1, pts: hull([(x, y, z) for x in (x0, x1) for y, z in pts])
 def grow(m, room, n, P, gap=.3, least=4.0):
     """P: pieces (colour 'cut' cuts those before it). What of them has room and hangs on part n joins it, on both sides"""
     J = layers(P); whole = ev(uni(q for q, _ in J)); own = plain(m.parts[n].solid); b = np.array(whole.bounding_box()); zone = M.cube((b[3:] - b[:3] + 2).tolist()).translate((b[:3] - 1).tolist())
-    others = ev(uni(p.solid ^ zone for k, p in m.parts.items() if k != n)); B = room.block(n, b, gap); free = ev(whole - F.fat(plain(others).simplify(.06), .24)); free = ev(free - B) if B is not None else free; free = plain(ev(uni(d for d in free.decompose() if d.volume() > least)))
+    others = ev(uni(p.solid ^ zone for k, p in m.parts.items() if k != n)); B = room.block(n, b, gap, near=plain(F.fat(whole, gap + .25))); free = ev(whole - F.fat(plain(others).simplify(.06), .24)); free = ev(free - B) if B is not None else free; free = plain(ev(uni(d for d in free.decompose() if d.volume() > least)))
     D = ev(free + own).decompose(); big = plain(max(D, key=lambda d: d.volume())); new = plain(ev(ev(free ^ big) - own)); new = [d for d in new.decompose() if d.volume() > least]; m.log[f'body {n}'] = m.log.get(f'body {n}', []) + [(round(whole.volume()), round(sum(d.volume() for d in new)))]
     if not new:
         return

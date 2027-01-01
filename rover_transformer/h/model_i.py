@@ -216,7 +216,7 @@ def build(cache=None):
     doors_i.apply(m); heels_i.apply(m); cube_i.apply(m); flat(m); compact_i.apply(m); flat(m)
     for stage in (hands_i, exhaust_i, skirt_i, mech_i, core_i, truck_i, body_i):
         if stage is body_i:
-            flat(m)          # (its searches are large: without this the build ran out of memory here)
+            flat(m)          # (its searches are large)
         stage.apply(m)
     flat(m)
     snap_i.apply(m, kin.run(m), pose_moves, {q[0]: q for q in POSES})
