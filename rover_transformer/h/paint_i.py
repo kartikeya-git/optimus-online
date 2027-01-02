@@ -9,16 +9,20 @@ RULES = [
     ('thigh', ('silver', 'steelL'), 'white'), ('kneeb', LIGHT, 'bronze'), ('tcap', LIGHT, 'dark'),
     ('rbody', ('silver',), 'bronze', T(173, 176)), ('rbody', ('silver',), 'orange', T(214, 217)), ('rbody', ('silver',), 'bronze', lambda x, y, z: x < 5 or x > 37), ('rbody', ('steelL',), 'steel'),
     ('calf1', ('silver',), 'orange'), ('calf2', ('silver',), 'orange'), ('ax1', ('steelL',), 'orange'), ('sole', ('steelL',), 'dark'), ('sole', ('silver',), 'bronze'), ('tail', ('silver',), 'bronze'), ('tail', ('steelL',), 'dark'),
+    ('rwh1', ('steelL', 'steel'), 'silver'), ('rwh2', ('steelL', 'steel'), 'silver'),
     ('fskirt', ('silver',), 'green'), ('waist', ('silver',), 'green', lambda x, y, z: abs(x) > 8), ('fskirt', ('steelL',), 'bronze'), ('sskirt', ('silver',), 'bronze'), ('waist', ('steelL',), 'bronze'),
-    ('fender', ('silver',), 'green', lambda x, y, z: z < 44), ('fender', ('steelL',), 'steel'), ('farm', ('silver',), 'steel'), ('door', LIGHT, 'dark'), ('slink', LIGHT, 'dark'), ('pack', LIGHT, 'dark'),
+    ('fender', ('silver',), 'green', lambda x, y, z: z < 44), ('fender', ('steelL',), 'steel'), ('farm', ('silver',), 'steel'), ('tank', ('silver',), 'steel'), ('door', LIGHT, 'dark'), ('slink', LIGHT, 'dark'), ('pack', LIGHT, 'dark'),
 ]
 
 
 # After the table, for every part: no yellow and no gold, they become white; the dark structure becomes silver, in two tones so that its shapes still show.
 # What stays black: tyres, the glass of the windows, and the hollows behind slats and grilles.
 WHITE = {'bronze': 'white', 'amber': 'white', 'flame': 'white'}
-SILVER = {'dark': 'silver', 'steel': 'steelL'}
-BLACK = ('fist', 'farm', 'toe', 'door', 'slink', 'sarm', 'kneeb', 'claw1', 'claw2', 'tcap', 'hipj', 'waist')          # here black is a surface, not a hollow
+# Since 2027-01-02 the second tone is gunmetal: in the user's pictures bright armour lies over dark mechanics, and two nearly equal greys ran into each other. Parts that are all mechanics are gunmetal throughout.
+# 'plate' (bright armour) and 'gun' (gunmetal) are set by the shapes themselves; no rule here changes them
+SILVER = {'dark': 'silver', 'steel': 'gun', 'steelL': 'gun'}
+MECH = ('slink', 'tcap', 'shang', 'bshelf', 'farm', 'waist', 'latch')
+BLACK = ('fist', 'farm', 'tank', 'toe', 'door', 'slink', 'sarm', 'kneeb', 'claw1', 'claw2', 'tcap', 'hipj', 'waist')          # here black is a surface, not a hollow
 
 
 def repaint(base, names, mids, rules=None):
@@ -28,6 +32,8 @@ def repaint(base, names, mids, rules=None):
         for r in rules or RULES:
             if r[0] == base and c in r[1] and (len(r) < 4 or r[3](*p)):
                 out[i] = r[2]; break
+        if base in MECH and c in ('silver', 'steelL', 'steel', 'dark', 'chrome', 'black'):
+            out[i] = 'gun'; continue
         out[i] = 'silver' if out[i] == 'black' and base in BLACK else {**WHITE, **SILVER}.get(out[i], out[i])
     return out
 

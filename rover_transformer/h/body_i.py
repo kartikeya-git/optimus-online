@@ -78,6 +78,14 @@ def apply(m):
     import arms2_i, torso2_i, legs2_i
     for k in (arms2_i, torso2_i, legs2_i):
         k.apply(m, room, grow)
+    # --- second round (user, 2027-01-02: hips and skirt like the pictures, everything refined, arms and folding may change): longer arms with one more step, then hips, skirt and the details
+    import arms3_i, hips2_i, trim2_i
+    arms3_i.apply(m); room = free_i.Room(m, steps=14)
+    for k in (hips2_i, trim2_i):
+        k.apply(m, room, grow)
+    for s_ in ('_A', '_B'):
+        if 'farm' + s_ in NEW:
+            NEW['tank' + s_] = NEW['farm' + s_]          # (what was added to the forearm went over to its sliding half)
     # --- the search above looks at a slide every 4 mm only. So every new panel is gone over once more, against every part, in the steps of the final check
     free_i.clear(m, {n: F.fat(plain(ev(q)), .06) for n, q in NEW.items()})
     smooth_i.melt(m, list(NEW) + [n[:-1] + 'B' for n in NEW if n.endswith('_A')])

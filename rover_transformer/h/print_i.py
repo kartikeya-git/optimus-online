@@ -11,7 +11,7 @@ import manifold3d as m3d
 
 # name, the part everything hangs on, what does not belong to it, printed as it stands after the step that starts with ..., the direction that points up on the bed (in the truck's axes)
 PRINTS = [('front_half', 'cab', (), 'flanks: each headlight block', (0, -1, 0)), ('rear_half', 'waist', ('cab', 'core', 'chim_A', 'chim_B'), 'back skirt: each', (0, 0, 1)), ('core', 'core', (), None, (0, 0, -1))]
-RIDE = {'farm_A': 'chim_A', 'farm_B': 'chim_B'}          # the long exhausts are printed standing in the side tanks, as in the truck
+RIDE = {'tank_A': 'chim_A', 'tank_B': 'chim_B'}          # the long exhausts are printed standing in the side tanks, as in the truck
 G = .15
 
 
