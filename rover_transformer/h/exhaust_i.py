@@ -9,6 +9,7 @@ import free_i
 from front_i import M, ev, put, names, bx, hull, cyl, uni, C, layers, plain
 
 BASE = 32.3                                 # the shields stand on the tank (Z)
+PS = 122.7                                 # the short one's pin: 4 mm in front of its middle, so that the tank can end at the robot's wrist
 XE, YL, YS = 46.2, 109.7, 126.9             # their middle: both in one line; the long one, the short one (Y)
 SQ, FIT = 5.0, .17                          # the square studs; the play round them
 HIGH = 7.0                                  # the long one's hole, above its foot, in the side that faces the cab
@@ -52,14 +53,14 @@ def apply(m):
     p, bore, nub = pin(42.6, YL + 5.3); z = BASE + HIGH; x0, x1 = XE - 4.4, XE + 4.4
     long_ = layers(old + [(square(x0 + .05, x1 - .4, YL, z, SQ + 2.6), 'silver'), (hull([(x, YL + a * (SQ / 2 + FIT), z + b * (SQ / 2 + FIT)) for x in (x0 - 1, x0 + 8.1) for a in (1, -1) for b in (1, -1)]), 'cut'), (p, 'steel')]); long_ = [(ev(q - uni(M.sphere(.5, 16).translate([x0 + 5.6, YL + k * (SQ / 2 + .22), z]) for k in (1, -1))), c) for q, c in long_]
     # --- the short one: 7 mm less shield, 9 mm less pipe
-    sh = squeeze(squeeze(old, BASE + 14.0, BASE + 21.0), 84.0, 93.0); sh = [(q.translate([0, YS - YL, 0]), c) for q, c in sh]; p2, bore2, nub2 = pin(42.2, YS); zs = BASE + LOWH
+    sh = squeeze(squeeze(old, BASE + 14.0, BASE + 21.0), 84.0, 93.0); sh = [(q.translate([0, YS - YL, 0]), c) for q, c in sh]; p2, bore2, nub2 = pin(42.2, PS); zs = BASE + LOWH
     short = layers(sh + [(square(x0 + .4, x1 - .05, YS, zs, SQ + 2.6), 'silver'), (square(x1 - .6, x1 + .15, YS, zs, SQ + 2.6), 'steelL'), (hull([(x, YS + a * (SQ / 2 + FIT), zs + b * (SQ / 2 + FIT)) for x in (x1 - 5.6, x1 + 1) for a in (1, -1) for b in (1, -1)]), 'cut'), (p2, 'steel')]); short = [(ev(q - uni(M.sphere(.5, 16).translate([x1 - 3.0, YS + k * (SQ / 2 + .22), zs]) for k in (1, -1))), c) for q, c in short]
     big = lambda P: (lambda D: [(q, c) for q, c in ((ev(q ^ D), c) for q, c in P) if not q.is_empty()])(max(ev(uni(q for q, _ in P)).decompose(), key=lambda d: d.volume()))
     long_, short = big(long_), big(short)
     # --- the tank: flat on top, two bores
     f = m.parts['farm_A']; top = bx(38.0, 51.5, 109.0, 131.5, BASE - .3, 36) + bx(41.0, 51.5, 101.3, 121.0, BASE - .3, 60); fill = bx(38.6, 45.85, 110.4, 131.0, 22.6, BASE - .3)
     for s, g in (('A', lambda q: q), ('B', mir)):
-        put(m, 'farm_' + s, cut=g(top)); put(m, 'farm_' + s, add=[(ev(g(fill) - m.parts['farm_' + s].solid), 'orange')]); put(m, 'farm_' + s, tint=[(ev(g(uni(cyl((cx, cy, BASE - .9), (cx, cy, BASE), 3.9, n=40) for cx, cy in ((42.6, YL + 5.3), (42.2, YS))))), 'silver', None)]); put(m, 'farm_' + s, cut=ev(g(bore + bore2))); put(m, 'farm_' + s, add=[(ev(g(nub + nub2) - m.parts['farm_' + s].solid), 'steel')])
+        put(m, 'farm_' + s, cut=g(top)); put(m, 'farm_' + s, add=[(ev(g(fill) - m.parts['farm_' + s].solid), 'orange')]); put(m, 'farm_' + s, tint=[(ev(g(uni(cyl((cx, cy, BASE - .9), (cx, cy, BASE), 3.9, n=40) for cx, cy in ((42.6, YL + 5.3), (42.2, PS))))), 'silver', None)]); put(m, 'farm_' + s, cut=ev(g(bore + bore2))); put(m, 'farm_' + s, add=[(ev(g(nub + nub2) - m.parts['farm_' + s].solid), 'steel')])
     # --- the marker lamp on the fender's corner; the old bracket is closed
     lamp = ev(square(MARK[0] - 1.5, MARK[0] + 4.9, MARK[1], MARK[2], SQ, .6) + bumps(MARK[0] + 2.9, MARK[1], MARK[2], SQ)); plug = cyl((52.4, 31.6, 42.6), (52.4, 41.0, 42.6), 3.5, n=32)
     for s, g in (('A', lambda q: q), ('B', mir)):

@@ -55,7 +55,9 @@ class Room:
                 x = s.transform(t[:3].tolist()) ^ (zone if near is None else near)
                 if not x.is_empty():
                     T.append(plain(x))
-        return F.fat(plain(ev(uni(T))).simplify(.05), gap) if T else None
+        while len(T) > 1:          # a few at a time, simplified in between: many almost equal copies united at once can take over 12 GB
+            T = [plain(ev(uni(T[i:i + 6])).simplify(.03)) for i in range(0, len(T), 6)]
+        return F.fat(T[0].simplify(.05), gap) if T else None
 
     def at(self, n, piece):
         return piece.transform(np.linalg.inv(self.P[-1][n])[:3].tolist())

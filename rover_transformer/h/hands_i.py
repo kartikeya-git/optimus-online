@@ -29,18 +29,17 @@ def hand(old):
 
 
 XI, XO = 46.25, 49.3                         # the side panel, inner and outer face (X)
+END = 127.2                                  # the tank's rear end: the wrist, on the robot. Nothing of it lies beside the hand
 
 
 def panel():
     """-> (pieces of the forearm's side panel, its outline, what the forearm loses for it). It lies flat on the side tank, in the truck and on the robot, and is fused to it in close(). (Until 2027-01-01 it swung out at the
     wrist and a second plate folded into the gap; the user had it removed: "the weird plate coming out from the gauntlet".)"""
-    o = [(79.7, 11.6), (81.2, 10.2), (126.0, 10.2), (132.4, 15.6), (132.4, 26.6), (127.4, 31.6), (88.6, 31.6), (86.4, 30.4)]; c = np.mean(o, axis=0); i_ = [tuple(np.array(p) + (c - p) / np.linalg.norm(c - p) * 1.5) for p in o]
+    o = [(79.7, 11.6), (81.2, 10.2), (122.4, 10.2), (END, 15.0), (END, 27.0), (122.6, 31.6), (88.6, 31.6), (86.4, 30.4)]; c = np.mean(o, axis=0); i_ = [tuple(np.array(p) + (c - p) / np.linalg.norm(c - p) * 1.5) for p in o]
     P = [(hull([(x, y, z) for y, z in o for x in (XI, XO - 1.1)] + [(XO, y, z) for y, z in i_]), 'orange')]
     sl = lambda y, z: (y - (z - 20.9) * -.42, z); w = [(y0, y1) for y0, y1 in ((89.6, 98.6), (99.5, 108.5), (109.4, 118.4))]
     for (y0, y1), c_ in zip(w, ('silver', 'green', 'silver')):          # three slanted windows
         q = [sl(y0, 13.6), sl(y1, 13.6), sl(y1, 28.2), sl(y0, 28.2)]; q = [(max(y, 86.5), z) for y, z in q]; m_ = np.mean(q, axis=0); q2 = [tuple(m_ + (np.array(p) - m_) * .93) for p in q]; P += [(hull([(x, y, z) for y, z in q for x in (XO - .75, XO + 2)]), 'cut'), (hull([(x, y, z) for y, z in q2 for x in (XO - 1.3, XO - .55)]), c_)]
-    P += [(hull([(x, y, z) for y, z in ((121.6, 11), (122.3, 11), (122.3, 31), (121.6, 31)) for x in (XO - .7, XO + 2)]), 'cut'), (hull([(x, y, z + k) for y in (124.4, 130.4) for k in (0, 1.3) for z in (17.6,) for x in (XO - .8, XO + 2)]), 'cut'), (hull([(x, y, z + k) for y in (124.4, 130.4) for k in (0, 1.3) for z in (21.0,) for x in (XO - .8, XO + 2)]), 'cut')]
-    P += [(cyl((XO - .5, y, z), (XO + .4, y, z), .85, n=6), 'silver') for y, z in ((126.4, 13.4), (126.4, 28.2))]
     loss = bx(43.0, 60, 78, 110.4, 0, 60) + bx(45.85, 60, 110.3, 140, 0, 60) + bx(41.0, 60, 109.9, 121.5, 32.0, 60); return layers(P), o, ev(loss)
 
 
