@@ -34,7 +34,7 @@ def apply(m, room, grow, two):
         cut('grille', f(hull([(x, y, z) for y in (4.0, 13.3) for x in (line(y), 24.0) for z in (50.55, 60)])))
     # --- the door
     cut('door_A', bx(33.75, 37, 75, 110, 36.0, 60)); grow(m, room, 'door_A', [(bx(32.0, 33.75, 75.6, 109.6, 36.0, 59.4), 'orange')], least=.1); cut('door_A', bx(32.6, 46, 74, 112, 33.5, 61), 'orange')
-    cut('door_A', bx(33.1, 36, 84.0, 91.0, 51.0, 53.4)); grow(m, room, 'door_A', [(bx(33.0, 33.7, 84.6, 90.4, 51.9, 52.7), 'silver')], least=.5)
+    cut('door_A', bx(33.1, 36, 90.6, 97.2, 51.0, 53.4)); grow(m, room, 'door_A', [(bx(33.0, 33.7, 91.2, 96.6, 51.9, 52.7), 'silver')], least=.5)
     forearm(m, room, grow, cut)
 
 

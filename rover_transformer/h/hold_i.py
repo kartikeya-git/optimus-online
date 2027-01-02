@@ -72,3 +72,5 @@ if __name__ == '__main__':
     for (t, n), f in r.items():
         print(t, n, ' '.join(f))
     print('parts that could come off:', sorted({n for (t, n), f in r.items() if any('slide' not in x or 'never' in x for x in f)}) or 'none')
+    # the exhausts are meant to be pulled out, but only along their pin: any second way out means a socket is open at its side
+    print('exhausts, more than one way out:', sorted(f'{t} {n} {" ".join(f)}' for (t, n), f in r.items() if n in ('chim_A', 'stack_A') and len(f) > 1) or 'none')

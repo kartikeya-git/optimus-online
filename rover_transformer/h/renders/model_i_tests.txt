@@ -5,21 +5,21 @@ Overlap of each pair in mm3, where in the step, and the place. Click bumps ride 
 fully in while both legs stand straight and close together.
 (1, 'rbody_A', 'core') 0.09 mm3 at 0.09 [9.1, 193.3, 9.7, 9.9, 198.7, 10.4] 0.09-0.18
 (3, 'farm_A', 'chim_A') 0.09 mm3 at 0.29 [40.2, 112.6, 28.3, 44.5, 117.0, 29.1] 0.06-0.29
-(8, 'kneeb_A', 'rbody_A') 0.04 mm3 at 0.97 [6.2, 217.6, 28.5, 36.6, 219.5, 35.4] 0.02-0.97
+(8, 'kneeb_A', 'rbody_A') 0.05 mm3 at 0.83 [6.2, 206.1, 32.4, 36.6, 218.4, 35.4] 0.02-0.97
 (9, 'waist', 'shang_A') 0.03 mm3 at 0.92 [20.5, 105.9, 45.6, 23.5, 122.2, 53.0] 0.92-0.92
-checked 555 positions of steps 1-9
+checked 557 positions of steps 1-9
 (11, 'waist', 'cab') 0.05 mm3 at 0.05 [-2.7, 104.3, 29.3, 2.7, 104.9, 29.9] 0.03-0.05
 (13, 'waist', 'hipj_A') 0.33 mm3 at 0.92 [12.4, 129.0, 6.1, 17.6, 129.2, 6.5] 0.04-0.96
 (15, 'waist', 'bshelf_A') 0.04 mm3 at 0.97 [6.3, 136.9, 18.3, 6.4, 137.6, 19.4] 0.03-0.97
 (15, 'bshelf_A', 'bskirt_A') 0.03 mm3 at 0.13 [9.2, 132.5, 29.2, 10.0, 133.0, 29.7] 0.01-0.13
 checked 378 positions of steps 10-16
-(17, 'chest', 'spine') 0.04 mm3 at 0.37 [-2.3, 63.3, 63.2, 2.3, 64.0, 64.2] 0.22-0.42
+(17, 'chest', 'spine') 0.04 mm3 at 0.38 [-2.3, 63.3, 63.2, 2.3, 64.0, 64.2] 0.22-0.42
 (18, 'cab', 'chest') 0.22 mm3 at 0.01 [33.4, 64.7, 49.0, 34.0, 65.3, 50.3] 0.01-0.01
 (19, 'shang_A', 'slink_A') 0.13 mm3 at 0.74 [-36.7, 83.6, 13.5, -35.6, 84.4, 16.0] 0.73-0.75
 (22, 'waist', 'cab') 0.05 mm3 at 0.71 [-2.6, 84.1, 29.3, 2.7, 84.7, 29.9] 0.57-0.86
 (24, 'hood', 'grille') 0.05 mm3 at 0.60 [-9.7, 55.7, 114.1, 9.7, 56.3, 114.8] 0.29-0.71
 (25, 'chest', 'spine') 0.11 mm3 at 0.68 [-2.3, 63.3, 61.2, 2.3, 65.6, 64.5] 0.29-0.89
-checked 892 positions of steps 17-25
+checked 894 positions of steps 17-25
 (27, 'chest', 'pec') 0.07 mm3 at 0.52 [-17.4, 67.1, 64.9, 17.4, 68.0, 65.7] 0.23-0.68
 (28, 'rbody_A', 'calf2_A') 0.11 mm3 at 0.07 [40.2, 121.4, -120.9, 41.7, 122.0, -120.5] 0.04-0.11
 (28, 'rbody_A', 'calf1_A') 0.06 mm3 at 0.07 [9.9, 121.6, -76.3, 10.9, 122.5, -76.1] 0.04-0.09
@@ -45,7 +45,7 @@ checked 538 positions of steps 36-45
 (48, 'chest', 'deck_A') 0.04 mm3 at 0.94 [30.4, 90.3, 79.3, 30.5, 90.9, 80.1] 0.06-0.94
 (54, 'pec', 'core') 0.07 mm3 at 0.98 [-16.8, 65.3, 73.3, 16.8, 65.9, 74.0] 0.98-0.98
 checked 860 positions of steps 46-55
-(56, 'chest', 'pack') 0.08 mm3 at 0.85 [-33.8, 97.7, 62.0, 39.7, 114.9, 80.9] 0.08-0.92
+(56, 'chest', 'pack') 0.08 mm3 at 0.85 [-33.8, 97.7, 62.0, 33.8, 114.9, 80.9] 0.08-0.92
 (57, 'pack', 'bplate') 0.04 mm3 at 0.37 [-14.0, 128.3, 62.1, 14.0, 128.8, 62.8] 0.12-0.39
 (60, 'chim_A', 'bplate') 0.06 mm3 at 0.98 [-31.2, 139.6, 56.2, -25.6, 140.3, 56.8] 0.86-0.98
 checked 671 positions of steps 56-62
@@ -69,7 +69,7 @@ checked 642 positions of hip,knee,ank_x,ank_z,abd,twist,arm,elbow,head
 checked 92 positions of presets,doors
 
 1b. THE SAME, COARSER BUT EVERY PAIR (every 4 degrees or 1.5 mm and closer at both ends)
-steps 62; parts 27, finished 27; slowest 46.9 s
+steps 62; parts 27, finished 27; slowest 45.3 s
 ('claw1_A', 'claw1_B') 122.47 mm3 in 1 checks: twist straight
 ('chest', 'neck') 0.33 mm3 in 1 checks: 46
 ('waist', 'hipj_A') 0.31 mm3 in 1 checks: 13
@@ -111,8 +111,7 @@ robot vent_A +y(slide, stops within 5 mm) -y(slide, stops within 13 mm)
 robot lamp_A -y(slide, stops within 5 mm)
 robot fist_A +y(slide, stops within 21 mm) -y(slide, stops within 2.4 mm)
 robot hipj_A -x(slide, stops within 6 mm)
-robot klock_A +x(slide, stops within 8 mm)
-robot rbody_A -y(slide, stops within 5 mm)
+robot rbody_A -y(slide, stops within 4 mm)
 robot ax1_A -z(slide, stops within 21 mm)
 robot toe_A +z(slide, stops within 8 mm)
 robot heel_A -z(slide, stops within 8 mm)
@@ -121,6 +120,7 @@ robot core -y(slide, stops within 6 mm)
 robot chim_A +y(slide, never stops)
 robot stack_A +x(slide, never stops)
 parts that could come off: ['chim_A', 'core', 'stack_A']
+exhausts, more than one way out: none
 (chim_ and stack_, the long and the short exhaust of each side, are meant to come off: you pull them out of the side tank and plug them onto their studs; they click in both places. The core is meant to as well.)
 
 3. CLICKS (overlap of bump and dimple just beside each rest, mm3; NONE: no click there. Places a part only passes through have none on purpose)
@@ -187,82 +187,83 @@ parts that could come off: ['chim_A', 'core', 'stack_A']
 53 core     on waist    slide  117.4  start: NONE 0.000 -                       end: NONE 0.000 -                      
 54 core     on waist    slide   45.0  start: NONE 0.000 -                       end: ok   0.075 core/pec               
 55 wind_A   on pec      rot     79.0  start: ok   0.016 wind_A/pec              end: NONE 0.000 -                      
-56 pack     on chest    slide    9.8  start: ok   0.093 pack/chest              end: ok   0.099 pack/chest             
-57 bplate   on pack     rot    180.0  start: ok   0.037 bplate/pack             end: NONE 0.000 -                      
+56 pack     on chest    slide    9.8  start: ok   0.093 pack/chest              end: ok   0.095 pack/chest             
+57 bplate   on pack     rot    180.0  start: ok   0.038 bplate/pack             end: NONE 0.000 -                      
 58 chim_A   on waist    slide  118.0  start: NONE 0.000 -                       end: NONE 0.000 -                      
 59 chim_A   on waist    rot     90.0  start: NONE 0.000 -                       end: NONE 0.000 -                      
 60 chim_A   on waist    slide   34.0  start: NONE 0.000 -                       end: ok   0.055 chim_A/bplate          
 (The hood's links and its front half turn only in a part of step 25, so the look just beside the start of the step sees nothing. Measured by themselves, both click alike at both ends.)
 
 4. PRINTS
-front_half: 44 moving parts in one print, 44 separate bodies, laid out as after step 6, 203 x 106 mm on the bed, 138 mm high, 473 g if solid; 122 neighbouring pairs, closer than 0.15 mm: 47
+front_half: 44 moving parts in one print, 44 separate bodies, laid out as after step 6, 203 x 106 mm on the bed, 138 mm high, 455 g if solid; 116 neighbouring pairs, closer than 0.15 mm: 47
    chest/lbar 0.00, chest/roof 0.00, chest/pack 0.01, pec/lid_A 0.05, pec/lid_B 0.05, chest/pec 0.06, roof/neck 0.09, head/wind_A 0.09, head/wind_B 0.09, fender_A/vent_A 0.09, fender_B/vent_B 0.09, fender_A/crown_A 0.09, fender_B/crown_B 0.09, pack/bplate 0.10, pec/wind_A 0.11, pec/wind_B 0.11, head/lbar 0.12, chest/spine 0.12, farm_A/chim_A 0.13, farm_A/stack_A 0.13, farm_B/chim_B 0.13, farm_B/stack_B 0.13, chest/deck_A 0.13, chest/deck_B 0.13, chest/neck 0.13, farm_A/door_A 0.13, farm_B/door_B 0.13, fender_A/bump_A 0.13, fender_A/farm_A 0.13, fender_B/bump_B 0.13, fender_B/farm_B 0.13, hlink_A/hood 0.13, hlink_B/hood 0.13, hood/grille 0.13, pec/lbar 0.13, spine/hlink_A 0.13, spine/hlink_B 0.13, wind_A/lid_A 0.13, wind_B/lid_B 0.13, fender_A/fwh_A 0.13, fender_B/fwh_B 0.13, chest/wind_A 0.14, chest/wind_B 0.14, slink_A/fender_A 0.14, slink_B/fender_B 0.14, cab/chest 0.15, cab/spine 0.15
-rear_half: 48 moving parts in one print, 48 separate bodies, laid out as after step 15, 128 x 67 mm on the bed, 206 mm high, 484 g if solid; 97 neighbouring pairs, closer than 0.15 mm: 31
-   rbody_A/calf1_A 0.04, rbody_B/calf1_B 0.04, ax1_A/rwh1_A 0.10, ax1_B/rwh1_B 0.10, bshelf_A/bskirt_A 0.10, bshelf_B/bskirt_B 0.10, rbody_A/calf2_A 0.11, rbody_B/calf2_B 0.11, tail_A/sole_A 0.11, tail_B/sole_B 0.11, waist/latch 0.12, hipj_A/tcap_A 0.13, hipj_B/tcap_B 0.13, rbody_A/anklb_A 0.13, rbody_A/ax1_A 0.13, rbody_B/anklb_B 0.13, rbody_B/ax1_B 0.13, tail_A/heel_A 0.13, tail_A/toe_A 0.13, tail_B/heel_B 0.13, tail_B/toe_B 0.13, tcap_A/thigh_A 0.13, tcap_B/thigh_B 0.13, thigh_A/kneeb_A 0.13, thigh_B/kneeb_B 0.13, waist/bshelf_A 0.13, waist/bshelf_B 0.13, waist/shang_A 0.13, waist/shang_B 0.13, kneeb_A/rbody_A 0.14, kneeb_B/rbody_B 0.14
+rear_half: 48 moving parts in one print, 48 separate bodies, laid out as after step 15, 128 x 67 mm on the bed, 206 mm high, 485 g if solid; 97 neighbouring pairs, closer than 0.15 mm: 31
+   rbody_A/calf1_A 0.04, rbody_B/calf1_B 0.04, kneeb_A/rbody_A 0.06, kneeb_B/rbody_B 0.06, ax1_A/rwh1_A 0.10, ax1_B/rwh1_B 0.10, bshelf_A/bskirt_A 0.10, bshelf_B/bskirt_B 0.10, rbody_A/calf2_A 0.11, rbody_B/calf2_B 0.11, tail_A/sole_A 0.11, tail_B/sole_B 0.11, waist/latch 0.12, hipj_A/tcap_A 0.13, hipj_B/tcap_B 0.13, rbody_A/anklb_A 0.13, rbody_A/ax1_A 0.13, rbody_B/anklb_B 0.13, rbody_B/ax1_B 0.13, tail_A/heel_A 0.13, tail_A/toe_A 0.13, tail_B/heel_B 0.13, tail_B/toe_B 0.13, tcap_A/thigh_A 0.13, tcap_B/thigh_B 0.13, thigh_A/kneeb_A 0.13, thigh_B/kneeb_B 0.13, waist/bshelf_A 0.13, waist/bshelf_B 0.13, waist/shang_A 0.13, waist/shang_B 0.13
 core: 1 moving parts in one print, 1 separate bodies, laid out as after step 0, 34 x 12 mm on the bed, 6 mm high, 1 g if solid; 0 neighbouring pairs, closer than 0.15 mm: 0
    none
 
 5. BALANCE
-weight, printed solid: 958 g
-truck          margin  52.6 mm, tips at 54.8 deg
-robot, stance  margin  31.3 mm, leans 0.0, tips at 11.3 deg, balance point [  0.  138.3  13.8]
-Wide stance    margin  40.9 mm, leans 0.0, tips at 14.9 deg  STANDS
-Lunge          margin  17.6 mm, leans 1.6, tips at  6.6 deg  STANDS
-Kneel          margin  17.4 mm, leans 1.6, tips at  6.6 deg  STANDS
-Deep crouch    margin  24.1 mm, leans 2.0, tips at  9.3 deg  STANDS
+weight, printed solid: 941 g
+truck          margin  52.6 mm, tips at 54.3 deg
+robot, stance  margin  31.4 mm, leans 0.0, tips at 11.4 deg, balance point [  0.  138.2  13.3]
+Wide stance    margin  40.3 mm, leans 0.0, tips at 14.8 deg  STANDS
+Lunge          margin  17.4 mm, leans 1.6, tips at  6.6 deg  STANDS
+Kneel          margin  17.5 mm, leans 1.6, tips at  6.7 deg  STANDS
+Deep crouch    margin  23.8 mm, leans 2.0, tips at  9.3 deg  STANDS
 Kick           margin  -7.0 mm, leans 0.0, tips at  0.0 deg  falls
-Legs straight  margin  31.3 mm, leans 0.0, tips at 11.2 deg  STANDS
-Arms forward   margin  29.8 mm, leans 0.0, tips at 10.7 deg  STANDS
-Guard          margin  31.0 mm, leans 0.0, tips at 11.1 deg  STANDS
+Legs straight  margin  31.4 mm, leans 0.0, tips at 11.3 deg  STANDS
+Arms forward   margin  29.1 mm, leans 0.0, tips at 10.5 deg  STANDS
+Guard          margin  30.6 mm, leans 0.0, tips at 11.0 deg  STANDS
 
 6. STRESS (limit 25 MPa across the layers; 10 N = 1 kg, 35 N = 3.5 kg on each leg)
 anklb_A     3336 voxels of 0.80 mm | 35 N up   4.4 | +10 N side  11.5 | +10 N fore   7.2 | 0.3 Nm twist   5.4 MPa | worst x2.2 at [22.3, 223.0, 19.7] (part, truck) | bends 0.04 mm | 3 s
-ax1_A      30393 voxels of 0.80 mm | 10 N in  11.4 | 10 N out   3.8 | 10 N fore   3.3 | 10 N down   1.2 MPa | worst x2.2 at [40.4, 218.4, 41.8] (part, truck) | bends 1.07 mm | 24 s
-bplate      6923 voxels of 0.80 mm | 10 N in   9.5 | 10 N out   7.9 | 10 N fore     - | 10 N down  13.4 MPa | worst x1.9 at [-19.3, 137.8, 65.8] (part, truck) | bends 0.45 mm | 4 s
+ax1_A      30393 voxels of 0.80 mm | 10 N in  11.4 | 10 N out   3.8 | 10 N fore   3.3 | 10 N down   1.2 MPa | worst x2.2 at [40.4, 218.4, 41.8] (part, truck) | bends 1.07 mm | 30 s
+bplate      6568 voxels of 0.80 mm | 10 N in   9.3 | 10 N out   7.9 | 10 N fore     - | 10 N down  13.4 MPa | worst x1.9 at [-12.9, 139.4, 65.8] (part, truck) | bends 0.45 mm | 6 s
 bshelf_A    1860 voxels of 0.80 mm | 10 N in     - | 10 N out     - | 10 N fore     - | 10 N down  25.9 MPa | worst x1.0 at [13.9, 135.4, 53.7] (part, truck) | bends 0.35 mm | 2 s
-cab        35673 voxels of 1.00 mm | 10 N in  16.9 | 10 N out  16.1 | 10 N fore  19.6 | 10 N down  19.6 MPa | worst x1.3 at [-1.9, 108.1, 31.8] (part, truck) | bends 0.89 mm | 55 s
-chest      41515 voxels of 1.00 mm | 10 N in   2.2 | 10 N out   2.1 | 10 N fore   0.9 | 10 N down   0.3 MPa | worst x11.5 at [1.3, 66.4, 65.1] (part, truck) | bends 0.05 mm | 52 s
-chim_A     14350 voxels of 0.80 mm | 10 N in  10.5 | 10 N out  10.5 | 10 N fore   8.5 | 10 N down   0.4 MPa | worst x2.4 at [42.2, 113.1, 32.1] (part, truck) | bends 0.16 mm | 12 s
-crown_A    21816 voxels of 0.80 mm | 10 N in   2.4 | 10 N out   2.2 | 10 N fore  11.3 | 10 N down   2.7 MPa | worst x2.2 at [32.2, 41.7, 52.0] (part, truck) | bends 0.38 mm | 25 s
+cab        35673 voxels of 1.00 mm | 10 N in  16.9 | 10 N out  16.1 | 10 N fore  19.6 | 10 N down  19.6 MPa | worst x1.3 at [-1.9, 108.1, 31.8] (part, truck) | bends 0.89 mm | 119 s
+chest      41381 voxels of 1.00 mm | 10 N in   2.3 | 10 N out   2.2 | 10 N fore   1.1 | 10 N down   1.1 MPa | worst x11.1 at [0.5, 65.4, 65.1] (part, truck) | bends 0.05 mm | 59 s
+chim_A     14350 voxels of 0.80 mm | 10 N in  10.5 | 10 N out  10.5 | 10 N fore   8.4 | 10 N down   0.4 MPa | worst x2.4 at [42.2, 113.1, 32.1] (part, truck) | bends 0.16 mm | 9 s
+crown_A    19828 voxels of 0.80 mm | 10 N in   1.4 | 10 N out   1.3 | 10 N fore   7.7 | 10 N down   1.4 MPa | worst x3.3 at [32.2, 45.7, 52.0] (part, truck) | bends 0.22 mm | 18 s
 deck_A      1628 voxels of 0.80 mm | 10 N in   1.3 | 10 N out   1.6 | 10 N fore   1.1 | 10 N down   6.3 MPa | worst x4.0 at [29.9, 96.6, 80.5] (part, truck) | bends 0.06 mm | 3 s
-door_A     14054 voxels of 0.80 mm | 10 N in   5.7 | 10 N out   1.5 | 10 N fore   3.0 | 10 N down   4.7 MPa | worst x4.4 at [18.2, 75.0, 38.5] (part, truck) | bends 0.12 mm | 15 s
-farm_A     37593 voxels of 0.80 mm | 10 N in   4.5 | 10 N out   3.3 | 10 N fore   1.8 | 10 N down   1.1 MPa | worst x5.6 at [30.5, 85.1, 22.5] (part, truck) | bends 0.05 mm | 40 s
-fender_A   81896 voxels of 0.85 mm | 10 N in  11.4 | 10 N out  16.7 | 10 N fore   4.9 | 10 N down   3.0 MPa | worst x1.5 at [7.1, 60.2, 17.6] (part, truck) | bends 0.39 mm | 77 s
-fist_A      9831 voxels of 0.80 mm | 10 N in   1.0 | 10 N out   0.5 | 10 N fore   0.3 | 10 N down   0.9 MPa | worst x24.2 at [29.0, 94.3, 47.7] (part, truck) | bends 0.00 mm | 11 s
-grille     10694 voxels of 0.80 mm | 10 N in   2.4 | 10 N out   2.3 | 10 N fore   5.3 | 10 N down   6.3 MPa | worst x4.0 at [14.9, 10.3, 43.4] (part, truck) | bends 0.06 mm | 9 s
-head       12673 voxels of 0.80 mm | 10 N in  11.0 | 10 N out  11.0 | 10 N fore   8.2 | 10 N down   1.4 MPa | worst x2.3 at [-9.6, 82.6, 74.5] (part, truck) | bends 0.25 mm | 11 s
-heel_A      2037 voxels of 0.80 mm | 10 N in     - | 10 N out  17.1 | 10 N fore  12.0 | 10 N down  13.3 MPa | worst x1.5 at [27.7, 260.9, 48.5] (part, truck) | bends 1.76 mm | 6 s
-hipj_A     18338 voxels of 0.80 mm | 35 N up   9.0 | +10 N side  25.8 | +10 N fore  23.9 | 0.3 Nm twist   9.0 MPa | worst x1.0 at [15.2, 145.8, 33.2] (part, truck) | bends 0.22 mm | 17 s
-hlink_A     8231 voxels of 0.20 mm | 10 N in  12.4 | 10 N out  12.2 | 10 N fore   6.8 | 10 N down  22.3 MPa | worst x1.1 at [6.0, 36.9, 56.5] (part, truck) | bends 0.02 mm | 8 s
-hood        5154 voxels of 0.80 mm | 10 N in   2.2 | 10 N out   1.9 | 10 N fore   3.9 | 10 N down   0.6 MPa | worst x6.4 at [5.9, 33.4, 54.4] (part, truck) | bends 0.01 mm | 4 s
-kneeb_A    13500 voxels of 0.80 mm | 35 N up   6.7 | +10 N side  16.6 | +10 N fore  20.1 | 0.3 Nm twist   7.0 MPa | worst x1.2 at [29.5, 214.6, 24.8] (part, truck) | bends 0.31 mm | 13 s
-lamp_A      8282 voxels of 0.80 mm | 10 N in  17.3 | 10 N out  14.6 | 10 N fore   1.8 | 10 N down   9.2 MPa | worst x1.4 at [18.4, 16.8, 32.4] (part, truck) | bends 0.07 mm | 6 s
-latch       1453 voxels of 0.80 mm | 10 N in   6.6 | 10 N out   6.6 | 10 N fore     - | 10 N down   2.2 MPa | worst x3.8 at [1.1, 132.3, 53.2] (part, truck) | bends 0.06 mm | 3 s
-lbar       10174 voxels of 0.80 mm | 10 N in   0.8 | 10 N out   0.7 | 10 N fore   1.1 | 10 N down   2.0 MPa | worst x12.6 at [9.6, 78.5, 79.1] (part, truck) | bends 0.06 mm | 10 s
+door_A     12476 voxels of 0.80 mm | 10 N in   5.5 | 10 N out   1.0 | 10 N fore   2.4 | 10 N down   3.1 MPa | worst x4.5 at [18.0, 75.4, 39.2] (part, truck) | bends 0.05 mm | 14 s
+farm_A     28387 voxels of 0.80 mm | 10 N in   3.7 | 10 N out   3.7 | 10 N fore   3.6 | 10 N down   1.6 MPa | worst x6.7 at [30.1, 84.8, 22.6] (part, truck) | bends 0.05 mm | 36 s
+fender_A   75108 voxels of 0.85 mm | 10 N in  10.1 | 10 N out  16.3 | 10 N fore   6.3 | 10 N down   2.3 MPa | worst x1.5 at [24.1, 61.0, 19.3] (part, truck) | bends 0.36 mm | 146 s
+fist_A      9831 voxels of 0.80 mm | 10 N in   1.0 | 10 N out   0.5 | 10 N fore   0.3 | 10 N down   0.9 MPa | worst x24.2 at [29.0, 94.3, 47.7] (part, truck) | bends 0.00 mm | 5 s
+grille     10694 voxels of 0.80 mm | 10 N in   2.4 | 10 N out   2.1 | 10 N fore   5.1 | 10 N down   6.1 MPa | worst x4.1 at [14.9, 10.3, 43.4] (part, truck) | bends 0.06 mm | 5 s
+head       12673 voxels of 0.80 mm | 10 N in  11.0 | 10 N out  11.0 | 10 N fore   8.2 | 10 N down   1.4 MPa | worst x2.3 at [-9.6, 82.6, 74.5] (part, truck) | bends 0.25 mm | 8 s
+heel_A      2037 voxels of 0.80 mm | 10 N in     - | 10 N out  17.1 | 10 N fore  12.0 | 10 N down  13.3 MPa | worst x1.5 at [27.7, 260.9, 48.5] (part, truck) | bends 1.76 mm | 7 s
+hipj_A     18338 voxels of 0.80 mm | 35 N up   9.0 | +10 N side  25.8 | +10 N fore  23.9 | 0.3 Nm twist   9.0 MPa | worst x1.0 at [15.2, 145.8, 33.2] (part, truck) | bends 0.22 mm | 18 s
+hlink_A     8231 voxels of 0.20 mm | 10 N in  12.4 | 10 N out  12.2 | 10 N fore   6.8 | 10 N down  22.3 MPa | worst x1.1 at [6.0, 36.9, 56.5] (part, truck) | bends 0.02 mm | 5 s
+hood        5154 voxels of 0.80 mm | 10 N in   2.2 | 10 N out   1.9 | 10 N fore   3.9 | 10 N down   0.6 MPa | worst x6.4 at [5.9, 33.4, 54.4] (part, truck) | bends 0.01 mm | 6 s
+kneeb_A    14196 voxels of 0.80 mm | 35 N up   3.6 | +10 N side  10.9 | +10 N fore  12.5 | 0.3 Nm twist   3.9 MPa | worst x2.0 at [13.2, 199.2, 35.2] (part, truck) | bends 0.18 mm | 7 s
+lamp_A      8523 voxels of 0.80 mm | 10 N in  14.4 | 10 N out  29.3 | 10 N fore   1.7 | 10 N down  52.8 MPa | worst x0.5 at [16.5, 16.5, 37.0] (part, truck) | bends 0.40 mm | 4 s
+latch       1453 voxels of 0.80 mm | 10 N in   6.6 | 10 N out   6.6 | 10 N fore     - | 10 N down   2.2 MPa | worst x3.8 at [1.1, 132.3, 53.2] (part, truck) | bends 0.06 mm | 4 s
+lbar       10174 voxels of 0.80 mm | 10 N in   0.8 | 10 N out   0.7 | 10 N fore   1.1 | 10 N down   2.0 MPa | worst x12.6 at [9.6, 78.5, 79.1] (part, truck) | bends 0.06 mm | 9 s
 lid_A        233 voxels of 0.80 mm | 10 N in   6.6 | 10 N out   6.6 | 10 N fore  21.9 | 10 N down  20.3 MPa | worst x1.1 at [11.1, 73.2, 72.6] (part, truck) | bends 0.30 mm | 0 s
-neck       10321 voxels of 0.80 mm | 10 N in   2.2 | 10 N out   2.5 | 10 N fore   4.0 | 10 N down   2.0 MPa | worst x6.2 at [-13.6, 110.1, 81.5] (part, truck) | bends 0.03 mm | 8 s
-pack       38223 voxels of 0.80 mm | 10 N in   4.0 | 10 N out   4.1 | 10 N fore   6.2 | 10 N down  10.8 MPa | worst x2.3 at [10.4, 134.0, 63.4] (part, truck) | bends 0.31 mm | 74 s
-pec        10264 voxels of 0.80 mm | 10 N in   9.8 | 10 N out   9.7 | 10 N fore   6.2 | 10 N down   3.5 MPa | worst x2.6 at [17.3, 76.4, 74.0] (part, truck) | bends 0.63 mm | 20 s
-rbody_A    79519 voxels of 0.80 mm | 35 N up   8.1 | +10 N side  17.6 | +10 N fore  16.6 | 0.3 Nm twist  11.8 MPa | worst x1.4 at [27.2, 167.9, 9.0] (part, truck) | bends 0.41 mm | 95 s
+neck       10321 voxels of 0.80 mm | 10 N in   2.2 | 10 N out   2.5 | 10 N fore   4.0 | 10 N down   2.0 MPa | worst x6.2 at [-13.6, 110.1, 81.5] (part, truck) | bends 0.03 mm | 5 s
+pack       46599 voxels of 0.80 mm | 10 N in   1.6 | 10 N out   1.7 | 10 N fore   1.3 | 10 N down   3.4 MPa | worst x7.4 at [-17.6, 134.8, 62.6] (part, truck) | bends 0.27 mm | 73 s
+pec        10264 voxels of 0.80 mm | 10 N in   9.8 | 10 N out   9.7 | 10 N fore   6.2 | 10 N down   3.5 MPa | worst x2.6 at [17.3, 76.4, 74.0] (part, truck) | bends 0.63 mm | 18 s
+rbody_A    80144 voxels of 0.80 mm | 35 N up   7.9 | +10 N side  16.5 | +10 N fore  15.5 | 0.3 Nm twist  10.4 MPa | worst x1.5 at [14.9, 168.0, 9.0] (part, truck) | bends 0.40 mm | 173 s
 self-test: peak 6.0 MPa (textbook 6.2 at the hottest voxel), bend 0.472 mm (textbook 0.477)
-slink_A    11609 voxels of 0.80 mm | 10 N in  19.2 | 10 N out  17.3 | 10 N fore  10.9 | 10 N down   7.8 MPa | worst x1.3 at [22.4, 65.6, 31.4] (part, truck) | bends 0.31 mm | 11 s (contact leaves 14 % unheld)
-sole_A     13522 voxels of 0.80 mm | 10 N in   6.7 | 10 N out   1.5 | 10 N fore   0.4 | 10 N down   3.3 MPa | worst x3.7 at [8.9, 262.8, 51.5] (part, truck) | bends 0.06 mm | 12 s
-spine       5997 voxels of 0.80 mm | 10 N in   9.5 | 10 N out   9.5 | 10 N fore   9.7 | 10 N down   2.3 MPa | worst x2.6 at [1.9, 54.4, 55.6] (part, truck) | bends 0.13 mm | 6 s
-stack_A    11697 voxels of 0.80 mm | 10 N in   5.5 | 10 N out   9.5 | 10 N fore   4.5 | 10 N down   0.4 MPa | worst x2.6 at [50.6, 129.9, 34.5] (part, truck) | bends 0.05 mm | 8 s
-tail_A     42596 voxels of 0.80 mm | 35 N up   1.5 | +10 N side   3.2 | +10 N fore   1.9 | 0.3 Nm twist   1.9 MPa | worst x7.8 at [20.8, 221.8, 35.7] (part, truck) | bends 0.07 mm | 37 s
-tcap_A     13469 voxels of 0.80 mm | 35 N up   5.2 | +10 N side  20.7 | +10 N fore  16.2 | 0.3 Nm twist   5.1 MPa | worst x1.2 at [15.3, 147.3, 28.0] (part, truck) | bends 0.21 mm | 12 s
-thigh_A    62425 voxels of 0.80 mm | 35 N up   1.5 | +10 N side   5.7 | +10 N fore   4.9 | 0.3 Nm twist   3.7 MPa | worst x4.4 at [13.0, 203.2, 38.1] (part, truck) | bends 0.05 mm | 44 s
-vent_A     15753 voxels of 0.80 mm | 10 N in   1.4 | 10 N out   2.0 | 10 N fore   0.9 | 10 N down   1.2 MPa | worst x12.7 at [21.1, 44.7, 28.4] (part, truck) | bends 0.01 mm | 11 s
-waist      64004 voxels of 0.80 mm | 35 N up  10.3 | +10 N side  24.7 | +10 N fore  20.5 | 0.3 Nm twist  12.3 MPa | worst x1.0 at [6.7, 137.2, 54.5] (part, truck) | bends 0.31 mm | 76 s
-wind_A      6430 voxels of 0.80 mm | 10 N in   4.7 | 10 N out   8.3 | 10 N fore  21.3 | 10 N down   8.2 MPa | worst x1.2 at [37.0, 68.8, 69.2] (part, truck) | bends 0.60 mm | 5 s (contact leaves 3 % unheld)
+slink_A    11609 voxels of 0.80 mm | 10 N in  21.6 | 10 N out  21.1 | 10 N fore  17.2 | 10 N down   9.2 MPa | worst x1.2 at [21.6, 65.8, 32.5] (part, truck) | bends 0.33 mm | 12 s (contact leaves 14 % unheld)
+sole_A     13522 voxels of 0.80 mm | 10 N in   6.7 | 10 N out   1.5 | 10 N fore   0.4 | 10 N down   3.3 MPa | worst x3.7 at [8.9, 262.8, 51.5] (part, truck) | bends 0.06 mm | 9 s
+spine       5997 voxels of 0.80 mm | 10 N in   9.5 | 10 N out   9.5 | 10 N fore   9.7 | 10 N down   2.3 MPa | worst x2.6 at [1.9, 54.4, 55.6] (part, truck) | bends 0.13 mm | 3 s
+stack_A    11697 voxels of 0.80 mm | 10 N in   5.5 | 10 N out   9.5 | 10 N fore   4.5 | 10 N down   0.4 MPa | worst x2.6 at [50.6, 129.9, 34.5] (part, truck) | bends 0.05 mm | 7 s
+tail_A     42596 voxels of 0.80 mm | 35 N up   1.5 | +10 N side   3.2 | +10 N fore   1.9 | 0.3 Nm twist   1.9 MPa | worst x7.8 at [20.8, 221.8, 35.7] (part, truck) | bends 0.07 mm | 41 s
+tcap_A     13469 voxels of 0.80 mm | 35 N up   5.2 | +10 N side  20.7 | +10 N fore  16.2 | 0.3 Nm twist   5.1 MPa | worst x1.2 at [15.3, 147.3, 28.0] (part, truck) | bends 0.21 mm | 9 s
+thigh_A    62936 voxels of 0.80 mm | 35 N up   1.3 | +10 N side   4.8 | +10 N fore   4.0 | 0.3 Nm twist   2.9 MPa | worst x5.2 at [15.3, 154.8, 29.7] (part, truck) | bends 0.04 mm | 60 s
+vent_A     15753 voxels of 0.80 mm | 10 N in   1.4 | 10 N out   2.0 | 10 N fore   0.9 | 10 N down   1.2 MPa | worst x12.7 at [21.1, 44.7, 28.4] (part, truck) | bends 0.01 mm | 12 s
+waist      62960 voxels of 0.80 mm | 35 N up  10.3 | +10 N side  24.7 | +10 N fore  20.5 | 0.3 Nm twist  12.3 MPa | worst x1.0 at [6.7, 137.2, 54.5] (part, truck) | bends 0.31 mm | 146 s
+wind_A      6448 voxels of 0.80 mm | 10 N in   4.7 | 10 N out   8.4 | 10 N fore  20.9 | 10 N down   8.2 MPa | worst x1.2 at [37.0, 68.8, 69.2] (part, truck) | bends 0.58 mm | 5 s (contact leaves 3 % unheld)
 (The chest door on a finer grid, .4 mm: 42 MPa at its upper hinge with 1 kg that pushes its far edge inwards, 21 in the other directions. The door gives way to such a push and swings shut.)
+(lamp_A, the headlight block: it hangs on the grille's arm, 2 x 4 mm, and a lip of 1 mm. The value depends on the grid, because the lip is as thin as a cell: .8 mm 53, .6 mm 25, .5 mm 107 MPa; before the last redesign 9, 75 and 159. 1 kg on its outer end is too much; it lands on the waist after about half a millimetre.)
 
 7. WALLS
-chest        1739 of  30958 mm2 thinner than 0.5 mm (5.6 %)
-pack          970 of  13618 mm2 thinner than 0.5 mm (7.1 %)
-waist         904 of  21727 mm2 thinner than 0.5 mm (4.2 %)
-fender_A      774 of  24408 mm2 thinner than 0.5 mm (3.2 %)
-rbody_A       593 of  26829 mm2 thinner than 0.5 mm (2.2 %)
+chest        1762 of  31063 mm2 thinner than 0.5 mm (5.7 %)
+pack         1288 of  14100 mm2 thinner than 0.5 mm (9.1 %)
+waist         907 of  21045 mm2 thinner than 0.5 mm (4.3 %)
+fender_A      864 of  23511 mm2 thinner than 0.5 mm (3.7 %)
+rbody_A       627 of  27082 mm2 thinner than 0.5 mm (2.3 %)
 cab           469 of  20601 mm2 thinner than 0.5 mm (2.3 %)
 sole_A        442 of   5971 mm2 thinner than 0.5 mm (7.4 %)
 vent_A        434 of   3289 mm2 thinner than 0.5 mm (13.2 %)
@@ -270,8 +271,8 @@ tail_A        363 of  14514 mm2 thinner than 0.5 mm (2.5 %)
 pec           320 of   6175 mm2 thinner than 0.5 mm (5.2 %)
 head          307 of   3443 mm2 thinner than 0.5 mm (8.9 %)
 hipj_A        256 of   5877 mm2 thinner than 0.5 mm (4.4 %)
-door_A        169 of   7428 mm2 thinner than 0.5 mm (2.3 %)
+thigh_A       183 of  11153 mm2 thinner than 0.5 mm (1.6 %)
+door_A        169 of   7251 mm2 thinner than 0.5 mm (2.3 %)
 tcap_A        149 of   4909 mm2 thinner than 0.5 mm (3.0 %)
-thigh_A       132 of  10079 mm2 thinner than 0.5 mm (1.3 %)
-grille        127 of   4546 mm2 thinner than 0.5 mm (2.8 %)
-all parts (one side): 3.01 % of the surface
+farm_A        145 of   6789 mm2 thinner than 0.5 mm (2.1 %)
+all parts (one side): 3.25 % of the surface

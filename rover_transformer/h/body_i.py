@@ -55,8 +55,11 @@ def apply(m):
     # leans in to the door, which has to lie 5 mm further in. Round the windows nothing stays open: a lid over the trench between roof and side wall, a filler between the lamp bar's end and the wall
     for s_ in (1, -1):
         over = bx(39.7, 47, 54, 119, 55, 84); put(m, 'chest', cut=over if s_ > 0 else mir(over))
-    room.S.pop('chest', None); wall = ev(ev(yz(38.0, 39.7, [(55.5, 62.0), (118.2, 62.0), (118.2, 83.0), (80.6, 83.0), (74.5, 80.0)]) + bx(36.4, 39.0, 80.5, 118.2, 60.6, 83.0)) - bx(38.3, 45, 93.0, 113.6, 66.6, 79.6)); glass = bx(37.6, 39.2, 92.4, 114.2, 66.0, 80.2)
-    foot = hull([(x, y, z) for y in (73.8, 118.2) for x, z in ((34.2, 65.0), (34.2, 56.0), (34.9, 56.0), (39.7, 64.2), (39.7, 65.0))]); mirror = hull([(x, y, z) for x in (39.5, 42.2) for y, z in ((89.2, 68.0), (91.6, 67.2), (91.6, 77.0), (89.2, 76.2))])
+    WIN = [(72.9, 66.0), (84.0, 79.4), (104.6, 79.4), (105.6, 78.4), (105.6, 67.0), (104.6, 66.0)]          # right behind the windshield's pillar, its front edge parallel to it (user, 2027-01-02: it stood too far back, at the exhausts)
+    for f in (lambda q: q, mir):          # the old black pane below the new wall
+        put(m, 'chest', tint=[(f(bx(36.0, 42.0, 54.0, 84.0, 55.0, 83.0)), 'orange', None)])
+    room.S.pop('chest', None); wall = ev(ev(yz(38.0, 39.7, [(55.5, 62.0), (118.2, 62.0), (118.2, 83.0), (80.6, 83.0), (74.5, 80.0)]) + bx(36.4, 39.0, 80.5, 118.2, 60.6, 83.0)) - yz(39.1, 45, WIN)); glass = yz(38.55, 39.15, WIN)
+    foot = hull([(x, y, z) for y in (73.8, 118.2) for x, z in ((34.2, 65.0), (34.2, 56.0), (34.9, 56.0), (39.7, 64.2), (39.7, 65.0))]); mirror = hull([(x, y, z) for x in (39.5, 42.2) for y, z in ((76.4, 66.4), (79.0, 65.4), (79.0, 76.6), (76.4, 73.4))])
     grow(m, room, 'chest', [(two(wall), 'orange'), (two(glass), 'black'), (two(foot), 'orange'), (two(mirror), 'silver'), SC], least=.1)
     grow(m, room, 'chest', [(two(bx(7.0, 30.0, 108.0, 128.0, 79.6, 83.2)), 'orange')])
     grow(m, room, 'chest', [(two(hull([(x, y, z) for y in (84.0, 117.0) for x, z in ((29.5, 80.4), (29.5, 82.9), (37.6, 82.9), (37.6, 80.0))])), 'orange'), SC])
@@ -71,8 +74,10 @@ def apply(m):
     arc = lambda r, a0, a1: [(WHEEL[0] + r * np.cos(np.radians(a)), WHEEL[1] + r * np.sin(np.radians(a))) for a in (a0, a1)]
     ring = ev(uni(hull([(x, *p) for x in (34.4, 57.0) for p in arc(22.9, a, a + 6) + arc(26.2, a, a + 6)]) for a in range(42, 66, 6))); wall = yz(32.8, 36.0, [(62.0, 50.0), (68.5, 42.0), (74.0, 37.2), (78.4, 37.2), (78.4, 59.4), (70.0, 59.4), (66.0, 55.0)])
     grow(m, room, 'crown_A', [(ring, 'orange'), (wall, 'orange')])
+    # --- slimmer arms, a V for chest, waist and back, more mechanical legs (user, 2027-01-02, after four pictures)
+    import arms2_i, torso2_i, legs2_i
+    for k in (arms2_i, torso2_i, legs2_i):
+        k.apply(m, room, grow)
     # --- the search above looks at a slide every 4 mm only. So every new panel is gone over once more, against every part, in the steps of the final check
     free_i.clear(m, {n: F.fat(plain(ev(q)), .06) for n, q in NEW.items()})
-    for f in (lambda q: q, mir):          # the old black pane below the new wall
-        put(m, 'chest', tint=[(f(bx(36.0, 42.0, 54.0, 84.0, 55.0, 83.0)), 'orange', None)])
     smooth_i.melt(m, list(NEW) + [n[:-1] + 'B' for n in NEW if n.endswith('_A')])
