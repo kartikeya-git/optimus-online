@@ -196,7 +196,7 @@ Runs last and changes colours only, never a shape. One table (`RULES`): part, fr
 | Black | only tyres, window glass, the hollows behind slats and grilles, and the neck's column (as on the head's sheet) |
 | Red | tail lamps |
 
-Seven colours; the front half needs six of them, the rear half seven.
+Seven colours in all; the front half needs five filaments, the rear half six, the core four (counted at export).
 
 ### Chest, abs, waist and back (`chest_i.py`)
 
